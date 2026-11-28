@@ -339,11 +339,12 @@ class Component extends DCLogic {
     var I = {};
 
     I['el-nino'] = {
-      kicker: 'El Niño, 2026', title: 'El Niño is visiting. What have they brought to your door?', bg: '#CFE1E4',
-      sub: 'Three quick questions, a little ocean story, and a way to notice the weather like the people who first named them.',
+      kicker: 'El Niño, 2026', title: 'El Niño has arrived. How is this impacting you and your greater community?', bg: '#CFE1E4',
+      sub: 'A few quick questions about the weather where you live, and who else is feeling it.',
       steps: [
         { id: 'where', q: 'Where are you this winter?', choices: [['socal', 'Southern California or the US Southwest'], ['gulf', 'The Gulf Coast or the US Southeast'], ['north', 'The Pacific Northwest, northern US or Ohio Valley'], ['otherus', 'Elsewhere in the US, or Canada'], ['ireland', 'Ireland or Britain'], ['peru', 'Ecuador, Peru or the Pacific coast of South America'], ['sam', 'Southern Brazil, Uruguay, Paraguay or Argentina'], ['aus', 'Australia, Indonesia or the Philippines'], ['eaf', 'East Africa'], ['saf', 'Southern Africa'], ['other', 'Somewhere else']] },
         { id: 'noticed', q: 'What have you noticed lately?', choices: [['rain', 'More rain, or storms'], ['heat', 'Strange warmth'], ['dry', 'It has been dry'], ['snow', 'Less snow than usual'], ['life', 'Birds, fish or plants behaving differently'], ['news', 'Mostly, I see it in the news']] },
+        { id: 'who', q: 'Who in your community comes to mind first?', choices: [['people', 'My family, friends and neighbours'], ['shelter', 'People without a warm, dry home'], ['growers', 'Farmers and growers'], ['plants', 'Trees, gardens and plants'], ['wild', 'Birds, fish and other wild neighbours'], ['water', 'Rivers, creeks and the soil']] },
         { id: 'feel', q: 'And how does it sit with you?', choices: [['curious', 'I am curious'], ['worried', 'I am a little worried'], ['tired', 'I am tired of bad news'], ['excited', 'Secretly, I love a big storm']] }
       ],
       reveal: function (a) {
@@ -361,16 +362,18 @@ class Component extends DCLogic {
           other: 'El Niño reaches almost everywhere, more strongly in some places than others. Wherever you are, they tilt the odds of your weather rather than deciding it.'
         };
         var N = a.noticed === 'news' ? 'You mostly meet El Niño in the news, as numbers and warnings. That is how most of us meet them. Here is another way.' : a.noticed === 'life' ? 'You have noticed other lives responding. That is exactly the kind of attention that first revealed El Niño.' : 'You have already noticed something. That kind of attention is exactly how El Niño was first understood.';
+        var W = { people: 'You thought first of the people around you: family, friends and neighbours.', shelter: 'You thought first of people without a warm, dry home, who often feel the weather first and hardest.', growers: 'You thought first of farmers and growers, whose lives move with the rain and the seasons.', plants: 'You thought first of the trees, gardens and plants around you.', wild: 'You thought first of the birds, fish and other wild neighbours.', water: 'You thought first of the rivers, creeks and soil.' };
+        var C = (W[a.who] || '') + ' And your greater community is wider still: the neighbour down the street and the person sleeping outside, the growers and the gardens, the oak and the street tree, the heron and the sparrow, the creek, and the soil and water moving through it all. El Niño touches every one of them, and every one of them is part of the community you belong to.';
         var F = { curious: 'Curiosity is a fine way to meet them.', worried: 'It makes sense to feel worried. Getting ready is a form of care, and you do not have to carry it alone.', tired: 'If you are tired of bad news, this is not more of it. It is an invitation to meet the weather as a neighbour.', excited: 'A love of big weather is a kind of attention too. Enjoy it, and keep safe.' };
-        return { lead: R[a.where] || R.other, paras: [N, 'Long ago, fishers along the coasts of Peru and Ecuador noticed that every few years a warm current arrived around Christmas, and the fish moved away. They called it El Niño, after the Christ child. Today El Niño is understood as a great conversation between ocean, wind and sky across the whole Pacific, felt around the world. In the River, we speak of El Niño as a Being: vast, warm-hearted, and passing through.', 'This winter’s El Niño is one of the strongest on record, and is expected to stay strong into early 2027.', F[a.feel] || ''] };
+        return { lead: R[a.where] || R.other, paras: [N, C, 'Long ago, fishers along the coasts of Peru and Ecuador noticed that every few years a warm current arrived around Christmas, and the fish moved away. They called it El Niño, after the Christ child. Today El Niño is understood as a great conversation between ocean, wind and sky across the whole Pacific, felt around the world. In the River, we sometimes speak of El Niño as a Being: vast, warm-hearted, and passing through.', 'This winter’s El Niño is one of the strongest on record, and is expected to stay strong into early 2027.', F[a.feel] || ''] };
       },
       care: function (a) {
         var us = ['socal', 'gulf', 'north', 'otherus'].indexOf(a.where) >= 0;
         var links = us ? [['US National Weather Service', 'https://www.weather.gov'], ['Ready.gov: getting ready for floods and storms', 'https://www.ready.gov']] : a.where === 'ireland' ? [['Met Éireann', 'https://www.met.ie']] : a.where === 'aus' ? [['Australia’s Bureau of Meteorology', 'https://www.bom.gov.au']] : [['The World Meteorological Organization, which links national weather services', 'https://wmo.int']];
         return { title: a.feel === 'worried' ? 'Getting ready, together' : 'Staying safe, and caring for each other', text: 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', 'LocalCurrents.dc.html']]) };
       },
-      threshold: 'Would you like to notice El Niño the way those fishers did: slowly, with your own senses?',
-      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes: sky, wind, smell, sound, and who else is out.', 'Write one word for the weather, and one for yourself.', 'At the end of the week, read your words back. What did El Niño bring to your door?'] },
+      threshold: 'Would you like to get to know your greater community this El Niño winter, slowly, with your own senses, the way those fishers did?',
+      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes: sky, wind, smell, sound, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. How is El Niño touching your greater community?'] },
       water: ['Walk the Riparian, the living edge', 'Riparian.dc.html'], also: [['Moon, who moves the waters', 'Moon.dc.html'], ['Rest in the eddies', 'Eddies.dc.html'], ['Your local currents', 'LocalCurrents.dc.html']],
       share: function (a) { var f = { curious: 'scattered wonder, with a high chance of creek', worried: 'cloudy with a chance of courage, clearing as neighbours check in', tired: 'overcast, with a 70% chance of a slow walk and fewer headlines', excited: 'stormy and thrilled, with sensible boots' }; return 'My inner forecast: ' + (f[a.feel] || f.curious) + '.'; },
       shareAsk: 'What’s yours?',
@@ -528,7 +531,7 @@ class Component extends DCLogic {
       },
       threshold: 'Would you like to greet the rain as a visitor, rather than an inconvenience?',
       practice: { id: 'inlet:first-rain', title: 'Greet the rain', steps: ['Next time it rains, step outside for one minute, or open a window.', 'Breathe in slowly. What can you smell?', 'Watch where the water goes: into soil, drains, gutters, creeks.', 'Follow it, in your mind, all the way to your nearest river.'] },
-      water: ['Walk the Riparian, where water meets land', 'Riparian.dc.html'], also: [['El Niño is visiting', '/el-nino'], ['Your local currents and watershed', 'LocalCurrents.dc.html']],
+      water: ['Walk the Riparian, where water meets land', 'Riparian.dc.html'], also: [['El Niño has arrived', '/el-nino'], ['Your local currents and watershed', 'LocalCurrents.dc.html']],
       share: function () { return 'The smell of rain on dry ground has a name: petrichor.'; }, shareAsk: 'Did you know?', sources: []
     };
 
