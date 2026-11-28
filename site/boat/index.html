@@ -648,7 +648,7 @@ class Component extends DCLogic {
       wakeOff: !!b.wakeOff,
       look: str(b.look, 20),
       offerings: arr(b.offerings, 40).filter(function (o) { return o && typeof o.key === 'string' && /^[0-9a-f-]+\.[0-9a-f]+$/.test(o.key); }).map(function (o) { return { id: str(o.id, 60), key: o.key.slice(0, 200), title: str(o.title, 140), at: str(o.at, 30) }; }),
-      wyrd: b.wyrd && typeof b.wyrd === 'object' && b.wyrd.arrived ? { arrived: str(b.wyrd.arrived, 10) } : null,
+      wyrd: b.wyrd && typeof b.wyrd === 'object' ? (function (w) { var K = ['well', 'groundwater', 'moon', 'eddies', 'waterfall'], pick = function (o) { var r = {}; o = o && typeof o === 'object' ? o : {}; K.forEach(function (k) { if (typeof o[k] === 'string') { r[k] = str(o[k], 10); } }); return r; }; var out = { drift: pick(w.drift), frags: pick(w.frags) }; if (w.arrived) { out.arrived = str(w.arrived, 10); } if (w.stirred) { out.stirred = str(w.stirred, 10); } return out; })(b.wyrd) : null,
       kin: b.kin && typeof b.kin === 'object' ? (function (k) { var int = function (v, lo, hi) { v = parseInt(v, 10); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); }; return { being: str(k.being, 40), since: str(k.since, 30), round: int(k.round, 1, 99),
         done: arr(k.done, 120).filter(function (x) { return x && x.b >= 1 && x.b <= 6; }).map(function (x) { return { b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 10) }; }),
         visits: arr(k.visits, 120).filter(function (x) { return x && typeof x.at === 'string'; }).map(function (x) { return { r: int(x.r, 1, 99), at: str(x.at, 30) }; }),

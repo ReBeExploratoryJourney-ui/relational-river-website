@@ -32,35 +32,60 @@
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function state() { var s = get(KEY); if (!s || typeof s !== 'object') { s = {}; } s.drift = s.drift && typeof s.drift === 'object' ? s.drift : {}; s.frags = s.frags && typeof s.frags === 'object' ? s.frags : {}; return s; }
+  var WAKE = { 'The Well': 'well', 'Groundwater': 'groundwater', 'Moon': 'moon', 'Eddies': 'eddies', 'Waterfall': 'waterfall' };
+  function boat() { var b = get(BKEY); return b && b.v === 1 ? b : null; }
+  function obj(o) { return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+  // The quiet path is kept in this browser and, if you keep one, in your Boat, so it follows you between devices.
+  function state() {
+    var s = get(KEY); if (!s || typeof s !== 'object') { s = {}; }
+    s.drift = obj(s.drift); s.frags = obj(s.frags);
+    var b = boat();
+    if (b) {
+      var w = obj(b.wyrd);
+      ORDER.forEach(function (k) { var d = obj(w.drift)[k], f = obj(w.frags)[k]; if (d && !s.drift[k]) { s.drift[k] = d; } if (f && !s.frags[k]) { s.frags[k] = f; } });
+      if (w.arrived && !s.arrived) { s.arrived = w.arrived; }
+      if (w.stirred && !s.stirred) { s.stirred = w.stirred; }
+      (Array.isArray(b.wake) ? b.wake : []).forEach(function (e) { var k = e && WAKE[e.w]; if (k && !s.drift[k]) { s.drift[k] = String(e.at || today()).slice(0, 10); } });
+    }
+    return s;
+  }
+  function save(s) {
+    put(KEY, s);
+    var b = boat(); if (!b) { return; }
+    var w = obj(b.wyrd), changed = false, nd = obj(w.drift), nf = obj(w.frags);
+    ORDER.forEach(function (k) { if (s.drift[k] && !nd[k]) { nd[k] = s.drift[k]; changed = true; } if (s.frags[k] && !nf[k]) { nf[k] = s.frags[k]; changed = true; } });
+    if (s.stirred && !w.stirred) { w.stirred = s.stirred; changed = true; }
+    if (!changed) { return; }
+    w.drift = nd; w.frags = nf; b.wyrd = w; b.dirty = true; put(BKEY, b);
+    // Quietly, without the Boat companion's pulse: this path is meant to stay hushed.
+    var rb = window.RiverBoat; try { if (rb && rb.signedIn && rb.signedIn() && rb.sync) { setTimeout(function () { rb.sync().catch(function () {}); }, 800); } } catch (e) {}
+  }
   function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
   function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function held(s) { return ORDER.filter(function (k) { return s.frags[k]; }).length; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  function arrived() {
-    var s = state(); if (s.arrived) { return true; }
-    var b = get(BKEY); return !!(b && b.v === 1 && b.wyrd && b.wyrd.arrived);
-  }
+  function arrived() { return !!state().arrived; }
   function markArrived() {
     var s = state(), day = today(); if (!s.arrived) { s.arrived = day; put(KEY, s); }
     var b = get(BKEY);
-    if (b && b.v === 1 && !(b.wyrd && b.wyrd.arrived)) { b.wyrd = { arrived: day }; b.dirty = true; put(BKEY, b); if (window.RiverBoat) { window.RiverBoat.touched(); } }
+    if (b && b.v === 1 && !(b.wyrd && b.wyrd.arrived)) { b.wyrd = obj(b.wyrd); b.wyrd.arrived = day; b.dirty = true; put(BKEY, b); if (window.RiverBoat) { window.RiverBoat.touched(); } }
   }
 
   // ---- shared look ----
   var css = '' +
-    '.wy-sign{position:absolute;z-index:20;width:54px;height:54px;padding:6px;border:none;background:transparent;cursor:pointer;opacity:0;transition:opacity 2.4s ease;border-radius:50%}' +
-    '.wy-sign.here{opacity:.62}' +
+    '.wy-sign{position:absolute;z-index:45;width:62px;height:62px;padding:6px;border:none;background:transparent;cursor:pointer;opacity:0;transition:opacity 2.4s ease;border-radius:50%}' +
+    '.wy-sign.here{opacity:.8}' +
     '.wy-sign.here:hover,.wy-sign.here:focus-visible{opacity:1}' +
-    '.wy-sign.kept.here{opacity:.32}' +
+    '.wy-sign.kept.here{opacity:.42}' +
     '.wy-sign svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.wy-sign:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}' +
-    '@keyframes wybreathe{0%,100%{opacity:.45}50%{opacity:.85}}' +
+    '@keyframes wybreathe{0%,100%{opacity:.6}50%{opacity:1}}' +
     '.wy-sign.here:not(.kept):not(:hover):not(:focus-visible){animation:wybreathe 6s ease-in-out infinite}' +
     '.wy-stir{position:fixed;left:18px;bottom:18px;z-index:55;max-width:min(320px,calc(100vw - 120px));font-family:"Averia Serif Libre",Georgia,serif;font-style:italic;font-size:16px;line-height:1.4;color:#EFE6D2;background:rgba(20,22,58,.88);border:1px solid rgba(232,199,122,.4);border-radius:16px 20px 14px 18px;padding:12px 16px;opacity:0;transition:opacity 1.6s ease}' +
     '.wy-stir.on{opacity:1}' +
+    '@media (max-width: 759px){.wy-sign{width:50px;height:50px;padding:4px}.wy-stir{bottom:104px}}' +
     '@media (prefers-reduced-motion: reduce){.wy-sign,.wy-stir{transition:none}.wy-sign.here:not(.kept){animation:none}}' +
     '.wy-note{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,calc(100vw - 32px));box-sizing:border-box;background:#14163A;color:#EFE6D2;border:1px solid rgba(232,199,122,.35);border-radius:18px 24px 16px 22px;padding:22px 24px 18px;font-family:Jost,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}' +
     '.wy-note .wy-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E8C77A}' +
@@ -96,7 +121,7 @@
     var main = document.querySelector('main'); if (!main) { return; }
     var r = main.getBoundingClientRect(), top = r.top + window.scrollY + r.height * frac;
     var vw = document.documentElement.clientWidth, right = r.right + window.scrollX;
-    var left = vw - right > 70 ? right + 14 : vw - 54;
+    var left = vw - right > 80 ? right + 14 : vw < 760 ? 0 : vw - 70;
     btn.style.top = Math.round(top) + 'px'; btn.style.left = Math.round(left) + 'px';
   }
   function showFragment(name) {
@@ -141,10 +166,10 @@
     s.seen = s.seen && typeof s.seen === 'object' ? s.seen : {};
     var lastSeen = s.seen[name];
     var awake = Object.keys(s.drift).length >= 3;
-    var firstStir = awake && before < 3 && !s.stirred;
+    var firstStir = awake && !s.stirred;
     if (firstStir) { s.stirred = today(); }
     s.seen[name] = Date.now();
-    put(KEY, s);
+    save(s);
     if (!awake) { return; }
     if (firstStir) { stir(); }
     addCss();
@@ -152,7 +177,7 @@
     btn.className = 'wy-sign' + (s.frags[name] ? ' kept' : ''); btn.type = 'button';
     btn.setAttribute('aria-label', 'A faint sign'); btn.innerHTML = GLYPH;
     btn.addEventListener('click', function () {
-      var st = state(); if (!st.frags[name]) { st.frags[name] = today(); put(KEY, st); btn.classList.add('kept'); }
+      var st = state(); if (!st.frags[name]) { st.frags[name] = today(); save(st); btn.classList.add('kept'); }
       showFragment(name);
     });
     var shown = false;
@@ -161,7 +186,7 @@
     var tick = function () { if (shown) { placeSign(btn, frac); } };
     setInterval(tick, 2500); window.addEventListener('resize', tick);
     // A fragment already gathered stays findable; otherwise the water asks its own small thing of you.
-    if (s.frags[name]) { setTimeout(reveal, 1200); } else { watchFor(name, { seen: { eddies: lastSeen, well: lastSeen, groundwater: lastSeen, moon: lastSeen, waterfall: lastSeen } }, reveal); }
+    if (s.frags[name] || held(s) === 0) { setTimeout(reveal, s.frags[name] ? 1200 : 2400); } else { watchFor(name, { seen: { eddies: lastSeen, well: lastSeen, groundwater: lastSeen, moon: lastSeen, waterfall: lastSeen } }, reveal); }
   }
 
   // ---- the mist at the River's far edge ----
@@ -182,12 +207,16 @@
     if (arrived()) { through(); return; }
     var s = state(), n = held(s);
     if (n === 0) {
-      openNote('<p class="wy-f" style="font-size:18px">Only the sound of water, and something just out of hearing.</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
+      var drifted = ORDER.filter(function (k) { return s.drift[k]; }).length;
+      var hint = drifted < 3
+        ? 'Some waters run deeper than others: a well, the water beneath, a tide-keeper, a turning place, a fall. Drift through a few of them, and listen at their edges.'
+        : 'Something has already stirred for you. Return to the deeper waters, and look to the edges of the page for a faint sign.';
+      openNote('<p class="wy-f" style="font-size:18px">Only the sound of water, and something just out of hearing.</p><p style="font-style:italic;color:#C9D6E0">' + hint + '</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
       return;
     }
     var lines = ORDER.map(function (k) { return s.frags[k] ? '<span>' + esc(FRAG[k]) + '</span>' : '<span class="wy-gap">…</span>'; }).join('');
     if (n < 5) {
-      openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div><p>The mist stirs, but you hear only part of what it is saying.</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
+      openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div><p>The mist stirs, but you hear only part of what it is saying. Each fragment you carry murmurs where the next one waits.</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
       return;
     }
     var el = openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div>' +

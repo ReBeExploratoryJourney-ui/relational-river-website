@@ -87,7 +87,12 @@
     out.name = b.name || out.name || '';
     out.look = b.look || out.look || '';
     if (b.lunar !== undefined) { out.lunar = b.lunar; }
-    if (b.wyrd && !out.wyrd) { out.wyrd = b.wyrd; }
+    if (b.wyrd || out.wyrd) {
+      var wa = out.wyrd || {}, wb = b.wyrd || {}, early = function (x, y) { return x && y ? (x < y ? x : y) : (x || y); }, both = function (x, y) { var r = {}; x = x || {}; y = y || {}; Object.keys(x).concat(Object.keys(y)).forEach(function (k) { r[k] = early(x[k], y[k]); }); return r; };
+      out.wyrd = { drift: both(wa.drift, wb.drift), frags: both(wa.frags, wb.frags) };
+      if (early(wa.arrived, wb.arrived)) { out.wyrd.arrived = early(wa.arrived, wb.arrived); }
+      if (early(wa.stirred, wb.stirred)) { out.wyrd.stirred = early(wa.stirred, wb.stirred); }
+    }
     if (b.kin || out.kin) {
       var ka = out.kin || {}, kb = b.kin || {}, uni = function (x, y, key) { var m = {}; (x || []).concat(y || []).forEach(function (e) { if (e) { m[key(e)] = e; } }); return Object.keys(m).map(function (q) { return m[q]; }); };
       out.kin = { being: kb.being || ka.being || '', since: [ka.since, kb.since].filter(Boolean).sort()[0] || '', round: Math.max(ka.round || 1, kb.round || 1),
