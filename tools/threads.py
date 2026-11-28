@@ -270,7 +270,7 @@ THREADS = [
         'waters': ['ocean', 'lakes', 'tributaries'],
         'regions': ['world'], 'themes': ['land', 'see'],
         'text': 'Siendo Naturaleza, a learning centre in the Peruvian Amazon founded by Eliane Cohen, an alumna of Schumacher College, and the Institute of Relational Being have collaborated many times over recent years. Both invite people into relationship with the living world they belong to.',
-        'how': 'Documented by the Institute of Relational Being, a partner in these collaborations.',
+        'how': 'Documented by the Institute of Relational Being, a collaborator in this work.',
         'orgs': [
             ['Siendo Naturaleza', 'https://www.siendonaturaleza.com/', 'Peruvian Amazon'],
             ['Institute of Relational Being', 'https://instituteofrelationalbeing.org', 'Laurel Canyon, Los Angeles, and County Clare'],

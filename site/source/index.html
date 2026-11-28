@@ -194,7 +194,7 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { feel: ['overwhelmed'], love: ['tree'], way: ['watching'], done: false, kept: false }; }
+  constructor(props) { super(props); this.state = { feel: [], love: [], way: [], done: false, kept: false }; }
   chips(list, key) {
     var self = this;
     return list.map(function (x) { var cur = self.state[key], on = cur.indexOf(x[0]) >= 0; return { label: x[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { var c = self.state[key].slice(), i = c.indexOf(x[0]); if (i >= 0) { c.splice(i, 1); } else { c.push(x[0]); } var s = {}; s[key] = c; s.kept = false; self.setState(s); } }; });

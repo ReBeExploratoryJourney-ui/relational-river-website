@@ -192,7 +192,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="toggle" onClick="{{keep}}">{{keepLabel}}</button><span class="minor" role="status">{{keepNote}}</span></div>
 </article>
 <article class="torn tall tr card" style="background: {{bg}}">
-<div class="k">Where you have landed</div>
+<div class="k">{{landedKicker}}</div>
 <a href="{{waterHref}}" class="go tornbtn" style="background: #F5EEE1; text-decoration: none; align-self: flex-start">{{waterLabel}}</a>
 <div class="links"><sc-for list="{{alsoLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk">{{l.label}}</a></sc-for></div>
 </article>
@@ -210,7 +210,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <h2 class="h3" style="color: #EDEDED">More ways in</h2>
 <div class="morein"><sc-for list="{{more}}" as="m" hint-placeholder-count="3"><a class="moreone torn" href="{{m.href}}" style="background: {{m.bg}}"><span class="k">{{m.kicker}}</span><b>{{m.title}}</b></a></sc-for></div>
 </div>
-<div><button class="quietlink" style="color: #EDEDED" onClick="{{again}}">Start this one again</button></div>
+<div><button class="quietlink" style="color: #EDEDED" onClick="{{again}}">{{againLabel}}</button></div>
 </div>
 </sc-if>
 
@@ -227,7 +227,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var I = this.inlets(), slug = this.slugNow(I);
-    this.state = { slug: slug, stage: 'intro', i: 0, a: {}, L: {}, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
+    var direct = false; try { direct = location.hash === '#practice'; } catch (x) {}
+    this.state = { slug: slug, stage: direct ? 'practice' : 'intro', i: 0, a: {}, L: {}, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
   }
   slugNow(I) {
     var q = ''; try { q = new URLSearchParams(location.search).get('i') || ''; } catch (x) {}
@@ -245,8 +246,8 @@ class Component extends DCLogic {
     var url = 'https://relationalriver.org/' + s.slug;
     var v = {
       kicker: IN.kicker, title: IN.title, sub: IN.sub, bg: IN.bg,
-      introLine: IN.intro || (steps.length + ' quick questions, then a small threshold to cross. It takes a minute or two.'),
-      atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || s.stage === 'landed', atLanded: s.stage === 'landed',
+      introLine: IN.intro || ((['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][steps.length] || steps.length) + ' quick questions, then a small threshold to cross. It takes a minute or two.'),
+      atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || s.stage === 'landed', atLanded: s.stage === 'landed' || s.stage === 'practice',
       begin: function () { self.count('start'); self.setState({ stage: 'ask', i: 0, a: {}, L: {} }); self.jump('ask'); },
       hasSources: (IN.sources || []).length > 0,
       sources: (IN.sources || []).map(function (x) { return { label: x[0], href: x[1] }; })
@@ -295,14 +296,16 @@ class Component extends DCLogic {
         self.setState({ crossing: true }); setTimeout(go, 1100);
       };
     }
-    if (s.stage === 'landed') {
-      var P = IN.practice, W = IN.waterFor ? IN.waterFor(s.a, IN) : IN.water, b = this.boat();
+    if (s.stage === 'landed' || s.stage === 'practice') {
+      var direct = s.stage === 'practice', P = IN.practice, W = (!direct && IN.waterFor && IN.waterFor(s.a, IN)) || IN.water || IN.also[0], b = this.boat();
       var have = !!(b && (b.tending || []).some(function (t) { return t && t.id === P.id; }));
-      v.practiceTitle = P.title; v.practiceSteps = P.steps;
+      v.practiceTitle = P.title; v.practiceSteps = P.steps.map(function (t) { return direct ? t.replace(' from the list above', ' when the sky is clear') : t; });
+      v.landedKicker = direct ? 'Your practice' : 'Where you have landed';
+      v.againLabel = direct ? 'Take the questions from the beginning' : 'Start this one again';
       v.keepLabel = have ? 'In your Boat ✓' : b ? 'Bring this practice into your Boat' : 'Keep this practice in a Boat';
       v.keepNote = s.keepNote;
       v.keep = function () {
-        var item = { id: P.id, title: P.title, kind: 'Practice · ' + IN.kicker, by: 'The Relational River', href: '/' + s.slug, cta: 'Return to the practice' };
+        var item = { id: P.id, title: P.title, kind: 'Practice · ' + IN.kicker, by: 'The Relational River', href: '/' + s.slug + '#practice', cta: 'Return to the practice' };
         var bb = self.boat();
         if (bb) {
           bb.tending = Array.isArray(bb.tending) ? bb.tending : [];
@@ -315,7 +318,7 @@ class Component extends DCLogic {
       };
       v.waterLabel = W[0]; v.waterHref = W[1];
       v.alsoLinks = (IN.also || []).map(function (l) { return { label: l[0], href: l[1] }; });
-      v.shareLine = IN.share(s.a, s.L, self, IN); v.shareAsk = IN.shareAsk || ''; v.shareNote = s.shareNote; v.showShare = !self.cm;
+      v.shareLine = direct ? '' : IN.share(s.a, s.L, self, IN); v.shareAsk = IN.shareAsk || ''; v.shareNote = s.shareNote; v.showShare = !direct && !self.cm;
       var text = v.shareLine + ' ' + (IN.shareAsk || '');
       v.share = function () {
         if (navigator.share) { navigator.share({ title: IN.title, text: text, url: url }).catch(function () {}); return; }
@@ -359,8 +362,8 @@ class Component extends DCLogic {
         var R = {
           socal: 'In Southern California and the Southwest, El Niño winters often bring more rain, though not always, and the stronger the El Niño, the stronger that tendency. After dry years, the land may not be ready to drink it all at once.',
           gulf: 'Along the Gulf Coast and in the Southeast, El Niño winters are wetter than usual more often than anywhere else in the US. It is one of the steadiest signals El Niño has.',
-          north: 'In the Pacific Northwest, the northern Rockies and the Ohio Valley, El Niño tends to tilt winters warmer and drier, though less reliably than it tilts the south toward rain.',
-          otherus: 'Across much of the northern US and Canada, El Niño tends to tilt winters milder, while the southern US leans wetter. Everywhere, it shifts the odds rather than writing the forecast.',
+          north: 'In the Pacific Northwest, the northern Rockies and the Ohio Valley, El Niño tends to tilt winters warmer and drier, though less reliably than they tilt the south toward rain.',
+          otherus: 'Across much of the northern US and Canada, El Niño tends to tilt winters milder, while the southern US leans wetter. Everywhere, El Niño shifts the odds rather than writing the forecast.',
           ireland: 'In Ireland and Britain, El Niño’s voice is faint: the Atlantic has far more say in your winter. Still, El Niño warms the whole planet a little, for a year or so.',
           peru: 'You live where El Niño was first named. Along the coasts of Ecuador and northern Peru, El Niño summers often bring heavy rain, and warmer seas send the fish elsewhere.',
           sam: 'In southern Brazil, Uruguay, Paraguay and central Argentina, El Niño summers tend to be wetter than usual, while northern South America tends to be drier.',
@@ -483,7 +486,7 @@ class Component extends DCLogic {
         return { lead: 'Your pick: ' + lower(L.guess) + '. All five are true of trees.', paras: ['A tree makes their own food from sunlight, water and air. They breathe out oxygen, some of which you are breathing now. Their rings keep a record of wet years and dry ones, sometimes across centuries. Many trees trade sugars and nutrients with fungal partners in the soil, part of a web scientists are still learning about. And a single tree can be home to birds, insects, fungi, mosses, mammals and more.', 'AI can describe all of this. Only the tree can do it. And only you can sit beside them.', u, f, 'The River uses AI in a few careful ways, and is open about how. You can read about it, if you like.'] };
       },
       threshold: 'Would you like to spend ten minutes with a tree, no screens involved?',
-      practice: { id: 'inlet:tree-vs-ai', title: 'Ten minutes with a tree', steps: ['Find a tree and stand or sit with them for ten minutes.', 'Notice who else lives on or around them.', 'Touch the bark, and notice its temperature.', 'Afterwards, write one thing the tree knows that you do not.'] },
+      practice: { id: 'inlet:tree-vs-ai', title: 'Ten minutes with a tree', steps: ['Find a tree and stand or sit with them for ten minutes.', 'Notice who else lives on or around them.', 'Touch their bark, and notice how warm or cool it feels.', 'Afterwards, write one thing the tree knows that you do not.'] },
       water: ['From the ladder to the web, in Ways of seeing', '/ways-of-seeing#web'], also: [['Small practices in the streams', '/streams'], ['The Riparian', '/riparian'], ['How the River uses AI', '/ai']],
       share: function (a, L) { return 'Five things a tree can do that AI can’t. My favourite: ' + lower(L.guess) + '.'; }, shareAsk: 'What’s yours?', sources: []
     };
@@ -566,13 +569,13 @@ class Component extends DCLogic {
         waterfall: ['a waterfall', 'Where ideas tumble into action.', 'You turn hopes into first steps, and you give others courage. The Waterfall is where ideas find their way.', '/waterfall', 'Visit the Waterfall'],
         island: ['an island of coherence', 'Steady in fast water.', 'When things get turbulent, you stay calm and kind, and others find their footing near you.', '/islands', 'Visit the islands of coherence'],
         groundwater: ['groundwater', 'Quiet, connecting everything underneath.', 'You hold things together where no one sees, and you know who should meet whom.', '/groundwater', 'Visit the groundwater'],
-        ocean: ['the ocean', 'Wide, deep, holding the big picture.', 'You see how everything flows together. Every river finds its way to you.', '/ocean', 'Visit the ocean']
+        ocean: ['the ocean', 'Wide, deep, holding the big picture.', 'You see how everything flows together. Every river finds their way to you.', '/ocean', 'Visit the ocean']
       },
       reveal: function (a, L, self, I2) { var r = I2.R[I2.result(a)]; return { result: 'You’re ' + r[0] + '.', lead: r[1], paras: [r[2], 'Whatever kind of water you are, you are part of one River.'] }; },
       threshold: 'Ready to dive into your water?',
       practice: { id: 'inlet:what-water', title: 'Visit real water', steps: ['Find the nearest real water: a creek, a fountain, a puddle, the sea.', 'Spend five minutes with them.', 'Notice how they move, and how you move.', 'Thank them before you go.'] },
       waterFor: function (a, I2) { var r = I2.R[I2.result(a)]; return [r[4], r[3]]; },
-      also: [['See the whole River', '/flow'], ['Build your Boat', '/boat']],
+      also: [['See the whole River', '/flow'], ['Your Boat', '/boat']],
       share: function (a, L, self, I2) { return 'I’m ' + I2.R[I2.result(a)][0] + ' on the Relational River.'; }, shareAsk: 'What kind of water are you?', sources: []
     };
 

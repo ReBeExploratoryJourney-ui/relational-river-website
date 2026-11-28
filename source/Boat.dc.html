@@ -788,7 +788,7 @@ class Component extends DCLogic {
     var heroKeeps = b && LK ? LK.keepsakesFor(b) : [];
     var heroL = LK ? LK.byId(heroLook) : { name: 'Boat', line: '' };
     out.heroArt = LK ? LK.uri(heroLook, heroKeeps) : '';
-    out.heroAlt = (b && b.name ? b.name + ', a ' : 'A ') + (heroL.id === 'river' || !heroL.id ? 'River sloop' : heroL.name.toLowerCase()) + ', resting on the River' + (heroKeeps.length ? ', with ' + heroKeeps.length + (heroKeeps.length === 1 ? ' keepsake' : ' keepsakes') + ' aboard' : '');
+    out.heroAlt = (b && b.name ? b.name + ', a ' : 'A ') + (heroL.id === 'river' || !heroL.id ? 'River sloop' : heroL.id === 'moon' ? heroL.name : heroL.name.toLowerCase()) + ', resting on the River' + (heroKeeps.length ? ', with ' + heroKeeps.length + (heroKeeps.length === 1 ? ' keepsake' : ' keepsakes') + ' aboard' : '');
     out.introMeet = !b && s.intro === 'meet'; out.introLook = !b && s.intro === 'look'; out.introKeep = !b && s.intro === 'keep';
     var goStep = function (st) { self.setState({ intro: st }); setTimeout(function () { var h = document.querySelector('main .h2'); if (h && h.scrollIntoView) { h.scrollIntoView({ block: 'center' }); } }, 40); };
     out.toMeet = function () { goStep('meet'); }; out.toLook = function () { goStep('look'); }; out.toKeep = function () { goStep('keep'); };
@@ -808,7 +808,7 @@ class Component extends DCLogic {
       var next = allK.filter(function (k) { return !k.secret && heroKeeps.indexOf(k.id) < 0; })[0];
       out.keeps = keeps.map(function (k) { return { name: k.name, how: k.how }; }); out.hasKeeps = keeps.length > 0; out.noKeeps = keeps.length === 0;
       out.hasNextKeep = !!next; out.nextKeep = next ? next.name.toLowerCase() + ', ' + next.how : '';
-      out.lookTitle = b.name ? b.name + ', ' + (heroL.id === 'river' ? 'a River sloop' : 'a ' + heroL.name.toLowerCase()) : 'Your ' + (heroL.id === 'river' ? 'River sloop' : heroL.name.toLowerCase());
+      out.lookTitle = b.name ? b.name + ', ' + (heroL.id === 'river' ? 'a River sloop' : 'a ' + (heroL.id === 'moon' ? heroL.name : heroL.name.toLowerCase())) : 'Your ' + (heroL.id === 'river' ? 'River sloop' : heroL.name.toLowerCase());
       out.repaintOpen = !!s.repaint; out.repaintAttr = s.repaint ? 'true' : 'false'; out.repaintLabel = s.repaint ? 'Done repainting' : 'Repaint your Boat';
       out.repaintToggle = function () { self.setState({ repaint: !self.state.repaint }); };
       out.repaintLooks = lookOpts(heroLook, function (id) { var nb = self.boatRead() || b; nb.look = id; self.save(nb, 'Your Boat is now a ' + (LK ? LK.byId(id).name.replace('The River’s own', 'River sloop') : 'new Boat') + '.'); var hc = self.state.hb && self.state.hb.card; if (hc && rb && rb.harbourRefresh) { rb.harbourRefresh(hc, nb).then(function (did) { if (did) { hc.look = id; } }).catch(function () {}); } });
