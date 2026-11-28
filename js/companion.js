@@ -17,7 +17,15 @@
     '/well': 'at the Well', '/moon': 'under Moon', '/harbour': 'in the Harbour', '/canal': 'on the Canal', '/ways-of-seeing': 'among the Ways of seeing',
     '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrdos-bay': 'in Wyrdos Bay', '/riparian': 'along the Riparian'
   };
-  var TKEY = 'rr.companion.tucked';
+  // Each water's place on the whole River's map (as % of the map), so you can always see where you are.
+  var NODE = {
+    '/source': ['Source', 50, 4], '/springs': ['Springs', 63, 13], '/streams': ['Streams', 37, 25], '/riparian': ['The Riparian', 47, 35],
+    '/tributaries': ['Tributaries', 69, 41], '/eddies': ['Eddies', 20, 44], '/lakes': ['Lakes', 41, 59], '/islands': ['Islands of coherence', 65, 47],
+    '/waterfall': ['Waterfall', 36, 70], '/local-currents': ['Local currents', 83, 57], '/channels': ['Channels', 69, 64], '/estuary': ['Estuary', 64, 75],
+    '/confluences': ['Confluences', 86, 70], '/ocean': ['Ocean', 50, 93], '/groundwater': ['Groundwater', 13, 80], '/well': ['The Well', 28, 88], '/moon': ['Moon', 92, 16]
+  };
+  var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
+  var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
   if (SKIP[here()]) { return; }
   function boat() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (e) { return null; } }
@@ -51,7 +59,15 @@
     '.rc-menu a:hover,.rc-menu button:hover{background:#EFE6D2}' +
     '.rc-menu a b{font-weight:600}' +
     '.rc-menu .rc-quiet{font-size:14px;color:#5A524B;text-decoration:underline}' +
-    '@media (max-width:520px){.rc{right:10px;bottom:10px}.rc-label i{display:none}.rc-label{max-width:120px}}' +
+    '@media (max-width:520px){.rc{right:10px;bottom:10px}.rc-label{max-width:132px}.rc-label b{font-size:13px}.rc-art{width:52px;height:38px;flex-basis:52px}}' +
+    '.rc-menu a.rc-mini{display:block;min-height:0;margin:2px 4px 6px;border-radius:14px 18px 12px 16px;background:#14284A;padding:6px 10px 4px}' +
+    '.rc-menu a.rc-mini:hover{background:#1B3560}' +
+    '.rc-mini svg{display:block;width:100%;height:auto;max-height:200px}' +
+    '.rc-mini span{display:block;font-size:14px;color:#EFE6D2;text-align:center;padding:4px 0 2px}' +
+    '.rc-moor{position:absolute;z-index:3;width:64px;height:48px;pointer-events:none;transform:translate(-50%,0)}' +
+    '.rc-moor img{display:block;width:100%;height:100%}' +
+    '.rc-moor.rc-l i{left:0;transform:none}' +
+    '.rc-moor i{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:Jost,sans-serif;font-size:12px;font-style:italic;color:#EFE6D2;background:rgba(14,30,58,.82);padding:2px 8px;border-radius:10px}' +
     '@media print{.rc{display:none}}' +
     '@media (prefers-reduced-motion: reduce){.rc-art svg,.rc-pulse .rc-boat{animation:none}.rc{transition:none}}';
 
@@ -67,13 +83,15 @@
     btn.innerHTML = '<span class="rc-art">' + art(b) + '</span><span class="rc-label"><b>' + esc(name) + '</b><i>' + esc(b ? where : 'never required') + '</i></span>';
     btn.setAttribute('aria-label', (b ? (b.name ? b.name + ', your Boat, ' : 'Your Boat, ') + where : 'No Boat yet. Build your Boat') + '. Open the Boat menu');
     var items = b ? [
-      '<p>' + esc(b.name ? b.name + ' is ' + where + ' with you.' : 'Your Boat is ' + where + ' with you.') + '</p>',
+      '<p>' + esc((b.name || 'Your Boat') + (NODE[here()] ? ' is moored here while you explore. You are ' + where + '.' : ' is with you, ' + where + '.')) + '</p>',
+      mini(b),
       '<a href="/boat"><b>Open your Boat</b></a>',
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
       '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>'
     ] : [
       '<p>A Boat can carry what you gather along the River: practices, Beings, keepsakes. It is never required.</p>',
+      mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
       '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>'
@@ -81,6 +99,30 @@
     menu.innerHTML = items.join('');
     var t = menu.querySelector('[data-rc="tuck"]');
     if (t) { t.addEventListener('click', function () { setTucked(!tucked()); close(); render(); }); }
+  }
+  // A small map of the River with you on it.
+  function mini(b) {
+    var cur = NODE[here()], L = window.RiverBoatLooks, seen = {};
+    (b && Array.isArray(b.wake) ? b.wake : []).forEach(function (e) { if (e && e.w) { seen[e.w] = 1; } });
+    var dots = Object.keys(NODE).map(function (k) { var n = NODE[k], on = cur && cur[0] === n[0]; return '<circle cx="' + n[1] * 10 + '" cy="' + n[2] * 10 + '" r="' + (on ? 30 : 17) + '" fill="' + (on ? '#E8C77A' : seen[n[0]] ? '#9FD3DC' : '#F5EEE1') + '" fill-opacity="' + (on || seen[n[0]] ? 1 : 0.45) + '"/>'; }).join('');
+    var moored = cur && L && b ? '<image href="' + L.uri(L.lookOf(b), L.keepsakesFor(b)) + '" x="' + (cur[1] * 10 - 95) + '" y="' + (cur[2] * 10 + 22) + '" width="190" height="140"/>' : '';
+    var label = cur ? 'You are here: ' + cur[0] : here() === '/flow' ? 'The whole River' : 'Somewhere along the River';
+    return '<a class="rc-mini" href="/flow" aria-label="' + esc(label + '. See the whole River') + '"><svg viewBox="0 0 1000 1000" aria-hidden="true"><path d="' + FLOW + '" fill="none" stroke="#9FD3DC" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/>' + dots + moored + '</svg><span>' + esc(label) + '</span></a>';
+  }
+  // On the whole River's map, your Boat waits moored beside the water you were last in.
+  function moor() {
+    if (here() !== '/flow') { return; }
+    var b = boat(), last = null; try { last = JSON.parse(localStorage.getItem(HKEY) || 'null'); } catch (e) {}
+    var n = last && NODE[last.p], L = window.RiverBoatLooks;
+    var inner = document.querySelector('.mapinner'), old = document.querySelector('.rc-moor');
+    if (!b || !n || !inner || !L) { if (old) { old.remove(); } return; }
+    var sailing = !!document.querySelector('.vboat.on');
+    if (old && old.getAttribute('data-p') === last.p && inner.contains(old)) { old.style.display = sailing ? 'none' : ''; return; }
+    if (old) { old.remove(); }
+    var m = document.createElement('div'); m.className = 'rc-moor' + (n[1] < 30 ? ' rc-l' : ''); m.setAttribute('data-p', last.p); m.setAttribute('aria-hidden', 'true');
+    m.style.left = n[1] + '%'; m.style.top = 'calc(' + n[2] + '% + 18px)';
+    m.innerHTML = '<img src="' + L.uri(L.lookOf(b), L.keepsakesFor(b)) + '" alt=""><i>' + esc((b.name || 'Your Boat') + ' is moored here') + '</i>';
+    inner.appendChild(m);
   }
   function close() { open = false; menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   function toggle() { open = !open; menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var f = menu.querySelector('a'); if (f) { try { f.focus(); } catch (e) {} } } }
@@ -101,6 +143,9 @@
     var rb = window.RiverBoat;
     if (rb && rb.touched && !rb._rcWrapped) { var orig = rb.touched; rb.touched = function () { var r = orig.apply(rb, arguments); setTimeout(pulse, 60); return r; }; rb._rcWrapped = true; }
     render();
+    // Remember the water you are in, so your Boat can wait for you there on the whole River's map.
+    if (NODE[here()]) { try { localStorage.setItem(HKEY, JSON.stringify({ p: here(), at: Date.now() })); } catch (e) {} }
+    moor(); setInterval(moor, 1500);
     // Step aside while Raven is speaking, or a note from the River is open.
     setInterval(function () {
       var g = document.querySelector('.gbubble'), n = document.querySelector('.wy-note, .wy-entry');

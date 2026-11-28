@@ -75,7 +75,7 @@
 
   // ---- shared look ----
   var css = '' +
-    '.wy-sign{position:absolute;z-index:45;width:62px;height:62px;padding:6px;border:none;background:transparent;cursor:pointer;opacity:0;transition:opacity 2.4s ease;border-radius:50%}' +
+    '.wy-sign{position:fixed;z-index:45;width:62px;height:62px;padding:6px;border:none;background:transparent;cursor:pointer;opacity:0;transition:opacity 2.4s ease;border-radius:50%}' +
     '.wy-sign.here{opacity:.8}' +
     '.wy-sign.here:hover,.wy-sign.here:focus-visible{opacity:1}' +
     '.wy-sign.kept.here{opacity:.42}' +
@@ -117,12 +117,12 @@
   }
 
   // ---- signs on the deeper waters ----
+  // A sign rests at the edge of the screen, in view wherever you are on the page.
   function placeSign(btn, frac) {
-    var main = document.querySelector('main'); if (!main) { return; }
-    var r = main.getBoundingClientRect(), top = r.top + window.scrollY + r.height * frac;
-    var vw = document.documentElement.clientWidth, right = r.right + window.scrollX;
+    var main = document.querySelector('main'), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var right = main ? main.getBoundingClientRect().right : vw;
     var left = vw - right > 80 ? right + 14 : vw < 760 ? 0 : vw - 70;
-    btn.style.top = Math.round(top) + 'px'; btn.style.left = Math.round(left) + 'px';
+    btn.style.top = Math.round(vh * (0.3 + frac * 0.25)) + 'px'; btn.style.left = Math.round(left) + 'px';
   }
   function showFragment(name) {
     var s = state(), n = held(s);
@@ -131,10 +131,10 @@
       (n < 5 ? '<p style="font-style:italic;color:#C9D6E0">A murmur, under the water: ' + esc(MURMUR[name]) + '</p>' : '') +
       '<div class="wy-row"><button class="wy-go" data-wy-close>Fold it away</button></div>', 'A fragment');
   }
-  function stir() {
+  function stir(words) {
     addCss();
     var el = document.createElement('div'); el.className = 'wy-stir'; el.setAttribute('role', 'status');
-    el.textContent = 'Something stirs at the edge of things.';
+    el.textContent = words || 'Something stirs at the edge of things.';
     document.body.appendChild(el);
     setTimeout(function () { el.classList.add('on'); }, 1200);
     setTimeout(function () { el.classList.remove('on'); }, 9000);
@@ -171,7 +171,7 @@
     s.seen[name] = Date.now();
     save(s);
     if (!awake) { return; }
-    if (firstStir) { stir(); }
+    if (firstStir) { stir('Something stirs at the edge of things. Look to the edge of your screen.'); }
     addCss();
     var btn = document.createElement('button');
     btn.className = 'wy-sign' + (s.frags[name] ? ' kept' : ''); btn.type = 'button';
@@ -181,7 +181,11 @@
       showFragment(name);
     });
     var shown = false;
-    var reveal = function () { if (shown) { return; } shown = true; document.body.appendChild(btn); tick(); setTimeout(function () { btn.classList.add('here'); }, 60); };
+    var reveal = function () {
+      if (shown) { return; } shown = true; document.body.appendChild(btn); tick(); setTimeout(function () { btn.classList.add('here'); }, 60);
+      if (!state().frags[name] && !firstStir) { setTimeout(function () { stir(vwNow() < 760 ? 'A faint sign has surfaced at the left edge of your screen.' : 'A faint sign has surfaced at the edge of the page.'); }, 900); }
+    };
+    var vwNow = function () { return document.documentElement.clientWidth; };
     var frac = SPOT[name];
     var tick = function () { if (shown) { placeSign(btn, frac); } };
     setInterval(tick, 2500); window.addEventListener('resize', tick);

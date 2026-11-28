@@ -153,7 +153,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .guidebtn.faint:hover,.guidebtn.faint:focus-visible{opacity:1;border-color:rgba(232,199,122,.7)}
 .glayer{position:absolute;left:0;top:0;width:100%;height:0;overflow:visible;overflow-x:clip;z-index:60;pointer-events:none}
 @supports not (overflow-x:clip){html,body{overflow-x:hidden}}
-.vboat{position:absolute;left:0;top:0;width:56px;height:42px;pointer-events:none;opacity:0;transition:transform 1.9s cubic-bezier(.45,0,.55,1),opacity .6s ease;will-change:transform}
+.vboat{position:absolute;left:0;top:0;width:56px;height:42px;pointer-events:none;opacity:0;transition:opacity .6s ease;will-change:transform}
 .vboat.on{opacity:1}
 .vboat svg{display:block;width:100%;height:100%;animation:vbob 3.2s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(8,10,30,.45))}
 @keyframes vbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-3px) rotate(1.5deg)}}
@@ -533,16 +533,31 @@ class Component extends DCLogic {
     }
     return el;
   }
-  vSail(at, instant) {
-    var el = this.vBoat(), p = this.gPoint(at); if (!el || !p) { return; }
-    this.vAt = at;
-    var x = p.x - (at === 'moon' ? 70 : 28), y = p.y + (at === 'moon' ? 34 : 30);
-    if (instant) { el.style.transition = 'none'; }
-    el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-    if (instant) { void el.offsetWidth; el.style.transition = ''; }
+  // Your Boat sails beside Raven. Each frame follows the destination as it is now, so a page that scrolls
+  // or a map that slides along the way never makes the Boat jump.
+  vSail(at, instant, dur) {
+    var self = this, el = this.vBoat(); if (!el) { return; }
+    var off = function (p) { return { x: p.x - (at === 'moon' ? 70 : 28), y: p.y + (at === 'moon' ? 34 : 30) }; };
+    var place = function (q) { el.style.transform = 'translate3d(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px,0)'; };
+    var p = this.gPoint(at); if (!p) { return; }
+    var to = off(p), cur = this.vPos;
     el.classList.add('on');
+    if (this.vAt === at && this.vRaf) { return; }
+    if (instant || !cur || this.still()) { if (this.vRaf) { cancelAnimationFrame(this.vRaf); this.vRaf = null; } this.vAt = at; this.vPos = to; place(to); return; }
+    if (this.vAt === at && Math.hypot(cur.x - to.x, cur.y - to.y) < 1) { return; }
+    if (this.vRaf) { cancelAnimationFrame(this.vRaf); }
+    this.vAt = at;
+    var from = { x: cur.x, y: cur.y }, D = dur || 1900, t0 = null;
+    var step = function (ts) {
+      if (!t0) { t0 = ts; }
+      var t = Math.min(1, (ts - t0) / D), e = t * t * t * (t * (t * 6 - 15) + 10), q = self.gPoint(at), tt = q ? off(q) : to;
+      var pos = { x: from.x + (tt.x - from.x) * e, y: from.y + (tt.y - from.y) * e };
+      self.vPos = pos; place(pos);
+      self.vRaf = t < 1 ? requestAnimationFrame(step) : null;
+    };
+    this.vRaf = requestAnimationFrame(step);
   }
-  vDock() { var el = this.gEls().layer ? this.gEls().layer.querySelector('.vboat') : null; if (el) { el.classList.remove('on'); } this.vAt = null; }
+  vDock() { var el = this.gEls().layer ? this.gEls().layer.querySelector('.vboat') : null; if (el) { el.classList.remove('on'); } if (this.vRaf) { cancelAnimationFrame(this.vRaf); this.vRaf = null; } this.vAt = null; this.vPos = null; }
   gEls() {
     if (!this.glayer || !document.body.contains(this.glayer)) {
       var d = document.createElement('div');
@@ -761,7 +776,12 @@ class Component extends DCLogic {
     var el = nodeEl || target;
     this.gMoonScroll = !nodeEl; if (this.still()) { this.gMapX(el); }
     if (this.still()) { this.gScroll(el, nodeEl ? 0.45 : 0.18); }
-    setTimeout(function () { if (!self.gActive) { return; } var pdx = self.gPanDx(el), to = self.gPoint(beat.at); if (to && pdx) { to = { x: to.x - pdx, y: to.y }; } self.gFly(to, { at: beat.at, camTo: self.gCamFor(to), onLift: pdx ? function () { self.gMapPan(el, pdx); } : null }, show); }, this.still() ? 30 : 60);
+    setTimeout(function () {
+      if (!self.gActive) { return; }
+      var pdx = self.gPanDx(el), to = self.gPoint(beat.at); if (to && pdx) { to = { x: to.x - pdx, y: to.y }; }
+      if (seq === 'voyage' && self.vAt && to && self.gPos) { var dd = Math.hypot(to.x - self.gPos.x, to.y - self.gPos.y); self.vSail(beat.at, false, Math.max(1500, Math.min(5200, dd * 1.25 / 0.22))); }
+      self.gFly(to, { at: beat.at, camTo: self.gCamFor(to), onLift: pdx ? function () { self.gMapPan(el, pdx); } : null }, show);
+    }, this.still() ? 30 : 60);
   }
   // On phones, slide the map sideways (at once) so the destination is in view before flying.
   gMapX(el) {
@@ -804,7 +824,7 @@ class Component extends DCLogic {
     var e = this.gEls();
     if (!this.gActive || !this.gAt || this.raf || !e.rv || !e.rv.classList.contains('perched') || !this.gPos) { return; }
     var p = this.gPoint(this.gAt); if (!p) { return; }
-    if (this.vAt) { this.vSail(this.vAt, true); }
+    if (this.vAt && !this.vRaf) { this.vSail(this.vAt, true); }
     var dx = p.x - this.gPos.x, dy = p.y - this.gPos.y;
     if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) { return; }
     this.gPlace(p.x, p.y, 1);
@@ -1122,10 +1142,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js"></script>
-<script src="/js/boat-looks.js"></script>
-<script src="/js/wyrd.js"></script>
-<script src="/js/companion.js"></script>
-<script src="/js/river-runtime.js"></script>
+<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=be70a383"></script>
+<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>
