@@ -7,6 +7,7 @@ web pages into site/, which Cloudflare Pages serves as relationalriver.org.
     python3 build.py
 """
 import shutil
+from html import escape as html_escape
 import re
 from pathlib import Path
 
@@ -34,6 +35,7 @@ PAGES = {
     'Canal': ('canal.html', '/canal', 'The Canal: paths guided by people helping to reveal potentially beneficial and regenerative ways forward, with locks you climb only when ready.'),
     'Harbour': ('harbour.html', '/harbour', 'The Harbour: Boats their owners have opened to connecting and collaborating on the Relational River, with ways to meet on Hylo.'),
     'Confluences': ('confluences.html', '/confluences', 'Confluences: kindred platforms and protocols that help people find each other and work together, and how the River relates to each.'),
+    'WaysIn': ('ways-in.html', '/ways-in', 'Ways into the Relational River from wherever you are: El Niño, climate feelings, the sky, your houseplants, and more.'),
     'Riparian': ('riparian.html', '/riparian', 'The Riparian: the living edge where water meets land, with the Kinship Current, a guided journey into kinship with a Being near you, and the Wetlands, where many lives meet.'),
     'Groundwater': ('groundwater.html', '/groundwater', 'The hidden water that connects everything: the River as a living system.'),
     'Seeing': ('ways-of-seeing.html', '/ways-of-seeing', 'Ways of seeing: short lessons on three horizons, emergence, philosophy as practice and learning on the land, with partners who live this work.'),
@@ -48,6 +50,22 @@ PAGES = {
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
 }
 
+INLETS = {
+    'el-nino': ('El Niño is visiting. What have they brought to your door?', 'Three quick questions, a little ocean story, and a way to notice the weather like the people who first named them.'),
+    'climate-weather': ('How’s your climate weather inside?', 'A one-minute check-in for anyone who thinks about climate change and feels… something.'),
+    'whos-missing': ('Who’s missing from your street?', 'A gentle way into one of the biggest stories of our time, starting from where you live.'),
+    'energy-family-tree': ('Your energy family tree', 'Where did this morning’s coffee get its power? A short journey back through the ancestors of your energy.'),
+    'money-sleep': ('Where does your money sleep at night?', 'A playful look at what your money gets up to while you are not watching.'),
+    'tree-vs-ai': ('Five things a tree can do that AI can’t', 'For anyone thinking about AI. A quick game, then a walk.'),
+    'scroll-swap': ('Trade five minutes of scrolling for five minutes of clouds', 'A tiny experiment. No tricks, nothing to sign up for.'),
+    'tonight-sky': ('What’s happening in your sky?', 'Meteor showers, solstices, the next full Moon: an invitation to look up.'),
+    'first-rain': ('Have you smelled the first rain?', 'That smell has a name, a story, and a lot of tiny lives behind it.'),
+    'what-water': ('What kind of water are you?', 'Five quick questions. Every answer is a good one.'),
+    'houseplant': ('Is your houseplant judging you?', 'Probably not. But they are paying more attention than you might think.'),
+    'rate-crow': ('Rate your local crow', 'Or magpie, or pigeon, or gull: the clever neighbours who are already watching you.'),
+    'relational-resources': ('Does your organisation have a Relational Resource Department?', 'Human Resources looks after people. Who looks after the relationships with the living world your work depends on?'),
+}
+
 EXT = {}
 for f in (ROOT / 'assets').iterdir():
     EXT[f.stem] = f.name
@@ -59,7 +77,8 @@ HEAD = '''<meta charset="utf-8">
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta property="og:image" content="{og}">
+<meta name="twitter:card" content="{card}">
 <link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
 <meta name="theme-color" content="#0E2849">
 '''
@@ -83,13 +102,18 @@ REDIRECT = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 '''
 
 
-def convert(name, text):
+def convert(name, text, override=None):
     # Self-hosted fonts instead of Google Fonts, so no visitor data goes to Google (GDPR).
     text = re.sub(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', text)
     text = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', '<link href="/fonts/fonts.css" rel="stylesheet">', text)
-    out_file, url, desc = PAGES[name]
-    title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
-    title = title.replace('Relational River: ', 'Relational River · ').strip()
+    og, card = 'https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png', 'summary'
+    if override:
+        out_file, url, desc, title, og = override
+        card = 'summary_large_image'
+    else:
+        out_file, url, desc = PAGES[name]
+        title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
+        title = title.replace('Relational River: ', 'Relational River · ').strip()
     helmet = re.search(r'<helmet>(.*?)</helmet>', text, re.S)
     helmet_html = helmet.group(1).strip() if helmet else ''
     body = re.search(r'<x-dc>(.*?)</x-dc>', text, re.S).group(1)
@@ -99,7 +123,7 @@ def convert(name, text):
     script_html = script.group(1) if script else ''
     page = (
         '<!doctype html>\n<html lang="en">\n<head>\n'
-        + HEAD.format(title=title, desc=desc)
+        + HEAD.format(title=html_escape(title), desc=html_escape(desc), og=og, card=card)
         + helmet_html + '\n'
         + '<style>body{background:#0E2849}</style>\n'
         + '</head>\n<body>\n'
@@ -155,8 +179,15 @@ def main():
             target = folder / 'index.html'
         target.write_text(page)
         print('built', target.relative_to(OUT))
+    # The inlets: one page, built at each inlet's own address with its own title and share card
+    inlet_text = (SRC / 'Inlet.dc.html').read_text()
+    for slug, (ititle, idesc) in INLETS.items():
+        _, page = convert('Inlet', inlet_text, (slug + '.html', '/' + slug, idesc, ititle + ' · Relational River', 'https://relationalriver.org/og/' + slug + '.png'))
+        (OUT / slug).mkdir(exist_ok=True)
+        (OUT / slug / 'index.html').write_text(page)
+    print('built', len(INLETS), 'inlets')
     # copy shared files
-    for sub in ('assets', 'js', 'data', 'fonts', 'murmurations'):
+    for sub in ('assets', 'js', 'data', 'fonts', 'murmurations', 'og', 'posters'):
         dest = OUT / sub
         dest.mkdir(exist_ok=True)
         for f in (ROOT / sub).iterdir():

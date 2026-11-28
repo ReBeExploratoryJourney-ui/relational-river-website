@@ -298,6 +298,26 @@ async function still(request, url, ctx) {
   });
 }
 
+// Ways in: a cookie-free tally of journeys begun and arrived, per inlet and day. No IP, no identifiers.
+const INLET_SLUGS = ["el-nino", "climate-weather", "whos-missing", "energy-family-tree", "money-sleep", "tree-vs-ai", "scroll-swap", "tonight-sky", "first-rain", "what-water", "houseplant", "rate-crow", "relational-resources"];
+const INLET_SCHEMA = 'CREATE TABLE IF NOT EXISTS inlet_counts (day TEXT NOT NULL, inlet TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, inlet, kind))';
+async function inletTick(request, env) {
+  let b;
+  try { b = await request.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
+  if (!b || INLET_SLUGS.indexOf(b.i) < 0 || ['start', 'arrive'].indexOf(b.e) < 0) return json({ error: 'bad_request' }, 400);
+  await env.WELL_DB.prepare(INLET_SCHEMA).run();
+  await env.WELL_DB.prepare('INSERT INTO inlet_counts (day, inlet, kind, n) VALUES (?, ?, ?, 1) ON CONFLICT(day, inlet, kind) DO UPDATE SET n = n + 1')
+    .bind(new Date().toISOString().slice(0, 10), b.i, b.e).run();
+  return json({ ok: true });
+}
+async function inletCounts(env) {
+  await env.WELL_DB.prepare(INLET_SCHEMA).run();
+  const { results } = await env.WELL_DB.prepare('SELECT inlet, kind, SUM(n) AS n FROM inlet_counts GROUP BY inlet, kind').all();
+  const out = {};
+  results.forEach(function (r) { (out[r.inlet] = out[r.inlet] || { start: 0, arrive: 0 })[r.kind] = r.n; });
+  return new Response(JSON.stringify({ ok: true, counts: out }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
+}
+
 // Offerings are kept no longer than three years.
 async function tidy(env) {
   if (!env.WELL_DB) return;
@@ -329,6 +349,8 @@ export default {
           return await mine(request, env, request.headers.get('x-well-key'));
         }
         if (url.pathname === '/api/well/steward' && request.method === 'GET') return await steward(request, env);
+        if (url.pathname === '/api/inlet' && request.method === 'POST') return await inletTick(request, env);
+        if (url.pathname === '/api/inlet/counts' && request.method === 'GET') return await inletCounts(env);
         return json({ error: 'not_found' }, 404);
       } catch (e) {
         return json({ error: 'server' }, 500);
