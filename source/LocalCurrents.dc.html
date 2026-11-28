@@ -166,8 +166,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 18px; max-width: 760px; line-height: 1.5">{{hyloIntro}}</p>
 </div>
 <sc-if value="{{hyloLoading}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-style: italic">Looking along the watershed…</p></sc-if>
-<sc-if value="{{hyloProblem}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hylo couldn’t be reached just now. You can still <a href="https://www.hylo.com/public" target="_blank" rel="noopener">browse Hylo’s public groups</a> directly.</p></sc-if>
-<sc-if value="{{hyloEmpty}}" hint-placeholder-val="{{ false }}"><div class="torn tl" style="background: #FBF7EF; padding: 26px 30px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><p style="margin: 0; font-size: 17px; line-height: 1.5">No public Hylo groups have marked a home in this watershed yet. Perhaps you will be one of the first to gather people here.</p><a href="https://www.hylo.com/public" target="_blank" rel="noopener" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; color: #2F2B28">Explore Hylo’s public groups</a></div></sc-if>
+<sc-if value="{{hyloProblem}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hylo couldn’t be reached just now. You can still <a href="{{hyloMap}}" target="_blank" rel="noopener">look around this place on Hylo’s map</a> directly.</p></sc-if>
+<sc-if value="{{hyloEmpty}}" hint-placeholder-val="{{ false }}"><div class="torn tl" style="background: #FBF7EF; padding: 26px 30px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><p style="margin: 0; font-size: 17px; line-height: 1.5">No public Hylo groups have marked a home in this watershed yet. Perhaps you will be one of the first to gather people here.</p><a href="{{hyloMap}}" target="_blank" rel="noopener" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; color: #2F2B28">See the wider region on Hylo’s map</a></div></sc-if>
 <div class="hylogrid">
 <sc-for list="{{hyloGroups}}" as="hg" hint-placeholder-count="3">
 <article class="torn {{hg.tilt}} hylocard">
@@ -177,6 +177,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </article>
 </sc-for>
 </div>
+<sc-if value="{{hasHyloMap}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px"><a href="{{hyloMap}}" target="_blank" rel="noopener">See public groups and happenings around {{hyloPlace}} on Hylo’s map</a></p></sc-if>
 <sc-if value="{{hasGathering}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">Next River gathering: <a href="{{gatheringUrl}}" target="_blank" rel="noopener">{{gatheringTitle}}</a>, {{gatheringWhen}}. <a href="Hylo.dc.html#gatherings">All River gatherings</a></p></sc-if>
 <p style="margin: 0; font-size: 14px; font-style: italic; color: #C9CCD6">From Hylo’s public directory, read by the River and refreshed about once an hour. Only groups that choose to be public appear, and joining always happens on Hylo, with the group’s own welcome.</p>
 </section>
@@ -335,6 +336,7 @@ class Component extends DCLogic {
     var whenOf = function (e) { try { var d = new Date(e.start); return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (e.online ? ' (online)' : e.where ? ' · ' + e.where : ''); } catch (x) { return ''; } };
     return {
       hyloIntro: pt ? 'Public groups on Hylo with a home within about 60 km of ' + hereName + '. Each links to the group’s own page, where you can read their welcome and ask to join.' : 'Choose a place above to see public groups gathering on Hylo in that watershed.',
+      hyloMap: pt ? 'https://www.hylo.com/public/map?center=' + pt[0].toFixed(2) + ',' + pt[1].toFixed(2) + '&zoom=8' : 'https://www.hylo.com/public/map?zoom=2', hasHyloMap: !!(pt && hres && hres.groups && hres.groups.length), hyloPlace: hereName,
       hyloLoading: !!pt && !hres, hyloProblem: !!(hres && hres.problem), hyloEmpty: !!(hres && hres.groups && hres.groups.length === 0),
       hyloGroups: hlist.map(function (g, i) { return { tilt: i % 2 ? 'tr' : 'tl', name: g.name, where: [g.where, g.km !== null && g.km !== undefined ? (g.km < 2 ? 'right here' : 'about ' + g.km + ' km away') : ''].filter(Boolean).join(' · '), about: g.about, hasAbout: !!g.about, avatar: g.avatar, hasAvatar: !!g.avatar, noAvatar: !g.avatar, initial: (g.name || '?').charAt(0).toUpperCase(), members: g.members ? g.members + (g.members === 1 ? ' member' : ' members') : '', url: g.url, label: 'Visit ' + g.name + ' on Hylo (opens in a new tab)' }; }),
       hasGathering: !!nextEv, gatheringTitle: nextEv ? nextEv.title : '', gatheringUrl: nextEv ? nextEv.url : '', gatheringWhen: nextEv ? whenOf(nextEv) : '',
