@@ -15,7 +15,7 @@
     '/waterfall': 'at the Waterfall', '/local-currents': 'in the Local currents', '/channels': 'in the Channels', '/estuary': 'in the Estuary',
     '/confluences': 'at the Confluences', '/capital-journey': 'on the Capital journey', '/ocean': 'out on the Ocean', '/groundwater': 'over the Groundwater',
     '/well': 'at the Well', '/moon': 'under Moon', '/harbour': 'in the Harbour', '/canal': 'on the Canal', '/ways-of-seeing': 'among the Ways of seeing',
-    '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrd-bay': 'in Wyrd Bay'
+    '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrdos-bay': 'in Wyrdos Bay'
   };
   var TKEY = 'rr.companion.tucked';
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }

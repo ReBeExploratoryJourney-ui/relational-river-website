@@ -88,7 +88,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="sp">You are invited to the <b>Relational River</b>: a map of waters for remembering that we belong to the living world. Along it are small practices, circles, films and projects to wander, slowly, and often away from the screen, among the trees, rivers, birds and people you share your days with.</p>
 <div class="sgo"><a href="Welcome.dc.html" class="sbtn">Enter the River</a></div>
 <div class="sorn" aria-hidden="true">~ ✦ ~</div>
-<p class="sp">Somewhere past the River’s fog lies a cove called <b>Wyrd Bay</b>, where liminal agents and Wyrd Workers gather, and quest alone or together. It cannot be reached by address alone. If you would like to find it, the clues are below. Unfold them one at a time, or all at once. There is no hurry, and no wrong way to wander.</p>
+<p class="sp">Somewhere past the River’s fog lies a cove called <b>Wyrdos Bay</b>, where liminal agents and Wyrd Workers gather, and quest alone or together. It cannot be reached by address alone. If you would like to find it, the clues are below. Unfold them one at a time, or all at once. There is no hurry, and no wrong way to wander.</p>
 <ol class="clues" aria-live="polite"><sc-for list="{{clues}}" as="c" hint-placeholder-count="2"><li><span class="cno">{{c.no}}</span><span>{{c.text}}</span></li></sc-for></ol>
 <sc-if value="{{more}}" hint-placeholder-val="{{ true }}"><div class="crow"><button class="cbtn" onClick="{{unfold}}">{{unfoldLabel}}</button><button class="clink" onClick="{{showAll}}">Show all the clues</button></div></sc-if>
 <sc-if value="{{allShown}}" hint-placeholder-val="{{ false }}">
@@ -122,7 +122,8 @@ class Component extends DCLogic {
     var CLUES = [
       'Begin anywhere. The River has no wrong door, though the whole River at a glance is a good place to stand.',
       'Drift where the water runs deep and quiet: where gifts are poured, where roots drink unseen, where the tides keep time, where water turns back on itself, and where ideas tumble.',
-      'Once you have drifted through three of those waters, something small begins to breathe at the edge of each. It is easy to miss. Touch it gently.',
+      'Once you have drifted through three of those waters, something stirs at the edge of things. Each water keeps its sign in its own way: depth, patience, return, stillness and the hours of night will all serve you. Touch what you find gently.',
+      'Listen to what each fragment murmurs. It will tell you where to look next.',
       'Each one gives a fragment. Gather all five, from all five waters. Read together, they make one saying.',
       'Then look to the River’s far edge, where no name is written and something drifts. It will ask you a question.',
       'Cleverness will not help you there. Answer as honestly as fog would.'

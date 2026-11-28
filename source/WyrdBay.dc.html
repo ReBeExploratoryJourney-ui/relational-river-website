@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Relational River: Wyrd Bay</title>
+<title>Relational River: Wyrdos Bay</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -147,7 +147,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </header>
 
 <div class="scenewrap">
-<svg class="bayscene {{sceneCls}}" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wyrd Bay at night: a cove between dark headlands, a great slow weave of light turning in the sky, lanterns and glimmers on the water, and your Boat moored near the shore.">
+<svg class="bayscene {{sceneCls}}" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Wyrdos Bay at night: a cove between dark headlands, a great slow weave of light turning in the sky, lanterns and glimmers on the water, and your Boat moored near the shore.">
 <defs>
 <linearGradient id="bsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07061A"></stop><stop offset="0.55" stop-color="#15183F"></stop><stop offset="1" stop-color="#22305A"></stop></linearGradient>
 <linearGradient id="bsSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2E52"></stop><stop offset="1" stop-color="#0A1428"></stop></linearGradient>
@@ -204,7 +204,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <main class="baymain">
 <div style="display: flex; flex-direction: column; gap: 12px">
 <div class="kick">You found the way</div>
-<h1 class="bayh1" tabindex="-1">Wyrd Bay</h1>
+<h1 class="bayh1" tabindex="-1">Wyrdos Bay</h1>
 <p class="lede">Wyrd is an old word. In Old English it named the turning of what comes to be: a weave of becoming that no one holds alone. This bay is for those who work with and within that becoming. Liminal agents, Wyrd Workers and anyone who quests are welcome here.</p>
 <p class="lede">Come to cultivate connections, take up a quest with others, or sit alone by the water. Both are welcome, and you can change your mind as the tide does.</p>
 <p class="note">Nothing here knows the way. That is rather the point.</p>
@@ -494,7 +494,7 @@ class Component extends DCLogic {
     var seekers = {}; list.forEach(function (h) { if (h.quest && h.open_to !== 'alone') { seekers[h.quest] = (seekers[h.quest] || 0) + 1; } });
     var BGQ = ['#D9D3EA', '#CFE1E4', '#EDE3CC', '#DCE6D2', '#F2D3BC', '#E6E2F2'];
     var quests = Q.map(function (q, i) {
-      var open = !!s.qOpen[q.id], ab = self.aboardFor('tending', { id: 'wyrd:' + q.id, title: q.title, kind: 'Quest · Wyrd Bay', href: 'WyrdBay.dc.html#quests', cta: 'Return to the quest' });
+      var open = !!s.qOpen[q.id], ab = self.aboardFor('tending', { id: 'wyrd:' + q.id, title: q.title, kind: 'Quest · Wyrdos Bay', href: 'WyrdBay.dc.html#quests', cta: 'Return to the quest' });
       var n = seekers[q.id] || 0;
       return { tilt: i % 2 ? 'tr' : 'tl', bg: BGQ[i % BGQ.length], mode: MODE[q.mode], title: q.title, text: q.text, steps: q.steps, open: open, openAttr: open ? 'true' : 'false', toggleLabel: open ? 'Fold the quest away' : 'The quest',
         toggle: function () { var o = {}; for (var k in self.state.qOpen) { o[k] = self.state.qOpen[k]; } o[q.id] = !open; self.setState({ qOpen: o }); },
@@ -516,7 +516,7 @@ class Component extends DCLogic {
     ];
     var BGF = ['#EDE3CC', '#CFE1E4', '#D9D3EA', '#DCE6D2', '#F2D3BC'];
     var flotsam = F.map(function (f, i) {
-      var ab = self.aboardFor('gathered', { id: 'wyrd-src:' + f.id, title: f.title, kind: 'Flotsam · Wyrd Bay', by: f.by, href: f.links[0][1] });
+      var ab = self.aboardFor('gathered', { id: 'wyrd-src:' + f.id, title: f.title, kind: 'Flotsam · Wyrdos Bay', by: f.by, href: f.links[0][1] });
       return { tilt: i % 2 ? 'tl' : 'tr', bg: BGF[i % BGF.length], kind: f.kind, title: f.title, by: f.by, text: f.text, links: f.links.map(function (l) { return { label: l[0], href: l[1] }; }), aboardOn: ab.aboardOn, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
     });
 

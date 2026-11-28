@@ -1,6 +1,8 @@
 /murmurations/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
+/wyrdos-bay/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 /wyrd-bay/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /scroll/*

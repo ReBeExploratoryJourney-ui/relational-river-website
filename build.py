@@ -43,7 +43,7 @@ PAGES = {
     'Well': ('well.html', '/well', 'The Well of Wonder, Wit, Wisdom and Wealth: pour in what you can offer, and draw on others to bring projects to life.'),
     'LunarPage': ('lunar-journal.html', '/lunar-journal', 'A lunar journal page to print: twenty-nine nights with Moon, with a space to sketch each night.'),
     'Scroll': ('scroll.html', '/scroll', 'You have been sent a scroll: an invitation to the Relational River, and clues to somewhere beyond its fog.'),
-    'WyrdBay': ('wyrd-bay.html', '/wyrd-bay', 'A quiet cove beyond the fog.'),
+    'WyrdBay': ('wyrdos-bay.html', '/wyrdos-bay', 'A quiet cove beyond the fog.'),
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
 }
 
@@ -75,7 +75,7 @@ NOT_FOUND = '''<!doctype html>
 '''
 
 
-REDIRECTS = {'my-river': '/boat'}
+REDIRECTS = {'my-river': '/boat', 'wyrd-bay': '/wyrdos-bay'}
 REDIRECT = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={url}"><link rel="canonical" href="{url}"><title>Relational River</title>
 <script>location.replace("{url}" + location.hash)</script></head><body><p><a href="{url}">This part of the River has moved.</a></p></body></html>
@@ -126,6 +126,8 @@ def convert(name, text):
 HEADERS = '''/murmurations/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
+/wyrdos-bay/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 /wyrd-bay/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /scroll/*

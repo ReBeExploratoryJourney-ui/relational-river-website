@@ -175,7 +175,7 @@
     harbourReport: function (ownerId, reason) {
       return call('/rest/v1/harbour_reports', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { owner_id: ownerId, reason: String(reason || '').slice(0, 500) || null } });
     },
-    // ---- Wyrd Bay moorings: Wyrd Workers who choose to be findable inside the Bay ----
+    // ---- Wyrdos Bay moorings: Wyrd Workers who choose to be findable inside the Bay ----
     WYRD_COLS: 'owner_id,display_name,threshold,open_to,quest,hylo_url,updated_at',
     wyrdMine: function () {
       return token().then(function (s) { return call('/rest/v1/wyrd_moorings?select=' + RB.WYRD_COLS + ',hidden&owner_id=eq.' + s.user_id, { token: s.access_token }); })

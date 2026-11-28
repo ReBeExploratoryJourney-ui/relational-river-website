@@ -19,7 +19,15 @@
     eddies: 'Bring no map. Bring a question you can carry.',
     waterfall: 'Then seek the mist at the River’s far edge, and when it asks what you know, answer as the mist would.'
   };
-  var SPOT = { well: 0.36, groundwater: 0.55, moon: 0.68, eddies: 0.44, waterfall: 0.6 };
+  var SPOT = { well: 0.97, groundwater: 0.55, moon: 0.5, eddies: 0.42, waterfall: 0.62 };
+  // Each water keeps its sign in its own way, and each fragment murmurs toward the next.
+  var MURMUR = {
+    well: 'Groundwater rises slowly. Give it time.',
+    groundwater: 'The Eddies remember those who return.',
+    eddies: 'At the Waterfall, be still a while.',
+    waterfall: 'Moon keeps her own hours.',
+    moon: 'In the Well, go all the way down.'
+  };
   var WORDS = ['no fragments yet', 'one of the five fragments', 'two of the five fragments', 'three of the five fragments', 'four of the five fragments', 'all five fragments'];
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -43,13 +51,17 @@
 
   // ---- shared look ----
   var css = '' +
-    '.wy-sign{position:absolute;z-index:20;width:46px;height:46px;padding:7px;border:none;background:transparent;cursor:pointer;opacity:.34;transition:opacity .6s ease;border-radius:50%}' +
-    '.wy-sign:hover,.wy-sign:focus-visible{opacity:.9}' +
-    '.wy-sign.kept{opacity:.18}' +
+    '.wy-sign{position:absolute;z-index:20;width:54px;height:54px;padding:6px;border:none;background:transparent;cursor:pointer;opacity:0;transition:opacity 2.4s ease;border-radius:50%}' +
+    '.wy-sign.here{opacity:.62}' +
+    '.wy-sign.here:hover,.wy-sign.here:focus-visible{opacity:1}' +
+    '.wy-sign.kept.here{opacity:.32}' +
     '.wy-sign svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.wy-sign:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}' +
-    '@keyframes wybreathe{0%,100%{opacity:.22}50%{opacity:.5}}' +
-    '.wy-sign:not(.kept):not(:hover):not(:focus-visible){animation:wybreathe 7s ease-in-out infinite}' +
+    '@keyframes wybreathe{0%,100%{opacity:.45}50%{opacity:.85}}' +
+    '.wy-sign.here:not(.kept):not(:hover):not(:focus-visible){animation:wybreathe 6s ease-in-out infinite}' +
+    '.wy-stir{position:fixed;left:18px;bottom:18px;z-index:55;max-width:min(320px,calc(100vw - 120px));font-family:"Averia Serif Libre",Georgia,serif;font-style:italic;font-size:16px;line-height:1.4;color:#EFE6D2;background:rgba(20,22,58,.88);border:1px solid rgba(232,199,122,.4);border-radius:16px 20px 14px 18px;padding:12px 16px;opacity:0;transition:opacity 1.6s ease}' +
+    '.wy-stir.on{opacity:1}' +
+    '@media (prefers-reduced-motion: reduce){.wy-sign,.wy-stir{transition:none}.wy-sign.here:not(.kept){animation:none}}' +
     '.wy-note{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,calc(100vw - 32px));box-sizing:border-box;background:#14163A;color:#EFE6D2;border:1px solid rgba(232,199,122,.35);border-radius:18px 24px 16px 22px;padding:22px 24px 18px;font-family:Jost,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}' +
     '.wy-note .wy-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E8C77A}' +
     '.wy-note .wy-f{margin:8px 0 10px;font-family:"Averia Serif Libre",Georgia,serif;font-style:italic;font-size:20px;line-height:1.45}' +
@@ -65,7 +77,7 @@
     '.wy-note button:focus-visible,.wy-note input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}';
   function addCss() { if (document.getElementById('wy-css')) { return; } var st = document.createElement('style'); st.id = 'wy-css'; st.textContent = css; document.head.appendChild(st); }
 
-  var GLYPH = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5 C 24 5, 28 11, 27 16 C 26 22, 20 25, 16 24 C 12 23, 10.5 19.5, 11.5 16.5 C 12.5 13.5, 15.5 12.5, 17.5 13.5 C 19.2 14.4, 19 16.4, 17.8 17.2" fill="none" stroke="#E8C77A" stroke-width="1.7" stroke-linecap="round"/><path d="M4 27 C 8 25, 12 29, 16 27 S 24 25, 28 27" fill="none" stroke="#9FD3DC" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  var GLYPH = '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="wyHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.35"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="17" r="16" fill="url(#wyHalo)"/><path d="M16 5 C 24 5, 28 11, 27 16 C 26 22, 20 25, 16 24 C 12 23, 10.5 19.5, 11.5 16.5 C 12.5 13.5, 15.5 12.5, 17.5 13.5 C 19.2 14.4, 19 16.4, 17.8 17.2" fill="none" stroke="#E8C77A" stroke-width="1.7" stroke-linecap="round"/><path d="M4 27 C 8 25, 12 29, 16 27 S 24 25, 28 27" fill="none" stroke="#9FD3DC" stroke-width="1.3" stroke-linecap="round"/></svg>';
 
   var note = null, lastFocus = null;
   function closeNote() { if (note) { note.remove(); note = null; document.removeEventListener('keydown', onKey); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } } }
@@ -91,12 +103,50 @@
     var s = state(), n = held(s);
     openNote('<div class="wy-k">A fragment, drifting</div><div class="wy-f">' + esc(FRAG[name]) + '</div>' +
       '<p>You carry ' + WORDS[n] + '.' + (n === 5 ? ' Read together, they might point somewhere.' : '') + '</p>' +
+      (n < 5 ? '<p style="font-style:italic;color:#C9D6E0">A murmur, under the water: ' + esc(MURMUR[name]) + '</p>' : '') +
       '<div class="wy-row"><button class="wy-go" data-wy-close>Fold it away</button></div>', 'A fragment');
+  }
+  function stir() {
+    addCss();
+    var el = document.createElement('div'); el.className = 'wy-stir'; el.setAttribute('role', 'status');
+    el.textContent = 'Something stirs at the edge of things.';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('on'); }, 1200);
+    setTimeout(function () { el.classList.remove('on'); }, 9000);
+    setTimeout(function () { el.remove(); }, 11000);
+  }
+  function visible() { return document.visibilityState !== 'hidden'; }
+  // How each water keeps its sign: go all the way down, give it time, return, be still, or come in Moon's hours.
+  function watchFor(name, s, reveal) {
+    var lastVisit = s.seen && s.seen[name];
+    if (name === 'well') {
+      var deep = function () { var d = document.documentElement; if (window.scrollY + window.innerHeight >= d.scrollHeight - 160) { window.removeEventListener('scroll', deep); reveal(); } };
+      window.addEventListener('scroll', deep, { passive: true }); setTimeout(deep, 1500);
+    } else if (name === 'groundwater') {
+      var waited = 0, seep = setInterval(function () { if (visible()) { waited += 1; } if (waited >= 25) { clearInterval(seep); reveal(); } }, 1000);
+    } else if (name === 'moon') {
+      var hr = new Date().getHours(); if (hr >= 18 || hr < 6) { setTimeout(reveal, 1500); }
+    } else if (name === 'eddies') {
+      if (lastVisit && Date.now() - lastVisit >= 20 * 60 * 1000) { setTimeout(reveal, 1500); }
+    } else if (name === 'waterfall') {
+      var still = 0, reset = function () { still = 0; };
+      window.addEventListener('scroll', reset, { passive: true }); window.addEventListener('touchmove', reset, { passive: true });
+      var calm = setInterval(function () { if (visible()) { still += 1; } if (still >= 12) { clearInterval(calm); window.removeEventListener('scroll', reset); window.removeEventListener('touchmove', reset); reveal(); } }, 1000);
+    }
   }
   function signs() {
     var s = state(), name = DEEP[here()]; if (!name) { return; }
-    if (!s.drift[name]) { s.drift[name] = today(); put(KEY, s); }
-    if (Object.keys(s.drift).length < 3) { return; }
+    var before = Object.keys(s.drift).length;
+    if (!s.drift[name]) { s.drift[name] = today(); }
+    s.seen = s.seen && typeof s.seen === 'object' ? s.seen : {};
+    var lastSeen = s.seen[name];
+    var awake = Object.keys(s.drift).length >= 3;
+    var firstStir = awake && before < 3 && !s.stirred;
+    if (firstStir) { s.stirred = today(); }
+    s.seen[name] = Date.now();
+    put(KEY, s);
+    if (!awake) { return; }
+    if (firstStir) { stir(); }
     addCss();
     var btn = document.createElement('button');
     btn.className = 'wy-sign' + (s.frags[name] ? ' kept' : ''); btn.type = 'button';
@@ -105,11 +155,13 @@
       var st = state(); if (!st.frags[name]) { st.frags[name] = today(); put(KEY, st); btn.classList.add('kept'); }
       showFragment(name);
     });
-    document.body.appendChild(btn);
+    var shown = false;
+    var reveal = function () { if (shown) { return; } shown = true; document.body.appendChild(btn); tick(); setTimeout(function () { btn.classList.add('here'); }, 60); };
     var frac = SPOT[name];
-    var tick = function () { placeSign(btn, frac); };
-    setTimeout(tick, 600); setTimeout(tick, 1800); setInterval(tick, 2500);
-    window.addEventListener('resize', tick);
+    var tick = function () { if (shown) { placeSign(btn, frac); } };
+    setInterval(tick, 2500); window.addEventListener('resize', tick);
+    // A fragment already gathered stays findable; otherwise the water asks its own small thing of you.
+    if (s.frags[name]) { setTimeout(reveal, 1200); } else { watchFor(name, { seen: { eddies: lastSeen, well: lastSeen, groundwater: lastSeen, moon: lastSeen, waterfall: lastSeen } }, reveal); }
   }
 
   // ---- the mist at the River's far edge ----
@@ -124,7 +176,7 @@
   function through() {
     markArrived();
     try { sessionStorage.setItem('rr.wyrd.through', '1'); } catch (e) {}
-    location.href = '/wyrd-bay';
+    location.href = '/wyrdos-bay';
   }
   function atMist() {
     if (arrived()) { through(); return; }
