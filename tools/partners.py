@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PARTNERS = [
  {
+  "name": "Friends of the River Medway",
+  "place": "Along the River Medway, from the High Weald of Sussex through Kent to the Thames estuary, England",
+  "text": "Working to restore the Medway to good health and to renew people’s relationship with her, through three streams of work: the practical, the legal and the sacred. River Guardians, citizen science and litter picks, pledges anyone can make, and a pilgrimage along the whole river, from source to sea. Their pilgrimage, and the gathering of councillors it brought together, helped catalyse Maidstone Borough Council’s Rights of Nature Framework in 2026.",
+  "theme": "Rivers and waters",
+  "k": "water",
+  "href": "https://www.formedway.org",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "The BioFi Project",
   "place": "Southern Blue Ridge Mountains of Appalachia, working across the Americas",
   "text": "A think-and-do tank partnering with communities to build place-based economies that regenerate, rather than deplete, the ecological and social systems they are part of. Home of Bioregional Financing Facilities, a growing resource library and monthly Deep Dives.",

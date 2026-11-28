@@ -1,6 +1,16 @@
 {
  "partners": [
   {
+   "name": "Friends of the River Medway",
+   "place": "Along the River Medway, from the High Weald of Sussex through Kent to the Thames estuary, England",
+   "text": "Working to restore the Medway to good health and to renew people’s relationship with her, through three streams of work: the practical, the legal and the sacred. River Guardians, citizen science and litter picks, pledges anyone can make, and a pilgrimage along the whole river, from source to sea. Their pilgrimage, and the gathering of councillors it brought together, helped catalyse Maidstone Borough Council’s Rights of Nature Framework in 2026.",
+   "theme": "Rivers and waters",
+   "k": "water",
+   "href": "https://www.formedway.org",
+   "founder": "",
+   "shaped": false
+  },
+  {
    "name": "The BioFi Project",
    "place": "Southern Blue Ridge Mountains of Appalachia, working across the Americas",
    "text": "A think-and-do tank partnering with communities to build place-based economies that regenerate, rather than deplete, the ecological and social systems they are part of. Home of Bioregional Financing Facilities, a growing resource library and monthly Deep Dives.",
@@ -13,7 +23,7 @@
   {
    "name": "Unearthodox",
    "place": "Versoix, near Geneva, Switzerland, working worldwide",
-   "text": "Grown from the legacy of the Luc Hoffmann Institute, Unearthodox drives systems change through social innovation, so that nature and people can thrive together. It supports edge-walking innovators through its Exploration Co-Lab, rethinks innovation with the Post Growth Institute, and shares essays from the people it convenes in its Deep Dives.",
+   "text": "Grown from the legacy of the Luc Hoffmann Institute, Unearthodox drives systems change through social innovation, so that people and the rest of nature can thrive together. It supports edge-walking innovators through its Exploration Co-Lab, rethinks innovation with the Post Growth Institute, and shares essays from the people it convenes in its Deep Dives.",
    "theme": "Regenerative innovation",
    "k": "see",
    "href": "https://unearthodox.substack.com",
@@ -173,7 +183,7 @@
   {
    "name": "The Xerces Society for Invertebrate Conservation",
    "place": "Portland, Oregon, working across North America and beyond",
-   "text": "Protecting the natural world through the conservation of invertebrates and their habitats: bees, butterflies, fireflies, freshwater mussels and the many small Beings who hold food webs together. Science-led, with community science, habitat restoration, pesticide reduction and advocacy, and plenty of ways to help close to home.",
+   "text": "Caring for the living world through the conservation of invertebrates and their habitats: bees, butterflies, fireflies, freshwater mussels and the many small Beings who hold food webs together. Science-led, with community science, habitat restoration, pesticide reduction and advocacy, and plenty of ways to help close to home.",
    "theme": "Woodland and land",
    "k": "land",
    "href": "https://xerces.org/",
