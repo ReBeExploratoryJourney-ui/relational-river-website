@@ -19,6 +19,11 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRP = 'https://www.regenerat.es/trp/'
 SPRINGS = [
+    {'id': 'reith-2026-macfarlane', 'host': 'BBC Radio 4, with Robert Macfarlane', 'hostHref': 'https://www.bbc.com/audio/play/m0034lzb',
+     'title': 'The Human Superiority Complex: the 2026 Reith Lectures', 'kind': 'Four radio lectures', 'fmt': 'online',
+     'when': 'From 24 November 2026, one lecture a week', 'where': 'BBC Radio 4, the BBC World Service and online', 'lang': 'English',
+     'text': 'Robert Macfarlane asks how the belief that humans sit atop a ladder of life took hold, and what changes when we see ourselves woven into a web instead. Four lectures: Earth, Air, Fire and Water.',
+     'closes': '2027-01-31', 'href': 'https://www.bbc.com/audio/play/m0034lzb', 'cta': 'Listen to the first lecture', 'theme': 'land', 'cost': 'free', 'found': 'Shared by Joe'},
     {'id': 'trp-lisbon', 'host': 'Regenesis Institute for Regenerative Practice', 'hostHref': 'https://www.regenerat.es/',
      'title': 'The Regenerative Practitioner, Lisbon cohort', 'kind': 'Six-month cohort', 'fmt': 'hybrid',
      'when': 'January to June 2027', 'where': 'Online, with a three-day intensive at Gandum Village, near Lisbon', 'lang': 'English',

@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "The Human Superiority Complex: the 2026 Reith Lectures",
+  "description": "Robert Macfarlane asks how the belief that humans sit atop a ladder of life took hold, and what changes when we see ourselves woven into a web instead. Four lectures: Earth, Air, Fire and Water. From 24 November 2026, one lecture a week; BBC Radio 4, the BBC World Service and online; free. Offered by BBC Radio 4, with Robert Macfarlane. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.bbc.com/audio/play/m0034lzb",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "four radio lectures",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.bbc.com/audio/play/m0034lzb"
+  },
+  "expires_at": 1801439999
+}
