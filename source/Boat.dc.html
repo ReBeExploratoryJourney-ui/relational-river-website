@@ -160,7 +160,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
 <nav class="vnav" aria-label="Main">
 <div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a></div></div>
-<div class="vgroup"><button class="vbtn">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a></div></div>
 <div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
 <div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
 <a href="Boat.dc.html" class="vmine here">Your Boat</a>
@@ -270,7 +270,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 
 <sc-if value="{{hasBoat}}" hint-placeholder-val="{{ false }}">
 <p class="p light" style="margin-top: -18px">{{sinceLine}}</p>
-<nav class="deckplan" aria-label="Aboard your Boat"><span>Aboard:</span><a href="#look">Its look and keepsakes</a><a href="#tending">Practices</a><a href="#gathered">Brought aboard</a><a href="#constellation">Your “we”</a><a href="#lunar">Moon</a><a href="#voyage">Set sail</a><a href="#logbook">Logbook</a><a href="#harbour">Harbour</a><a href="#keeping">How it is kept</a></nav>
+<nav class="deckplan" aria-label="Aboard your Boat"><span>Aboard:</span><a href="#look">Its look and keepsakes</a><a href="#tending">Practices</a><a href="#gathered">Brought aboard</a><a href="#constellation">Your “we”</a><a href="#kinship">Kinship</a><a href="#lunar">Moon</a><a href="#voyage">Set sail</a><a href="#logbook">Logbook</a><a href="#harbour">Harbour</a><a href="#keeping">How it is kept</a></nav>
 <section class="deck">
 <article class="torn tl card" style="background: #E3D2F7">
 <div class="k">What comes round · {{roundKicker}}</div>
@@ -373,6 +373,25 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 </div>
 <p class="p minor">Inspired by Relational ID, an exploration from the Institute of Relational Being. <a href="https://onrelationalbeing.substack.com/p/relational-identity-ecological-intersectionality">Read about Relational ID</a></p>
+</section>
+
+<section id="kinship" class="torn tr panel" style="background: #DCE6D2">
+<div class="k">The Kinship Current</div>
+<h2 class="h2 dark">{{kinTitle}}</h2>
+<sc-if value="{{kinOff}}" hint-placeholder-val="{{ true }}">
+<p class="p">A guided journey in six bends, from attention to reverence, care and voice, with one Being near you as your kin companion. Each bend has a practice to do away from your screen, and questions to sit with. Your words are kept here, in your Boat.</p>
+<div class="row"><a href="Riparian.dc.html#current" class="go tornbtn" style="background: #CFE1E4; text-decoration: none">Begin the Kinship Current</a></div>
+</sc-if>
+<sc-if value="{{kinOn}}" hint-placeholder-val="{{ false }}">
+<p class="p">{{kinLine}}</p>
+<div class="tags" aria-label="Bends travelled this time"><sc-for list="{{kinBends}}" as="kb" hint-placeholder-count="6"><span class="{{kb.cls}}">{{kb.label}}</span></sc-for></div>
+<div class="row"><a href="Riparian.dc.html#current" class="lnk">{{kinGo}}</a></div>
+<sc-if value="{{kinHasNotes}}" hint-placeholder-val="{{ false }}">
+<details class="earlier"><summary>Your words along the current ({{kinNoteCount}})</summary>
+<ol class="log"><sc-for list="{{kinNotes}}" as="e" hint-placeholder-count="2"><li><span class="when">{{e.when}}</span><b>{{e.q}}</b> {{e.text}}</li></sc-for></ol>
+</details>
+</sc-if>
+</sc-if>
 </section>
 
 <section id="lunar" class="torn tl panel" style="background: #E6E2F2">
@@ -622,6 +641,10 @@ class Component extends DCLogic {
       look: str(b.look, 20),
       offerings: arr(b.offerings, 40).filter(function (o) { return o && typeof o.key === 'string' && /^[0-9a-f-]+\.[0-9a-f]+$/.test(o.key); }).map(function (o) { return { id: str(o.id, 60), key: o.key.slice(0, 200), title: str(o.title, 140), at: str(o.at, 30) }; }),
       wyrd: b.wyrd && typeof b.wyrd === 'object' && b.wyrd.arrived ? { arrived: str(b.wyrd.arrived, 10) } : null,
+      kin: b.kin && typeof b.kin === 'object' ? (function (k) { var int = function (v, lo, hi) { v = parseInt(v, 10); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); }; return { being: str(k.being, 40), since: str(k.since, 30), round: int(k.round, 1, 99),
+        done: arr(k.done, 120).filter(function (x) { return x && x.b >= 1 && x.b <= 6; }).map(function (x) { return { b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 10) }; }),
+        visits: arr(k.visits, 120).filter(function (x) { return x && typeof x.at === 'string'; }).map(function (x) { return { r: int(x.r, 1, 99), at: str(x.at, 30) }; }),
+        notes: arr(k.notes, 150).filter(function (x) { return x && typeof x.text === 'string'; }).map(function (x) { return { id: str(x.id, 60), b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 30), q: str(x.q, 200), text: str(x.text, 800) }; }) }; })(b.kin) : null,
       log: arr(b.log, 300).filter(function (x) { return x && typeof x.id === 'string'; }).map(function (x) { return { id: str(x.id, 120), t: str(x.t, 140), h: /^https?:\/\//i.test(x.h || '') ? str(x.h, 400) : '', k: str(x.k, 60), w: str(x.w, 40), at: str(x.at, 10), first: str(x.first, 10), n: Math.max(1, Math.min(9999, parseInt(x.n, 10) || 1)) }; })
     };
   }
@@ -925,6 +948,19 @@ class Component extends DCLogic {
     out.lnNote = s.lnNote !== null ? s.lnNote : (tonight ? tonight.note : '');
     out.lnTypeWord = function (e) { self.state.lnWord = e && e.target ? e.target.value : ''; };
     out.lnTypeNote = function (e) { self.state.lnNote = e && e.target ? e.target.value : ''; };
+    var kn = b.kin, KB = ['Attention', 'Encounter', 'Kinship', 'Reverence', 'Care', 'Voice'];
+    out.kinOn = !!kn; out.kinOff = !kn;
+    out.kinTitle = kn && kn.being ? 'Kinship with ' + kn.being : 'A journey into kinship';
+    if (kn) {
+      var kdone = {}; kn.done.forEach(function (d) { if (d.r === kn.round) { kdone[d.b] = 1; } });
+      var kc = Object.keys(kdone).length;
+      out.kinLine = (kn.round === 1 ? 'Your first journey along the current: ' : 'Round ' + kn.round + ' along the current: ') + kc + ' of 6 bends travelled' + (kn.since ? ', since ' + self.day(kn.since) : '') + '.' + (kc === 6 ? ' When a new season comes, you can swirl back and go deeper.' : '');
+      out.kinBends = KB.map(function (n, i) { var on = !!kdone[i + 1]; return { label: (i + 1) + ' · ' + n + (on ? ' ✓' : ''), cls: on ? 'chip on' : 'chip' }; });
+      out.kinGo = kc === 6 ? 'Return to the Riparian' : 'Continue along the current';
+      var kns = kn.notes.slice().reverse();
+      out.kinHasNotes = kns.length > 0; out.kinNoteCount = kns.length;
+      out.kinNotes = kns.map(function (e) { return { when: 'Bend ' + e.b + ' · ' + KB[e.b - 1] + ' · round ' + e.r + ' · ' + self.day(e.at), q: e.q, text: e.text }; });
+    }
     out.lnAddLabel = tonight ? 'Update tonight' : 'Keep tonight in your journal';
     out.lnAdd = function () {
       var st = self.state, w = (st.lnWord !== null ? st.lnWord : (tonight ? tonight.word : '')).trim(), nt = (st.lnNote !== null ? st.lnNote : (tonight ? tonight.note : '')).trim(), sk = st.lnSky !== null ? st.lnSky : (tonight ? tonight.sky : '');

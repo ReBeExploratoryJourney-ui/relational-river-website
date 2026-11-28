@@ -88,6 +88,12 @@
     out.look = b.look || out.look || '';
     if (b.lunar !== undefined) { out.lunar = b.lunar; }
     if (b.wyrd && !out.wyrd) { out.wyrd = b.wyrd; }
+    if (b.kin || out.kin) {
+      var ka = out.kin || {}, kb = b.kin || {}, uni = function (x, y, key) { var m = {}; (x || []).concat(y || []).forEach(function (e) { if (e) { m[key(e)] = e; } }); return Object.keys(m).map(function (q) { return m[q]; }); };
+      out.kin = { being: kb.being || ka.being || '', since: [ka.since, kb.since].filter(Boolean).sort()[0] || '', round: Math.max(ka.round || 1, kb.round || 1),
+        done: uni(ka.done, kb.done, function (e) { return e.b + '|' + e.r; }), visits: uni(ka.visits, kb.visits, function (e) { return e.r + '|' + e.at; }),
+        notes: uni(ka.notes, kb.notes, function (e) { return e.id || (e.at + '|' + e.b); }).sort(function (p, q) { return (p.at || '') < (q.at || '') ? -1 : 1; }) };
+    }
     out.launched = [out.launched, b.launched].filter(Boolean).sort()[0] || new Date().toISOString();
     out.v = 1;
     return out;
@@ -217,7 +223,7 @@
     '/eddies': 'Eddies', '/lakes': 'Lakes', '/islands': 'Islands of coherence', '/waterfall': 'Waterfall',
     '/local-currents': 'Local currents', '/channels': 'Channels', '/estuary': 'Estuary', '/confluences': 'Confluences',
     '/capital-journey': 'Confluences', '/ocean': 'Ocean', '/groundwater': 'Groundwater', '/well': 'The Well',
-    '/moon': 'Moon', '/lunar-journal': 'Moon' };
+    '/moon': 'Moon', '/lunar-journal': 'Moon', '/riparian': 'The Riparian' };
   function markWake() {
     var path = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
     var w = WATERS[path]; if (!w) { return; }
