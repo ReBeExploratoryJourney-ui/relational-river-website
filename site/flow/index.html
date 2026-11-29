@@ -1041,6 +1041,10 @@ class Component extends DCLogic {
         try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {}
         setTimeout(function () { self.gEntry = 'voyage'; self.gStart(); }, 700);
       }
+      if (/[?&]raven=find\b/.test(location.search)) {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {}
+        setTimeout(function () { self.gEntry = 'find'; self.gFound = null; self.gStart(); }, 700);
+      }
     } catch (e) {}
     try {
       var s = document.querySelector('.mapscroll');
@@ -1142,10 +1146,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-sync.js?v=968be9f8"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
-<script src="/js/wyrd.js?v=be70a383"></script>
-<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/wyrd.js?v=534c3375"></script>
+<script src="/js/companion.js?v=a232f838"></script>
 <script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>

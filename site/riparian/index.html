@@ -150,7 +150,8 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 840px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Kinship Current</div>
 <h2 class="h2">A guided journey into kinship, in six bends</h2>
-<p class="p" style="font-size: 18px; color: #EDEDED">Each bend has an invitation, a practice to do away from your screen, and a few questions to sit with. Take your time: a bend might take an afternoon, or a few weeks. When you reach the end, the current swirls back, so you can travel it again with each new season and go deeper.</p>
+<p class="p" style="font-size: 18px; color: #EDEDED">Each bend has an invitation, a practice to do away from your screen, and a few questions to sit with. Take your time: a bend might take an afternoon, or a few weeks. When you reach the end, the current swirls back, so you can travel it again with each new season and go deeper. At every bend you can choose the full practice or a gentler way, whichever fits your day.</p>
+<p class="p" style="font-size: 15px; color: #C9CCD6">Together the bends move through what researchers call the <a href="https://doi.org/10.1371/journal.pone.0177186" target="_blank" rel="noopener" style="color: #EDEDED">pathways to nature connectedness</a>: contact through the senses, emotion, beauty, meaning and compassion (Lumber, Richardson and Sheffield, University of Derby, 2017). Feeling close, more than knowing facts, is what seems to deepen the bond.</p>
 <p class="p" style="font-size: 15px; font-style: italic; color: #C9CCD6">{{privacyLine}}</p>
 </div>
 
@@ -182,6 +183,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div class="bendcols">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div class="k">Away from your screen</div>
+<div class="chips" role="group" aria-label="Choose how deep to go"><sc-for list="{{depthChips}}" as="d" hint-placeholder-count="2"><button class="{{d.cls}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></div>
 <ul class="steps"><sc-for list="{{bendPractice}}" as="li" hint-placeholder-count="4"><li>{{li}}</li></sc-for></ul>
 <sc-if value="{{hasCredit}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-size: 15px">{{creditText}} <a href="{{creditHref}}" target="_blank" rel="noopener" class="lnk" style="min-height: 0; display: inline">{{creditLink}}</a></p></sc-if>
 <sc-if value="{{hasReBe}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-size: 15px; font-style: italic">{{reBeNote}}</p></sc-if>
@@ -303,7 +305,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var k = this.readKin();
-    this.state = { bend: this.firstOpen(k), kin: k, flash: '', noteDraft: '', kinDraft: k.being || '', hasBoat: !!this.boatGet() };
+    this.state = { depth: 'full', bend: this.firstOpen(k), kin: k, flash: '', noteDraft: '', kinDraft: k.being || '', hasBoat: !!this.boatGet() };
   }
   // ---- Where the journey is kept: in the Boat when there is one, otherwise on this device ----
   boatGet() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
@@ -353,14 +355,14 @@ class Component extends DCLogic {
   jump(id) { setTimeout(function () { var el = document.getElementById(id); if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } }, 60); }
   bends() {
     return [
-      { n: 1, name: 'Attention', title: 'Who is here?', line: 'Before kinship, there is noticing.', bg: '#FBF7EF',
+      { n: 1, name: 'Attention', gentle: ['Look out of a window, or step outside your door, for five minutes and notice who is there.', 'Choose one Being you can see from home or on your daily path.', 'Greet them, silently or aloud.'], title: 'Who is here?', line: 'Before kinship, there is noticing.', bg: '#FBF7EF',
         invite: ['Choose a place close to where you live, somewhere you can return to easily: a street tree, a stretch of creek, a corner of a park, a garden bed, a piece of shore. Go there without a plan, and stay a while.',
           'Let your attention widen past what is useful or pretty. Who flies, crawls, sways, flows or rests here? Who has been here far longer than you? Then let one Being choose you: the one you keep coming back to, or the one who seems to return your attention. They will be your kin companion along this current.'],
         practice: ['Sit or stand in your place for fifteen minutes, with your phone put away.', 'Notice with each sense in turn: sounds, smells, textures, light.', 'Count how many different lives you can find, then stop counting and simply be among them.', 'Before you leave, greet the Being who chose you.'],
         q: ['Who did you notice? Who seemed to notice you?', 'Return to the same place. Who did you miss the first time?', 'What is the season saying through your kin today?'],
         ph: 'A scrub jay kept landing on the fence, watching me…',
         rebe: 'Soon, ReBe, the Institute of Relational Being’s app, will help you meet the Beings near you, and make pictures together with them rather than of them.', swirl: [] },
-      { n: 2, name: 'Encounter', title: 'Someone, not something', line: 'The words we use shape the relationships we can have.', bg: '#F5EEE1',
+      { n: 2, name: 'Encounter', gentle: ['For an hour, speak and think of one Being as who, not it.', 'Say their name, or a name you give them, when you pass.', 'Notice one thing about them you had not seen before.'], title: 'Someone, not something', line: 'The words we use shape the relationships we can have.', bg: '#F5EEE1',
         invite: ['In English we usually call other Beings “it”, a word we would never use for a grandmother or a friend. The botanist Robin Wall Kimmerer, an enrolled member of the Citizen Potawatomi Nation, writes about how the Potawatomi language speaks of the living world with the same grammar it uses for family: a grammar of animacy. She invites English speakers to wonder how our own words might honour the aliveness around us.',
           'At this bend, try speaking of your kin as who, never it: she, he, they, or their name. It may feel awkward at first. Notice what shifts.'],
         practice: ['For one day, speak and think of your kin as who, not it.', 'Visit them and introduce yourself, aloud or silently, as you would to a new neighbour.', 'Ask them a question, then listen for a while without needing an answer.', 'Notice one thing they can do that you cannot.'],
@@ -368,26 +370,26 @@ class Component extends DCLogic {
         q: ['What changed in you when you called them who instead of it?', 'What would you love to ask your kin, now that you know them a little?', 'How do you speak of the living world now? What has changed?'],
         ph: 'It felt strange at first, and then…',
         rebe: 'In ReBe, every Being is a who: they, them and their, with a capital B.', swirl: [[1, 'Back to Attention, to see who else is there']] },
-      { n: 3, name: 'Kinship', title: 'Returning', line: 'Kinship grows by coming back.', bg: '#E6E2F2',
+      { n: 3, name: 'Kinship', gentle: ['Visit or look at your kin on three different days, even briefly.', 'Notice one small change each time.', 'Wonder who else depends on them.'], title: 'Returning', line: 'Kinship grows by coming back.', bg: '#E6E2F2',
         invite: ['A single visit makes an acquaintance. Kinship grows from return. Visit your kin three times over the coming weeks, at different times of day and in different weather: at dawn, in rain, by moonlight.',
           'Each time, learn something new about their life: who visits them, what they need, how they change with the days. Kin are never alone; every Being lives within a web of others, and now you are part of it too.'],
         practice: ['Visit your kin three times, at different hours or in different weather.', 'Learn more about their life: their seasons, their neighbours, how long they might live.', 'Find out what they need to thrive: water, light, soil, quiet, room to roam.', 'Notice who depends on them, and whom they depend on.'],
         q: ['What do you know about your kin now that you did not before?', 'Who else is in relationship with your kin? Who depends on them, and whom do they depend on?', 'How have you changed through knowing them?'],
         ph: 'At dawn there were finches in the lower branches…',
         rebe: 'Soon, ReBe will help you remember these returns, and keep the pictures you make together with your kin through the seasons.', swirl: [[2, 'Back to Encounter, to ask a new question']] },
-      { n: 4, name: 'Reverence', title: 'A small bow', line: 'Reverence is attention that has become love.', bg: '#F5E3B0',
+      { n: 4, name: 'Reverence', gentle: ['Pause for three slow breaths when you meet your kin.', 'Offer a simple thank you.', 'Notice one thing about them you find beautiful.'], title: 'A small bow', line: 'Reverence is attention that has become love.', bg: '#F5E3B0',
         invite: ['Reverence is not worship from a distance. It is the feeling of being in the presence of a life older, stranger or more generous than our own, and letting that humble us.',
           'All our ancestors once lived in close relationship with the land and ecology they were a part of. Many peoples keep their own ways of greeting the living world, and those ways belong to them. At this bend, make a small gesture of your own, simple and unborrowed: a pause before you arrive, a word of thanks, a hand resting on bark or stone, a tune you hum, a moment of stillness.'],
-        practice: ['Visit your kin and offer your own small gesture of respect.', 'Stay a little longer than feels necessary.', 'Thank them for one particular gift they give to this place.', 'On the way home, notice whether you walk differently.'],
+        practice: ['Visit your kin and offer your own small gesture of respect.', 'Stay a little longer than feels necessary, and notice something about them you find beautiful.', 'Thank them for one particular gift they give to this place.', 'On the way home, notice whether you walk differently.'],
         q: ['What gesture did you offer? What did it stir in you?', 'What do you hold sacred in your own life, and how does your kin touch it?', 'What are you grateful to your kin for, this season?'],
         ph: 'I rested my hand on the bark and…', swirl: [[3, 'Back to Kinship, for another return'], ['eddies', 'To the eddies, if grief or gratitude rises']] },
-      { n: 5, name: 'Care', title: 'Giving back', line: 'Care is reverence with its sleeves rolled up.', bg: '#DCE6D2',
+      { n: 5, name: 'Care', gentle: ['Ask what your kin needs, and simply notice.', 'Offer one small kindness: a little water, litter picked up, a little space.', 'Tell one person about your kin.'], title: 'Giving back', line: 'Care is reverence with its sleeves rolled up.', bg: '#DCE6D2',
         invite: ['Relationships live through giving and receiving. Ask, as best you can, what your kin needs, and what you could give back.',
           'Sometimes care is an action: clearing litter, watering a young tree through a dry spell, planting a native neighbour beside them, joining a creek clean-up. Sometimes it is protection: speaking up when they are threatened. And sometimes it is restraint: leaving them be.'],
         practice: ['Ask your kin what they need, then wait and watch.', 'Offer one act of care, small or large.', 'Find out who already cares for this place, and join them once.', 'Keep caring after the newness fades.'],
         q: ['What did you give back? What did you learn about what your kin needs?', 'Who else could you invite into caring for your kin?', 'What care is needed now, in this season?'],
         ph: 'I carried water up from the creek…', swirl: [[2, 'Back to Encounter, to ask what care means to them'], ['local', 'To your local currents, to meet others who care']] },
-      { n: 6, name: 'Voice', title: 'Speaking with and for', line: 'When we love someone, we speak up for them.', bg: '#CFE1E4',
+      { n: 6, name: 'Voice', gentle: ['Tell one person about your kin and why they matter to you.', 'Write one sentence your kin might say, if they could.', 'Make one small promise to them.'], title: 'Speaking with and for', line: 'When we love someone, we speak up for them.', bg: '#CFE1E4',
         invite: ['Care that is shared finds a voice. This is where rights come in: when rivers, forests and other Beings are recognised in law, a whole community can share the responsibility, rather than leaving it to the few who already love them. Rights are not the root of the tree. Relationship is. Rights can be care written down.',
           'At this bend, practise speaking with your kin, and for them, among people.'],
         practice: ['Walk along your kin’s river or creek for a stretch, or from source to sea if you can, and make them a promise along the way.', 'Write a short letter from your kin to the people who share their place, or a letter to your kin about what you promise.', 'Find out whether your kin, their watershed or their bioregion has any protections, and who tends them.', 'Bring your kin into one human conversation: at dinner, at work, in a school or a council.', 'Ask what responsibility you are willing to hold for them, and for those who come after.'],
@@ -415,7 +417,8 @@ class Component extends DCLogic {
       showDone: allDone, doneKicker: r === 1 ? 'The current, complete' : 'Round ' + r + ', complete', kinOrThem: kinName || 'your kin',
       doneText: (r === 1 ? 'Thank you for the time you have spent with ' + (kinName || 'your kin') + '. ' : 'This is round ' + r + ' along the current. ') + (s.hasBoat ? (r === 1 ? 'A kinship braid now trails from your Boat: three strands, for attention, reverence and care.' : 'Your kinship braid grows a little stronger each time.') : 'Build your Boat to carry a kinship braid, and to keep your words wherever you go.'),
       swirlBack: function () { var nk = copy(); nk.round = r + 1; save(nk, ''); self.setState({ bend: 1, noteDraft: '' }); self.jump('bend'); },
-      bg: cur.bg, bendKicker: 'Bend ' + cur.n + ' of 6 · ' + cur.name + (r > 1 ? ' · round ' + r : ''), bendTitle: cur.title, bendLine: cur.line, bendInvite: cur.invite, bendPractice: cur.practice,
+      bg: cur.bg, bendKicker: 'Bend ' + cur.n + ' of 6 · ' + cur.name + (r > 1 ? ' · round ' + r : ''), bendTitle: cur.title, bendLine: cur.line, bendInvite: cur.invite, bendPractice: s.depth === 'gentle' ? cur.gentle : cur.practice,
+      depthChips: [['full', 'The full practice'], ['gentle', 'A gentler way']].map(function (d) { var on = s.depth === d[0]; return { label: d[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ depth: d[0] }); } }; }),
       hasCredit: !!cur.credit, creditText: cur.credit ? cur.credit.text : '', creditLink: cur.credit ? cur.credit.link : '', creditHref: cur.credit ? cur.credit.href : '',
       hasReBe: !!cur.rebe, reBeNote: cur.rebe || '',
       isBendOne: cur.n === 1, kinDraft: s.kinDraft, kinBtn: kinName ? 'Rename' : 'Welcome them',
@@ -447,10 +450,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-sync.js?v=968be9f8"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
-<script src="/js/wyrd.js?v=be70a383"></script>
-<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/wyrd.js?v=534c3375"></script>
+<script src="/js/companion.js?v=a232f838"></script>
 <script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>

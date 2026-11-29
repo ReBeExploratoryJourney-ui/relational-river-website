@@ -1,7 +1,9 @@
 /*
  * A quieter path through the River.
  *
- * Some waters hold faint signs, and the signs hold fragments. What you have drifted
+ * Some waters hold faint signs, and the signs hold fragments. The signs only surface for
+ * those who seek them: someone who has touched the mist at the River's far edge, or who
+ * arrived by an invitation scroll. Everyone else simply drifts by. What you have drifted
  * through and what you have found is remembered only in this browser (and inside your
  * Boat, if you keep one), so that a path can open over time. Nothing is sent anywhere.
  *
@@ -28,6 +30,16 @@
     waterfall: 'Moon keeps her own hours.',
     moon: 'In the Well, go all the way down.'
   };
+  // When a seeker asks the mist for help, it answers in three small steps, from riddle to plain words.
+  var NEXT = { well: 'groundwater', groundwater: 'eddies', eddies: 'waterfall', waterfall: 'moon', moon: 'well' };
+  var NAME = { well: 'the Well', groundwater: 'Groundwater', moon: 'Moon', eddies: 'the Eddies', waterfall: 'the Waterfall' };
+  var PLAIN = {
+    well: 'In the Well, scroll all the way to the bottom of the page.',
+    groundwater: 'At Groundwater, stay with the page for about half a minute.',
+    moon: 'Visit Moon in the evening or at night, between six and six.',
+    eddies: 'Visit the Eddies, then come back again after twenty minutes or more.',
+    waterfall: 'At the Waterfall, rest on the page for a few moments without scrolling.'
+  };
   var WORDS = ['no fragments yet', 'one of the five fragments', 'two of the five fragments', 'three of the five fragments', 'four of the five fragments', 'all five fragments'];
 
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
@@ -45,6 +57,7 @@
       ORDER.forEach(function (k) { var d = obj(w.drift)[k], f = obj(w.frags)[k]; if (d && !s.drift[k]) { s.drift[k] = d; } if (f && !s.frags[k]) { s.frags[k] = f; } });
       if (w.arrived && !s.arrived) { s.arrived = w.arrived; }
       if (w.stirred && !s.stirred) { s.stirred = w.stirred; }
+      if (w.sought && !s.sought) { s.sought = w.sought; }
       (Array.isArray(b.wake) ? b.wake : []).forEach(function (e) { var k = e && WAKE[e.w]; if (k && !s.drift[k]) { s.drift[k] = String(e.at || today()).slice(0, 10); } });
     }
     return s;
@@ -55,6 +68,7 @@
     var w = obj(b.wyrd), changed = false, nd = obj(w.drift), nf = obj(w.frags);
     ORDER.forEach(function (k) { if (s.drift[k] && !nd[k]) { nd[k] = s.drift[k]; changed = true; } if (s.frags[k] && !nf[k]) { nf[k] = s.frags[k]; changed = true; } });
     if (s.stirred && !w.stirred) { w.stirred = s.stirred; changed = true; }
+    if (s.sought && !w.sought) { w.sought = s.sought; changed = true; }
     if (!changed) { return; }
     w.drift = nd; w.frags = nf; b.wyrd = w; b.dirty = true; put(BKEY, b);
     // Quietly, without the Boat companion's pulse: this path is meant to stay hushed.
@@ -82,11 +96,15 @@
     '.wy-sign svg{display:block;width:100%;height:100%;overflow:visible}' +
     '.wy-sign:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}' +
     '@keyframes wybreathe{0%,100%{opacity:.6}50%{opacity:1}}' +
+    '@keyframes wyshimmer{0%{opacity:0;filter:drop-shadow(0 0 0 rgba(232,199,122,0))}30%{opacity:1;filter:drop-shadow(0 0 10px rgba(232,199,122,.9))}60%{opacity:.5}100%{opacity:.8;filter:drop-shadow(0 0 0 rgba(232,199,122,0))}}' +
+    '.wy-sign.surfacing{animation:wyshimmer 2.6s ease-in-out 3 !important}' +
+    '.wy-help{margin-top:10px;border-top:1px dashed rgba(201,214,224,.4);padding-top:8px}' +
+    '.wy-help p{margin:6px 0;font-style:italic;color:#C9D6E0}' +
     '.wy-sign.here:not(.kept):not(:hover):not(:focus-visible){animation:wybreathe 6s ease-in-out infinite}' +
     '.wy-stir{position:fixed;left:18px;bottom:18px;z-index:55;max-width:min(320px,calc(100vw - 120px));font-family:"Averia Serif Libre",Georgia,serif;font-style:italic;font-size:16px;line-height:1.4;color:#EFE6D2;background:rgba(20,22,58,.88);border:1px solid rgba(232,199,122,.4);border-radius:16px 20px 14px 18px;padding:12px 16px;opacity:0;transition:opacity 1.6s ease}' +
     '.wy-stir.on{opacity:1}' +
     '@media (max-width: 759px){.wy-sign{width:50px;height:50px;padding:4px}.wy-stir{bottom:104px}}' +
-    '@media (prefers-reduced-motion: reduce){.wy-sign,.wy-stir{transition:none}.wy-sign.here:not(.kept){animation:none}}' +
+    '@media (prefers-reduced-motion: reduce){.wy-sign,.wy-stir{transition:none}.wy-sign.here:not(.kept),.wy-sign.surfacing{animation:none !important}}' +
     '.wy-note{position:fixed;z-index:60;left:50%;bottom:24px;transform:translateX(-50%);width:min(460px,calc(100vw - 32px));box-sizing:border-box;background:#14163A;color:#EFE6D2;border:1px solid rgba(232,199,122,.35);border-radius:18px 24px 16px 22px;padding:22px 24px 18px;font-family:Jost,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.5)}' +
     '.wy-note .wy-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E8C77A}' +
     '.wy-note .wy-f{margin:8px 0 10px;font-family:"Averia Serif Libre",Georgia,serif;font-style:italic;font-size:20px;line-height:1.45}' +
@@ -160,18 +178,19 @@
     }
   }
   function signs() {
-    var s = state(), name = DEEP[here()]; if (!name) { return; }
+    var s = state();
+    // An invitation scroll counts as seeking: whoever holds one has been asked to look.
+    if (here() === '/scroll' && /[#&]s=/.test(location.hash || '') && !s.sought) { s.sought = today(); save(s); }
+    var name = DEEP[here()]; if (!name) { return; }
     var before = Object.keys(s.drift).length;
     if (!s.drift[name]) { s.drift[name] = today(); }
     s.seen = s.seen && typeof s.seen === 'object' ? s.seen : {};
     var lastSeen = s.seen[name];
-    var awake = Object.keys(s.drift).length >= 3;
-    var firstStir = awake && !s.stirred;
-    if (firstStir) { s.stirred = today(); }
+    // Only seekers ever meet the signs: everyone else drifts by without a trace.
+    var awake = !!s.sought;
     s.seen[name] = Date.now();
     save(s);
     if (!awake) { return; }
-    if (firstStir) { stir('Something stirs at the edge of things. Look to the edge of your screen.'); }
     addCss();
     var btn = document.createElement('button');
     btn.className = 'wy-sign' + (s.frags[name] ? ' kept' : ''); btn.type = 'button';
@@ -183,9 +202,9 @@
     var shown = false;
     var reveal = function () {
       if (shown) { return; } shown = true; document.body.appendChild(btn); tick(); setTimeout(function () { btn.classList.add('here'); }, 60);
-      if (!state().frags[name] && !firstStir) { setTimeout(function () { stir(vwNow() < 760 ? 'A faint sign has surfaced at the left edge of your screen.' : 'A faint sign has surfaced at the edge of the page.'); }, 900); }
+      // A new sign says nothing: it simply shimmers as it surfaces.
+      if (!state().frags[name]) { btn.classList.add('surfacing'); setTimeout(function () { btn.classList.remove('surfacing'); }, 8000); }
     };
-    var vwNow = function () { return document.documentElement.clientWidth; };
     var frac = SPOT[name];
     var tick = function () { if (shown) { placeSign(btn, frac); } };
     setInterval(tick, 2500); window.addEventListener('resize', tick);
@@ -210,19 +229,20 @@
   function atMist() {
     if (arrived()) { through(); return; }
     var s = state(), n = held(s);
-    if (n === 0) {
-      var drifted = ORDER.filter(function (k) { return s.drift[k]; }).length;
-      var hint = drifted < 3
-        ? 'Some waters run deeper than others: a well, the water beneath, a tide-keeper, a turning place, a fall. Drift through a few of them, and listen at their edges.'
-        : 'Something has already stirred for you. Return to the deeper waters, and look to the edges of the page for a faint sign.';
-      openNote('<p class="wy-f" style="font-size:18px">Only the sound of water, and something just out of hearing.</p><p style="font-style:italic;color:#C9D6E0">' + hint + '</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
+    if (!s.sought) {
+      // Touching the mist is the first act of seeking. From now on, the deeper waters may answer.
+      s.sought = today(); save(s);
+      openNote('<p class="wy-f" style="font-size:18px">Only the sound of water, and something just out of hearing.</p><p style="font-style:italic;color:#C9D6E0">For a moment, the mist seems to lean toward the River’s deeper waters.</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
+      return;
+    }
+    if (n < 5) {
+      var lines0 = ORDER.map(function (k) { return s.frags[k] ? '<span>' + esc(FRAG[k]) + '</span>' : '<span class="wy-gap">…</span>'; }).join('');
+      var lead = n === 0 ? '<p class="wy-f" style="font-size:18px">Only the sound of water, and something just out of hearing.</p>' : '<div class="wy-k">The mist</div><div class="wy-lines">' + lines0 + '</div><p>The mist stirs, but you hear only part of what it is saying.</p>';
+      var el0 = openNote(lead + '<div class="wy-help" aria-live="polite"></div><div class="wy-row"><button class="wy-soft wy-closer">Listen closer</button><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
+      helpLadder(el0, s);
       return;
     }
     var lines = ORDER.map(function (k) { return s.frags[k] ? '<span>' + esc(FRAG[k]) + '</span>' : '<span class="wy-gap">…</span>'; }).join('');
-    if (n < 5) {
-      openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div><p>The mist stirs, but you hear only part of what it is saying. Each fragment you carry murmurs where the next one waits.</p><div class="wy-row"><button class="wy-soft" data-wy-close>Drift on</button></div>', 'Mist');
-      return;
-    }
     var el = openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div>' +
       '<label for="wy-ans" style="display:block;font-size:16px;margin-bottom:4px">The mist asks: <i>what do you know?</i></label>' +
       '<input id="wy-ans" autocomplete="off" maxlength="120">' +
@@ -240,6 +260,32 @@
     };
     go.onclick = answer;
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go.onclick(); } });
+  }
+
+  // Help, only when asked, in three steps: a riddle, a nearer hint, then plain words.
+  function helpLadder(el, s) {
+    var box = el.querySelector('.wy-help'), btn = el.querySelector('.wy-closer'); if (!box || !btn) { return; }
+    var target = 'eddies';
+    if (held(s) > 0) { ORDER.some(function (k) { if (s.frags[k] && !s.frags[NEXT[k]]) { target = NEXT[k]; return true; } return false; }); }
+    var from = ORDER.filter(function (k) { return NEXT[k] === target && s.frags[k]; })[0];
+    var steps = held(s) === 0 ? [
+      'Signs surface only in the River’s deeper waters, at the very edge of the screen, and only for those who are listening.',
+      'Some waters run deeper than others: a well, the water beneath, a tide-keeper, a turning place, a fall.',
+      'Begin with the Eddies. Open them, and watch the edge of your screen for a faint spiral.'
+    ] : [
+      from ? 'Listen again to what your last fragment murmured: “' + MURMUR[from] + '”' : 'Each fragment murmurs where the next one waits.',
+      'The next sign waits in ' + NAME[target] + '. It asks one small thing of you before it surfaces.',
+      PLAIN[target]
+    ];
+    s.help = obj(s.help);
+    var shown = Math.min(3, s.help[target] || 0);
+    var draw = function () {
+      box.innerHTML = steps.slice(0, shown).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
+      btn.style.display = shown >= 3 ? 'none' : '';
+      btn.textContent = shown === 0 ? 'Listen closer' : 'Closer still';
+    };
+    draw();
+    btn.addEventListener('click', function () { shown = Math.min(3, shown + 1); var st = state(); st.help = obj(st.help); st.help[target] = shown; save(st); draw(); });
   }
 
   window.RiverWyrd = { arrived: arrived, atMist: atMist, markArrived: markArrived, still: still };

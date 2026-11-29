@@ -92,6 +92,7 @@
       out.wyrd = { drift: both(wa.drift, wb.drift), frags: both(wa.frags, wb.frags) };
       if (early(wa.arrived, wb.arrived)) { out.wyrd.arrived = early(wa.arrived, wb.arrived); }
       if (early(wa.stirred, wb.stirred)) { out.wyrd.stirred = early(wa.stirred, wb.stirred); }
+      if (early(wa.sought, wb.sought)) { out.wyrd.sought = early(wa.sought, wb.sought); }
     }
     if (b.kin || out.kin) {
       var ka = out.kin || {}, kb = b.kin || {}, uni = function (x, y, key) { var m = {}; (x || []).concat(y || []).forEach(function (e) { if (e) { m[key(e)] = e; } }); return Object.keys(m).map(function (q) { return m[q]; }); };
@@ -185,6 +186,20 @@
     },
     harbourReport: function (ownerId, reason) {
       return call('/rest/v1/harbour_reports', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { owner_id: ownerId, reason: String(reason || '').slice(0, 500) || null } });
+    },
+    // ---- Quiet thanks: anonymous to the receiver, once per Boat per week, never counted in public ----
+    harbourThank: function (ownerId) {
+      return token().then(function (s) { return call('/rest/v1/harbour_thanks', { method: 'POST', token: s.access_token, headers: { Prefer: 'return=minimal' }, body: { to_owner: ownerId } }); })
+        .catch(function (e) { if (e.status === 409) { return null; } throw e; });
+    },
+    harbourThanksSent: function () {
+      var d = new Date(), day = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - day);
+      var week = d.toISOString().slice(0, 10);
+      return token().then(function (s) { return call('/rest/v1/harbour_thanks?select=to_owner&week=eq.' + week + '&from_owner=eq.' + s.user_id, { token: s.access_token }); })
+        .then(function (rows) { return (rows || []).map(function (r) { return r.to_owner; }); });
+    },
+    harbourThanksReceived: function () {
+      return token().then(function (s) { return call('/rest/v1/rpc/harbour_thanks_received', { method: 'POST', token: s.access_token, body: {} }); });
     },
     // ---- Wyrdos Bay moorings: Wyrd Workers who choose to be findable inside the Bay ----
     WYRD_COLS: 'owner_id,display_name,threshold,open_to,quest,hylo_url,updated_at',

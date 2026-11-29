@@ -1033,6 +1033,10 @@ class Component extends DCLogic {
         try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {}
         setTimeout(function () { self.gEntry = 'voyage'; self.gStart(); }, 700);
       }
+      if (/[?&]raven=find\b/.test(location.search)) {
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (x) {}
+        setTimeout(function () { self.gEntry = 'find'; self.gFound = null; self.gStart(); }, 700);
+      }
     } catch (e) {}
     try {
       var s = document.querySelector('.mapscroll');

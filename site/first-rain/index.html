@@ -195,6 +195,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div class="k">{{landedKicker}}</div>
 <a href="{{waterHref}}" class="go tornbtn" style="background: #F5EEE1; text-decoration: none; align-self: flex-start">{{waterLabel}}</a>
 <div class="links"><sc-for list="{{alsoLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk">{{l.label}}</a></sc-for></div>
+<sc-if value="{{hasWonder}}" hint-placeholder-val="{{ false }}"><p class="p" style="border-top: 1.5px dashed #8C8178; padding-top: 12px; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 18px">A question to carry: {{wonder}}</p></sc-if>
 </article>
 </div>
 
@@ -317,9 +318,10 @@ class Component extends DCLogic {
         }
       };
       v.waterLabel = W[0]; v.waterHref = W[1];
+      v.hasWonder = !!IN.wonder; v.wonder = IN.wonder || '';
       v.alsoLinks = (IN.also || []).map(function (l) { return { label: l[0], href: l[1] }; });
       v.shareLine = direct ? '' : IN.share(s.a, s.L, self, IN); v.shareAsk = IN.shareAsk || ''; v.shareNote = s.shareNote; v.showShare = !direct && !self.cm;
-      var text = v.shareLine + ' ' + (IN.shareAsk || '');
+      var text = v.shareLine + ' ' + (IN.shareAsk || '') + ' Come and try it with me:';
       v.share = function () {
         if (navigator.share) { navigator.share({ title: IN.title, text: text, url: url }).catch(function () {}); return; }
         v.copy();
@@ -350,6 +352,7 @@ class Component extends DCLogic {
     var I = {};
 
     I['el-nino'] = {
+      wonder: 'What did your greater community notice before you did?',
       kicker: 'El Niño, 2026', title: 'El Niño has arrived. How is this impacting you and your greater community?', bg: '#CFE1E4',
       sub: 'A few quick questions about the weather where you live, and who else is feeling it.',
       steps: [
@@ -392,6 +395,7 @@ class Component extends DCLogic {
     };
 
     I['climate-weather'] = {
+      wonder: 'Where in the living world might your feelings find company?',
       kicker: 'Climate feelings', title: 'How’s your climate weather inside?', bg: '#E6E2F2',
       sub: 'A one-minute check-in for anyone who thinks about climate change and feels… something.',
       steps: [
@@ -413,6 +417,7 @@ class Component extends DCLogic {
     };
 
     I['whos-missing'] = {
+      wonder: 'Who might return, if your street made a little more room for them?',
       kicker: 'Biodiversity', title: 'Who’s missing from your street?', bg: '#DCE6D2',
       sub: 'A gentle way into one of the biggest stories of our time, starting from where you live.',
       steps: [
@@ -434,6 +439,7 @@ class Component extends DCLogic {
     };
 
     I['energy-family-tree'] = {
+      wonder: 'What in your life already runs on today’s sunlight?',
       kicker: 'Energy', title: 'Your energy family tree', bg: '#F5E3B0',
       sub: 'Where did this morning’s coffee get its power? A short journey back through the ancestors of your energy.',
       steps: [
@@ -454,6 +460,7 @@ class Component extends DCLogic {
     };
 
     I['money-sleep'] = {
+      wonder: 'What would your money do if it loved the place where you live?',
       kicker: 'Money', title: 'Where does your money sleep at night?', bg: '#F5EEE1',
       sub: 'A playful look at what your money gets up to while you are not watching.',
       steps: [
@@ -473,6 +480,7 @@ class Component extends DCLogic {
     };
 
     I['tree-vs-ai'] = {
+      wonder: 'What does a tree know about time that you are only beginning to learn?',
       kicker: 'AI and the living world', title: 'Five things a tree can do that AI can’t', bg: '#DCE6D2',
       sub: 'For anyone thinking about AI. A quick game, then a walk.',
       steps: [
@@ -492,6 +500,7 @@ class Component extends DCLogic {
     };
 
     I['scroll-swap'] = {
+      wonder: 'What did the clouds do while you were not watching?',
       kicker: 'Doomscrolling', title: 'Trade five minutes of scrolling for five minutes of clouds', bg: '#CFE1E4',
       sub: 'A tiny experiment. No tricks, nothing to sign up for.',
       steps: [
@@ -510,6 +519,7 @@ class Component extends DCLogic {
     };
 
     I['tonight-sky'] = {
+      wonder: 'Who else is awake under the same sky tonight?',
       kicker: 'The sky', title: 'What’s happening in your sky?', bg: '#E6E2F2',
       sub: 'Meteor showers, solstices, the next full Moon: an invitation to look up.',
       steps: [
@@ -530,6 +540,7 @@ class Component extends DCLogic {
     };
 
     I['first-rain'] = {
+      wonder: 'Where does the rain go after it leaves your street?',
       kicker: 'Rain', title: 'Have you smelled the first rain?', bg: '#DCE6D2',
       sub: 'That smell has a name, a story, and a lot of tiny lives behind it.',
       steps: [
@@ -547,6 +558,7 @@ class Component extends DCLogic {
     };
 
     I['what-water'] = {
+      wonder: 'Where does your water meet someone else’s?',
       kicker: 'A quiz', title: 'What kind of water are you?', bg: '#CFE1E4',
       sub: 'Five quick questions. Every answer is a good one.',
       steps: [
@@ -580,6 +592,7 @@ class Component extends DCLogic {
     };
 
     I['houseplant'] = {
+      wonder: 'What is your plant paying attention to right now?',
       kicker: 'Houseplants', title: 'Is your houseplant judging you?', bg: '#DCE6D2',
       sub: 'Probably not. But they are paying more attention than you might think.',
       steps: [
@@ -599,6 +612,7 @@ class Component extends DCLogic {
     };
 
     I['rate-crow'] = {
+      wonder: 'What might your local crow have noticed about you?',
       kicker: 'Crows and other clever birds', title: 'Rate your local crow', bg: '#F5EEE1',
       sub: 'Or magpie, or pigeon, or gull: the clever neighbours who are already watching you.',
       steps: [
@@ -618,6 +632,7 @@ class Component extends DCLogic {
     };
 
     I['relational-resources'] = {
+      wonder: 'Who in your workplace already speaks quietly for the living world?',
       kicker: 'For workplaces', title: 'Does your organisation have a Relational Resource Department?', bg: '#F5E3B0',
       sub: 'Human Resources looks after people. Who looks after the relationships with the living world your work depends on?',
       steps: [
@@ -657,10 +672,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-sync.js?v=968be9f8"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
-<script src="/js/wyrd.js?v=be70a383"></script>
-<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/wyrd.js?v=534c3375"></script>
+<script src="/js/companion.js?v=a232f838"></script>
 <script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>

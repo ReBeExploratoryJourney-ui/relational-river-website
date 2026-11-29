@@ -299,8 +299,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h2 class="h2 dark">{{lookTitle}}</h2>
 <div class="looksel"><img class="lookbig" src="{{heroArt}}" alt="{{heroAlt}}" width="300" height="215"><div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{hasKeeps}}" hint-placeholder-val="{{ false }}"><p class="p"><b>Aboard so far:</b></p><ul class="keeps"><sc-for list="{{keeps}}" as="k" hint-placeholder-count="2"><li>{{k.name}}, {{k.how}}.</li></sc-for></ul></sc-if>
-<sc-if value="{{noKeeps}}" hint-placeholder-val="{{ true }}"><p class="p">No keepsakes aboard yet. They arrive on their own, in time.</p></sc-if>
-<sc-if value="{{hasNextKeep}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">Perhaps next: {{nextKeep}}.</p></sc-if>
+<sc-if value="{{noKeeps}}" hint-placeholder-val="{{ true }}"><p class="p">No keepsakes aboard yet. Some find their way to Boats over time, often after time spent outside.</p></sc-if>
+<sc-if value="{{hasNextKeep}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">Others may find their way aboard over time.</p></sc-if>
 <p class="p" style="font-size: 15px">Most keepsakes come from life away from the screen. Try a practice outside, with a tree, a river or the sky, then come back and write a note about it on the practice you are tending.</p>
 </div></div>
 <div class="row"><button class="sbtn" aria-expanded="{{repaintAttr}}" onClick="{{repaintToggle}}">{{repaintLabel}}</button></div>
@@ -528,6 +528,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{hbLoading}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">Checking the Harbour…</p></sc-if>
 <sc-if value="{{hbReady}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{hbMoored}}" hint-placeholder-val="{{ false }}"><p class="flash">{{hbStatus}}</p></sc-if>
+<sc-if value="{{hbHasThanks}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">{{hbThanks}}</p></sc-if>
 <p class="p" style="font-size: 15px; font-style: italic">Your Boat appears in the Harbour in the look you have chosen, with its name beneath it.</p>
 <div style="display: flex; flex-direction: column; gap: 6px"><label class="alabel" for="hbName">Name on your card</label><input id="hbName" class="field" type="text" maxlength="60" value="{{hbName}}" onChange="{{hbTypeName}}" placeholder="Your name, or your Boat’s name"></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label class="alabel" for="hbWorking">What you are working on</label><textarea id="hbWorking" class="field" rows="3" maxlength="400" value="{{hbWorking}}" onChange="{{hbTypeWorking}}" placeholder="A seed library for our valley, a podcast about rivers, a grief circle at my school…"></textarea></div>
@@ -648,7 +649,7 @@ class Component extends DCLogic {
       wakeOff: !!b.wakeOff,
       look: str(b.look, 20),
       offerings: arr(b.offerings, 40).filter(function (o) { return o && typeof o.key === 'string' && /^[0-9a-f-]+\.[0-9a-f]+$/.test(o.key); }).map(function (o) { return { id: str(o.id, 60), key: o.key.slice(0, 200), title: str(o.title, 140), at: str(o.at, 30) }; }),
-      wyrd: b.wyrd && typeof b.wyrd === 'object' ? (function (w) { var K = ['well', 'groundwater', 'moon', 'eddies', 'waterfall'], pick = function (o) { var r = {}; o = o && typeof o === 'object' ? o : {}; K.forEach(function (k) { if (typeof o[k] === 'string') { r[k] = str(o[k], 10); } }); return r; }; var out = { drift: pick(w.drift), frags: pick(w.frags) }; if (w.arrived) { out.arrived = str(w.arrived, 10); } if (w.stirred) { out.stirred = str(w.stirred, 10); } return out; })(b.wyrd) : null,
+      wyrd: b.wyrd && typeof b.wyrd === 'object' ? (function (w) { var K = ['well', 'groundwater', 'moon', 'eddies', 'waterfall'], pick = function (o) { var r = {}; o = o && typeof o === 'object' ? o : {}; K.forEach(function (k) { if (typeof o[k] === 'string') { r[k] = str(o[k], 10); } }); return r; }; var out = { drift: pick(w.drift), frags: pick(w.frags) }; if (w.arrived) { out.arrived = str(w.arrived, 10); } if (w.stirred) { out.stirred = str(w.stirred, 10); } if (w.sought) { out.sought = str(w.sought, 10); } return out; })(b.wyrd) : null,
       kin: b.kin && typeof b.kin === 'object' ? (function (k) { var int = function (v, lo, hi) { v = parseInt(v, 10); return isNaN(v) ? lo : Math.max(lo, Math.min(hi, v)); }; return { being: str(k.being, 40), since: str(k.since, 30), round: int(k.round, 1, 99),
         done: arr(k.done, 120).filter(function (x) { return x && x.b >= 1 && x.b <= 6; }).map(function (x) { return { b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 10) }; }),
         visits: arr(k.visits, 120).filter(function (x) { return x && typeof x.at === 'string'; }).map(function (x) { return { r: int(x.r, 1, 99), at: str(x.at, 30) }; }),
@@ -815,7 +816,7 @@ class Component extends DCLogic {
       var keeps = allK.filter(function (k) { return heroKeeps.indexOf(k.id) >= 0; });
       var next = allK.filter(function (k) { return !k.secret && heroKeeps.indexOf(k.id) < 0; })[0];
       out.keeps = keeps.map(function (k) { return { name: k.name, how: k.how }; }); out.hasKeeps = keeps.length > 0; out.noKeeps = keeps.length === 0;
-      out.hasNextKeep = !!next; out.nextKeep = next ? next.name.toLowerCase() + ', ' + next.how : '';
+      out.hasNextKeep = !!next && keeps.length > 0; out.nextKeep = '';
       out.lookTitle = b.name ? b.name + ', ' + (heroL.id === 'river' ? 'a River sloop' : 'a ' + (heroL.id === 'moon' ? heroL.name : heroL.name.toLowerCase())) : 'Your ' + (heroL.id === 'river' ? 'River sloop' : heroL.name.toLowerCase());
       out.repaintOpen = !!s.repaint; out.repaintAttr = s.repaint ? 'true' : 'false'; out.repaintLabel = s.repaint ? 'Done repainting' : 'Repaint your Boat';
       out.repaintToggle = function () { self.setState({ repaint: !self.state.repaint }); };
@@ -872,7 +873,7 @@ class Component extends DCLogic {
     out.sinceLine = prevDays === null ? 'Welcome ' + aboard + '. Your Boat was launched on ' + this.day(b.launched) + '.' : 'Welcome back ' + aboard + '. You were last here ' + (prevDays === 0 ? 'earlier today' : prevDays === 1 ? 'yesterday' : prevDays + ' days ago') + '.';
     var wk = (b && b.wake) || [], wWaters = {}, wDays = {}; wk.forEach(function (x) { wWaters[x.w] = 1; wDays[x.at] = 1; });
     var nW = Object.keys(wWaters).length, nD = Object.keys(wDays).length;
-    out.wakeLine = b && b.wakeOff ? 'Your wake is paused, so your Boat is not marking the waters you visit.' + (nW ? ' It still remembers ' + nW + (nW === 1 ? ' water' : ' waters') + ' from before.' : '') : (nW ? 'Your wake so far: ' + nW + (nW === 1 ? ' water' : ' waters') + ', over ' + nD + (nD === 1 ? ' day' : ' days') + '.' : 'Your Boat has not visited any waters yet. Wander the River, then come back and set sail, or launch now for a first look.');
+    out.wakeLine = b && b.wakeOff ? 'Your wake is paused, so your Boat is not marking the waters you visit.' + (nW ? ' It still remembers ' + nW + (nW === 1 ? ' water' : ' waters') + ' from before.' : '') : (nW ? 'Your wake so far winds through ' + (nW === 1 ? 'one water' : nW < 5 ? 'a few waters' : nW < 10 ? 'several waters' : 'many waters') + (nD <= 1 ? ', all in one day.' : nD < 7 ? ', over a few days.' : nD < 30 ? ', over a few weeks.' : ', over many moons.') : 'Your Boat has not visited any waters yet. Wander the River, then come back and set sail, or launch now for a first look.');
     out.wakeToggleLabel = b && b.wakeOff ? 'Resume your wake and logbook' : 'Pause your wake and logbook';
     var WN = { 'Source': 'the Source', 'Springs': 'the springs', 'Streams': 'the streams', 'Tributaries': 'the tributaries', 'Eddies': 'the eddies', 'Lakes': 'the lakes', 'Islands of coherence': 'the islands of coherence', 'Waterfall': 'the waterfall', 'Local currents': 'your local currents', 'Channels': 'the channels', 'Estuary': 'the estuary', 'Confluences': 'the confluences', 'Ocean': 'the ocean', 'Groundwater': 'the groundwater', 'The Well': 'the Well', 'Moon': 'Moon' };
     var fmtDay = function (d) { try { var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'long' }); } catch (x) { return d; } };
@@ -1093,6 +1094,7 @@ class Component extends DCLogic {
         rb.harbourMine().then(function (c) {
           if (c && rb.harbourRefresh) { rb.harbourRefresh(c, self.boatRead() || b).catch(function () {}); }
           hbSet({ loaded: true, loading: false, card: c, name: c ? c.display_name : (b.name || ''), working: c ? c.working_on : '', invite: c ? (c.invitation || '') : '', place: c ? (c.place || '') : '', themes: c ? (c.themes || []) : [], hylo: c ? (c.hylo_url || '') : '', agree: !!c });
+          if (c && rb.harbourThanksReceived) { rb.harbourThanksReceived().then(function (rows) { hbSet({ thanks: (rows || []).map(function (r) { return r.week; }) }); }).catch(function () {}); }
         }, function (e) { hbSet({ loaded: true, loading: false, msg: e.message }); });
       }, 0);
     }
@@ -1100,6 +1102,10 @@ class Component extends DCLogic {
     out.hbNeedsAccount = !!b && !acct; out.hbLoading = acct && !!b && !hb.loaded; out.hbReady = acct && !!b && hb.loaded;
     out.hbMoored = !!hb.card;
     out.hbStatus = hb.card && hb.card.hidden ? 'Your card is resting out of view while a steward of the Harbour looks at it. You can still update it or leave the Harbour.' : 'Your Boat is moored in the Harbour, where others can find it.';
+    var thx = (hb.card && hb.thanks) || [];
+    var wk = function (d) { var x = new Date(d + 'T12:00:00Z'); return x.getUTCDate() + ' ' + ['January','February','March','April','May','June','July','August','September','October','November','December'][x.getUTCMonth()]; };
+    out.hbHasThanks = thx.length > 0;
+    out.hbThanks = thx.length ? (thx.length === 1 ? 'Quiet thanks reached your Boat in the week of ' + wk(thx[0]) + '. Someone in the Harbour was glad you are here.' : 'Quiet thanks has reached your Boat in ' + (thx.length === 2 ? 'two different weeks' : 'several different weeks') + ', most recently the week of ' + wk(thx[0]) + '. Someone in the Harbour was glad you are here.') : '';
     out.hbName = hb.name; out.hbWorking = hb.working; out.hbInvite = hb.invite; out.hbPlace = hb.place; out.hbHylo = hb.hylo; out.hbMsg = hb.msg;
     out.hbTypeName = function (e) { self.state.hb.name = e && e.target ? e.target.value : ''; };
     out.hbTypeWorking = function (e) { self.state.hb.working = e && e.target ? e.target.value : ''; };
@@ -1135,10 +1141,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-sync.js?v=968be9f8"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
-<script src="/js/wyrd.js?v=be70a383"></script>
-<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/wyrd.js?v=534c3375"></script>
+<script src="/js/companion.js?v=a232f838"></script>
 <script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>

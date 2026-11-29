@@ -193,6 +193,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{h.hasHylo}}" hint-placeholder-val="{{ false }}"><a class="hylo hylobtn" href="{{h.hylo}}" target="_blank" rel="noopener" aria-label="{{h.hyloLabel}}"><img src="/assets/hylo-merkaba.svg" alt=""><span><b>Meet them on Hylo</b><small>Opens their Hylo profile, where you can send a message</small></span></a></sc-if>
 <button class="hreport" onClick="{{h.report}}">{{h.reportLabel}}</button>
 </div>
+<sc-if value="{{h.canThank}}" hint-placeholder-val="{{ false }}"><button class="fchip" onClick="{{h.thank}}" aria-label="Send quiet thanks to {{h.name}}">Send quiet thanks</button></sc-if>
+<sc-if value="{{h.thankedNow}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic">Your quiet thanks is on its way. They will not know who sent it, only that someone was glad.</p></sc-if>
 <sc-if value="{{h.reporting}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="{{h.rid}}" style="font-size: 14px; font-weight: 600">What concerns you? (optional)</label>
@@ -227,6 +229,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li>Share only your own words and work, and no one else’s personal details.</li>
 <li>The Harbour is for connecting and collaborating, not for advertising, selling or recruiting into unrelated schemes.</li>
 <li>Meet people on Hylo with the same care, and respect a quiet “no, thank you”.</li>
+<li>If you are signed in, you can send a Boat quiet thanks, once a week. It arrives without your name, and no one, not even the Boat’s keeper, ever sees a tally.</li>
 <li>Honour Indigenous knowledge and its keepers. Stories, ceremonies and teachings are shared only with their consent.</li>
 <li>Stewards from the Institute of Relational Being look over the Harbour regularly, and may rest a card out of view if it does not follow these agreements.</li>
 <li>If three people raise a concern about a card within a week, it rests out of view until a steward has looked at it.</li>
@@ -240,11 +243,12 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1600}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { boats: null, problem: '', theme: 'all', reporting: '', reasons: {}, reported: {}, open: '' }; }
+  constructor(props) { super(props); this.state = { boats: null, problem: '', theme: 'all', reporting: '', reasons: {}, reported: {}, open: '', thanked: {}, me: '' }; }
   componentDidMount() {
     var self = this, rb = window.RiverBoat;
     if (!rb || !rb.harbourList) { this.setState({ boats: [], problem: 'The Harbour could not be reached just now. Please try again in a little while.' }); return; }
     rb.harbourList().then(function (rows) { self.setState({ boats: Array.isArray(rows) ? rows : [] }); }, function (e) { self.setState({ boats: [], problem: e.message }); });
+    if (rb.signedIn && rb.signedIn() && rb.harbourThanksSent) { var ses = rb.session() || {}; this.setState({ me: ses.user_id || '' }); rb.harbourThanksSent().then(function (ids) { var t = {}; ids.forEach(function (x) { t[x] = 1; }); self.setState({ thanked: t }); }).catch(function () {}); }
   }
   renderVals() {
     var self = this, s = this.state;
@@ -274,6 +278,9 @@ class Component extends DCLogic {
             working: h.working_on, invite: h.invitation || '', hasInvite: !!h.invitation,
             tags: (h.themes || []).filter(function (k) { return LABEL[k]; }).map(function (k) { return { label: LABEL[k] }; }), hasTags: (h.themes || []).some(function (k) { return LABEL[k]; }),
             hylo: hylo, hasHylo: !!hylo, hyloLabel: 'Meet ' + h.display_name + ' on Hylo: opens their Hylo profile, where you can send a message (opens in a new tab)',
+            canThank: !!s.me && s.me !== id && !s.thanked[id], thankedNow: !!s.thanked[id],
+            thank: function () { var t = {}; for (var k in self.state.thanked) { t[k] = 1; } t[id] = 1; self.setState({ thanked: t });
+              window.RiverBoat.harbourThank(id).catch(function () { var u = {}; for (var k in self.state.thanked) { if (k !== id) { u[k] = 1; } } self.setState({ thanked: u, problem: 'Your thanks could not be sent just now. Please try again in a little while.' }); }); },
             reportLabel: s.reported[id] ? 'Concern sent' : 'Raise a concern', reporting: rep && !s.reported[id], reported: !!s.reported[id], rid: 'r' + i,
             report: function () { if (self.state.reported[id]) { return; } self.setState({ reporting: rep ? '' : id, open: id }); },
             typeReason: function (e) { self.state.reasons[id] = e && e.target ? e.target.value : ''; },
@@ -294,10 +301,10 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=5507d4a4"></script>
+<script src="/js/boat-sync.js?v=968be9f8"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
-<script src="/js/wyrd.js?v=be70a383"></script>
-<script src="/js/companion.js?v=23f60b8a"></script>
+<script src="/js/wyrd.js?v=534c3375"></script>
+<script src="/js/companion.js?v=a232f838"></script>
 <script src="/js/river-runtime.js?v=50d09f48"></script>
 </body>
 </html>

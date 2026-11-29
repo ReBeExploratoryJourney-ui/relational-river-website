@@ -88,12 +88,14 @@
       '<a href="/boat"><b>Open your Boat</b></a>',
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
+      '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
       '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>'
     ] : [
       '<p>A Boat can carry what you gather along the River: practices, Beings, keepsakes. It is never required.</p>',
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
+      '<a class="rc-quiet" href="/flow?raven=find">Not sure where to begin? Ask Raven</a>',
       '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>'
     ];
     menu.innerHTML = items.join('');
