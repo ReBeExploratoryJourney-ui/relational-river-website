@@ -30,7 +30,7 @@
     waterfall: 'Moon keeps her own hours.',
     moon: 'In the Well, go all the way down.'
   };
-  // When a seeker asks the mist for help, it answers in three small steps, from riddle to plain words.
+  // When a seeker asks the mist for help, it answers in small steps: hints, then a riddle, and plain words only if asked.
   var NEXT = { well: 'groundwater', groundwater: 'eddies', eddies: 'waterfall', waterfall: 'moon', moon: 'well' };
   var NAME = { well: 'the Well', groundwater: 'Groundwater', moon: 'Moon', eddies: 'the Eddies', waterfall: 'the Waterfall' };
   var PLAIN = {
@@ -39,6 +39,14 @@
     moon: 'Visit Moon in the evening or at night, between six and six.',
     eddies: 'Visit the Eddies, then come back again after twenty minutes or more.',
     waterfall: 'At the Waterfall, rest on the page for a few moments without scrolling.'
+  };
+  // The third step is a gentle riddle; plain words wait behind it for anyone who still wants them.
+  var RIDDLE = {
+    well: 'A well keeps what it knows at the very bottom. Go all the way down, and wait there.',
+    groundwater: 'The water beneath moves slowly. Stay with it longer than a glance, and not quite as long as a song.',
+    moon: 'Moon keeps her own hours. Come to her once the sun has gone.',
+    eddies: 'An eddy turns back on itself. Visit, wander off a while, then turn back.',
+    waterfall: 'Even a waterfall has a still pool beneath it. Come to rest there, and let your hands be still.'
   };
   var WORDS = ['no fragments yet', 'one of the five fragments', 'two of the five fragments', 'three of the five fragments', 'four of the five fragments', 'all five fragments'];
 
@@ -262,7 +270,7 @@
     input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go.onclick(); } });
   }
 
-  // Help, only when asked, in three steps: a riddle, a nearer hint, then plain words.
+  // Help, only when asked: a hint, a nearer hint, a riddle, and plain words for anyone still stumped.
   function helpLadder(el, s) {
     var box = el.querySelector('.wy-help'), btn = el.querySelector('.wy-closer'); if (!box || !btn) { return; }
     var target = 'eddies';
@@ -271,21 +279,23 @@
     var steps = held(s) === 0 ? [
       'Signs surface only in the River’s deeper waters, at the very edge of the screen, and only for those who are listening.',
       'Some waters run deeper than others: a well, the water beneath, a tide-keeper, a turning place, a fall.',
+      'Where water turns back on itself, begin. Keep an eye on the edges.',
       'Begin with the Eddies. Open them, and watch the edge of your screen for a faint spiral.'
     ] : [
       from ? 'Listen again to what your last fragment murmured: “' + MURMUR[from] + '”' : 'Each fragment murmurs where the next one waits.',
       'The next sign waits in ' + NAME[target] + '. It asks one small thing of you before it surfaces.',
+      RIDDLE[target],
       PLAIN[target]
     ];
     s.help = obj(s.help);
-    var shown = Math.min(3, s.help[target] || 0);
+    var shown = Math.min(4, s.help[target] || 0);
     var draw = function () {
       box.innerHTML = steps.slice(0, shown).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('');
-      btn.style.display = shown >= 3 ? 'none' : '';
-      btn.textContent = shown === 0 ? 'Listen closer' : 'Closer still';
+      btn.style.display = shown >= 4 ? 'none' : '';
+      btn.textContent = shown === 0 ? 'Listen closer' : shown === 3 ? 'Say it plainly' : 'Closer still';
     };
     draw();
-    btn.addEventListener('click', function () { shown = Math.min(3, shown + 1); var st = state(); st.help = obj(st.help); st.help[target] = shown; save(st); draw(); });
+    btn.addEventListener('click', function () { shown = Math.min(4, shown + 1); var st = state(); st.help = obj(st.help); st.help[target] = shown; save(st); draw(); });
   }
 
   window.RiverWyrd = { arrived: arrived, atMist: atMist, markArrived: markArrived, still: still };
