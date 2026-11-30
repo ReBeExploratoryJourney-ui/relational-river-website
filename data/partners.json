@@ -11,6 +11,46 @@
    "shaped": false
   },
   {
+   "name": "East Yard Communities for Environmental Justice",
+   "place": "Commerce, East Los Angeles, Southeast Los Angeles and Long Beach, California",
+   "text": "A community organisation, served by and for residents, working towards a safe and healthy environment for communities that suffer most from industrial pollution. One of the frontline wellsprings of the Delta.",
+   "theme": "Justice and mutual aid",
+   "k": "justice",
+   "href": "https://eycej.org/",
+   "founder": "",
+   "shaped": false
+  },
+  {
+   "name": "Centre for Environmental Justice, Community Law & Mediation",
+   "place": "Coolock, Dublin, and Limerick, Ireland",
+   "text": "Ireland’s first centre for environmental justice, opened in 2021, offering free legal advice clinics, community talks and law reform so that low-income and marginalised communities are not left carrying the costs of climate change.",
+   "theme": "Justice and mutual aid",
+   "k": "justice",
+   "href": "https://communitylawandmediation.ie/centre-for-environmental-justice/",
+   "founder": "",
+   "shaped": false
+  },
+  {
+   "name": "Para Kore",
+   "place": "Marae across Aotearoa New Zealand",
+   "text": "A kaupapa Māori charitable trust educating and advocating from a Māori worldview for zero-carbon, zero-waste whānau, hapū, iwi and communities, grounded in relationship with Papatūānuku and Ranginui.",
+   "theme": "Justice and mutual aid",
+   "k": "justice",
+   "href": "http://parakore.maori.nz/",
+   "founder": "",
+   "shaped": false
+  },
+  {
+   "name": "Climate Justice Alliance",
+   "place": "Across the United States",
+   "text": "A national alliance of frontline communities and organisations rooted in Indigenous, Black, Latino, Asian Pacific Islander and working-class communities, advancing a just transition and building local, regenerative economies.",
+   "theme": "Justice and mutual aid",
+   "k": "justice",
+   "href": "https://climatejusticealliance.org/",
+   "founder": "",
+   "shaped": false
+  },
+  {
    "name": "7th Generation Labs",
    "place": "Oak Harbor, Washington, gathering online with people in the Americas and Europe",
    "text": "Creating the space to learn what matters. 7th Generation Labs shares the work of Paula Underwood (1932–2000), Turtle Woman Singing, keeper of The Walking People, an oral history that carries the Learning Way, with permission from her publishing house, Tribe of Two Press. They host the Learning Way Lodge, a free monthly listening circle, and offer the Walking People Audio Library of stories as documents and recordings.",

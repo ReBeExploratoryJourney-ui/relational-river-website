@@ -39,6 +39,7 @@ PAGES = {
     'Harbour': ('harbour.html', '/harbour', 'The Harbour: Boats their owners have opened to connecting and collaborating on the Relational River, with ways to meet on Hylo.'),
     'Confluences': ('confluences.html', '/confluences', 'Confluences: kindred platforms and protocols that help people find each other and work together, and how the River relates to each.'),
     'WaysIn': ('ways-in.html', '/ways-in', 'Ways into the Relational River from wherever you are: El Niño, climate feelings, the sky, your houseplants, and more.'),
+    'Delta': ('delta.html', '/delta', 'The Delta: where all the waters meet. Environmental, racial and social justice, frontline wellsprings around the world, mutual aid, and ways to stand in solidarity while tending your own place in the water.'),
     'Riparian': ('riparian.html', '/riparian', 'The Riparian: the living edge where water meets land, with the Kinship Current, a guided journey into kinship with a Being near you, and the Wetlands, where many lives meet.'),
     'Groundwater': ('groundwater.html', '/groundwater', 'The hidden water that connects everything: the River as a living system.'),
     'Seeing': ('ways-of-seeing.html', '/ways-of-seeing', 'Ways of seeing: short lessons on three horizons, emergence, philosophy as practice and learning on the land, with partners who live this work.'),

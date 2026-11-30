@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relational River: the Delta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.tornbtn{-webkit-mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.chip{font-family:Jost,sans-serif;font-size:16px;color:#2F2B28;background:#FBF7EF;border:1.5px solid #8C8178;border-radius:18px 22px 16px 24px;padding:10px 18px;min-height:44px;cursor:pointer}
+.chip.on{background:#E6E2F2;border-color:#2F2B28;font-weight:600}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#CFE1E4;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-block}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:start}
+.card{padding:36px 32px 30px;display:flex;flex-direction:column;gap:8px;color:#2F2B28}
+.k{font-size:13px;letter-spacing:0.08em;text-transform:uppercase}
+.h2{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:30px;letter-spacing:-0.02em}
+.h3{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:21px}
+.p{margin:0;font-size:16px;line-height:1.55}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.note{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;color:#E8C77A;max-width:760px}
+.steps{margin:4px 0 0;padding-left:22px;font-size:16px;line-height:1.6}
+.steps li{margin-bottom:4px}
+.minor{font-size:14px;font-style:italic}
+.toggle{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:transparent;border:1.5px solid #2F2B28;border-radius:10px 14px 10px 12px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chiplabel{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;margin-right:6px}
+.care{background:#E6E2F2;padding:32px 40px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
+.field{font-family:Jost,sans-serif;font-size:16px;line-height:1.5;padding:12px 14px;box-sizing:border-box;width:100%;border:1.5px solid #8C8178;border-radius:12px 16px 12px 18px;background:#FFFFFF;color:#2F2B28}
+@keyframes swirl{to{stroke-dashoffset:-120}}
+.eddy{stroke-dasharray:6 8;animation:swirl 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.spin.ccw{animation-direction:reverse}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
+.aboard:hover{background:rgba(251,247,239,0.9)}
+.aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
+</style>
+</helmet>
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="Boat.dc.html" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+<a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">Back to the whole River</a>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; margin-top: -20px">
+<div style="flex: 1 1 540px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Delta</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 52px; letter-spacing: -0.03em; line-height: 1.02">Where all the waters meet, and carry what was sent downstream</h1>
+<p style="margin: 0; font-size: 19px; max-width: 720px; line-height: 1.55">A delta is where a river slows, spreads into many channels and meets the sea. Everything that happened upstream arrives here: the richest soil, and too often the heaviest burdens. Around the world, the people living downstream of pollution, extraction and neglect are very often people of colour, Indigenous Peoples, and those with the least money or power.</p>
+<p style="margin: 0; font-size: 19px; max-width: 720px; line-height: 1.55">The Delta is a place to honour them, to learn from them in their own words, to stand with them, and to tend what is yours to tend, from wherever you stand. Environmental, racial and social justice flow together here, because they have always been one water.</p>
+</div>
+<div style="flex: 0 1 380px"><svg viewBox="0 0 360 220" aria-hidden="true" style="width: 100%; max-width: 420px; height: auto">
+<path d="M0 60 C 70 64, 110 80, 150 104" fill="none" stroke="#9FD3DC" stroke-width="5" stroke-linecap="round" stroke-opacity="0.75"></path>
+<g fill="none" stroke="#9FD3DC" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65">
+<path d="M150 104 C 200 96, 260 70, 350 52"></path>
+<path d="M150 104 C 210 104, 270 98, 350 92"></path>
+<path d="M150 104 C 205 118, 262 134, 350 136"></path>
+<path d="M150 104 C 196 132, 240 168, 340 190"></path>
+<path d="M210 101 C 240 112, 280 116, 320 112" stroke-opacity="0.4"></path>
+<path d="M200 122 C 232 140, 270 154, 300 158" stroke-opacity="0.4"></path>
+</g>
+<g fill="#E8C77A" fill-opacity="0.75">
+<circle cx="236" cy="84" r="3"></circle><circle cx="262" cy="110" r="2.5"></circle><circle cx="248" cy="132" r="3"></circle><circle cx="286" cy="148" r="2.5"></circle><circle cx="300" cy="76" r="2"></circle><circle cx="312" cy="124" r="2.5"></circle><circle cx="226" cy="150" r="2"></circle>
+</g>
+<g fill="#7FA36B" fill-opacity="0.8">
+<path d="M270 100 q4 -10 8 0 z"></path><path d="M258 140 q4 -10 8 0 z"></path><path d="M300 104 q4 -10 8 0 z"></path><path d="M236 118 q4 -10 8 0 z"></path>
+</g>
+</svg></div>
+</div>
+
+<section class="torn tl" style="background: #E6E2F2; padding: 34px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div class="k">How the Delta holds itself</div>
+<h2 class="h2" style="font-size: 26px">Honour, without spectacle; solidarity, without saviours</h2>
+<ul class="steps" style="font-size: 16px">
+<li><b>People speak for themselves.</b> The Delta links to communities and organisations in their own words, credits them by name, and never tells their stories for them. This follows the third of the <a href="https://www.ejnet.org/ej/jemez.pdf" target="_blank" rel="noopener">Jemez Principles for Democratic Organizing</a>: let people speak for themselves.</li>
+<li><b>Harm is named plainly, and life is honoured just as fully.</b> No images of suffering for effect. For every injury, there are gardens, victories, songs and returning land.</li>
+<li><b>Solidarity, not charity.</b> Nobody here is rescued. We meet as neighbours, and the people closest to a harm are the ones who know best what would help.</li>
+<li><b>Everyone begins from where they stand.</b> Some of you are living downstream of harm right now. Some of you have been spared much of it. Both are welcome, and both have something to tend.</li>
+<li><b>A pace you can sustain.</b> Every practice here has a gentler way. Grief and rest are part of staying for the long haul.</li>
+</ul>
+<p class="p" style="font-style: italic">The Delta is young. An advisory circle of people from affected communities, paid for their time, is being invited to shape it. Until then, if anything here feels wrong, missing or unkind, please <a href="mailto:instituteofrelationalbeing@gmail.com?subject=The%20Delta">tell the Institute of Relational Being</a>, and it will be put right.</p>
+</section>
+
+<section id="threshold" style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">A threshold</div>
+<h2 class="h2">Who breathes the air downstream of you?</h2>
+<p class="p" style="font-size: 18px; max-width: 760px; color: #EDEDED">Think of where you live. What do you notice first?</p>
+<div class="chips" role="group" aria-label="What do you notice first?"><sc-for list="{{askChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<sc-if value="{{hasAsk}}" hint-placeholder-val="{{ false }}">
+<div class="torn tr card" style="background: #FBF7EF; max-width: 820px">
+<div class="k">{{askKind}}</div>
+<p class="p">{{askText}}</p>
+<p class="p" style="border-top: 1.5px dashed #8C8178; padding-top: 10px; margin-top: 4px">{{askWiden}}</p>
+<p class="p" style="font-style: italic">If you are the one living downstream, you are not a case study here. You are a neighbour and a teacher, and this water is yours too.</p>
+</div>
+</sc-if>
+</section>
+
+<section id="roots" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Roots</div>
+<h2 class="h2">A movement that began with the sacredness of Earth</h2>
+<p class="p" style="font-size: 18px; color: #EDEDED">In October 1991, delegates to the First National People of Color Environmental Leadership Summit, in Washington, DC, drafted and adopted the seventeen Principles of Environmental Justice. Their very first principle affirms the sacredness of Mother Earth, ecological unity and the interdependence of all species. The Principles still guide the movement today.</p>
+<p class="p" style="font-size: 18px; color: #EDEDED">Among those who shaped them was Hazel Johnson, of People for Community Recovery in Chicago, often called the mother of the environmental justice movement. Five years later, in December 1996, organisers met in Jemez, New Mexico, and agreed six principles for working together that many groups still live by.</p>
+<p class="p" style="font-size: 18px; color: #EDEDED">The same water runs under many names around the world: climate justice, land back, the environmentalism of the poor, and in Aotearoa, kaitiakitanga, the Māori ethic of guardianship and care.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.ejnet.org/ej/principles.html" class="go tornbtn" style="background: #F5E3B0" target="_blank" rel="noopener">Read the Principles of Environmental Justice</a>
+<a href="https://www.peopleforcommunityrecovery.org/17-principles-of-environmental-justice" class="lnk" style="color: #EDEDED; align-self: center" target="_blank" rel="noopener">Hazel Johnson and the Principles</a>
+</div>
+</div>
+<div class="torn tr card" style="flex: 1 1 320px; background: #CFE1E4">
+<div class="k">The Jemez Principles, 1996</div>
+<h3 class="h3">Six ways of working together</h3>
+<ol class="steps">
+<li>Be inclusive</li>
+<li>Emphasis on bottom-up organizing</li>
+<li>Let people speak for themselves</li>
+<li>Work together in solidarity and mutuality</li>
+<li>Build just relationships among ourselves</li>
+<li>Commitment to self-transformation</li>
+</ol>
+<p class="p" style="font-size: 15px; font-style: italic">The Delta takes these as its own care guide. The sixth is why this water also asks you to tend yourself.</p>
+<a href="https://www.ejnet.org/ej/jemez.pdf" class="lnk" target="_blank" rel="noopener">Read the Jemez Principles</a>
+</div>
+</section>
+
+<section id="wellsprings" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Frontline wellsprings</div>
+<h2 class="h2">In their own words, wherever you are</h2>
+<p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">People and organisations leading this work in the places they love. Each links to their own site, so you can learn from them directly and support them in the ways they ask. Start near you, and wander far.</p>
+<div class="chips" role="group" aria-label="Choose a place"><span class="chiplabel">Where</span><sc-for list="{{placeChips}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div class="cards">
+<sc-for list="{{springs}}" as="w" hint-placeholder-count="6">
+<article class="{{w.cls}}" style="background: {{w.bg}}">
+<div class="k">{{w.kind}}</div>
+<h3 class="h3">{{w.name}}</h3>
+<div class="minor">{{w.place}}</div>
+<p class="p">{{w.text}}</p>
+<a href="{{w.href}}" class="lnk" target="_blank" rel="noopener">{{w.cta}}</a>
+<button class="aboard" aria-pressed="{{w.aboardOn}}" onClick="{{w.aboard}}">{{w.aboardLabel}}</button>
+</article>
+</sc-for>
+</div>
+<p class="minor" style="color: #C9CCD6">{{springNote}}</p>
+</section>
+
+<section id="show-up" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Ways to show up</div>
+<h2 class="h2">From noticing to staying, one step at a time</h2>
+<p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">There is no right place to begin, and no one needs to do everything. Choose the step that fits your life this season. Mutual aid, in Dean Spade’s words, is the radical act of caring for each other while working to change the world.</p>
+<div class="cards">
+<sc-for list="{{steps}}" as="it" hint-placeholder-count="6">
+<article class="{{it.cls}}" style="background: {{it.bg}}">
+<div class="k">{{it.kind}}</div>
+<h3 class="h3">{{it.title}}</h3>
+<p class="p">{{it.text}}</p>
+<button class="toggle" aria-expanded="{{it.openAttr}}" onClick="{{it.toggle}}">{{it.toggleLabel}}</button>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ false }}">
+<ul class="steps"><sc-for list="{{it.list}}" as="st" hint-placeholder-count="3"><li>{{st}}</li></sc-for></ul>
+</sc-if>
+<sc-if value="{{it.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.href}}" class="lnk">{{it.cta}}</a></sc-if>
+<button class="aboard" aria-pressed="{{it.aboardOn}}" onClick="{{it.aboard}}">{{it.aboardLabel}}</button>
+<sc-if value="{{it.aboardHint}}" hint-placeholder-val="{{ false }}"><div class="minor">{{it.aboardHint}}</div></sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="tending" class="torn tl" style="background: #DCE6D2; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div class="k">Tending where you stand</div>
+<h2 class="h2" style="font-size: 28px">Your own place in the water</h2>
+<p class="p">Solidarity grows best from honest ground. This practice asks where you come from, what you have carried and what you have been spared, so that care can flow from understanding rather than guilt. It is the sixth Jemez principle, commitment to self-transformation, made small enough to do this week.</p>
+<div class="chips" role="group" aria-label="Choose how deep to go"><sc-for list="{{depthChips}}" as="d" hint-placeholder-count="2"><button class="{{d.cls}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></div>
+<ol class="steps"><sc-for list="{{tendSteps}}" as="st" hint-placeholder-count="4"><li>{{st}}</li></sc-for></ol>
+<p class="p" style="font-style: italic">All our ancestors once lived in close relationship with the land and ecology they were a part of. Remembering that sits beside, and never replaces, the distinct histories, rights and sovereignty of Indigenous Peoples.</p>
+<button class="aboard" aria-pressed="{{tendAboardOn}}" onClick="{{tendAboard}}">{{tendAboardLabel}}</button>
+</section>
+
+<section id="flourishing" style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Flourishing</div>
+<h2 class="h2">What is growing in the Delta</h2>
+<p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">Deltas are among the most alive places on Earth. Here are some of the things communities have grown, won and returned, so that the story is never only one of harm.</p>
+<div class="cards">
+<article class="torn tl card" style="background: #F5E3B0"><div class="k">Aotearoa · 2014</div><h3 class="h3">Te Urewera, a legal person in their own right</h3><p class="p">The Te Urewera Act 2014 recognises Te Urewera as the homeland of Tūhoe and as a legal person in their own right, with Tūhoe as tangata whenua and kaitiaki.</p><a href="https://ngaituhoe.iwi.nz/te-urewera" class="lnk" target="_blank" rel="noopener">From Ngāi Tūhoe</a></article>
+<article class="torn tr card" style="background: #CFE1E4"><div class="k">Tovaangar, Los Angeles · 2022</div><h3 class="h3">Land returned to the Tongva</h3><p class="p">An acre in Altadena, now called Huhuunga, was given to the Tongva Taraxat Paxaavxa Conservancy: the first land returned to the Tongva in Los Angeles County in nearly two hundred years. Its restoration continues after the Eaton Fire.</p><a href="https://www.tongva.land/" class="lnk" target="_blank" rel="noopener">From the Conservancy</a></article>
+<article class="torn tl card" style="background: #DCE6D2"><div class="k">Aotearoa · marae across the motu</div><h3 class="h3">Zero waste, from a Māori worldview</h3><p class="p">Para Kore works with marae, kura and whānau towards a zero-waste, zero-carbon Aotearoa, grounded in relationship with Papatūānuku and Ranginui. Hundreds of marae and Māori organisations have taken up the programme.</p><a href="http://parakore.maori.nz/" class="lnk" target="_blank" rel="noopener">From Para Kore</a></article>
+<article class="torn tr card" style="background: #E6E2F2"><div class="k">The Pacific</div><h3 class="h3">“We are not drowning. We are fighting.”</h3><p class="p">The Pacific Climate Warriors turned a story of sinking islands into one of strength, culture and warrior spirit, carrying their message from fourteen island nations to the world.</p><a href="https://350.org/350-pacific-2024/" class="lnk" target="_blank" rel="noopener">From 350 Pacific</a></article>
+<article class="torn tl card" style="background: #F2D3BC"><div class="k">Ireland · since 2021</div><h3 class="h3">Free legal help for communities</h3><p class="p">The Centre for Environmental Justice at Community Law &amp; Mediation offers free legal advice clinics, so that low-income and marginalised communities can be heard on flooding, pollution, energy poverty and climate.</p><a href="https://communitylawandmediation.ie/centre-for-environmental-justice/" class="lnk" target="_blank" rel="noopener">From Community Law &amp; Mediation</a></article>
+</div>
+</section>
+
+<section id="stewards" class="torn tr" style="background: #FBF7EF; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div class="k">Stewards of the Delta</div>
+<h2 class="h2" style="font-size: 28px">This water is tended by people</h2>
+<p class="p">Joe, founder of the Institute of Relational Being, is the Delta’s first steward: reaching out to frontline groups, Indigenous organisations and people with lived experience, listening first, and only listing anyone with their consent. An advisory circle, paid for their time, will guide what the Delta becomes.</p>
+<p class="p">Stewards connect and listen, keep each listing true and kind, carry corrections quickly, and bring new wellsprings into the Delta with care. It can be paid or volunteer work, a few hours a month or more. If you feel called, especially if this is your own community’s story, you would be very welcome.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="mailto:instituteofrelationalbeing@gmail.com?subject=Helping%20to%20tend%20the%20Delta" class="go tornbtn" style="background: #DCE6D2">Offer to help tend the Delta</a>
+<a href="mailto:instituteofrelationalbeing@gmail.com?subject=A%20wellspring%20for%20the%20Delta" class="lnk" style="align-self: center">Suggest a wellspring, or ask for a change</a>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Where this flows next</div>
+<div class="cards">
+<article class="torn tl card" style="background: #E6E2F2"><div class="k">Eddies</div><h3 class="h3">When it feels heavy</h3><p class="p">Grief, gratitude and rest, alone or together.</p><a href="Eddies.dc.html" class="lnk">Visit the eddies</a></article>
+<article class="torn tr card" style="background: #DCE6D2"><div class="k">Local currents</div><h3 class="h3">Groups near you</h3><p class="p">Circles and organisations already tending your bioregion.</p><a href="LocalCurrents.dc.html" class="lnk">See local currents</a></article>
+<article class="torn tl card" style="background: #F5E3B0"><div class="k">The Well</div><h3 class="h3">Offer and ask</h3><p class="p">Pour in a skill, or ask for what your community needs.</p><a href="Well.dc.html" class="lnk">Visit the Well</a></article>
+<article class="torn tr card" style="background: #CFE1E4"><div class="k">Capital journey</div><h3 class="h3">Money as part of the living world</h3><p class="p">For anyone who holds wealth and wants it to flow towards repair.</p><a href="CapitalJourney.dc.html" class="lnk">Begin the journey</a></article>
+<article class="torn tl card" style="background: #F2D3BC"><div class="k">The Riparian</div><h3 class="h3">Kinship with a Being near you</h3><p class="p">The Kinship Current, where care for one Being widens to care for all who depend on them.</p><a href="Riparian.dc.html" class="lnk">Visit the Riparian</a></article>
+</div>
+</section>
+</main>
+
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Every offering links to its makers.</span><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How the River uses AI</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4200}}'>
+class Component extends DCLogic {
+  // ---- Your Boat: kept on this device only (see Boat.dc.html) ----
+  boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
+  boatHas(list, id) { var b = this.boatRead(); return !!(b && Array.isArray(b[list]) && b[list].some(function (g) { return g && g.id === id; })); }
+  boatToggle(list, item) {
+    var b = this.boatRead();
+    if (!b) { try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: list, item: item })); } catch (x) {} window.location.href = 'Boat.dc.html'; return; }
+    if (!Array.isArray(b[list])) { b[list] = []; }
+    var had = b[list].some(function (g) { return g && g.id === item.id; });
+    if (had && list === 'tending') { window.location.href = 'Boat.dc.html#tending'; return; }
+    b[list] = b[list].filter(function (g) { return !g || g.id !== item.id; });
+    if (!had) { var now = new Date().toISOString(), it = {}; for (var k in item) { it[k] = item[k]; } it.at = now; if (list === 'tending') { it.since = now; it.notes = []; } b[list].push(it); }
+    b.dirty = true;
+    try { localStorage.setItem('rr.boat.v1', JSON.stringify(b)); } catch (x) {}
+    if (window.RiverBoat) { window.RiverBoat.touched(); }
+    this.setState({ boatTick: (this.state.boatTick || 0) + 1 });
+  }
+  aboardFor(list, item) {
+    var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
+    return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
+  }
+  constructor(props) {
+    super(props);
+    var place = 'all';
+    try { var h = JSON.parse(localStorage.getItem('rr.here') || 'null'); if (h && h.region === 'la') { place = 'la'; } else if (h && h.region === 'clare') { place = 'ie'; } } catch (x) {}
+    this.state = { ask: '', place: place, open: {}, depth: 'full' };
+  }
+  chipVals(opts, key) {
+    var self = this, cur = this.state[key];
+    return opts.map(function (o) { var on = cur === o[0]; return { label: o[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { var s = {}; s[key] = (cur === o[0] && key === 'ask') ? '' : o[0]; self.setState(s); } }; });
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var ASK = {
+      air: ['The air', 'Air carries what is burned upstream and along busy roads, ports and freeways. In many cities, the neighbourhoods closest to these breathe the heaviest air, and they are very often home to people of colour and families with the least money.', 'Who else breathes this air with you? The neighbours on the next block, the children at the nearest school, the sparrows on the wires, the street trees doing their best to clean it.'],
+      water: ['The water', 'Water remembers everything that flows into it. Old pipes, runoff, spills and dams fall hardest on the places with the least say in how water is shared.', 'Who else drinks from this water? The people downstream of you, the fish and insects in the creek, the plants along its banks, the sea it reaches in the end.'],
+      heat: ['The heat', 'Heat gathers where trees are few and concrete is many. The coolest streets are often the wealthiest; the hottest are often where people can least afford to stay cool.', 'Who else feels this heat? Older neighbours, outdoor workers, birds looking for shade, the soil under the pavement.'],
+      land: ['The land and food', 'Who can grow food, walk to a park, or keep their home through a flood or fire is shaped by history: by who was pushed out, and who was given land.', 'Who else lives from this land? The people who lived here before it became this nation or state, and whether they still live here now. The farmworkers who grow your food. The pollinators. The soil.'],
+      unsure: ['I am not sure yet', 'That is an honest place to begin. Most of us were never taught to notice who carries the costs of the way we live, or where those costs land.', 'Next time you go outside, look for one sign of who is cared for in your neighbourhood and who is not: the shade, the parks, the roads, the noise. You might begin to see the Delta all around you.']
+    };
+    var A = ASK[s.ask];
+    var P = [['all', 'Everywhere'], ['la', 'Los Angeles'], ['us', 'Turtle Island and the US'], ['ie', 'Ireland'], ['uk', 'Britain'], ['nz', 'Aotearoa and the Pacific'], ['world', 'Worldwide']];
+    var W = [
+      { p: 'la', kind: 'Environmental health and justice', name: 'East Yard Communities for Environmental Justice', place: 'Commerce, East Los Angeles, Southeast Los Angeles and Long Beach', text: 'A community organisation, served by and for residents, working towards a safe and healthy environment for communities that suffer most from industrial pollution.', href: 'https://eycej.org/', cta: 'Visit East Yard' },
+      { p: 'la', kind: 'Environmental justice', name: 'Pacoima Beautiful', place: 'Northeast San Fernando Valley, Los Angeles', text: 'The environmental justice organisation of the Northeast San Fernando Valley, whose volunteer community inspectors helped shape Los Angeles’ Clean Up Green Up policy with other local justice groups.', href: 'https://www.pacoimabeautiful.org/', cta: 'Visit Pacoima Beautiful' },
+      { p: 'la', kind: 'People power for clean air and water', name: 'Communities for a Better Environment', place: 'California, including Los Angeles', text: 'Building people power in communities of colour and low-income communities in California, to prevent and reduce pollution and build green, healthy places.', href: 'https://www.cbecal.org/', cta: 'Visit CBE' },
+      { p: 'la', kind: 'Harbor communities', name: 'Coalition for a Safe Environment', place: 'Wilmington, Los Angeles', text: 'Improving environmental health and justice in the harbor communities beside the Ports of Los Angeles and Long Beach.', href: 'http://www.coalitionfase.org/', cta: 'Visit CFASE' },
+      { p: 'la', kind: 'Land back', name: 'Tongva Taraxat Paxaavxa Conservancy', place: 'Tovaangar, the greater Los Angeles basin', text: 'A Tongva-led land trust stewarding returned land and uplifting culture in Tovaangar. Those who live on Tongva lands can offer a Kuuy Nahwá’a, a guest exchange, to support land return. Several Gabrielino/Tongva groups speak for their people; this is one of them.', href: 'https://www.tongva.land/', cta: 'Visit the Conservancy' },
+      { p: 'la', kind: 'Mutual aid', name: 'Mutual Aid LA Network', place: 'Across Los Angeles', text: 'A connector and information hub for mutual aid across Los Angeles, helping you find a group that fits by place, schedule, what is offered and what you can bring.', href: 'https://mutualaidla.org/', cta: 'Find mutual aid in LA' },
+      { p: 'us', kind: 'Where it began', name: 'People for Community Recovery', place: 'Chicago', text: 'Founded by Hazel Johnson, often called the mother of the environmental justice movement, who helped write the 1991 Principles of Environmental Justice.', href: 'https://www.peopleforcommunityrecovery.org/', cta: 'Visit People for Community Recovery' },
+      { p: 'us', kind: 'Environmental justice', name: 'WE ACT for Environmental Justice', place: 'New York City', text: 'Its members took part in the 1991 Summit, and it still carries the seventeen Principles as a guide for its work.', href: 'https://www.weact.org/', cta: 'Visit WE ACT' },
+      { p: 'us', kind: 'Just transition', name: 'Climate Justice Alliance', place: 'Across the United States', text: 'A national alliance of frontline communities and organisations rooted in Indigenous, Black, Latino, Asian Pacific Islander and working-class communities, building local, regenerative economies.', href: 'https://climatejusticealliance.org/', cta: 'Visit the Climate Justice Alliance' },
+      { p: 'us', kind: 'Indigenous-led', name: 'Indigenous Environmental Network', place: 'Turtle Island', text: 'Formed in 1990 by grassroots Indigenous peoples and individuals to address environmental and economic justice issues.', href: 'https://www.ienearth.org/', cta: 'Visit IEN' },
+      { p: 'us', kind: 'Mutual aid', name: 'Mutual Aid Hub', place: 'Across the United States', text: 'A searchable map of mutual aid networks, community fridges and pantries. Enter where you live to find neighbours already caring for each other.', href: 'https://www.mutualaidhub.org/', cta: 'Find mutual aid near you' },
+      { p: 'ie', kind: 'Legal help for communities', name: 'Centre for Environmental Justice, Community Law & Mediation', place: 'Coolock, Dublin, and Limerick', text: 'Ireland’s first centre for environmental justice, opened in 2021, offering free legal advice clinics, community talks and law reform, so that low-income and marginalised communities are not left carrying the costs of climate change.', href: 'https://communitylawandmediation.ie/centre-for-environmental-justice/', cta: 'Visit the Centre' },
+      { p: 'ie', kind: 'All-island toolkit', name: 'The Manual for Environmental Justice', place: 'The island of Ireland', text: 'A digital toolkit made by Community Law & Mediation and Environmental Justice Network Ireland, with resources, experts and a map of justice groups north and south of the border.', href: 'https://envjusticemanual.com', cta: 'Open the Manual' },
+      { p: 'uk', kind: 'Youth-led clean air', name: 'Choked Up', place: 'London', text: 'Black and brown teenagers living with polluted air, campaigning for the right to breathe clean air to be written into UK law through a new Clean Air Act.', href: 'https://www.runnymedetrust.org/blog/choked-up-the-teenagers-campaigning-for-clean-air', cta: 'Read Choked Up in their own words' },
+      { p: 'uk', kind: 'Research and reckoning', name: 'Confronting Injustice', place: 'The Runnymede Trust and Greenpeace UK', text: 'A report on racism and the environmental emergency, from air pollution and access to green space in Britain to the global reach of extraction, gathering the struggles of people of colour together.', href: 'https://www.greenpeace.org.uk/news/environmental-racism', cta: 'About the report' },
+      { p: 'uk', kind: 'Climate and migrant justice', name: 'Wretched of the Earth', place: 'Britain', text: 'A grassroots collective of Indigenous, Black and brown people, calling for a climate movement accountable to those who do not have access to the centres of power.', href: 'https://www.redpepper.org.uk/an-open-letter-to-extinction-rebellion/', cta: 'Read their open letter' },
+      { p: 'nz', kind: 'Tūhoe homeland', name: 'Ngāi Tūhoe and Te Urewera', place: 'Te Urewera, Aotearoa', text: 'Since 2014, the law of Aotearoa has recognised Te Urewera as a legal person in their own right, with Tūhoe as tangata whenua and kaitiaki.', href: 'https://ngaituhoe.iwi.nz/te-urewera', cta: 'From Ngāi Tūhoe' },
+      { p: 'nz', kind: 'Kaupapa Māori zero waste', name: 'Para Kore', place: 'Marae across Aotearoa', text: 'A kaupapa Māori charitable trust educating and advocating from a Māori worldview for zero-carbon, zero-waste whānau, hapū, iwi and communities.', href: 'http://parakore.maori.nz/', cta: 'Visit Para Kore' },
+      { p: 'nz', kind: 'Indigenous youth', name: 'Te Ara Whatu', place: 'Aotearoa and across the Pacific', text: 'A collective of Indigenous youth from across the Pacific, based in Aotearoa, working for climate justice and Indigenous sovereignty. Its name means the woven path.', href: 'https://www.rnz.co.nz/news/national/406000/a-youth-perspective-on-climate-talks-time-for-indigenous-leadership', cta: 'Hear from Te Ara Whatu' },
+      { p: 'nz', kind: 'Pacific climate warriors', name: '350 Pacific', place: 'Pacific Island nations', text: 'Young Pacific Islanders carrying one message to the world: we are not drowning, we are fighting.', href: 'https://350.org/350-pacific-2024/', cta: 'Visit 350 Pacific' },
+      { p: 'nz', kind: 'A river who is a person', name: 'Te Awa Tupua', place: 'The Whanganui River, Aotearoa', text: 'The Whanganui River, recognised in law as an indivisible, living whole. You can meet Te Awa Tupua in the Riparian’s Wetlands.', href: 'Riparian.dc.html#wetlands', cta: 'In the Wetlands' },
+      { p: 'world', kind: 'A map of struggles and victories', name: 'The Environmental Justice Atlas', place: 'Worldwide', text: 'A freely accessible map of thousands of environmental conflicts and resistances around the world, built together by researchers and justice groups.', href: 'https://ejatlas.org/', cta: 'Explore the Atlas' },
+      { p: 'world', kind: 'A guide to mutual aid', name: 'Mutual Aid, by Dean Spade', place: 'A short book, published by Verso', text: 'A practical, warm introduction to mutual aid: what it is, how to begin, and how to keep going without burning out.', href: 'https://www.versobooks.com/en-gb/products/2722-mutual-aid', cta: 'About the book' }
+    ];
+    var bgs = ['#DCE6D2', '#FBF7EF', '#CFE1E4', '#F2D3BC', '#E6E2F2', '#F5E3B0'];
+    var list = W.filter(function (w) { return s.place === 'all' || w.p === s.place; });
+    var STEPS = [
+      { id: 'notice', kind: 'Notice', title: 'Learn what your watershed carries', text: 'Begin with the place you live: where the air is heaviest, which streets flood or heat first, where the trees are fewest.', list: ['Find out which neighbourhoods near you live closest to freeways, ports, landfill or heavy industry.', 'Walk or ride slowly through a part of your town you rarely visit, as a guest. Notice who has shade, parks and quiet.', 'Notice the Beings carrying it too: the creek, the street trees, the birds.'] },
+      { id: 'listen', kind: 'Listen', title: 'Learn from people in their own words', text: 'Read, watch and listen to those closest to the harm, before forming opinions about what should happen.', list: ['Read the seventeen Principles of Environmental Justice and the six Jemez Principles.', 'Follow one frontline group near you, and one far away, and read what they ask for.', 'Consider who lived on these lands before it became this nation or state, and whether they still live here now.'], href: '#roots', cta: 'Back to the roots' },
+      { id: 'give', kind: 'Give', title: 'Give in the ways they ask', text: 'Steady, unrestricted support helps small frontline groups more than large one-off gifts with conditions.', list: ['Choose one frontline group and give a small amount every month, if you can.', 'Where it is offered, make a guest exchange or land tax to the people of the land you live on.', 'Give time when a group asks for hands, and follow their lead.'] },
+      { id: 'aid', kind: 'Join mutual aid', title: 'Care for each other, as neighbours', text: 'Mutual aid is solidarity, not charity: neighbours meeting each other’s needs, and working together to change what causes them.', list: ['Find a mutual aid group near you, or a community fridge or pantry.', 'Map your own small pod: who you could call on, and who could call on you.', 'Share what you have: a ride, a meal, a skill, an hour.'], href: 'https://www.mutualaidhub.org/', cta: 'Find mutual aid near you' },
+      { id: 'offer', kind: 'Offer your gifts', title: 'Bring what you are good at', text: 'Translation, law, design, cooking, data, childcare, gardening: every skill can serve, when it is asked for.', list: ['Ask a local group what skills they are missing.', 'Pour what you can offer into the Well, so projects can find you.', 'At work, bring justice into how your organisation decides, through the Estuary.'], href: 'Well.dc.html', cta: 'Visit the Well' },
+      { id: 'stay', kind: 'Stay', title: 'Stay for the long haul', text: 'Justice is the work of generations. Staying in relationship matters more than doing everything at once.', list: ['Choose one relationship, with a group or a place, to keep for a whole year.', 'Rest, and tend your grief in the eddies, so you can keep going.', 'Celebrate the wins, and tell their stories.'], href: 'Eddies.dc.html', cta: 'Visit the eddies' }
+    ];
+    var open = s.open || {};
+    var FULL = [
+      'Write down the lands and lineages you come from, as far back as you know. Then consider who lived on the land where you live now before it became this nation or state, and whether they still live here.',
+      'Notice what you have carried, and what you have been spared: the air you grew up breathing, the water from your tap, how safe you have felt around police, landlords and borders.',
+      'Notice where you hold power: money, time, language, a passport, a home, a platform. Choose one way to share some of it this month.',
+      'Notice what you feel, without rushing to fix it: grief, guilt, anger, tenderness. Let it become fuel for care rather than shame.',
+      'Talk with someone you trust about what you found, and keep coming back to this practice each season.'
+    ];
+    var GENTLE = [
+      'Name one place your ancestors lived, and the place you live now.',
+      'Notice one thing you have been spared.',
+      'Offer one small act of care this week, to a neighbour or to the land.'
+    ];
+    var tab = this.aboardFor('tending', { id: 'delta:tending', title: 'Tending where you stand', kind: 'The Delta', href: 'Delta.dc.html#tending', cta: 'How to practise' });
+    return {
+      askChips: this.chipVals([['air', 'The air'], ['water', 'The water'], ['heat', 'The heat'], ['land', 'The land and food'], ['unsure', 'I am not sure yet']], 'ask'),
+      hasAsk: !!A, askKind: A ? A[0] : '', askText: A ? A[1] : '', askWiden: A ? A[2] : '',
+      placeChips: this.chipVals(P, 'place'),
+      springs: list.map(function (w, k) {
+        var ab = self.aboardFor('gathered', { id: 'delta:' + w.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: w.name, kind: 'The Delta · ' + w.kind, by: '', href: w.href });
+        return { kind: w.kind, name: w.name, place: w.place, text: w.text, href: w.href, cta: w.cta, bg: bgs[k % bgs.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), aboardOn: ab.aboardOn, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
+      }),
+      springNote: 'Listed from their own public pages, and open to correction or removal at their request. Not yet listed: many more. Stewards are reaching out, starting with those nearest the River’s home places and widening from there.',
+      steps: STEPS.map(function (p, k) {
+        var on = !!open[p.id];
+        var ab = self.aboardFor('tending', { id: 'delta:' + p.id, title: p.title, kind: 'The Delta · ' + p.kind, href: 'Delta.dc.html#show-up', cta: 'Ways to show up' });
+        return { kind: p.kind, title: p.title, text: p.text, list: p.list, href: p.href || '', cta: p.cta || '', hasLink: !!p.href,
+          open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide' : 'Some first steps',
+          toggle: function () { var o = {}; for (var x in open) { o[x] = open[x]; } o[p.id] = !on; self.setState({ open: o }); },
+          bg: bgs[(k + 2) % bgs.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'),
+          aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
+      }),
+      depthChips: [['full', 'The full practice'], ['gentle', 'A gentler way']].map(function (d) { var on = s.depth === d[0]; return { label: d[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ depth: d[0] }); } }; }),
+      tendSteps: s.depth === 'gentle' ? GENTLE : FULL,
+      tendAboardOn: tab.aboardOn, tendAboardLabel: tab.aboardLabel, tendAboard: tab.aboard
+    };
+  }
+}
+</script>
+</body>
+</html>

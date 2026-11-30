@@ -15,13 +15,13 @@
     '/waterfall': 'at the Waterfall', '/local-currents': 'in the Local currents', '/channels': 'in the Channels', '/estuary': 'in the Estuary',
     '/confluences': 'at the Confluences', '/capital-journey': 'on the Capital journey', '/ocean': 'out on the Ocean', '/groundwater': 'over the Groundwater',
     '/well': 'at the Well', '/moon': 'under Moon', '/harbour': 'in the Harbour', '/canal': 'on the Canal', '/ways-of-seeing': 'among the Ways of seeing',
-    '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrdos-bay': 'in Wyrdos Bay', '/riparian': 'along the Riparian'
+    '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrdos-bay': 'in Wyrdos Bay', '/riparian': 'along the Riparian', '/delta': 'in the Delta'
   };
   // Each water's place on the whole River's map (as % of the map), so you can always see where you are.
   var NODE = {
     '/source': ['Source', 50, 4], '/springs': ['Springs', 63, 13], '/streams': ['Streams', 37, 25], '/riparian': ['The Riparian', 47, 35],
     '/tributaries': ['Tributaries', 69, 41], '/eddies': ['Eddies', 20, 44], '/lakes': ['Lakes', 41, 59], '/islands': ['Islands of coherence', 65, 47],
-    '/waterfall': ['Waterfall', 36, 70], '/local-currents': ['Local currents', 83, 57], '/channels': ['Channels', 69, 64], '/estuary': ['Estuary', 64, 75],
+    '/waterfall': ['Waterfall', 36, 70], '/local-currents': ['Local currents', 83, 57], '/channels': ['Channels', 69, 64], '/estuary': ['Estuary', 64, 75], '/delta': ['The Delta', 62, 86],
     '/confluences': ['Confluences', 86, 70], '/ocean': ['Ocean', 50, 93], '/groundwater': ['Groundwater', 13, 80], '/well': ['The Well', 28, 88], '/moon': ['Moon', 92, 16]
   };
   var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
