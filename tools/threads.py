@@ -491,6 +491,23 @@ THREADS = [
             ['Myoho Valley: the living lab (on Joe and IRB)', 'https://myohovalley.org/living-lab.html'],
         ],
     },
+    {
+        'id': 'hawkwood-meeting-place', 'kind': 'documented',
+        'title': 'Where Deep Time and Three Horizons meet',
+        'waters': ['ocean', 'lakes', 'confluences'], 'regions': ['world'], 'themes': ['see'],
+        'text': 'Hawkwood Centre for Future Thinking, near Stroud, has hosted Deep Time Walk facilitator training and The Patterning of Hope, a retreat for experienced Three Horizons practitioners to deepen their practice together. Its Fellows have included Phoebe Tickell, founder of Moral Imaginations.',
+        'how': 'Documented on Hawkwood’s own programme and fellowship pages.',
+        'orgs': [
+            ['Hawkwood Centre for Future Thinking', 'https://www.hawkwoodcollege.co.uk/', 'Near Stroud, Gloucestershire'],
+            ['Deep Time Walk', 'https://www.deeptimewalk.org/', 'Worldwide'],
+            ['H3Uni', 'https://www.h3uni.org', 'Online'],
+        ],
+        'sources': [
+            ['Hawkwood: our programmes', 'https://www.hawkwoodcollege.co.uk/our-programmes'],
+            ['Hawkwood: The Patterning of Hope', 'https://www.hawkwoodcollege.co.uk/our-programmes/programme/29588-online-the-patterning-of-hope-information-session'],
+            ['Hawkwood: the Fellowship', 'https://www.hawkwoodcollege.co.uk/?p=38960'],
+        ],
+    },
 ]
 
 
