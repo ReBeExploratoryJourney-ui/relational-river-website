@@ -429,7 +429,7 @@ THREADS = [
         'id': 'myoho-irb', 'kind': 'documented',
         'title': 'A valley that practises relationship',
         'waters': ['ocean', 'lakes', 'streams'], 'regions': ['world'], 'themes': ['land', 'see'],
-        'text': 'Myoho Valley, a nature-based community in the hills of central Portugal, is a partner of the Institute of Relational Being and has become a living lab together with them: a place to practise being in relationship with the valley’s river, olive and cork trees, horses and each other. Residents, guests and volunteers help test ReBe, IRB’s app, as it grows, and make pictures with the valley’s Beings before meetings, so they have a place in decisions about the valley. What they learn flows on to Valley Radio and to the Gathering of Tribes in May 2027, where IRB will host the Do Be Nature Camp.',
+        'text': 'Myoho Valley, a nature-based community in the hills of central Portugal, is a partner of the Institute of Relational Being and has become a living lab together with them: a place to practise being in relationship with the valley’s river, olive and cork trees, horses and each other. Residents, guests and volunteers help test ReBe, IRB’s app, as it grows, and make pictures with the valley’s Beings before meetings, so they have a place in decisions about the valley. What they learn flows on to Valley Radio and to the Gathering of Tribes Portugal, 10 to 16 May 2027, where IRB will host the Do Be Nature Camp.',
         'how': 'Documented on Myoho Valley’s living lab page, and by the Institute of Relational Being, their partner in this work.',
         'orgs': [
             ['Myoho Valley', 'https://myohovalley.org/living-lab.html', 'Ficalho, central Portugal'],
@@ -438,6 +438,7 @@ THREADS = [
         'sources': [
             ['Myoho Valley: the living lab', 'https://myohovalley.org/living-lab.html'],
             ['Myoho Valley', 'https://myohovalley.org/'],
+            ['Gathering of Tribes Portugal 2027', 'https://view.the-gathering.earth/gathering-of-tribes-portugal-2027/'],
         ],
     },
 ]
