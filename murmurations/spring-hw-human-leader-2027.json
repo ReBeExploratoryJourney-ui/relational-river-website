@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "The Human Leader",
+  "description": "With Alison Randle: time and space, guided by a simple framework, to explore living and leading in a more sustainable way. Thursday 4 February 2027; Hawkwood, near Stroud, Gloucestershire, England; See their programme for fees. Offered by Hawkwood Centre for Future Thinking. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.hawkwoodcollege.co.uk/our-programmes",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "day workshop"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.hawkwoodcollege.co.uk/our-programmes"
+  },
+  "expires_at": 1801785599
+}

@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Forest Bathing at Dawn",
+  "description": "With Dee Aebischer: meet the gradual brightening of the day among the trees, and the quiet sensitivity it brings. Saturday 13 March 2027; Hawkwood, near Stroud, Gloucestershire, England; See their programme for fees. Offered by Hawkwood Centre for Future Thinking. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.hawkwoodcollege.co.uk/our-programmes",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "dawn session"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.hawkwoodcollege.co.uk/our-programmes"
+  },
+  "expires_at": 1804982399
+}

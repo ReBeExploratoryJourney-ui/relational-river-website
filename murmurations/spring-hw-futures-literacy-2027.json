@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "The Emergence Academy: Futures Literacy and Anticipatory Agility",
+  "description": "With Loes Damhof and Alex Lambie: slow down, question assumptions and explore how to make clearer decisions in an uncertain, changing world. Early bird pricing ends at 4pm on Friday 11 December. Monday 25 to Thursday 28 January 2027; Hawkwood, near Stroud, Gloucestershire, England; Discover Bursary: 50% off selected residential courses for 18 to 30 year olds. See their programme for fees. Offered by Hawkwood Centre for Future Thinking. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.hawkwoodcollege.co.uk/our-programmes",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "four-day residential"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.hawkwoodcollege.co.uk/our-programmes"
+  },
+  "expires_at": 1800921599
+}
