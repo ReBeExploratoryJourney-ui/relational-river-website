@@ -477,7 +477,7 @@ THREADS = [
         'id': 'schumacher-seeds', 'kind': 'documented',
         'title': 'Seeds from Schumacher College',
         'waters': ['ocean', 'lakes', 'tributaries'], 'regions': ['world'], 'themes': ['see', 'land'],
-        'text': 'Many streams in this River rise from Schumacher College, which for more than thirty years lived at Dartington in Devon, beside the River Dart. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, who founded the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways the River itself is part of the College’s legacy.',
+        'text': 'Many streams in this River rise from Schumacher College, which for more than thirty years lived at Dartington in Devon, beside the River Dart. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, co-founder of the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways the River itself is part of the College’s legacy.',
         'how': 'Documented by Deep Time Walk, Myoho Valley and the Institute of Relational Being, which shares this lineage.',
         'orgs': [
             ['Schumacher College', 'https://www.schumachercollege.org/', 'South Devon and online'],
