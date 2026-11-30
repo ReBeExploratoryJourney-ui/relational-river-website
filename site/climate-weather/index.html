@@ -340,8 +340,14 @@ class Component extends DCLogic {
   // Care mode: when severe weather is actually happening somewhere, the playful parts step aside there.
   // Add an entry like 'el-nino': { regions: ['socal'], title: '…', text: '…', links: [[label, href]] } while it lasts.
   careMode(slug, a) {
-    var CARE = {};
+    var CARE = {
+      // Storm of 30 Nov to 2 Dec 2026, Southern California. Steps aside by itself on Thursday morning.
+      'el-nino': { regions: ['socal'], until: '2026-12-03T08:00:00-08:00', title: 'A big storm is here',
+        text: 'A strong storm and atmospheric river are reaching Southern California from late Monday into Wednesday. Please follow official warnings, stay off flooded roads, and keep away from creeks, flood channels and burned hillsides while the water is high. This week, noticing from a window counts.',
+        links: [['NWS Los Angeles', 'https://www.weather.gov/lox'], ['Ready.gov: floods', 'https://www.ready.gov/floods'], ['Your local currents', '/local-currents']] }
+    };
     var c = CARE[slug]; if (!c) { return null; }
+    if (c.until && Date.now() > Date.parse(c.until)) { return null; }
     if (c.regions && a.where && c.regions.indexOf(a.where) < 0) { return null; }
     return { title: c.title, text: c.text, links: c.links };
   }
