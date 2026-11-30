@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-30",
  "springs": [
   {
    "id": "reith-2026-macfarlane",
@@ -207,6 +207,25 @@
    "cost": "free",
    "costNote": "Free to join; the hosts welcome tips",
    "found": "Shared by Joe, from the sandbox newsletter"
+  },
+  {
+   "id": "7gl-lodge-2026-12",
+   "host": "7th Generation Labs",
+   "hostHref": "https://7thgenerationlabs.com",
+   "title": "The Learning Way Lodge: the story of Bright Spring",
+   "kind": "Monthly listening circle",
+   "fmt": "online",
+   "when": "Sunday 6 December 2026, 10am to noon Pacific (7 to 9pm CET)",
+   "where": "Online",
+   "lang": "English",
+   "text": "This month the Lodge listens to the story of Bright Spring, from The Walking People, the oral history Paula Underwood (Turtle Woman Singing) was keeper of. Each gathering begins with a meditation, reads the story together and explores what it offers for our times. Unrecorded, and open to all who come ready to listen.",
+   "closes": "2026-12-06",
+   "href": "https://7thgenerationlabs.com",
+   "cta": "Register through their website",
+   "theme": "land",
+   "cost": "free",
+   "costNote": "Free and open to all",
+   "found": "Shared by Joe, from the 7th Generation Labs newsletter"
   },
   {
    "id": "pham-2027-tokyo",

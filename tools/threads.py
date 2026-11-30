@@ -25,6 +25,25 @@ AS_OF = 'November 2026'
 
 THREADS = [
     {
+        'id': 'listening-circles',
+        'regions': ['world'], 'themes': ['see', 'grief'],
+        'kind': 'noticed',
+        'title': 'Circles that begin by listening',
+        'waters': ['lakes', 'eddies', 'ocean'],
+        'text': 'Three online circles keep a rhythm of slow, shared listening. 7th Generation Labs gathers each month in the Learning Way Lodge to read one story from The Walking People together. otherWise holds otherWisdom Circles in cycles that follow the new Moon. The Work That Reconnects offers gatherings, rooted in the work of Joanna Macy, that open with gratitude.',
+        'how': 'Noticed by the River: all three are online circles with a steady rhythm, listed in the River’s lakes. It does not claim the three know one another.',
+        'orgs': [
+            ['7th Generation Labs', 'https://7thgenerationlabs.com', 'Oak Harbor, Washington, and online'],
+            ['otherWise', 'https://otherwise.one/project/otherwisdom-circles/', 'Online'],
+            ['The Work That Reconnects', 'https://workthatreconnects.org/', 'Online and worldwide'],
+        ],
+        'sources': [
+            ['7th Generation Labs', 'https://7thgenerationlabs.com'],
+            ['otherWise: otherWisdom Circles', 'https://otherwise.one/project/otherwisdom-circles/'],
+            ['The Work That Reconnects', 'https://workthatreconnects.org/'],
+        ],
+    },
+    {
         'id': 'seed-keepers',
         'regions': ['la', 'clare'], 'themes': ['land'],
         'kind': 'noticed',
