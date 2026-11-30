@@ -151,11 +151,12 @@
     var attrs = el.attributes;
     for (var i = attrs.length - 1; i >= 0; i--) {
       var n = attrs[i].name;
-      if (!Object.prototype.hasOwnProperty.call(v.attrs, n)) { el.removeAttribute(n); }
+      if (!Object.prototype.hasOwnProperty.call(v.attrs, n) && !(el.tagName === 'A' && (n === 'target' || n === 'rel' || n === 'aria-describedby') && leavesRiver(el))) { el.removeAttribute(n); }
     }
     for (var a in v.attrs) { if (el.getAttribute(a) !== v.attrs[a]) { el.setAttribute(a, v.attrs[a]); } }
     applyHandlers(el, v);
     applyProps(el, v);
+    if (el.tagName === 'A') { markLink(el); }
     patchKids(el, v.kids);
   }
   function patchKids(parent, kids) {
@@ -199,4 +200,55 @@
 
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', start); }
   else { start(); }
+
+  // ---- Links that leave the River open in a new tab, so your place on the River is kept ----
+  function leavesRiver(a) {
+    var h = a.getAttribute('href');
+    if (!h || h.charAt(0) === '#') { return false; }
+    var u; try { u = new URL(h, location.href); } catch (e) { return false; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') { return false; }
+    if (u.hostname !== location.hostname) { return true; }
+    return /\.pdf$/i.test(u.pathname);
+  }
+  function newTabNote() {
+    var n = document.getElementById('rr-newtab');
+    if (!n && document.body) {
+      n = document.createElement('span'); n.id = 'rr-newtab'; n.textContent = '(opens in a new tab)';
+      n.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+      document.body.appendChild(n);
+    }
+    return n;
+  }
+  function markLink(a) {
+    if (!leavesRiver(a)) { return; }
+    if (a.getAttribute('target') !== '_blank') { a.setAttribute('target', '_blank'); }
+    var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+    if (rel.indexOf('noopener') < 0) { rel.push('noopener'); a.setAttribute('rel', rel.join(' ')); }
+    if (!a.getAttribute('aria-describedby') && newTabNote()) { a.setAttribute('aria-describedby', 'rr-newtab'); }
+  }
+  function markAll(root) {
+    if (!root || !root.querySelectorAll) { return; }
+    if (root.tagName === 'A') { markLink(root); }
+    var list = root.querySelectorAll('a[href]');
+    for (var i = 0; i < list.length; i++) { markLink(list[i]); }
+  }
+  function watchLinks() {
+    markAll(document.body);
+    if (window.MutationObserver) {
+      new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === 'attributes') { if (m.target.tagName === 'A') { markLink(m.target); } continue; }
+          for (var j = 0; j < m.addedNodes.length; j++) { if (m.addedNodes[j].nodeType === 1) { markAll(m.addedNodes[j]); } }
+        }
+      }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'target', 'rel'] });
+    }
+    // A last check at the moment of the click, in case a link slipped past.
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (a) { markLink(a); }
+    }, true);
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', watchLinks); }
+  else { watchLinks(); }
 })();

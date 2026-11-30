@@ -176,7 +176,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div class="threshold">
 <p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 21px; color: #E8C77A; text-align: center; max-width: 640px">{{threshold}}</p>
 <svg class="edge {{edgeCls}}" viewBox="0 0 600 70" aria-hidden="true"><path d="M0 40 C 80 22, 150 58, 240 38 S 420 20, 500 40 S 580 52, 600 36" fill="none" stroke="#9FD3DC" stroke-width="2.4" stroke-dasharray="3 8" stroke-linecap="round"></path><circle class="rip r1" cx="300" cy="36" r="8" fill="none" stroke="#9FD3DC" stroke-width="1.6"></circle><circle class="rip r2" cx="300" cy="36" r="8" fill="none" stroke="#E8C77A" stroke-width="1.2"></circle></svg>
-<button class="go tornbtn" style="background: #CFE1E4" onClick="{{cross}}">Cross into the River</button>
+<button class="go tornbtn" style="background: #CFE1E4" onClick="{{cross}}" aria-live="polite">{{crossLabel}}</button>
 </div>
 </sc-if>
 </div>
@@ -290,9 +290,10 @@ class Component extends DCLogic {
       self.cm = !!CM;
       v.hasCare = !!C; v.careTitle = C ? C.title : ''; v.careText = C ? C.text : '';
       v.careLinks = C ? C.links.map(function (l) { var ext = /^https?:/.test(l[1]); return { label: l[0], href: l[1], target: ext ? '_blank' : '_self' }; }) : [];
-      v.threshold = IN.threshold; v.showThreshold = s.stage === 'reveal'; v.edgeCls = s.crossing ? 'crossing' : '';
+      v.threshold = IN.threshold; v.showThreshold = s.stage === 'reveal'; v.edgeCls = s.crossing ? 'crossing' : ''; v.crossLabel = s.crossing ? 'Crossing the water…' : 'Cross into the River';
       v.cross = function () {
         var go = function () { self.count('arrive'); self.setState({ stage: 'landed', crossing: false }); self.jump('landed'); };
+        if (self.state.crossing) { return; }
         if (self.still()) { go(); return; }
         self.setState({ crossing: true }); setTimeout(go, 1100);
       };
@@ -676,6 +677,6 @@ class Component extends DCLogic {
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=3226928d"></script>
 <script src="/js/companion.js?v=69b18796"></script>
-<script src="/js/river-runtime.js?v=50d09f48"></script>
+<script src="/js/river-runtime.js?v=ed73740b"></script>
 </body>
 </html>
