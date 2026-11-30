@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Return to the Village: the Australasian Permaculture Convergence 2027",
+  "description": "The longest-running gathering of the permaculture community in Australia and Aotearoa New Zealand, this time celebrating fifty years of permaculture and designing the next fifty together. The week begins with the convergence and ends with a permaculture festival weekend of practical skills, music, food and friendship, for practitioners, families, elders and young people alike. 20 to 26 April 2027; Woodfordia, in the Sunshine Coast Hinterland of Queensland, Australia; See their page for tickets. Offered by Permaculture Australia. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://permacultureaustralia.org.au/australian-permaculture-convergence-2027/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "week-long gathering and festival"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://permacultureaustralia.org.au/australian-permaculture-convergence-2027/"
+  },
+  "expires_at": 1808265599
+}

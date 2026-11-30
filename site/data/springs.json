@@ -264,6 +264,25 @@
    "cost": "open",
    "costNote": "See their page for how to join",
    "found": "Shared by Joe, whose Institute of Relational Being hosts a camp there"
+  },
+  {
+   "id": "apc-2027-return-village",
+   "host": "Permaculture Australia",
+   "hostHref": "https://permacultureaustralia.org.au/",
+   "title": "Return to the Village: the Australasian Permaculture Convergence 2027",
+   "kind": "Week-long gathering and festival",
+   "fmt": "person",
+   "when": "20 to 26 April 2027",
+   "where": "Woodfordia, in the Sunshine Coast Hinterland of Queensland, Australia",
+   "lang": "English",
+   "text": "The longest-running gathering of the permaculture community in Australia and Aotearoa New Zealand, this time celebrating fifty years of permaculture and designing the next fifty together. The week begins with the convergence and ends with a permaculture festival weekend of practical skills, music, food and friendship, for practitioners, families, elders and young people alike.",
+   "closes": "2027-04-20",
+   "href": "https://permacultureaustralia.org.au/australian-permaculture-convergence-2027/",
+   "cta": "Learn more and join in",
+   "theme": "land",
+   "cost": "paid",
+   "costNote": "See their page for tickets",
+   "found": "Shared by Joe, from the International Permaculture CoLab newsletter"
   }
  ]
 }

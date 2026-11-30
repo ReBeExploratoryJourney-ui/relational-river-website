@@ -458,6 +458,21 @@ THREADS = [
             ['Lawyers for Nature on the River Thames APPG (LinkedIn)', 'https://www.linkedin.com/posts/lawyers-for-nature_rightsofrivers-riverthames-riverguardians-activity-7532081526998499328-geIS'],
         ],
     },
+    {
+        'id': 'two-colabs', 'kind': 'documented',
+        'title': 'Two CoLabs, learning together',
+        'waters': ['ocean', 'confluences', 'lakes'], 'regions': ['world'], 'themes': ['land', 'bio'],
+        'text': 'The International Permaculture CoLab’s GROW Project sets out to offer continuous training to its members and to allied networks, the Global Regeneration CoLab and the Deep Adaptation Forum among them. The two CoLabs, with the Permaculture Association in Britain, have also hosted gatherings together, such as a hackathon for the CoLab’s Funding Circle, which helps permaculture-aligned projects find funding.',
+        'how': 'Documented on the International Permaculture CoLab’s Open Collective pages.',
+        'orgs': [
+            ['International Permaculture CoLab', 'https://perma.earth/', 'Worldwide'],
+            ['Global Regeneration CoLab', 'https://sites.google.com/grc.earth/grc-home/home', 'Worldwide'],
+        ],
+        'sources': [
+            ['GROW Project on Open Collective', 'https://opencollective.com/grow-project'],
+            ['Funding Circle hackathon announcement', 'https://opencollective.com/permaculture-colab-us/updates/jon-us-for-the-funding-circle-hackathon-this-friday-april-24th'],
+        ],
+    },
 ]
 
 
