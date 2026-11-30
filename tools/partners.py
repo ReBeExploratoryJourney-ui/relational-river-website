@@ -346,6 +346,16 @@ PARTNERS = [
   "href": "https://perma.earth/",
   "founder": "Grown from conversations at international permaculture convergences",
   "shaped": False
+ },
+ {
+  "name": "Schumacher College",
+  "place": "South Devon, England, with courses online for people anywhere",
+  "text": "For more than three decades, a home for holistic, ecological learning of head, heart and hands, with some twenty thousand alumni around the world. Now independent and beginning a new chapter, it offers short and long courses in person and online, on everything from deep listening and wild law to radical love and living waters.",
+  "theme": "Ways of seeing",
+  "k": "see",
+  "href": "https://www.schumachercollege.org/",
+  "founder": "Founded in 1991 by Satish Kumar, with John Lane, Stephan Harding, Anne Phillips and others; now supported by the Satish Kumar Foundation",
+  "shaped": False
  }
 ]
 

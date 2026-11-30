@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Wild Law: Earth Jurisprudence in Practice",
+  "description": "What if the law recognised that humans are part of a wider community of life? With Cormac Cullinan, author of Wild Law, and Georgina Campbell of the Wild Law Institute: Indigenous and ancestral law, river rights and guardianship, Rights of Nature cases, and how to bring these ideas into your own life and work. No legal background needed. Wednesdays, 3 March to 21 April 2027, 5 to 7pm UK time; Online; £480. Offered by Schumacher College. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.schumachercollege.org/wild-law",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "eight-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.schumachercollege.org/wild-law"
+  },
+  "expires_at": 1804118399
+}

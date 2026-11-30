@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Politics for a Thriving World",
+  "description": "A series of conversations rediscovering politics as a creative, collective practice of caring for the world we share. Next, Jeremy Lent and Satish Kumar explore living beyond division. Still to come: Robin Wall Kimmerer, Kate Raworth, George Monbiot, Ashish Kothari, Anne Poelina, Caroline Lucas and Rob Hopkins. Next: Thursday 3 December 2026, with more each month until May 2027; Online; Several rates, so that everyone can join. Offered by Schumacher College. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.schumachercollege.org/",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "monthly online dialogues",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.schumachercollege.org/"
+  },
+  "expires_at": 1811807999
+}

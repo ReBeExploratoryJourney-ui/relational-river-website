@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Hand, Mind, Material live chat: why do our hands give us agency?",
+  "description": "A free, open conversation to meet tutors and like-minded people, and to explore the College’s Hand, Mind, Material course. Come simply to listen, or to share why you think our hands give us agency. Tuesday 8 December 2026; Online; Free and open to all. Offered by Schumacher College. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.schumachercollege.org/hand-mind-material",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "free online chat",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.schumachercollege.org/hand-mind-material"
+  },
+  "expires_at": 1796774399
+}

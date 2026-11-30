@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Schumacher Experience",
+  "description": "A taste of studying at Schumacher College: holistic learning, embodied experiences in nature, and shared meals, in community with each other and the living world. 17 to 21 February 2027; South Devon, England; From £625. Offered by Schumacher College. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.schumachercollege.org/schumacher-experience",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "five-day immersion"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.schumachercollege.org/schumacher-experience"
+  },
+  "expires_at": 1802908799
+}

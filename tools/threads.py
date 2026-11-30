@@ -473,6 +473,24 @@ THREADS = [
             ['Funding Circle hackathon announcement', 'https://opencollective.com/permaculture-colab-us/updates/jon-us-for-the-funding-circle-hackathon-this-friday-april-24th'],
         ],
     },
+    {
+        'id': 'schumacher-seeds', 'kind': 'documented',
+        'title': 'Seeds from Schumacher College',
+        'waters': ['ocean', 'lakes', 'tributaries'], 'regions': ['world'], 'themes': ['see', 'land'],
+        'text': 'Many streams in this River rise from Schumacher College. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, who founded the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways the River itself is part of the College’s legacy.',
+        'how': 'Documented by Deep Time Walk, Myoho Valley and the Institute of Relational Being, which shares this lineage.',
+        'orgs': [
+            ['Schumacher College', 'https://www.schumachercollege.org/', 'South Devon and online'],
+            ['Deep Time Walk', 'https://www.deeptimewalk.org/', 'Worldwide'],
+            ['Siendo Naturaleza', 'https://www.siendonaturaleza.com/', 'Peruvian Amazon'],
+            ['Institute of Relational Being', 'https://instituteofrelationalbeing.org', 'Laurel Canyon, Los Angeles, and County Clare'],
+        ],
+        'sources': [
+            ['Schumacher College', 'https://www.schumachercollege.org/'],
+            ['Deep Time Walk: honouring Dr Stephan Harding', 'https://www.deeptimewalk.org/?p=4971'],
+            ['Myoho Valley: the living lab (on Joe and IRB)', 'https://myohovalley.org/living-lab.html'],
+        ],
+    },
 ]
 
 

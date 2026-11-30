@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Soundscapes of Life: deep listening and sonic rewilding",
+  "description": "Listening as a way of meeting the environmental questions of our time: soundwalks, simple recording and deep listening practices, with Mike Edwards and guest lecturers, exploring what a resonant world might sound like. Tuesdays, 2 February to 23 March 2027, 7 to 9pm GMT; Online; £480. Offered by Schumacher College. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.schumachercollege.org/soundscapes",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "eight-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.schumachercollege.org/soundscapes"
+  },
+  "expires_at": 1801612799
+}
