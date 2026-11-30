@@ -85,6 +85,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .choices{display:flex;flex-wrap:wrap;gap:10px}
 .choice{font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:#FBF7EF;border:1.5px solid #2F2B28;border-radius:16px 20px 14px 22px;padding:12px 18px;min-height:48px;cursor:pointer;text-align:left;transition:transform .15s,background .15s}
 .choice:hover,.choice:focus-visible{background:#FFFFFF;transform:rotate(-0.6deg)}
+.choice[aria-pressed="true"]{background:#2F2B28;color:#FBF7EF}
+.choice[aria-pressed="true"]::before{content:'✓ ';font-weight:600}
+.about{border-top:1.5px dashed #8C8178;padding-top:6px}
+.about summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:16px}
+.about[open] summary{margin-bottom:6px}
+.welcomecard{background:#F5EEE1;padding:30px 36px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
 .quietlink{font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8C8178;padding:10px 2px;min-height:44px;cursor:pointer}
 .care{background:#F5EEE1;padding:28px 34px;gap:8px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -134,8 +140,10 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 
 <sc-if value="{{atIntro}}" hint-placeholder-val="{{ true }}">
 <div class="torn tall tl" style="background: {{bg}}; padding: 38px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<p class="p" style="font-size: 17px">{{context}}</p>
 <p class="p" style="font-size: 17px">{{introLine}}</p>
 <div><button class="go tornbtn" style="background: #F5EEE1" onClick="{{begin}}">Begin</button></div>
+<details class="about"><summary>What is the Relational River?</summary><p class="p" style="font-size: 16px">The Relational River is a free, open offering from the Institute of Relational Being, based in Laurel Canyon, Los Angeles. It gathers practices, teachings, circles and projects that help us remember we are part of the living world, not apart from it: the weather, the waters, the trees and the many other Beings we share a place with.</p><p class="p" style="font-size: 16px">All our ancestors once lived in close relationship with the land and ecology they were a part of. The River is one gentle way back into that relationship, at your own pace. You can wander it freely; nothing here asks you to sign up.</p></details>
 <p class="minor" style="margin: 0">Nothing to sign up for. Your answers stay on this device.</p>
 </div>
 </sc-if>
@@ -144,7 +152,10 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div id="ask" class="torn tall tl" style="background: {{bg}}; padding: 38px 42px; display: flex; flex-direction: column; gap: 16px; color: #2F2B28">
 <div class="k">{{stepLabel}}</div>
 <h2 class="h2" style="font-size: 28px">{{question}}</h2>
-<div class="choices" role="group" aria-label="{{question}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<sc-if value="{{isMulti}}" hint-placeholder-val="{{ false }}"><p class="minor" style="margin: -6px 0 0">Choose all that apply, then continue.</p>
+<div class="choices" role="group" aria-label="{{question}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><button class="choice" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button class="go tornbtn" style="background: #F5EEE1" onClick="{{cont}}">{{contLabel}}</button><span class="minor" role="status">{{selNote}}</span></div></sc-if>
+<sc-if value="{{isSingle}}" hint-placeholder-val="{{ true }}"><div class="choices" role="group" aria-label="{{question}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></sc-if>
 <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><div><button class="quietlink" onClick="{{back}}">Back a step</button></div></sc-if>
 </div>
 </sc-if>
@@ -177,6 +188,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 21px; color: #E8C77A; text-align: center; max-width: 640px">{{threshold}}</p>
 <svg class="edge {{edgeCls}}" viewBox="0 0 600 70" aria-hidden="true"><path d="M0 40 C 80 22, 150 58, 240 38 S 420 20, 500 40 S 580 52, 600 36" fill="none" stroke="#9FD3DC" stroke-width="2.4" stroke-dasharray="3 8" stroke-linecap="round"></path><circle class="rip r1" cx="300" cy="36" r="8" fill="none" stroke="#9FD3DC" stroke-width="1.6"></circle><circle class="rip r2" cx="300" cy="36" r="8" fill="none" stroke="#E8C77A" stroke-width="1.2"></circle></svg>
 <button class="go tornbtn" style="background: #CFE1E4" onClick="{{cross}}" aria-live="polite">{{crossLabel}}</button>
+<p class="minor" style="margin: 0; color: #C9CCD6; text-align: center; max-width: 560px">Crossing takes you into the Relational River: a short arrival as the River’s Beings gather, then on to your practice.</p>
 </div>
 </sc-if>
 </div>
@@ -184,6 +196,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 
 <sc-if value="{{atLanded}}" hint-placeholder-val="{{ false }}">
 <div id="landed" style="display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{justArrived}}" hint-placeholder-val="{{ false }}">
+<div class="welcomecard torn tr">
+<div class="k">Welcome to the Relational River</div>
+<p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-size: 21px; line-height: 1.45">You have crossed in. Here is a practice to take away from your screen, a place in the River to wander next, and a question to carry.</p>
+<p class="p">Whenever you would like the bigger picture, follow the whole River, from the source to the ocean. And if you would like somewhere to keep what you gather along the way, you can build your own Boat.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px"><a href="/flow" class="lnk">Follow the whole River</a><a href="/boat" class="lnk">Build your Boat</a></div>
+</div>
+</sc-if>
 <div class="cards2">
 <article class="torn tall tl card" style="background: #FBF7EF">
 <div class="k">A practice, away from your screen</div>
@@ -229,7 +249,8 @@ class Component extends DCLogic {
     super(props);
     var I = this.inlets(), slug = this.slugNow(I);
     var direct = false; try { direct = location.hash === '#practice'; } catch (x) {}
-    this.state = { slug: slug, stage: direct ? 'practice' : 'intro', i: 0, a: {}, L: {}, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
+    var back = null; try { if (new URLSearchParams(location.search).get('landed') === '1') { var r = JSON.parse(sessionStorage.getItem('rr.inlet.return') || 'null'); if (r && r.slug === slug && Date.now() - r.t < 6 * 3600 * 1000) { back = r; } } } catch (x) {}
+    this.state = { slug: slug, stage: back ? 'landed' : direct ? 'practice' : 'intro', i: 0, a: back ? back.a : {}, L: back ? back.L : {}, sel: null, arrived: !!back, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
   }
   slugNow(I) {
     var q = ''; try { q = new URLSearchParams(location.search).get('i') || ''; } catch (x) {}
@@ -248,23 +269,42 @@ class Component extends DCLogic {
     var v = {
       kicker: IN.kicker, title: IN.title, sub: IN.sub, bg: IN.bg,
       introLine: IN.intro || ((['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][steps.length] || steps.length) + ' quick questions, then a small threshold to cross. It takes a minute or two.'),
+      context: IN.context || 'This is one of the River’s inlets: a small way into the Relational River that begins with something already on your mind.',
+      justArrived: s.stage === 'landed' && !!s.arrived,
       atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || s.stage === 'landed', atLanded: s.stage === 'landed' || s.stage === 'practice',
-      begin: function () { self.count('start'); self.setState({ stage: 'ask', i: 0, a: {}, L: {} }); self.jump('ask'); },
+      begin: function () { self.count('start'); self.setState({ stage: 'ask', i: 0, a: {}, L: {}, sel: null, arrived: false }); self.jump('ask'); },
       hasSources: (IN.sources || []).length > 0,
       sources: (IN.sources || []).map(function (x) { return { label: x[0], href: x[1] }; })
     };
     if (s.stage === 'ask' && cur) {
+      var adv = function (a, L) {
+        if (s.i + 1 < steps.length) { self.setState({ a: a, L: L, i: s.i + 1, sel: null }); self.jump('ask'); }
+        else if (IN.timer) { self.setState({ a: a, L: L, sel: null, stage: 'timer', timer: 'idle', left: IN.timer }); }
+        else { self.setState({ a: a, L: L, sel: null, stage: 'reveal' }); self.jump('reveal'); }
+      };
       v.stepLabel = 'Question ' + (s.i + 1) + ' of ' + steps.length;
       v.question = cur.q; v.canBack = s.i > 0;
-      v.back = function () { self.setState({ i: s.i - 1 }); };
-      v.choices = cur.choices.map(function (c) {
-        return { label: c[1], pick: function () {
-          var a = Object.assign({}, s.a), L = Object.assign({}, s.L); a[cur.id] = c[0]; L[cur.id] = c[1];
-          if (s.i + 1 < steps.length) { self.setState({ a: a, L: L, i: s.i + 1 }); self.jump('ask'); }
-          else if (IN.timer) { self.setState({ a: a, L: L, stage: 'timer', timer: 'idle', left: IN.timer }); }
-          else { self.setState({ a: a, L: L, stage: 'reveal' }); self.jump('reveal'); }
-        } };
-      });
+      v.back = function () { self.setState({ i: s.i - 1, sel: null }); };
+      v.isMulti = !!cur.multi; v.isSingle = !cur.multi;
+      if (cur.multi) {
+        var sel = s.sel || (Array.isArray(s.a[cur.id]) ? s.a[cur.id] : []);
+        v.choices = cur.choices.map(function (c) {
+          var on = sel.indexOf(c[0]) >= 0;
+          return { label: c[1], on: on ? 'true' : 'false', pick: function () { self.setState({ sel: on ? sel.filter(function (k) { return k !== c[0]; }) : sel.concat([c[0]]) }); } };
+        });
+        v.contLabel = sel.length ? 'Continue' : 'Skip this one';
+        v.selNote = sel.length ? (sel.length === 1 ? '1 chosen' : sel.length + ' chosen') : '';
+        v.cont = function () {
+          var a = Object.assign({}, s.a), L = Object.assign({}, s.L), order = cur.choices.map(function (c) { return c[0]; });
+          var keys = sel.slice().sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
+          a[cur.id] = keys; L[cur.id] = keys.map(function (k) { return cur.choices[order.indexOf(k)][1]; });
+          adv(a, L);
+        };
+      } else {
+        v.choices = cur.choices.map(function (c) {
+          return { label: c[1], pick: function () { var a = Object.assign({}, s.a), L = Object.assign({}, s.L); a[cur.id] = c[0]; L[cur.id] = c[1]; adv(a, L); } };
+        });
+      }
     }
     if (s.stage === 'timer') {
       var mins = Math.ceil(s.left / 60);
@@ -292,7 +332,11 @@ class Component extends DCLogic {
       v.careLinks = C ? C.links.map(function (l) { var ext = /^https?:/.test(l[1]); return { label: l[0], href: l[1], target: ext ? '_blank' : '_self' }; }) : [];
       v.threshold = IN.threshold; v.showThreshold = s.stage === 'reveal'; v.edgeCls = s.crossing ? 'crossing' : ''; v.crossLabel = s.crossing ? 'Crossing the water…' : 'Cross into the River';
       v.cross = function () {
-        var go = function () { self.count('arrive'); self.setState({ stage: 'landed', crossing: false }); self.jump('landed'); };
+        var go = function () {
+          self.count('arrive');
+          try { sessionStorage.setItem('rr.inlet.return', JSON.stringify({ slug: s.slug, a: s.a, L: s.L, kicker: IN.kicker, practice: IN.practice.title, t: Date.now() })); window.location.href = '/?from=' + encodeURIComponent(s.slug); return; } catch (x) {}
+          self.setState({ stage: 'landed', crossing: false, arrived: true }); self.jump('landed');
+        };
         if (self.state.crossing) { return; }
         if (self.still()) { go(); return; }
         self.setState({ crossing: true }); setTimeout(go, 1100);
@@ -333,7 +377,7 @@ class Component extends DCLogic {
       };
       var keys = Object.keys(I), at = keys.indexOf(s.slug);
       v.more = [1, 2, 3].map(function (k) { var sl = keys[(at + k * 4) % keys.length]; if (sl === s.slug) { sl = keys[(at + k) % keys.length]; } return { href: '/' + sl, kicker: I[sl].kicker, title: I[sl].title, bg: I[sl].bg }; });
-      v.again = function () { self.setState({ stage: 'intro', i: 0, a: {}, L: {}, keepNote: '', shareNote: '', timer: 'idle' }); try { window.scrollTo(0, 0); } catch (x) {} };
+      v.again = function () { self.setState({ stage: 'intro', i: 0, a: {}, L: {}, sel: null, arrived: false, keepNote: '', shareNote: '', timer: 'idle' }); try { history.replaceState(null, '', '/' + s.slug); window.scrollTo(0, 0); } catch (x) {} };
     }
     return v;
   }
@@ -359,14 +403,15 @@ class Component extends DCLogic {
     var I = {};
 
     I['el-nino'] = {
-      wonder: 'What did your greater community notice before you did?',
+      wonder: 'What is one thing about the weather where you live that you have never noticed before?',
       kicker: 'El Niño, 2026', title: 'El Niño has arrived. How is this impacting you and your greater community?', bg: '#CFE1E4',
       sub: 'A few quick questions about the weather where you live, and who else is feeling it.',
+      context: 'You have arrived at an inlet of the Relational River. This one begins with El Niño, the great warming of the Pacific that is in the news this winter, and gently widens to the weather, waters, trees and other Beings you share a place with.',
       steps: [
         { id: 'where', q: 'Where are you this winter?', choices: [['socal', 'Southern California or the US Southwest'], ['gulf', 'The Gulf Coast or the US Southeast'], ['north', 'The Pacific Northwest, northern US or Ohio Valley'], ['otherus', 'Elsewhere in the US, or Canada'], ['ireland', 'Ireland or Britain'], ['peru', 'Ecuador, Peru or the Pacific coast of South America'], ['sam', 'Southern Brazil, Uruguay, Paraguay or Argentina'], ['aus', 'Australia, Indonesia or the Philippines'], ['eaf', 'East Africa'], ['saf', 'Southern Africa'], ['other', 'Somewhere else']] },
-        { id: 'noticed', q: 'What have you noticed lately?', choices: [['rain', 'More rain, or storms'], ['heat', 'Strange warmth'], ['dry', 'It has been dry'], ['snow', 'Less snow than usual'], ['life', 'Birds, fish or plants behaving differently'], ['news', 'Mostly, I see it in the news']] },
-        { id: 'who', q: 'Who in your community comes to mind first?', choices: [['people', 'My family, friends and neighbours'], ['shelter', 'People without a warm, dry home'], ['growers', 'Farmers and growers'], ['plants', 'Trees, gardens and plants'], ['wild', 'Birds, fish and other wild neighbours'], ['water', 'Rivers, creeks and the soil']] },
-        { id: 'feel', q: 'And how does it sit with you?', choices: [['curious', 'I am curious'], ['worried', 'I am a little worried'], ['tired', 'I am tired of bad news'], ['excited', 'Secretly, I love a big storm']] }
+        { id: 'noticed', multi: true, q: 'What have you noticed lately?', choices: [['rain', 'More rain, or storms'], ['heat', 'Strange warmth'], ['dry', 'It has been dry'], ['snow', 'Less snow than usual'], ['life', 'Birds, fish or plants behaving differently'], ['news', 'Mostly, I see it in the news']] },
+        { id: 'who', multi: true, q: 'Who in your community comes to mind?', choices: [['people', 'My family, friends and neighbours'], ['shelter', 'People without a warm, dry home'], ['growers', 'Farmers and growers'], ['plants', 'Trees, gardens and plants'], ['wild', 'Birds, fish and other wild neighbours'], ['water', 'Rivers, creeks and the soil']] },
+        { id: 'feel', multi: true, q: 'And how does it sit with you?', choices: [['curious', 'I am curious'], ['worried', 'I am a little worried'], ['tired', 'I am tired of bad news'], ['excited', 'Secretly, I love a big storm']] }
       ],
       reveal: function (a) {
         var R = {
@@ -382,21 +427,24 @@ class Component extends DCLogic {
           saf: 'In southern Africa, El Niño summers tend to be drier, which can be hard on crops and water supplies.',
           other: 'El Niño reaches almost everywhere, more strongly in some places than others. Wherever you are, they tilt the odds of your weather rather than deciding it.'
         };
-        var N = a.noticed === 'news' ? 'You mostly meet El Niño in the news, as numbers and warnings. That is how most of us meet them. Here is another way.' : a.noticed === 'life' ? 'You have noticed other lives responding. That is exactly the kind of attention that first revealed El Niño.' : 'You have already noticed something. That kind of attention is exactly how El Niño was first understood.';
-        var W = { people: 'You thought first of the people around you: family, friends and neighbours.', shelter: 'You thought first of people without a warm, dry home, who often feel the weather first and hardest.', growers: 'You thought first of farmers and growers, whose lives move with the rain and the seasons.', plants: 'You thought first of the trees, gardens and plants around you.', wild: 'You thought first of the birds, fish and other wild neighbours.', water: 'You thought first of the rivers, creeks and soil.' };
-        var C = (W[a.who] || '') + ' And your greater community is wider still: the neighbour down the street and the person sleeping outside, the growers and the gardens, the oak and the street tree, the heron and the sparrow, the creek, and the soil and water moving through it all. El Niño touches every one of them, and every one of them is part of the community you belong to.';
+        var arr = function (x) { return Array.isArray(x) ? x : x ? [x] : []; }, nz = arr(a.noticed), wz = arr(a.who), fz = arr(a.feel);
+        var join = function (l) { return l.length < 2 ? (l[0] || '') : l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1]; };
+        var N = nz.indexOf('life') >= 0 ? 'You have noticed other lives responding. That is exactly the kind of attention that first revealed El Niño.' : (nz.length === 1 && nz[0] === 'news') ? 'You mostly meet El Niño in the news, as numbers and warnings. That is how most of us meet them. Here is another way.' : nz.length ? 'You have already noticed something. That kind of attention is exactly how El Niño was first understood.' : 'Noticing comes in its own time. That kind of attention is exactly how El Niño was first understood.';
+        var WN = { people: 'your family, friends and neighbours', shelter: 'people without a warm, dry home, who often feel the weather first and hardest', growers: 'farmers and growers, whose lives move with the rain and the seasons', plants: 'the trees, gardens and plants around you', wild: 'the birds, fish and other wild neighbours', water: 'the rivers, creeks and soil' };
+        var wl = wz.map(function (k) { return WN[k]; }).filter(Boolean); var W = wl.length ? 'You thought of ' + (wl.length < 2 ? wl[0] : wl.slice(0, -1).join(', of ') + ', and of ' + wl[wl.length - 1]) + '.' : '';
+        var C = (W ? W + ' ' : '') + 'And your greater community is wider still: the neighbour down the street and the person sleeping outside, the growers and the gardens, the oak and the street tree, the heron and the sparrow, the creek, and the soil and water moving through it all. El Niño touches every one of them, and every one of them is part of the community you belong to.';
         var F = { curious: 'Curiosity is a fine way to meet them.', worried: 'It makes sense to feel worried. Getting ready is a form of care, and you do not have to carry it alone.', tired: 'If you are tired of bad news, this is not more of it. It is an invitation to meet the weather as a neighbour.', excited: 'A love of big weather is a kind of attention too. Enjoy it, and keep safe.' };
-        return { lead: R[a.where] || R.other, paras: [N, C, 'Long ago, fishers along the coasts of Peru and Ecuador noticed that every few years a warm current arrived around Christmas, and the fish moved away. They called it El Niño, after the Christ child. Today El Niño is understood as a great conversation between ocean, wind and sky across the whole Pacific, felt around the world. In the River, we sometimes speak of El Niño as a Being: vast, warm-hearted, and passing through.', 'This winter’s El Niño is one of the strongest on record, and is expected to stay strong into early 2027.', F[a.feel] || ''] };
+        return { lead: R[a.where] || R.other, paras: [N, C, 'Long ago, fishers along the coasts of Peru and Ecuador noticed that every few years a warm current arrived around Christmas, and the fish moved away. They called it El Niño, after the Christ child. Today El Niño is understood as a great conversation between ocean, wind and sky across the whole Pacific, felt around the world. In the River, we sometimes speak of El Niño as a Being: vast, warm-hearted, and passing through.', 'This winter’s El Niño is one of the strongest on record, and is expected to stay strong into early 2027.', fz.map(function (k) { return F[k]; }).filter(Boolean).join(' ') + (fz.length > 1 ? ' It is very human to feel more than one thing at once.' : '')] };
       },
       care: function (a) {
         var us = ['socal', 'gulf', 'north', 'otherus'].indexOf(a.where) >= 0;
         var links = us ? [['US National Weather Service', 'https://www.weather.gov'], ['Ready.gov: getting ready for floods and storms', 'https://www.ready.gov']] : a.where === 'ireland' ? [['Met Éireann', 'https://www.met.ie']] : a.where === 'aus' ? [['Australia’s Bureau of Meteorology', 'https://www.bom.gov.au']] : [['The World Meteorological Organization, which links national weather services', 'https://wmo.int']];
-        return { title: a.feel === 'worried' ? 'Getting ready, together' : 'Staying safe, and caring for each other', text: 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', '/local-currents']]) };
+        return { title: (Array.isArray(a.feel) ? a.feel.indexOf('worried') >= 0 : a.feel === 'worried') ? 'Getting ready, together' : 'Staying safe, and caring for each other', text: 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', '/local-currents']]) };
       },
-      threshold: 'Would you like to get to know your greater community this El Niño winter, slowly, with your own senses, the way those fishers did?',
-      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes: sky, wind, smell, sound, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. How is El Niño touching your greater community?'] },
+      threshold: 'Would you like to get to know the weather where you live this El Niño winter, slowly, with your own senses, the way those fishers did?',
+      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes: sky, wind, smell, sound, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. Who else was out there with you?'] },
       water: ['Walk the Riparian, the living edge', '/riparian'], also: [['Moon, who moves the waters', '/moon'], ['Rest in the eddies', '/eddies'], ['Your local currents', '/local-currents']],
-      share: function (a) { var f = { curious: 'scattered wonder, with a high chance of creek', worried: 'cloudy with a chance of courage, clearing as neighbours check in', tired: 'overcast, with a 70% chance of a slow walk and fewer headlines', excited: 'stormy and thrilled, with sensible boots' }; return 'My inner forecast: ' + (f[a.feel] || f.curious) + '.'; },
+      share: function (a) { var f = { curious: 'scattered wonder, with a high chance of creek', worried: 'cloudy with a chance of courage, clearing as neighbours check in', tired: 'overcast, with a 70% chance of a slow walk and fewer headlines', excited: 'stormy and thrilled, with sensible boots' }; var fz = Array.isArray(a.feel) ? a.feel : a.feel ? [a.feel] : []; var bits = fz.map(function (k) { return f[k]; }).filter(Boolean); return 'My inner forecast: ' + (bits.length ? bits.join(', turning ') : f.curious) + '.'; },
       shareAsk: 'What’s yours?',
       sources: [['NOAA Climate Prediction Center: El Niño updates', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], ['NOAA Climate.gov: El Niño and US winters', 'https://www.climate.gov/news-features/blogs/enso/united-states-el-ni%C3%B1o-impacts-0'], ['NOAA: El Niño around the world', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensocycle/elninosfc.shtml']]
     };

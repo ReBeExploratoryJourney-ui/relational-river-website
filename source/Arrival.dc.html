@@ -88,7 +88,9 @@ div:has(> .desc){display:flow-root}
 <p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.45; color: #EDEDED"><sc-for list="{{wP1}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></p>
 <p style="margin: 0; font-size: 18px; line-height: 1.6"><sc-for list="{{wP2}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></p>
 <div class="{{lineCls}}" style="animation-delay: {{btnDelay}}; display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-start; align-items: flex-end; padding-top: 8px">
-<a href="Welcome.dc.html" class="go tornbtn flowbtn"><span class="tap">tap here to</span><span>Follow the flow</span></a>
+<sc-if value="{{fromInlet}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 4px; width: 100%; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 19px; color: #E8C77A">{{inletLine}}</p></sc-if>
+<a href="{{nextHref}}" class="go tornbtn flowbtn"><span class="tap">tap here to</span><span>{{nextLabel}}</span></a>
+<sc-if value="{{fromInlet}}" hint-placeholder-val="{{ false }}"><a href="Welcome.dc.html" class="pill" style="text-decoration: none; display: inline-flex; align-items: center">Or follow the whole River</a></sc-if>
 <button class="pill" onClick="{{replay}}">Watch the arrival again</button>
 <a href="Privacy.dc.html" style="font-size: 14px; color: #C9CCD6; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="font-size: 14px; color: #C9CCD6; min-height: 44px; display: inline-flex; align-items: center">How the River uses AI</a>
 </div>
@@ -97,7 +99,12 @@ div:has(> .desc){display:flow-root}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { t: 0, phase: 0 }; this.raf = null; }
+  constructor(props) {
+    super(props); this.state = { t: 0, phase: 0 }; this.raf = null;
+    // Arriving from an inlet: after the arrival, carry the visitor on to the practice they crossed in for.
+    this.inlet = null;
+    try { var f = new URLSearchParams(location.search).get('from'), r = JSON.parse(sessionStorage.getItem('rr.inlet.return') || 'null'); if (f && r && r.slug === f && Date.now() - r.t < 6 * 3600 * 1000) { this.inlet = r; } } catch (x) {}
+  }
   componentDidMount() {
     var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce) { this.setState({ t: 14.2, phase: 6 }); return; }
@@ -205,6 +212,10 @@ class Component extends DCLogic {
       showSkip: ph < 6,
       descVis: ph >= 6 ? 'visible' : 'hidden',
       lineCls: ph >= 6 ? 'line' : 'linehold',
+      fromInlet: !!this.inlet,
+      inletLine: this.inlet ? 'You crossed in from ' + String(this.inlet.kicker || 'an inlet').replace(/, \d{4}$/, '') + '. Your practice, ' + (this.inlet.practice || 'a small practice') + ', is waiting for you.' : '',
+      nextHref: this.inlet ? '/' + this.inlet.slug + '?landed=1' : 'Welcome.dc.html',
+      nextLabel: this.inlet ? 'Continue to your practice' : 'Follow the flow',
       skip: function () { self.stop(); self.setState({ t: 14.2, phase: 6 }); },
       replay: function () { self.start(); }
     };
