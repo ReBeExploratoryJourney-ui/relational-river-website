@@ -87,7 +87,11 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .about{border-top:1.5px dashed #8C8178;padding-top:6px}
 .about summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:16px}
 .about[open] summary{margin-bottom:6px}
-.welcomecard{background:#F5EEE1;padding:30px 36px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
+.lookback{border:1.5px dashed rgba(201,204,214,.55);border-radius:16px 22px 14px 20px;padding:4px 22px;color:#EDEDED}
+.lookback summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;font-size:17px}
+.lookback .lb{display:flex;flex-direction:column;gap:12px;padding:4px 0 20px}
+.lookback .lb p{margin:0;font-size:17px;line-height:1.6}
+.welcomecard{background:#F5EEE1;padding:26px 32px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
 .quietlink{font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8C8178;padding:10px 2px;min-height:44px;cursor:pointer}
 .care{background:#F5EEE1;padding:28px 34px;gap:8px}
 .links{display:flex;flex-wrap:wrap;gap:4px 22px}
@@ -191,9 +195,8 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <sc-if value="{{justArrived}}" hint-placeholder-val="{{ false }}">
 <div class="welcomecard torn tr">
 <div class="k">Welcome to the Relational River</div>
-<p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-size: 21px; line-height: 1.45">You have crossed in. Here is a practice to take away from your screen, a place in the River to wander next, and a question to carry.</p>
-<p class="p">Whenever you would like the bigger picture, follow the whole River, from the source to the ocean. And if you would like somewhere to keep what you gather along the way, you can build your own Boat.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px 20px"><a href="Welcome.dc.html" class="lnk">Follow the whole River</a><a href="Boat.dc.html" class="lnk">Build your Boat</a></div>
+<p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-size: 19px; line-height: 1.45">You have crossed in. Just below is your practice, to take away from your screen, with a question to carry.</p>
+<p class="minor" style="margin: 0">Later, you can <a href="Welcome.dc.html">follow the whole River</a>, or <a href="Boat.dc.html">build your own Boat</a> to keep what you gather.</p>
 </div>
 </sc-if>
 <div class="cards2">
@@ -211,6 +214,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </article>
 </div>
 
+<sc-if value="{{arrivedCare}}" hint-placeholder-val="{{ false }}">
+<div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div></div>
+</sc-if>
+<sc-if value="{{justArrived}}" hint-placeholder-val="{{ false }}">
+<details class="lookback"><summary>Look back at what you read on the way in</summary><div class="lb"><p style="font-family: 'Averia Serif Libre', Georgia, serif; font-size: 19px">{{lead}}</p><sc-for list="{{paras}}" as="para" hint-placeholder-count="2"><p>{{para}}</p></sc-for></div></details>
+</sc-if>
 <sc-if value="{{showShare}}" hint-placeholder-val="{{ true }}">
 <div class="sharecard torn tl">
 <div class="k">Pass it on, if you like</div>
@@ -249,6 +258,7 @@ class Component extends DCLogic {
     var p = ''; try { p = (location.pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0]; } catch (x) {}
     return I[q] ? q : I[p] ? p : 'el-nino';
   }
+  componentDidMount() { if (this.state.arrived && this.state.stage === 'landed') { this.jump('landed'); } }
   componentWillUnmount() { if (this.tick) { clearInterval(this.tick); } }
   still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) { return false; } }
   jump(id) { var self = this; setTimeout(function () { var el = document.getElementById(id); if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: self.still() ? 'auto' : 'smooth', block: 'start' }); } }, 60); }
@@ -259,11 +269,11 @@ class Component extends DCLogic {
     var self = this, s = this.state, I = this.inlets(), IN = I[s.slug], steps = IN.steps, cur = steps[s.i];
     var url = 'https://relationalriver.org/' + s.slug;
     var v = {
-      kicker: IN.kicker, title: IN.title, sub: IN.sub, bg: IN.bg,
+      kicker: IN.kicker, title: IN.title, sub: (s.stage === 'landed' && s.arrived) ? 'Welcome to the Relational River. Your practice is just below.' : IN.sub, bg: IN.bg,
       introLine: IN.intro || ((['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][steps.length] || steps.length) + ' quick questions, then a small threshold to cross. It takes a minute or two.'),
       context: IN.context || 'This is one of the River’s inlets: a small way into the Relational River that begins with something already on your mind.',
       justArrived: s.stage === 'landed' && !!s.arrived,
-      atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || s.stage === 'landed', atLanded: s.stage === 'landed' || s.stage === 'practice',
+      atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || (s.stage === 'landed' && !s.arrived), atLanded: s.stage === 'landed' || s.stage === 'practice',
       begin: function () { self.count('start'); self.setState({ stage: 'ask', i: 0, a: {}, L: {}, sel: null, arrived: false }); self.jump('ask'); },
       hasSources: (IN.sources || []).length > 0,
       sources: (IN.sources || []).map(function (x) { return { label: x[0], href: x[1] }; })
@@ -320,7 +330,7 @@ class Component extends DCLogic {
       var C = IN.care ? IN.care(s.a) : null, CM = this.careMode(s.slug, s.a);
       if (CM) { C = CM; }
       self.cm = !!CM;
-      v.hasCare = !!C; v.careTitle = C ? C.title : ''; v.careText = C ? C.text : '';
+      v.hasCare = !!C; v.arrivedCare = !!C && s.stage === 'landed' && !!s.arrived; v.careTitle = C ? C.title : ''; v.careText = C ? C.text : '';
       v.careLinks = C ? C.links.map(function (l) { var ext = /^https?:/.test(l[1]); return { label: l[0], href: l[1], target: ext ? '_blank' : '_self' }; }) : [];
       v.threshold = IN.threshold; v.showThreshold = s.stage === 'reveal'; v.edgeCls = s.crossing ? 'crossing' : ''; v.crossLabel = s.crossing ? 'Crossing the water…' : 'Cross into the River';
       v.cross = function () {
