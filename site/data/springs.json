@@ -268,20 +268,20 @@
   {
    "id": "apc-2027-return-village",
    "host": "Permaculture Australia",
-   "hostHref": "https://permacultureaustralia.org.au/",
+   "hostHref": "https://www.returntothevillage.com.au/",
    "title": "Return to the Village: the Australasian Permaculture Convergence 2027",
    "kind": "Week-long gathering and festival",
    "fmt": "person",
-   "when": "20 to 26 April 2027",
+   "when": "19 to 26 April 2027: the convergence from Monday 19, then the festival weekend from Friday 23",
    "where": "Woodfordia, in the Sunshine Coast Hinterland of Queensland, Australia",
    "lang": "English",
-   "text": "The longest-running gathering of the permaculture community in Australia and Aotearoa New Zealand, this time celebrating fifty years of permaculture and designing the next fifty together. The week begins with the convergence and ends with a permaculture festival weekend of practical skills, music, food and friendship, for practitioners, families, elders and young people alike.",
-   "closes": "2027-04-20",
-   "href": "https://permacultureaustralia.org.au/australian-permaculture-convergence-2027/",
-   "cta": "Learn more and join in",
+   "text": "The longest-running gathering of the permaculture community in Australia and Aotearoa New Zealand, this time celebrating fifty years of permaculture and designing the next fifty together, with Ian Lillington among those leading it. The week begins with the convergence and ends with a permaculture festival weekend of practical skills, music, food and friendship, for practitioners, families, elders and young people alike, with a kids club during the convergence.",
+   "closes": "2027-04-19",
+   "href": "https://www.returntothevillage.com.au/tickets",
+   "cta": "See tickets and passes",
    "theme": "land",
    "cost": "paid",
-   "costNote": "See their page for tickets",
+   "costNote": "From A$66 for a festival day to A$665.50 for the full week with camping, with early bird prices, youth rates, free entry for little ones and payment plans for the week pass",
    "found": "Shared by Joe, from the International Permaculture CoLab newsletter"
   }
  ]
