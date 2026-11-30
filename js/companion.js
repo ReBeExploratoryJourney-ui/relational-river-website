@@ -26,6 +26,8 @@
   };
   var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
   var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
+  // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.
+  var INLET = { '/el-nino': 1, '/climate-weather': 1, '/whos-missing': 1, '/energy-family-tree': 1, '/money-sleep': 1, '/tree-vs-ai': 1, '/scroll-swap': 1, '/tonight-sky': 1, '/first-rain': 1, '/what-water': 1, '/houseplant': 1, '/rate-crow': 1, '/relational-resources': 1 };
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
   if (SKIP[here()]) { return; }
   function boat() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (e) { return null; } }
@@ -68,6 +70,7 @@
     '.rc-moor img{display:block;width:100%;height:100%}' +
     '.rc-moor.rc-l i{left:0;transform:none}' +
     '.rc-moor i{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:Jost,sans-serif;font-size:12px;font-style:italic;color:#EFE6D2;background:rgba(14,30,58,.82);padding:2px 8px;border-radius:10px}' +
+    '.rc.rc-tucked .rc-boat{min-width:52px;min-height:52px;justify-content:center}' +
     '@media print{.rc{display:none}}' +
     '@media (prefers-reduced-motion: reduce){.rc-art svg,.rc-pulse .rc-boat{animation:none}.rc{transition:none}}';
 
@@ -79,7 +82,7 @@
   }
   function render() {
     var b = boat(), where = WHERE[here()] || 'on the River', name = b ? (b.name || 'Your Boat') : 'Build your Boat';
-    root.className = 'rc' + (b ? '' : ' rc-ghost') + (tucked() ? ' rc-tucked' : '') + (root.className.indexOf('rc-pulse') >= 0 ? ' rc-pulse' : '') + (root.className.indexOf('rc-hide') >= 0 ? ' rc-hide' : '');
+    root.className = 'rc' + (b ? '' : ' rc-ghost') + (tucked() || INLET[here()] ? ' rc-tucked' : '') + (root.className.indexOf('rc-pulse') >= 0 ? ' rc-pulse' : '') + (root.className.indexOf('rc-hide') >= 0 ? ' rc-hide' : '');
     btn.innerHTML = '<span class="rc-art">' + art(b) + '</span><span class="rc-label"><b>' + esc(name) + '</b><i>' + esc(b ? where : 'never required') + '</i></span>';
     btn.setAttribute('aria-label', (b ? (b.name ? b.name + ', your Boat, ' : 'Your Boat, ') + where : 'No Boat yet. Build your Boat') + '. Open the Boat menu');
     var items = b ? [
@@ -89,14 +92,14 @@
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
-      '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>'
+      (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>')
     ] : [
       '<p>A Boat can carry what you gather along the River: practices, Beings, keepsakes. It is never required.</p>',
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to begin? Ask Raven</a>',
-      '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>'
+      (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>')
     ];
     menu.innerHTML = items.join('');
     var t = menu.querySelector('[data-rc="tuck"]');
