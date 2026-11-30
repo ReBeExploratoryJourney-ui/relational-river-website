@@ -445,8 +445,8 @@ THREADS = [
         'id': 'river-guardians', 'kind': 'documented',
         'title': 'A guardian for every stretch of river',
         'waters': ['ocean', 'channels', 'local'], 'regions': ['world'], 'themes': ['water'],
-        'text': 'Friends of the Thames hopes that every stretch of the Thames and its tributaries will one day have its own guardian, a person or community group who watches over it and speaks up for it. Their River Director is Paul Powlesland of Lawyers for Nature, who has lived on a boat on the River Roding in East London and tended that river since founding the River Roding Trust in 2019. In Kent, Friends of the River Medway have their own River Guardians too.',
-        'how': 'The Thames and Roding connections are documented on Friends of the Thames’ and Lawyers for Nature’s own pages. The River noticed that Friends of the River Medway, already in the Ocean, share the same idea of guardianship.',
+        'text': 'Friends of the Thames hopes that every stretch of the Thames and its tributaries will one day have its own guardian, a person or community group who watches over it and speaks up for it. Their River Director is Paul Powlesland of Lawyers for Nature, who has lived on a boat on the River Roding in East London and tended that river since founding the River Roding Trust in 2019. In late November 2026, Lawyers for Nature and Friends of the Thames became the joint secretariat of the River Thames All-Party Parliamentary Group, chaired by Roz Savage MBE, whose constituency holds the Thames’ source. It is the first such group able to look at a river’s health and governance through Rights of Nature and river guardianship, giving MPs and peers from across the catchment a place to ask what the River Thames itself needs. Its State of the Thames report will gather evidence from citizen scientists along the river. In Kent, Friends of the River Medway have their own River Guardians too.',
+        'how': 'The Thames, Roding and Parliament connections are documented by Friends of the Thames and Lawyers for Nature themselves. The River noticed that Friends of the River Medway, already in the Ocean, share the same idea of guardianship.',
         'orgs': [
             ['Friends of the Thames: River Guardians Network', 'https://www.friendsofthethames.org/riverguardiansnetwork', 'The Thames catchment'],
             ['Lawyers for Nature', 'https://www.lawyersfornature.com/', 'Across the UK'],
@@ -455,6 +455,7 @@ THREADS = [
         'sources': [
             ['Friends of the Thames: River Guardians Network', 'https://www.friendsofthethames.org/riverguardiansnetwork'],
             ['Lawyers for Nature: about us', 'https://www.lawyersfornature.com/about-us'],
+            ['Lawyers for Nature on the River Thames APPG (LinkedIn)', 'https://www.linkedin.com/posts/lawyers-for-nature_rightsofrivers-riverthames-riverguardians-activity-7532081526998499328-geIS'],
         ],
     },
 ]
