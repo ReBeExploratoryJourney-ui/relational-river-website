@@ -424,7 +424,22 @@ THREADS = [
             ['Post Growth Institute: who we are', 'https://postgrowth.org/who-we-are/'],
             ['Post Growth Ripples, June 2024', 'https://medium.com/postgrowth/post-growth-ripples-june-2024-56545956d31e'],
         ],
-    }
+    },
+    {
+        'id': 'myoho-irb', 'kind': 'documented',
+        'title': 'A valley that practises relationship',
+        'waters': ['ocean', 'lakes', 'streams'], 'regions': ['world'], 'themes': ['land', 'see'],
+        'text': 'Myoho Valley, a nature-based community in the hills of central Portugal, has become a living lab with the Institute of Relational Being: a place to practise being in relationship with the valley’s river, olive and cork trees, horses and each other. Residents, guests and volunteers help test ReBe, IRB’s app, as it grows, and make pictures with the valley’s Beings before meetings, so they have a place in decisions about the valley. What they learn flows on to Valley Radio and to the Gathering of Tribes in May 2027, where IRB will host the Do Be Nature Camp.',
+        'how': 'Documented on Myoho Valley’s living lab page, and by the Institute of Relational Being, a collaborator in this work.',
+        'orgs': [
+            ['Myoho Valley', 'https://myohovalley.org/living-lab.html', 'Ficalho, central Portugal'],
+            ['Institute of Relational Being', 'https://instituteofrelationalbeing.org', 'Laurel Canyon, Los Angeles, and County Clare'],
+        ],
+        'sources': [
+            ['Myoho Valley: the living lab', 'https://myohovalley.org/living-lab.html'],
+            ['Myoho Valley', 'https://myohovalley.org/'],
+        ],
+    },
 ]
 
 

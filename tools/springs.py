@@ -84,6 +84,11 @@ SPRINGS = [
      'when': '7 to 11 June 2027', 'where': 'University of Tokyo, Japan, and online', 'lang': 'English',
      'text': 'A five-day gathering of researchers, educators, students, health workers, artists, Indigenous leaders and community groups from around the world, learning together about how the health of people and the living Earth are woven together, and seeking solutions. The first time the meeting comes to Japan, and open to join online.',
      'closes': '2027-06-07', 'href': 'https://planetaryhealthalliance.org/events/2027-planetary-health-annual-meeting/', 'cta': 'Learn more and register', 'theme': 'land', 'cost': 'paid', 'costNote': 'See their page for registration and fees', 'found': 'Shared by Joe, from the Planetary Health Alliance newsletter'},
+    {'id': 'got-2027-myoho', 'host': 'Myoho Valley', 'hostHref': 'https://myohovalley.org/',
+     'title': 'Gathering of Tribes 2027 at Myoho Valley', 'kind': 'Gathering', 'fmt': 'person',
+     'when': 'May 2027, dates to come', 'where': 'Myoho Valley, Ficalho, near Sarzedas, central Portugal', 'lang': 'English',
+     'text': 'Communities from many places gather in person to share what they are learning, learn from one another and celebrate together. The Institute of Relational Being will host the Do Be Nature Camp there, and what Myoho Valley’s living lab with IRB has been learning will flow into the gathering. More details to come.',
+     'closes': '2027-05-31', 'href': 'https://gatheringoftribes.world/', 'cta': 'About the Gathering of Tribes', 'theme': 'land', 'cost': 'open', 'costNote': 'Details to come on their page', 'found': 'Shared by Joe, whose Institute of Relational Being hosts a camp there'},
 ]
 if __name__ == '__main__':
     data = {'updated': __import__('datetime').date.today().isoformat(), 'springs': SPRINGS}
