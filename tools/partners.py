@@ -316,6 +316,26 @@ PARTNERS = [
   "href": "https://myohovalley.org/",
   "founder": "Founded by Hels Sookhram",
   "shaped": False
+ },
+ {
+  "name": "Lawyers for Nature",
+  "place": "Across the UK, from the banks of the River Roding in East London",
+  "text": "A community interest company reshaping law so that the interests of the rest of nature are recognised: guardians for nature on company boards, support for people who watch over their rivers, Legal Aid for Nature for community groups facing local planning decisions, and the Parliament of Rivers, which connects people who speak for rivers.",
+  "theme": "Rivers and waters",
+  "k": "water",
+  "href": "https://www.lawyersfornature.com/",
+  "founder": "Founded in 2019 by Paul Powlesland, guardian of the River Roding, and Brontie Ansell",
+  "shaped": False
+ },
+ {
+  "name": "Friends of the Thames: River Guardians Network",
+  "place": "The whole Thames catchment, England",
+  "text": "A citizen-led network hoping that every stretch of the Thames and its tributaries will have a guardian, a person or community group who watches over it, notices how it is, reports on its health and speaks up for it.",
+  "theme": "Rivers and waters",
+  "k": "water",
+  "href": "https://www.friendsofthethames.org/riverguardiansnetwork",
+  "founder": "With Paul Powlesland of Lawyers for Nature as River Director",
+  "shaped": False
  }
 ]
 
