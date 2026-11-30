@@ -78,7 +78,7 @@ SPRINGS = [
      'title': 'The Learning Way Lodge: the story of Bright Spring', 'kind': 'Monthly listening circle', 'fmt': 'online',
      'when': 'Sunday 6 December 2026, 10am to noon Pacific (7 to 9pm CET)', 'where': 'Online', 'lang': 'English',
      'text': 'This month the Lodge listens to the story of Bright Spring, from The Walking People, the oral history Paula Underwood (Turtle Woman Singing) was keeper of. Each gathering begins with a meditation, reads the story together and explores what it offers for our times. Unrecorded, and open to all who come ready to listen.',
-     'closes': '2026-12-06', 'href': 'https://7thgenerationlabs.com', 'cta': 'Register through their website', 'theme': 'land', 'cost': 'free', 'costNote': 'Free and open to all', 'found': 'Shared by Joe, from the 7th Generation Labs newsletter'},
+     'closes': '2026-12-06', 'href': 'https://www.7thgenerationlabs.com/resource_redirect/landing_pages/2152276446', 'cta': 'Register for this free gathering', 'theme': 'land', 'cost': 'free', 'costNote': 'Free and open to all', 'found': 'Shared by Joe, from the 7th Generation Labs newsletter'},
     {'id': 'pham-2027-tokyo', 'host': 'Planetary Health Alliance and the Planetary Health Japan Hub', 'hostHref': 'https://planetaryhealthalliance.org/',
      'title': 'Planetary Health Annual Meeting 2027', 'kind': 'Gathering', 'fmt': 'hybrid',
      'when': '7 to 11 June 2027', 'where': 'University of Tokyo, Japan, and online', 'lang': 'English',
