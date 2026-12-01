@@ -1009,6 +1009,52 @@
    ]
   },
   {
+   "id": "rooted-in-place",
+   "kind": "noticed",
+   "title": "From global dread to local roots",
+   "waters": [
+    "tributaries",
+    "local",
+    "groundwater"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "land",
+    "see"
+   ],
+   "text": "In The Raven, journalist and activist Patrick Mazza traces AI, war and climate breakdown to shared roots, and answers by turning toward community in our own bioregions. He draws on David McCloskey, whose Cascadia Institute drew the first map of the Cascadia bioregion in 1988 to help ground people in the wider life of their place. In Europe, Bioregional Weaving Labs weaves people and projects together around the health of whole bioregions.",
+   "how": "Noticed by RR: each, from its own public pages, meets overwhelming global news by grounding in the life of a place. This noticing does not claim they know one another.",
+   "orgs": [
+    [
+     "The Raven, by Patrick Mazza",
+     "https://theraven.substack.com/",
+     "Worldwide"
+    ],
+    [
+     "Cascadia Institute",
+     "https://cascadia-institute.org/",
+     "Cascadia"
+    ],
+    [
+     "Bioregional Weaving Labs",
+     "https://bioregionalweavinglabs.org/",
+     "Europe"
+    ]
+   ],
+   "sources": [
+    [
+     "The Raven: Three emerging threats to humanity, all with common roots (1 December 2026)",
+     "https://theraven.substack.com/p/three-emerging-threats-to-humanity"
+    ],
+    [
+     "Cascadia Institute: the Master Map of Cascadia",
+     "https://cascadia-institute.org/"
+    ]
+   ]
+  },
+  {
    "id": "beyond-growth",
    "kind": "documented",
    "title": "Economies beyond growth, in conversation",
