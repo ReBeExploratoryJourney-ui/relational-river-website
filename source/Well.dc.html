@@ -122,7 +122,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Well</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 50px; letter-spacing: -0.03em; line-height: 1.04">The Well of Wonder, Wit, Wisdom and Wealth</h1>
-<p style="margin: 0; font-size: 19px; max-width: 640px; line-height: 1.55">Beneath every river lies groundwater, and a well is where a community draws on it together. Here, people pour in what they can offer a more vibrant, regenerative and relational future: their skills, experience, passions and ideas. Others draw from the well to resource the projects they care about, and the River helps gather the people who could make them happen.</p>
+<p style="margin: 0; font-size: 19px; max-width: 640px; line-height: 1.55">Beneath every river lies groundwater, and a well is where a community draws on it together. Here, people pour in what they can offer a more vibrant, regenerative and relational future: their skills, experience, passions and ideas. Others draw from the well to resource the projects they care about, and the Relational River (RR) helps gather the people who could make them happen.</p>
 <p style="margin: 0; font-size: 17px; max-width: 640px; line-height: 1.55">Everyone who pours in can also say what they need, so support can flow both ways, in money and in many other ways.</p>
 </div>
 <svg class="wellart" viewBox="0 0 400 360" role="img" aria-label="Four streams, wonder, wit, wisdom and wealth, flowing into a well that reflects the stars">
@@ -163,7 +163,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p">{{mineText}}</p>
 <p class="p" style="font-size: 14px">{{mineMeta}}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><button class="go tornbtn" style="background: #FBF7EF" onClick="{{download}}">Download a copy</button><button class="go tornbtn" style="background: #F2D3BC" onClick="{{withdraw}}">Withdraw your offering</button></div>
-<p class="minor" style="margin: 0">Withdrawing deletes it from the River completely. You are always welcome to pour in again.</p>
+<p class="minor" style="margin: 0">Withdrawing removes it from RR completely. You are always welcome to pour in again.</p>
 </sc-if>
 <p class="p">{{mineNote}}</p>
 </div>
@@ -189,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <input id="w-need" class="field" value="{{need}}" onChange="{{typedNeed}}" placeholder="For example: help with your garden, a place to stay, learning a new skill, paid work">
 <label for="w-where" class="lbl">Where I am</label>
 <input id="w-where" class="field" value="{{where}}" onChange="{{typedWhere}}" placeholder="A town, a watershed or a bioregion is plenty">
-<label for="w-contact" class="lbl">Email, so the River can send you invitations (optional)</label>
+<label for="w-contact" class="lbl">Email, so RR can send you invitations (optional)</label>
 <input id="w-contact" type="email" class="field" value="{{contact}}" onChange="{{typedContact}}" placeholder="Never shown to anyone. Used only for invitations you can say yes or no to.">
 <input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{hp}}" onChange="{{typedHp}}">
 <div class="chips" role="group" aria-label="How much time I have"><span class="chiplabel">Time</span>
@@ -206,18 +206,18 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 <sc-if value="{{notPoured}}" hint-placeholder-val="{{ true }}">
 <button class="{{consentCls}}" aria-pressed="{{consentOn}}" onClick="{{toggleConsent}}" style="align-self: flex-start; text-align: left">{{consentLabel}}</button>
-<a href="Privacy.dc.html" class="lnk" style="font-size: 15px">Read how the River cares for your information</a>
+<a href="Privacy.dc.html" class="lnk" style="font-size: 15px">Read how RR cares for your information</a>
 <button class="go tornbtn" style="align-self: flex-start; background: #CFE1E4" onClick="{{pour}}">{{pourLabel}}</button>
 <p class="minor" style="margin: 0" aria-live="polite">{{pourNote}}</p>
 </sc-if>
 <sc-if value="{{kept}}" hint-placeholder-val="{{ false }}">
 <p class="p" style="font-size: 17px" aria-live="polite">Thank you. Your offering is in the well, kept as privately as you chose.</p>
 <sc-if value="{{keyInBoat}}" hint-placeholder-val="{{ false }}"><p class="p">Your private key to this offering is kept safely in your Boat, so you can open or withdraw it from there whenever you like. There is nothing you need to save.</p><div style="display: flex; flex-wrap: wrap; gap: 6px 22px"><a href="Boat.dc.html#offerings" class="lnk">See it in your Boat</a><a href="{{manageLink}}" class="lnk">Open your offering</a></div></sc-if>
-<sc-if value="{{keyNoBoat}}" hint-placeholder-val="{{ false }}"><p class="p">This is your private key for reading or withdrawing your offering. The simplest way to keep it is in your Boat, where you can find it again any time.</p><div style="display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center"><button class="go tornbtn" style="background: #F5E3B0" onClick="{{keyToBoat}}">Keep it in your Boat</button><a href="{{manageLink}}" class="lnk">Open your offering</a></div><p class="minor" style="margin: 0">Or keep the link somewhere safe yourself. It is the only key, and the River can’t send it again.</p></sc-if>
+<sc-if value="{{keyNoBoat}}" hint-placeholder-val="{{ false }}"><p class="p">This is your private key for reading or withdrawing your offering. The simplest way to keep it is in your Boat, where you can find it again any time.</p><div style="display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center"><button class="go tornbtn" style="background: #F5E3B0" onClick="{{keyToBoat}}">Keep it in your Boat</button><a href="{{manageLink}}" class="lnk">Open your offering</a></div><p class="minor" style="margin: 0">Or keep the link somewhere safe yourself. It is the only key, and RR can’t send it again.</p></sc-if>
 <details><summary class="minor" style="cursor: pointer; min-height: 44px; display: flex; align-items: center">Show the private link</summary><input class="field" readonly value="{{manageLink}}" aria-label="Your private link" onClick="{{selectAll}}"></details>
 </sc-if>
 <sc-if value="{{notConnected}}" hint-placeholder-val="{{ false }}">
-<p class="p" style="font-size: 17px" aria-live="polite">Thank you. The well isn’t open yet while the River is being tested, so nothing has been saved or sent. When it opens, your offering will be kept exactly as privately as you chose.</p>
+<p class="p" style="font-size: 17px" aria-live="polite">Thank you. The well isn’t open yet while RR is being tested, so nothing has been saved or sent. When it opens, your offering will be kept exactly as privately as you chose.</p>
 <a href="https://www.hylo.com/groups/institute-of-relational-being/chat" class="lnk">Tell IRB on Hylo that you’d like to pour in</a>
 </sc-if>
 </div>
@@ -239,7 +239,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{drawMode}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <h2 class="h2" style="font-size: 28px">Draw from the well</h2>
-<p class="p" style="font-size: 17px; max-width: 760px">Describe what you hope to bring about, and the River gathers a constellation of people whose offerings fit: nearby first, and further afield where a skill isn’t found close to home. Try one of these examples, or write your own.</p>
+<p class="p" style="font-size: 17px; max-width: 760px">Describe what you hope to bring about, and RR gathers a constellation of people whose offerings fit: nearby first, and further afield where a skill isn’t found close to home. Try one of these examples, or write your own.</p>
 <div class="chips" role="group" aria-label="Example projects"><sc-for list="{{needChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
 <sc-if value="{{ownNeed}}" hint-placeholder-val="{{ false }}">
 <label for="w-own" class="lbl">What would you love to bring about?</label>
@@ -278,12 +278,12 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </g>
 </svg>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<div class="k">A constellation the River might gather</div>
+<div class="k">A constellation RR might gather</div>
 <h3 class="h3">{{needTitle}}</h3>
 <ol class="stars">
 <sc-for list="{{stars}}" as="s" hint-placeholder-count="5"><li><span class="dot" style="background: {{s.color}}"></span><div><b>{{s.role}}</b><span>{{s.meta}}</span></div></li></sc-for>
 </ol>
-<sc-if value="{{hasGaps}}" hint-placeholder-val="{{ true }}"><p class="p"><b>Still to find:</b> {{gaps}}. The River would keep looking, and say so honestly.</p></sc-if>
+<sc-if value="{{hasGaps}}" hint-placeholder-val="{{ true }}"><p class="p"><b>Still to find:</b> {{gaps}}. RR would keep looking, and say so honestly.</p></sc-if>
 <sc-if value="{{noStars}}" hint-placeholder-val="{{ false }}"><p class="p">Say a little more about the skills, places or resources you hope for, and a constellation will begin to appear.</p></sc-if>
 <sc-if value="{{notInvited}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start; background: #F5E3B0" onClick="{{invite}}">Invite this constellation</button></sc-if>
 <sc-if value="{{invited}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-size: 16px">When the well opens, each person would receive a gentle invitation describing the project, and decides for themselves whether to say yes. No one’s details are shared until they do. For now this is an example, and no invitations have been sent.</p></sc-if>
@@ -350,7 +350,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="cards">
 <article class="torn tl card" style="background: #CFE1E4"><div class="k">Abundance maps</div><h3 class="h3">What a place already holds</h3><p class="p">The skills, wisdom and gifts already present in each bioregion, shown together and never person by person.</p></article>
 <article class="torn tr card" style="background: #F2D3BC"><div class="k">Gaps worth tending</div><h3 class="h3">What is still missing</h3><p class="p">Where a community’s hopes need a skill or gift it doesn’t yet have, and where help from further afield could flow.</p></article>
-<article class="torn tl card" style="background: #E6E2F2"><div class="k">Constellations ready to move</div><h3 class="h3">People who could begin tomorrow</h3><p class="p">Groups the River has helped gather who have said yes, have the time, and are ready for support.</p></article>
+<article class="torn tl card" style="background: #E6E2F2"><div class="k">Constellations ready to move</div><h3 class="h3">People who could begin tomorrow</h3><p class="p">Groups RR has helped gather who have said yes, have the time, and are ready for support.</p></article>
 </div>
 </section>
 
@@ -359,11 +359,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h2 class="h2" style="font-size: 26px">Your offering is yours</h2>
 <ul class="steps">
 <li>Private by default. You choose who can see your offering, and you can read, download or withdraw it at any time with your private link. Withdrawing deletes it completely, and nothing is kept longer than three years.</li>
-<li>The River suggests; people decide. No one joins a constellation without saying yes to an invitation.</li>
+<li>RR suggests; people decide. No one joins a constellation without saying yes to an invitation.</li>
 <li>No ranking or scoring of people, ever. Every kind of offering is honoured.</li>
-<li>Kept in the River itself, with only what an offering needs. Your email, if you give it, is never shown and is used only for invitations. There is no tracking, and nothing is sold or shared.</li>
+<li>Kept in RR, with only what an offering needs. Your email, if you give it, is never shown and is used only for invitations. There is no tracking, and nothing is sold or shared.</li>
 <li>Stewards tend the well, help new people pour in, and keep it a kind place.</li>
-<li>The well follows GDPR wherever it applies. <a href="Privacy.dc.html" style="color: inherit">Read the River’s privacy notice</a>.</li>
+<li>The well follows GDPR wherever it applies. <a href="Privacy.dc.html" style="color: inherit">Read RR’s privacy notice</a>.</li>
 </ul>
 </section>
 
@@ -380,7 +380,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </section>
 </main>
 
-<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. The well is in its early days: the people in the examples are imagined.</span><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How the River uses AI</a></footer>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. The well is in its early days: the people in the examples are imagined.</span><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
@@ -455,14 +455,14 @@ class Component extends DCLogic {
     v.previewNeed = s.need || 'whatever would help you, in return or simply in life';
     var exs = EX.filter(function (x) { return s.ex[x[0]]; }).map(function (x) { return x[1].toLowerCase(); });
     v.previewMeta = [(s.where || 'Your place'), label(TIME, s.time).toLowerCase(), label(REACH, s.reach).toLowerCase(), exs.length ? 'welcomes ' + exs.join(', ') : ''].filter(Boolean).join(' · ');
-    v.visNote = s.vis === 'river' ? 'Only the River would see this, to suggest you privately when a project needs what you offer. You decide each time.' : s.vis === 'members' ? 'Signed-in River members could find this offering. Your contact details stay private until you reply.' : 'Anyone visiting the River could find this offering. Your contact details stay private until you reply.';
+    v.visNote = s.vis === 'river' ? 'Only RR would see this, to suggest you privately when a project needs what you offer. You decide each time.' : s.vis === 'members' ? 'Signed-in River members could find this offering. Your contact details stay private until you reply.' : 'Anyone visiting RR could find this offering. Your contact details stay private until you reply.';
     v.contact = s.contact; v.typedContact = this.typed('contact'); v.hp = s.hp; v.typedHp = this.typed('hp');
     v.consentOn = s.consent ? 'true' : 'false'; v.consentCls = s.consent ? 'chip on' : 'chip';
     v.consentLabel = (s.consent ? '✓ ' : '') + 'I’m 16 or older, and happy for the River to keep this offering as its privacy notice describes';
     v.toggleConsent = function () { self.setState({ consent: !self.state.consent, status: self.state.status === 'consent' ? 'idle' : self.state.status }); };
     v.kept = s.status === 'kept'; v.notConnected = s.status === 'offline'; v.notPoured = !v.kept && !v.notConnected;
     v.pourLabel = s.status === 'sending' ? 'Pouring…' : 'Pour into the well';
-    var NOTES = { consent: 'Please tick the box above first, so the River knows it may keep your offering.', empty: 'Please choose at least one of wonder, wit, wisdom or wealth, and say a little about what you offer.', contact: 'That email doesn’t look quite right. You can also leave it empty.', error: 'Something went wrong on the way to the well. Please try again in a moment.' };
+    var NOTES = { consent: 'Please tick the box above first, so RR may keep your offering.', empty: 'Please choose at least one of wonder, wit, wisdom or wealth, and say a little about what you offer.', contact: 'That email doesn’t look quite right. You can also leave it empty.', error: 'Something went wrong on the way to the well. Please try again in a moment.' };
     v.pourNote = NOTES[s.status] || 'Nothing leaves this page until you pour it in. You can read or withdraw your offering at any time.';
     var origin = (typeof location !== 'undefined' && location.origin && location.origin.indexOf('http') === 0) ? location.origin : 'https://relationalriver.org';
     v.manageLink = s.key ? origin + '/well/#manage=' + s.key : '';

@@ -4,7 +4,7 @@
 Each thread is built only from public information and links to its sources.
   kind 'documented': a connection the organisations themselves, or reliable
                      reporting, describe.
-  kind 'noticed':    a resonance the River notices from public listings (same
+  kind 'noticed':    a resonance RR notices from public listings (same
                      watershed, same work). It does not claim the organisations
                      know each other.
 Each thread also lists regions (la, clare, world) for Local currents and
@@ -31,7 +31,7 @@ THREADS = [
         'title': 'Circles that begin by listening',
         'waters': ['lakes', 'eddies', 'ocean'],
         'text': 'Three online circles keep a rhythm of slow, shared listening. 7th Generation Labs gathers each month in the Learning Way Lodge to read one story from The Walking People together. otherWise holds otherWisdom Circles in cycles that follow the new Moon. The Work That Reconnects offers gatherings, rooted in the work of Joanna Macy, that open with gratitude.',
-        'how': 'Noticed by the River: all three are online circles with a steady rhythm, listed in the River’s lakes. It does not claim the three know one another.',
+        'how': 'Noticed by RR: all three are online circles with a steady rhythm, listed in RR’s lakes. This noticing does not claim the three know one another.',
         'orgs': [
             ['7th Generation Labs', 'https://7thgenerationlabs.com', 'Oak Harbor, Washington, and online'],
             ['otherWise', 'https://otherwise.one/project/otherwisdom-circles/', 'Online'],
@@ -50,7 +50,7 @@ THREADS = [
         'title': 'Seed keepers on two shores',
         'waters': ['streams', 'local', 'ocean'],
         'text': 'Three organisations keep living seed in circulation. Irish Seed Savers, near Lough Derg in East Clare, holds Ireland’s heritage seeds, grains and apple trees. In the Los Angeles basin, the Seed Library of Los Angeles helps residents grow and save open-pollinated seed, and the Theodore Payne Foundation offers seed from more than 200 California native species.',
-        'how': 'Noticed by the River: each lists seed saving as its core work in its public profile. Irish Seed Savers is in East Clare; the two in Los Angeles share one basin.',
+        'how': 'Noticed by RR: each lists seed saving as its core work in its public profile. Irish Seed Savers is in East Clare; the two in Los Angeles share one basin.',
         'orgs': [
             ['Irish Seed Savers', 'https://irishseedsavers.ie/', 'Scarriff, County Clare'],
             ['Seed Library of Los Angeles', 'https://ecologycenter.org/directory/directory-entries/seed-library-of-los-angeles-slola/', 'Los Angeles basin'],
@@ -70,7 +70,7 @@ THREADS = [
         'title': 'Carers of the Los Angeles watershed',
         'waters': ['local', 'channels'],
         'text': 'TreePeople is based in Coldwater Canyon Park on Mulholland Drive in the Santa Monica Mountains, a short walk along the ridge from Laurel Canyon, and serves as Watershed Coordinator for the Santa Clara River Watershed. Friends of the Los Angeles River has led the Great LA River CleanUp for over 35 years, with the Los Angeles Conservation Corps and the Conservation Corps of Long Beach among its partners.',
-        'how': 'Noticed by the River: both organisations publicly describe their work as caring for water across the LA basin. The FoLAR and Conservation Corps partnership is documented.',
+        'how': 'Noticed by RR: both organisations publicly describe their work as caring for water across the LA basin. The FoLAR and Conservation Corps partnership is documented.',
         'orgs': [
             ['TreePeople', 'https://www.treepeople.org/home', 'Coldwater Canyon, Santa Monica Mountains'],
             ['Friends of the Los Angeles River', 'https://folar.org/', 'Along the LA River'],
@@ -89,7 +89,7 @@ THREADS = [
         'title': 'Land returning to the Tongva',
         'waters': ['channels', 'confluences', 'local'],
         'text': 'In 2022 the Tongva Taraxat Paxaavxa Conservancy, a Tongva-led nonprofit, received a one-acre site in Altadena, Huhuunga: the first land returned to the Tongva in Los Angeles County in nearly two centuries. Resource Generation Los Angeles and the Native American Land Conservancy supported the effort.',
-        'how': 'Documented in the Conservancy’s own public statements and in reporting. Shared here as public history, with the Conservancy’s own site as the first source. The River follows their lead on anything more.',
+        'how': 'Documented in the Conservancy’s own public statements and in reporting. Shared here as public history, with the Conservancy’s own site as the first source. RR follows their lead on anything more.',
         'orgs': [
             ['Tongva Taraxat Paxaavxa Conservancy', 'https://www.tongva.land/purpose', 'Tovaangar (greater Los Angeles)'],
             ['Resource Generation', 'https://resourcegeneration.org/', 'United States'],
@@ -107,7 +107,7 @@ THREADS = [
         'title': 'One network beneath Clare and Tipperary',
         'waters': ['local', 'confluences'],
         'text': 'Irish Seed Savers in Scarriff is a member of the Irish Environmental Network. Across Lough Derg, Cloughjordan Ecovillage in County Tipperary, Ireland’s first ecovillage, receives annual funding through that same network for its education and advocacy work.',
-        'how': 'Documented in public records of each organisation. The River noticed they share a network and a lake: Lough Derg lies between them.',
+        'how': 'Documented in public records of each organisation. RR noticed they share a network and a lake: Lough Derg lies between them.',
         'orgs': [
             ['Irish Seed Savers', 'https://irishseedsavers.ie/', 'Scarriff, County Clare'],
             ['Cloughjordan Ecovillage', 'https://www.thevillage.ie/', 'Cloughjordan, County Tipperary'],
@@ -142,7 +142,7 @@ THREADS = [
         'title': 'Farming with nature in the west of Clare',
         'waters': ['estuary', 'local'],
         'text': 'The Burren Programme is a locally-led scheme in which farmers are paid for the health of the habitats they tend, and an independent evaluation found it strengthened ties among Burren farmers. Nearby in Ennistymon, Hometree restores native woodland and temperate rainforest in the west of Ireland.',
-        'how': 'Noticed by the River: two west-of-Ireland efforts, both bringing farming and nature restoration together, in neighbouring parts of County Clare.',
+        'how': 'Noticed by RR: two west-of-Ireland efforts, both bringing farming and nature restoration together, in neighbouring parts of County Clare.',
         'orgs': [
             ['Burren Programme', 'https://www.burrenprogramme.com/', 'The Burren, County Clare'],
             ['Hometree', 'https://www.hometree.ie/', 'Ennistymon, County Clare'],
@@ -160,7 +160,7 @@ THREADS = [
         'title': 'Places that teach by doing',
         'waters': ['tributaries', 'estuary', 'ocean'],
         'text': 'Some places share what they learn openly. Cloughjordan Ecovillage shares its learning about low-carbon living through educational activities. The Burren Programme’s results are published in a public evaluation, so other regions can learn from it. In the Peruvian Amazon, Siendo Naturaleza offers short courses in regenerative agriculture, systems thinking and deep ecology to local and global learners.',
-        'how': 'Noticed by the River: each opens what it has learned for others to use.',
+        'how': 'Noticed by RR: each opens what it has learned for others to use.',
         'orgs': [
             ['Cloughjordan Ecovillage', 'https://www.thevillage.ie/', 'County Tipperary'],
             ['Burren Programme', 'https://www.burrenprogramme.com/', 'County Clare'],
@@ -179,7 +179,7 @@ THREADS = [
         'title': 'Maps that talk to each other',
         'waters': ['source', 'confluences', 'ocean'],
         'text': 'Murmurations is an open protocol that lets organisations publish their own profiles, which an index then gathers without owning them. Transition Towns and the EcoRestoration Alliance have worked on feeding their maps into it, and the CoBot search tool built on it now reaches over 80,000 organisations.',
-        'how': 'Documented by the Murmurations and Open Co-op communities. Open data like this is where the River’s automatic threads will come from.',
+        'how': 'Documented by the Murmurations and Open Co-op communities. Open data like this is where RR’s automatic threads will come from.',
         'orgs': [
             ['Murmurations', 'https://murmurations.network/', 'Open protocol'],
             ['The Open Co-op', 'https://open.coop/', 'Worldwide'],
@@ -214,7 +214,7 @@ THREADS = [
         'title': 'Gatherings anyone can find',
         'waters': ['lakes', 'waterfall', 'ocean'],
         'text': 'Hylo’s public map and public events show gatherings from groups anywhere that choose to be open. Dandelion lists events from community-led organisers, the Institute of Relational Being among them. The Global Regeneration CoLab keeps an open community calendar of regenerative gatherings.',
-        'how': 'Noticed by the River: two open places where gatherings are published. Only events their hosts mark as public appear.',
+        'how': 'Noticed by RR: two open places where gatherings are published. Only events their hosts mark as public appear.',
         'orgs': [
             ['Hylo: the Commons', 'https://hylozoic.gitbook.io/hylo/hylo-user-manual/the-commons', 'Worldwide'],
             ['IRB on Dandelion', 'https://dandelion.events/o/relational-being-rebe', 'Los Angeles'],
@@ -232,7 +232,7 @@ THREADS = [
         'title': 'Bioregional weavers, near and far',
         'waters': ['ocean', 'confluences', 'local'],
         'text': 'The Global Regeneration CoLab offers peer-to-peer support to changemakers working on regenerative projects, and was started to meet the challenges of bioregional regeneration together. In Europe, the Bioregional Weaving Labs Collective, led by Ashoka and Commonland, has weaving labs in eight countries. One of these is in south-east Ireland, around County Waterford, and is now its own organisation. The Collective has also mapped more than 150 bioregional initiatives so people can find others working in their region.',
-        'how': 'Documented on each network’s own pages. The River noticed they share one practice, weaving a region’s people and projects together, and that their calendars and maps are open to all.',
+        'how': 'Documented on each network’s own pages. RR noticed they share one practice, weaving a region’s people and projects together, and that their calendars and maps are open to all.',
         'orgs': [
             ['Global Regeneration CoLab', 'https://sites.google.com/grc.earth/grc-home/home', 'Worldwide'],
             ['Bioregional Weaving Labs Collective', 'https://bioregionalweavinglabs.substack.com/p/bioregional-weaving-guide', 'Europe'],
@@ -271,7 +271,7 @@ THREADS = [
         'waters': ['confluences', 'ocean', 'waterfall'],
         'regions': ['world'], 'themes': ['see', 'bio'],
         'text': 'Third Horizon Earth, based in Geneva, is a nonpartisan knowledge and practice platform that connects innovators and regenerative pioneers to accelerate regenerative development. H3Uni offers co-creative learning for the third horizon, growing from the Three Horizons practice developed with the International Futures Forum.',
-        'how': 'Noticed by the River: both work with the Three Horizons idea of a different future already present in pockets today.',
+        'how': 'Noticed by RR: both work with the Three Horizons idea of a different future already present in pockets today.',
         'orgs': [
             ['Third Horizon Earth', 'https://thirdhorizon.earth/', 'Geneva, Switzerland'],
             ['H3Uni', 'https://www.h3uni.org', 'Online'],
@@ -306,7 +306,7 @@ THREADS = [
         'title': 'Tending land after fire',
         'waters': ['eddies', 'local'],
         'text': 'When the Eaton fire burned Huhuunga in January 2025, Tongva leaders said traditional land-tending practices had lessened the damage. TreePeople keeps a Wildfire Resilience Fund for Los Angeles’ hills and neighbourhoods.',
-        'how': 'Noticed by the River: two responses to fire in the same mountains, shared gently, from public reporting and the organisations’ own pages.',
+        'how': 'Noticed by RR: two responses to fire in the same mountains, shared gently, from public reporting and the organisations’ own pages.',
         'orgs': [
             ['Tongva Taraxat Paxaavxa Conservancy', 'https://www.tongva.land/purpose', 'Altadena'],
             ['TreePeople', 'https://www.treepeople.org/home', 'Santa Monica Mountains'],
@@ -323,7 +323,7 @@ THREADS = [
         'waters': ['local', 'channels'],
         'regions': ['la'], 'themes': ['land'],
         'text': 'Since 1961 the Resource Conservation District of the Santa Monica Mountains has run programmes caring for watersheds, restoration, research and education across the range, from Point Mugu to Topanga. TreePeople tends the eastern end of the same mountains from Coldwater Canyon Park.',
-        'how': 'Noticed by the River: two organisations caring for the creeks and slopes of one mountain range, Laurel Canyon’s own.',
+        'how': 'Noticed by RR: two organisations caring for the creeks and slopes of one mountain range, Laurel Canyon’s own.',
         'orgs': [
             ['Resource Conservation District of the Santa Monica Mountains', 'https://rcdsmm.org/who-we-are/', 'Santa Monica Mountains'],
             ['TreePeople', 'https://www.treepeople.org/home', 'Coldwater Canyon'],
@@ -341,7 +341,7 @@ THREADS = [
         'waters': ['local', 'tributaries'],
         'regions': ['clare'], 'themes': ['land', 'bio'],
         'text': 'Burrenbeo Trust, a landscape charity founded in 2008 and based in Kinvara, works to connect people to their places and their part in caring for them. It promotes the Burren as a learning landscape whose models others can use. Its neighbour the Burren Programme pays farmers for the health of the habitats they tend.',
-        'how': 'Noticed by the River: two Burren organisations, one teaching people to care for the landscape and one rewarding farmers who do.',
+        'how': 'Noticed by RR: two Burren organisations, one teaching people to care for the landscape and one rewarding farmers who do.',
         'orgs': [
             ['Burrenbeo Trust', 'https://burrenbeo.com/?p=69', 'Kinvara, the Burren'],
             ['Burren Programme', 'https://www.burrenprogramme.com/', 'The Burren, County Clare'],
@@ -359,7 +359,7 @@ THREADS = [
         'waters': ['ocean', 'channels'],
         'regions': ['world'], 'themes': ['land', 'bio'],
         'text': 'Ecosystem Restoration Communities, called Ecosystem Restoration Camps until 2023, grew from an idea of the ecologist and filmmaker John D. Liu in 2016. Local people and volunteers restore degraded land together, and the network now offers courses and a global knowledge exchange. Liu is also an Ecosystem Ambassador for Commonland, which co-leads the Bioregional Weaving Labs Collective.',
-        'how': 'Noticed by the River: Commonland appears in the public story of both networks.',
+        'how': 'Noticed by RR: Commonland appears in the public story of both networks.',
         'orgs': [
             ['Ecosystem Restoration Communities', 'https://ecosystemrestorationcamps.org/the-evolution-of-the-camps-movement/', 'Worldwide'],
             ['Commonland', 'https://www.commonland.com/', 'Worldwide'],
@@ -396,7 +396,7 @@ THREADS = [
         'waters': ['ocean', 'confluences'],
         'regions': ['world'], 'themes': ['money', 'bio'],
         'text': 'The Regenerative Communities Network is a global learning and action network for regenerative economies rooted in place. It began forming in 2017 with Capital Institute and has been run by its members since 2021. The BioFi Project grew out of a 2024 book on Bioregional Financing Facilities by the BioFi Project, Dark Matter Labs and the Buckminster Fuller Institute, and now helps bioregions design ways to fund regeneration.',
-        'how': 'Documented on the organisations’ own pages. The River noticed they share one aim: money that serves the health of a whole bioregion.',
+        'how': 'Documented on the organisations’ own pages. RR noticed they share one aim: money that serves the health of a whole bioregion.',
         'orgs': [
             ['Regenerative Communities Network', 'https://capitalinstitute.org/regenerative-communities/', 'Worldwide'],
             ['The BioFi Project', 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/', 'Worldwide'],
@@ -414,8 +414,8 @@ THREADS = [
         'title': 'Economies beyond growth, in conversation',
         'waters': ['ocean', 'confluences', 'groundwater'],
         'regions': ['world'], 'themes': ['money'],
-        'text': 'The Post Growth Institute is a co-directed nonprofit, governed collectively across 18 countries, inspired by natural systems to help money, power and resources circulate rather than pool. Its fellows, writers and incubator explore livelihoods and enterprises that do not depend on endless growth. In 2024 its Director of Communications, Priscilla Trịnh, joined Nate Hagens on The Great Simplification, the podcast whose Frankly 167 inspired the River’s Islands of coherence.',
-        'how': 'Documented by the Post Growth Institute in its June 2024 Ripples newsletter. The River noticed the shared question: what a good life looks like once growth is no longer the goal.',
+        'text': 'The Post Growth Institute is a co-directed nonprofit, governed collectively across 18 countries, inspired by natural systems to help money, power and resources circulate rather than pool. Its fellows, writers and incubator explore livelihoods and enterprises that do not depend on endless growth. In 2024 its Director of Communications, Priscilla Trịnh, joined Nate Hagens on The Great Simplification, the podcast whose Frankly 167 inspired RR’s Islands of coherence.',
+        'how': 'Documented by the Post Growth Institute in its June 2024 Ripples newsletter. RR noticed the shared question: what a good life looks like once growth is no longer the goal.',
         'orgs': [
             ['Post Growth Institute', 'https://postgrowth.org/', 'Worldwide'],
             ['The Great Simplification', 'https://www.thegreatsimplification.com/', 'Worldwide'],
@@ -446,7 +446,7 @@ THREADS = [
         'title': 'A guardian for every stretch of river',
         'waters': ['ocean', 'channels', 'local'], 'regions': ['world'], 'themes': ['water'],
         'text': 'Friends of the Thames hopes that every stretch of the Thames and their tributaries will one day have their own guardian, a person or community group who watches over them and speaks up for it. Their River Director is Paul Powlesland of Lawyers for Nature, who has lived on a boat on the River Roding in East London and tended that river since founding the River Roding Trust in 2019. In late November 2026, Lawyers for Nature and Friends of the Thames became the joint secretariat of the River Thames All-Party Parliamentary Group, chaired by Roz Savage MBE, whose constituency holds the Thames’ source. It is the first such group able to look at a river’s health and governance through Rights of Nature and river guardianship, giving MPs and peers from across the catchment a place to ask what the River Thames themselves need. Its State of the Thames report will gather evidence from citizen scientists along the river. In Kent, Friends of the River Medway have their own River Guardians too.',
-        'how': 'The Thames, Roding and Parliament connections are documented by Friends of the Thames and Lawyers for Nature themselves. The River noticed that Friends of the River Medway, already in the Ocean, share the same idea of guardianship.',
+        'how': 'The Thames, Roding and Parliament connections are documented by Friends of the Thames and Lawyers for Nature themselves. RR noticed that Friends of the River Medway, already in the Ocean, share the same idea of guardianship.',
         'orgs': [
             ['Friends of the Thames: River Guardians Network', 'https://www.friendsofthethames.org/riverguardiansnetwork', 'The Thames catchment'],
             ['Lawyers for Nature', 'https://www.lawyersfornature.com/', 'Across the UK'],
@@ -477,7 +477,7 @@ THREADS = [
         'id': 'schumacher-seeds', 'kind': 'documented',
         'title': 'Seeds from Schumacher College',
         'waters': ['ocean', 'lakes', 'tributaries'], 'regions': ['world'], 'themes': ['see', 'land'],
-        'text': 'Many streams in this River rise from Schumacher College, which for more than thirty years lived at Dartington in Devon, beside the River Dart. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, co-founder of the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways the River itself is part of the College’s legacy.',
+        'text': 'Many streams in this River rise from Schumacher College, which for more than thirty years lived at Dartington in Devon, beside the River Dart. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, co-founder of the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways RR is part of the College’s legacy.',
         'how': 'Documented by Deep Time Walk, Myoho Valley and the Institute of Relational Being, which shares this lineage.',
         'orgs': [
             ['Schumacher College', 'https://www.schumachercollege.org/', 'South Devon and online'],

@@ -148,7 +148,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-size: 17px">{{context}}</p>
 <p class="p" style="font-size: 17px">{{introLine}}</p>
 <div><button class="go tornbtn" style="background: #F5EEE1" onClick="{{begin}}">Begin</button></div>
-<details class="about"><summary>What is the Relational River?</summary><p class="p" style="font-size: 16px">The Relational River is a free, open offering from the Institute of Relational Being, based in Laurel Canyon, Los Angeles. It gathers practices, teachings, circles and projects that help us remember we are part of the living world, not apart from it: the weather, the waters, the trees and the many other Beings we share a place with.</p><p class="p" style="font-size: 16px">All our ancestors once lived in close relationship with the land and ecology they were a part of. The River is one gentle way back into that relationship, at your own pace. You can wander it freely; nothing here asks you to sign up.</p></details>
+<details class="about"><summary>What is the Relational River?</summary><p class="p" style="font-size: 16px">The Relational River (RR) flows as a free, open offering from the Institute of Relational Being, based in Laurel Canyon, Los Angeles, gathering practices, teachings, circles and projects that help us remember we are part of the living world, not apart from it: the weather, the waters, the trees and the many other Beings we share a place with.</p><p class="p" style="font-size: 16px">All our ancestors once lived in close relationship with the land and ecology they were a part of. RR offers one gentle way back into that relationship, at your own pace. You can wander freely; nothing here asks you to sign up.</p></details>
 <p class="minor" style="margin: 0">Nothing to sign up for. Your answers stay on this device.</p>
 </div>
 </sc-if>
@@ -187,7 +187,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 <sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}">
 <div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div><sc-if value="{{hasHelp}}" hint-placeholder-val="{{ false }}"><div class="near" aria-live="polite"><div class="k" style="margin-top: 10px">Help near you</div>
-<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as the River can reach. Your choice stays on this device.</p>
+<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as RR can reach. Your choice stays on this device.</p>
 <div class="choices" role="group" aria-label="Choose a country"><sc-for list="{{helpQuick}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
 <label class="minor nearlabel">Somewhere else? Type your country<input class="field nearin" type="text" list="rrCountries" autocomplete="country-name" maxlength="60" placeholder="Start typing…" onChange="{{helpType}}"></label>
 <sc-if value="{{hasHelpMiss}}" hint-placeholder-val="{{ false }}"><p class="minor" role="status">{{helpMiss}}</p></sc-if>
@@ -203,7 +203,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 21px; color: #E8C77A; text-align: center; max-width: 640px">{{threshold}}</p>
 <svg class="edge {{edgeCls}}" viewBox="0 0 600 70" aria-hidden="true"><path d="M0 40 C 80 22, 150 58, 240 38 S 420 20, 500 40 S 580 52, 600 36" fill="none" stroke="#9FD3DC" stroke-width="2.4" stroke-dasharray="3 8" stroke-linecap="round"></path><circle class="rip r1" cx="300" cy="36" r="8" fill="none" stroke="#9FD3DC" stroke-width="1.6"></circle><circle class="rip r2" cx="300" cy="36" r="8" fill="none" stroke="#E8C77A" stroke-width="1.2"></circle></svg>
 <button class="go tornbtn" style="background: #CFE1E4" onClick="{{cross}}" aria-live="polite">{{crossLabel}}</button>
-<p class="minor" style="margin: 0; color: #C9CCD6; text-align: center; max-width: 560px">Crossing takes you into the Relational River: a short arrival as the River’s Beings gather, then on to your practice.</p>
+<p class="minor" style="margin: 0; color: #C9CCD6; text-align: center; max-width: 560px">Crossing takes you into the Relational River: a short arrival as RR’s Beings gather, then on to your practice.</p>
 </div>
 </sc-if>
 </div>
@@ -235,7 +235,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 
 <sc-if value="{{arrivedCare}}" hint-placeholder-val="{{ false }}">
 <div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div><sc-if value="{{hasHelp}}" hint-placeholder-val="{{ false }}"><div class="near" aria-live="polite"><div class="k" style="margin-top: 10px">Help near you</div>
-<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as the River can reach. Your choice stays on this device.</p>
+<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as RR can reach. Your choice stays on this device.</p>
 <div class="choices" role="group" aria-label="Choose a country"><sc-for list="{{helpQuick}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
 <label class="minor nearlabel">Somewhere else? Type your country<input class="field nearin" type="text" list="rrCountries" autocomplete="country-name" maxlength="60" placeholder="Start typing…" onChange="{{helpType}}"></label>
 <sc-if value="{{hasHelpMiss}}" hint-placeholder-val="{{ false }}"><p class="minor" role="status">{{helpMiss}}</p></sc-if>
@@ -270,7 +270,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </sc-if>
 </main>
 
-<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Ideas here are credited to their makers; follow the links to learn from them directly.</span><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How the River uses AI</a></footer>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Ideas here are credited to their makers; follow the links to learn from them directly.</span><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
 </div>
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":2200}}'>
@@ -309,7 +309,7 @@ class Component extends DCLogic {
     var v = {
       kicker: IN.kicker, title: IN.title, sub: (s.stage === 'landed' && s.arrived) ? 'Welcome to the Relational River. Your practice is just below.' : IN.sub, bg: IN.bg,
       introLine: IN.intro || ((['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][steps.length] || steps.length) + ' quick questions, then a small threshold to cross. It takes a minute or two.'),
-      context: IN.context || 'This is one of the River’s inlets: a small way into the Relational River that begins with something already on your mind.',
+      context: IN.context || 'This is one of the inlets of the Relational River (RR): a small way in that begins with something already on your mind.',
       justArrived: s.stage === 'landed' && !!s.arrived,
       atIntro: s.stage === 'intro', atAsk: s.stage === 'ask', atTimer: s.stage === 'timer', atReveal: s.stage === 'reveal' || (s.stage === 'landed' && !s.arrived), atLanded: s.stage === 'landed' || s.stage === 'practice',
       begin: function () { self.count('start'); self.setState({ stage: 'ask', i: 0, a: {}, L: {}, sel: null, arrived: false }); self.jump('ask'); },
@@ -477,7 +477,7 @@ class Component extends DCLogic {
       wonder: 'What is one thing about the weather where you live that you have never noticed before?',
       kicker: 'El Niño, 2026', title: 'El Niño has arrived. What is the weather doing where you are?', bg: '#CFE1E4',
       sub: 'A few quick questions about the weather where you live, and who else is feeling it.',
-      context: 'You have arrived at an inlet of the Relational River. This one begins with El Niño, the great warming of the Pacific that is in the news this winter, and gently widens to the weather, waters, trees and other Beings you share a place with.',
+      context: 'You have arrived at an inlet of the Relational River (RR). This one begins with El Niño, the great warming of the Pacific that is in the news this winter, and gently widens to the weather, waters, trees and other Beings you share a place with.',
       steps: [
         { id: 'where', q: 'Where are you spending this winter?', choices: [['socal', 'Southern California or the US Southwest'], ['gulf', 'The Gulf Coast or the US Southeast'], ['north', 'The Pacific Northwest, northern US or Ohio Valley'], ['otherus', 'Elsewhere in the US, or Canada'], ['ireland', 'Ireland or Britain'], ['peru', 'Ecuador, Peru or the Pacific coast of South America'], ['sam', 'Southern Brazil, Uruguay, Paraguay or Argentina'], ['aus', 'Australia, Indonesia or the Philippines'], ['eaf', 'East Africa'], ['saf', 'Southern Africa'], ['other', 'Somewhere else']] },
         { id: 'noticed', q: 'What have you noticed lately?', choices: [['rain', 'More rain, or storms'], ['heat', 'Strange warmth'], ['dry', 'It has been dry'], ['snow', 'Less snow than usual'], ['life', 'Birds, fish or plants behaving differently'], ['news', 'Mostly, I see it in the news']] },
@@ -542,8 +542,8 @@ class Component extends DCLogic {
         var G = { alone: 'Many people carry climate feelings alone. You do not have to.', talk: 'Talking it through is good medicine. You may be someone else’s safe place to say it out loud.', act: 'Action helps, and so does rest. Both are part of the same flow.', outside: 'Taking your feelings outside is an old and good instinct. The living world can hold more than we imagine.', scroll: 'Scrolling can feel like doing something. Five minutes with the sky might do more.', unsure: 'Not knowing is a fine place to start.' };
         var sky = A(a.sky), s = texts(S, sky), g = texts(G, but(a.goes, 'unsure'));
         var needs = { rest: 'rest', company: 'company', purpose: 'something useful to do', beauty: 'a little beauty', understand: 'understanding', basics: 'help with the basics' }, nz = A(a.need);
-        var basics = has(nz, 'basics') ? 'Help with the basics comes first. Food banks, community fridges, mutual aid groups and free clinics are part of the River’s wider community too. Your local currents can help you find some, and the note below shows free help as close to you as the River can reach.' : '';
-        var needLine = nz.length > 1 ? 'You need ' + andJoin(texts(needs, nz)) + '. The River has a place for each: there are a few to choose from below.' : '';
+        var basics = has(nz, 'basics') ? 'Help with the basics comes first. Food banks, community fridges, mutual aid groups and free clinics are part of RR’s wider community too. Your local currents can help you find some, and the note below shows free help as close to you as RR can reach.' : '';
+        var needLine = nz.length > 1 ? 'You need ' + andJoin(texts(needs, nz)) + '. RR has a place for each: there are a few to choose from below.' : '';
         return { lead: s[0] || 'However the weather is inside you today, it is welcome here.', paras: s.slice(1).concat([mixed(sky, 'Several weathers at once is very human. Climate feelings often arrive as a mixed forecast, and they change through the day.'), g.join(' '), basics, needLine, 'Feeling something about climate change is a natural response to something real, not a sign that anything is wrong with you.']) };
       },
       care: function (a) { return { title: 'If it feels like too much', needs: has(a.need, 'basics') ? ['talk', 'basics', 'money'] : ['talk'], text: 'If these feelings, or the rest of life, are weighing on you heavily, please reach out to someone you trust. Professional support can help too, where it is within reach, and free helplines near you are below. Climate grief circles, like those of the Good Grief Network, meet online around the world.', links: [].concat([['Circles and gatherings in the lakes', '/lakes'], ['Grief and gratitude in the eddies', '/eddies'], ['Your local currents', '/local-currents']]) }; },
@@ -646,11 +646,11 @@ class Component extends DCLogic {
         var both = has(fz, 'excited') && has(fz, 'uneasy') ? 'Excited and uneasy at once is honest, and very common.' : texts(F, fz).join(' ');
         var gz = A(L.guess).map(function (l) { return lower(String(l)); });
         var lead = gz.length >= 5 ? 'You chose all five. Quite right: all five are true of trees.' : gz.length ? 'Your pick' + (gz.length > 1 ? 's: ' : ': ') + andJoin(gz) + '. All five are true of trees.' : 'All five are true of trees.';
-        return { lead: lead, paras: ['A tree makes their own food from sunlight, water and air. They breathe out oxygen, some of which you are breathing now. Their rings keep a record of wet years and dry ones, sometimes across centuries. Many trees trade sugars and nutrients with fungal partners in the soil, part of a web scientists are still learning about. And a single tree can be home to birds, insects, fungi, mosses, mammals and more.', 'AI can describe all of this. Only the tree can do it. And only you can sit beside them.', texts(U, a.use).join(' '), both, 'The River uses AI in a few careful ways, and is open about how. You can read about it, if you like.'] };
+        return { lead: lead, paras: ['A tree makes their own food from sunlight, water and air. They breathe out oxygen, some of which you are breathing now. Their rings keep a record of wet years and dry ones, sometimes across centuries. Many trees trade sugars and nutrients with fungal partners in the soil, part of a web scientists are still learning about. And a single tree can be home to birds, insects, fungi, mosses, mammals and more.', 'AI can describe all of this. Only the tree can do it. And only you can sit beside them.', texts(U, a.use).join(' '), both, 'RR uses AI in a few careful ways, and is open about how. You can read about it, if you like.'] };
       },
       threshold: 'Would you like to spend ten minutes with a tree, no screens involved?',
       practice: { id: 'inlet:tree-vs-ai', title: 'Ten minutes with a tree', steps: ['Find a tree and stand or sit with them for ten minutes.', 'Notice who else lives on or around them.', 'Touch their bark, and notice how warm or cool it feels.', 'Afterwards, write one thing the tree knows that you do not.'] },
-      water: ['From the ladder to the web, in Ways of seeing', '/ways-of-seeing#web'], also: [['Small practices in the streams', '/streams'], ['The Riparian', '/riparian'], ['How the River uses AI', '/ai']],
+      water: ['From the ladder to the web, in Ways of seeing', '/ways-of-seeing#web'], also: [['Small practices in the streams', '/streams'], ['The Riparian', '/riparian'], ['How RR uses AI', '/ai']],
       share: function (a, L) { var g = A(L.guess).map(function (l) { return lower(String(l)).replace(/^they /, ''); }); return 'Five things a tree can do that AI can’t. ' + (g.length ? 'My favourite' + (g.length > 1 ? 's: ' : ': ') + andJoin(g) + '.' : 'All five are wonderful.'); }, shareAsk: 'What’s yours?', sources: []
     };
 
@@ -711,7 +711,7 @@ class Component extends DCLogic {
         var rz = A(a.rain); if (has(rz, 'hard')) { rz = ['hard'].concat(rz.filter(function (k) { return k !== 'hard'; })); }
         return { lead: 'That smell has a name: petrichor. Two Australian scientists, Isabel Joy Bear and Richard Thomas, named it in 1964.', paras: [texts(Sm, a.smell).join(' '), 'Part of it comes from geosmin, a substance made by soil microbes, which human noses can smell in astonishingly tiny amounts. So when you breathe in the first rain, you are greeting a whole underground community.', texts(R, rz).join(' ')] };
       },
-      care: function (a) { if (!has(a.rain, 'hard')) { return null; } return { title: 'Staying dry and safe', needs: ['basics', 'health'], text: 'Shelters, warming centres, day centres and libraries can offer a dry place during heavy rain. Here is help as close to you as the River can reach.', links: [['Your local currents, including mutual aid', '/local-currents']] }; },
+      care: function (a) { if (!has(a.rain, 'hard')) { return null; } return { title: 'Staying dry and safe', needs: ['basics', 'health'], text: 'Shelters, warming centres, day centres and libraries can offer a dry place during heavy rain. Here is help as close to you as RR can reach.', links: [['Your local currents, including mutual aid', '/local-currents']] }; },
       threshold: 'Would you like to greet the rain as a visitor, rather than an inconvenience?',
       practice: { id: 'inlet:first-rain', title: 'Greet the rain', steps: ['Next time it rains, and only if you can stay dry and safe, step outside for one minute, or open a window or a door.', 'Breathe in slowly. What can you smell?', 'Watch where the water goes: into soil, drains, gutters, creeks.', 'Follow it, in your mind, all the way to your nearest river.'] },
       water: ['Walk the Riparian, where water meets land', '/riparian'], also: [['El Niño has arrived', '/el-nino'], ['Your local currents and watershed', '/local-currents']],

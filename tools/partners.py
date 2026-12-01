@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The River's living partner index.
+"""RR's living partner index.
 
 One list of partner organisations, used by the Ocean page (and ready for other
 waters). Add or correct a partner here once, then run:

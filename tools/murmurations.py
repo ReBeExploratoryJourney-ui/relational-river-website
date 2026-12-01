@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Murmurations profiles: the River's offerings, shared in an open format.
+"""Murmurations profiles: RR's offerings, shared in an open format.
 
 Murmurations (https://murmurations.network) is an open protocol for sharing
 data between platforms and networks. Each profile is a small JSON file the
@@ -7,7 +7,7 @@ River hosts itself; the Murmurations index keeps a pointer to it, and maps
 and directories (Catalist among them) can then find it.
 
 This writes murmurations/*.json, served at /murmurations/:
-  - relational-river.json  the River itself (organizations_schema-v1.0.0)
+  - relational-river.json  RR (organizations_schema-v1.0.0)
   - canal.json             the Canal, a guided path (organizations_schema-v1.0.0)
   - spring-<id>.json       each open Spring, as an offer (offers_wants_schema-v0.1.0)
 
@@ -16,9 +16,9 @@ be accepted by the live index (catalist_object exists only in the test library).
   - index.json             a plain list of the profiles above
 
 Care: every Spring is someone else's offering. A spring profile describes
-the River's listing of it, names and links the makers, and never claims
+RR's listing of it, names and links the makers, and never claims
 their identity.
-If a maker publishes their own Murmurations profile, the River can stop
+If a maker publishes their own Murmurations profile, RR can stop
 listing theirs. Spring profiles carry 'expires_at' (the closing date), so the
 index lets them go on its own once a spring closes.
 

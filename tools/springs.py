@@ -13,7 +13,7 @@ between /*SPRINGS*/ and /*END SPRINGS*/ markers.
 Fields: 'cost' is 'free', 'paid' or 'gift' (donation or pay-what-you-can),
 with an optional 'costNote'. 'found' says how the spring reached the River;
 springs gathered automatically carry 'noticed': True and appear as
-"Noticed by the River". See docs/springs-ethos.md for what belongs here.
+"Noticed by RR". See docs/springs-ethos.md for what belongs here.
 """
 import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent

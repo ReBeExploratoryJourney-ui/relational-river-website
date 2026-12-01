@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make share cards (og/<slug>.png) and printable posters (posters/<slug>.pdf) for each inlet.
 
-Needs rsvg-convert, the qrcode package, and the River's fonts installed locally.
+Needs rsvg-convert, the qrcode package, and RR's fonts installed locally.
     python3 tools/inlet_cards.py /tmp/inlets.json
 """
 import json, subprocess, sys, textwrap, base64
