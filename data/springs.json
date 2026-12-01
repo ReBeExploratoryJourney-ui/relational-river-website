@@ -2,6 +2,25 @@
  "updated": "2026-12-01",
  "springs": [
   {
+   "id": "voicecraft-earth-magic-matriarch",
+   "host": "The Voicecraft Project, guided by Simon van der Els",
+   "hostHref": "https://www.voicecraft.io",
+   "title": "Earth Magic: Matriarch",
+   "kind": "Online imaginal practice",
+   "fmt": "online",
+   "when": "Sunday 6 December 2026, 3:30 to 5:00 EST: 08:30 in the UK, 19:30 in Sydney, or 00:30 Sunday on the US West Coast",
+   "where": "Online, on Voicecraft’s conversation platform; a join link comes after booking",
+   "lang": "English",
+   "text": "A group practice on the theme of Matriarch: tuning in to the living Earth together through deep listening and subtle body awareness, and asking what the Earth is calling us to become aware of. Guided by Simon van der Els, a biologist and shamanic practitioner, with speaking participants including Adriana Forte, author of The Matriarch and the Machine, and Tom Lyons. You are welcome to simply listen, or to respond through writing, painting, movement or drawing.",
+   "closes": "2026-12-06",
+   "href": "https://events.humanitix.com/earth-magic-matriarch",
+   "cta": "Book your place",
+   "theme": "land",
+   "cost": "paid",
+   "costNote": "From A$5, so places go to those who mean to come; you can pay a little more to cover someone else’s ticket. No refunds.",
+   "found": "Shared by Joe, a friend and colleague of Simon"
+  },
+  {
    "id": "bwl-hope-2027",
    "host": "Bioregional Weaving Labs, with Dark Matter Labs and Wire Group",
    "hostHref": "https://bioregionalweavinglabs.org/",

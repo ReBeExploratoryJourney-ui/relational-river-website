@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Earth Magic: Matriarch",
+  "description": "A group practice on the theme of Matriarch: tuning in to the living Earth together through deep listening and subtle body awareness, and asking what the Earth is calling us to become aware of. Guided by Simon van der Els, a biologist and shamanic practitioner, with speaking participants including Adriana Forte, author of The Matriarch and the Machine, and Tom Lyons. You are welcome to simply listen, or to respond through writing, painting, movement or drawing. Sunday 6 December 2026, 3:30 to 5:00 EST: 08:30 in the UK, 19:30 in Sydney, or 00:30 Sunday on the US West Coast; Online, on Voicecraft’s conversation platform; a join link comes after booking; From A$5, so places go to those who mean to come; you can pay a little more to cover someone else’s ticket. No refunds.. Offered by The Voicecraft Project, guided by Simon van der Els. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://events.humanitix.com/earth-magic-matriarch",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online imaginal practice",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://events.humanitix.com/earth-magic-matriarch"
+  },
+  "expires_at": 1796601599
+}
