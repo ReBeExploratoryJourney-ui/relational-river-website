@@ -409,6 +409,25 @@ THREADS = [
         ],
     },
     {
+        'id': 'crisis-whole',
+        'kind': 'noticed',
+        'title': 'Seeing the crisis whole, and what might grow after growth',
+        'waters': ['ocean', 'tributaries', 'groundwater'],
+        'regions': ['world'], 'themes': ['see', 'money'],
+        'text': 'Planet: Critical, the podcast and newsletter of journalist Rachel Donald, investigates why the world is in crisis, from energy and economics to corruption and power, and carries conversations on degrowth, including with Jason Hickel. The Post Growth Institute explores livelihoods and enterprises that do not depend on endless growth. The Great Simplification, whose reflections inspired RR’s Islands of coherence, looks at energy, our economy and the transition ahead.',
+        'how': 'Noticed by RR: all three ask, from their own public pages and episodes, what a good life could look like once endless growth is no longer the goal. This noticing does not claim they know one another.',
+        'orgs': [
+            ['Planet: Critical', 'https://www.planetcritical.com/', 'Worldwide'],
+            ['Post Growth Institute', 'https://postgrowth.org/', 'Worldwide'],
+            ['The Great Simplification', 'https://www.thegreatsimplification.com/', 'Worldwide'],
+        ],
+        'sources': [
+            ['Planet: Critical: start here', 'https://www.planetcritical.com/start-here/'],
+            ['Degrowth and Ecosocialism | Jason Hickel, on Planet: Critical', 'https://www.planetcritical.com/degrowth-and-ecosocialism-jason-hickel/'],
+            ['Post Growth Institute: who we are', 'https://postgrowth.org/who-we-are/'],
+        ],
+    },
+    {
         'id': 'beyond-growth',
         'kind': 'documented',
         'title': 'Economies beyond growth, in conversation',

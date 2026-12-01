@@ -88,6 +88,16 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Planet: Critical",
+  "place": "Independent, with readers in 188 countries",
+  "text": "Journalist Rachel Donald investigates why the world is in crisis, and what to do about it, connecting energy, economics, ecology, politics and power through a podcast, essays and investigations into climate corruption. Free for everyone, carried by readers who choose to support it. Some of it is heavy, so take it gently; the Eddies are here if you need rest.",
+  "theme": "Ways of seeing",
+  "k": "see",
+  "href": "https://www.planetcritical.com/",
+  "founder": "Created by journalist Rachel Donald",
+  "shaped": False
+ },
+ {
   "name": "Unearthodox",
   "place": "Versoix, near Geneva, Switzerland, working worldwide",
   "text": "Grown from the legacy of the Luc Hoffmann Institute, Unearthodox drives systems change through social innovation, so that people and the rest of nature can thrive together. It supports edge-walking innovators through its Exploration Co-Lab, rethinks innovation with the Post Growth Institute, and shares essays from the people it convenes in its Deep Dives.",
