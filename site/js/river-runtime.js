@@ -179,6 +179,8 @@
     var vals = component.renderVals() || {};
     var out = [];
     for (var c = template.firstChild; c; c = c.nextSibling) { build(c, [vals], out); }
+    // River words: a gentle dotted underline on the first use of each of the River's own words (js/river-words.js)
+    if (window.RiverWords && window.RiverWords.mark) { try { window.RiverWords.mark(out); } catch (e) {} }
     patchKids(mount, out);
   }
 

@@ -85,6 +85,7 @@ div:has(> .desc){display:flow-root}
 <section class="{{descCls}}" aria-live="polite" style="position: absolute; left: 50%; top: 34%; transform: translateX(-50%); width: min(720px, 88vw); box-sizing: border-box; padding: 44px 52px; text-align: left; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; background: radial-gradient(ellipse at center, rgba(14,40,73,0.92) 0%, rgba(14,40,73,0.75) 55%, rgba(14,40,73,0) 100%); visibility: {{descVis}}">
 <div style="font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #C9CCD6"><sc-for list="{{wKicker}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05; color: #DCDCDC; font-variant-ligatures: none; font-feature-settings: 'liga' 0"><sc-for list="{{wTitle}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: #EDEDED"><sc-for list="{{wP0}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></p>
 <p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.45; color: #EDEDED"><sc-for list="{{wP1}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></p>
 <p style="margin: 0; font-size: 18px; line-height: 1.6"><sc-for list="{{wP2}}" as="w"><span class="w" style="--d: {{w.d}}; --dx: {{w.dx}}; --dy: {{w.dy}}; --r: {{w.r}}"><sc-if value="{{w.link}}" hint-placeholder-val="{{ false }}"><a href="{{w.href}}" target="_blank" rel="noopener">{{w.t}}</a></sc-if><sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span>{{w.t}}</span></sc-if></span><span>{{w.sp}}</span></sc-for></p>
 <div class="{{lineCls}}" style="animation-delay: {{btnDelay}}; display: flex; flex-wrap: wrap; gap: 16px; justify-content: flex-start; align-items: flex-end; padding-top: 8px">
@@ -187,6 +188,7 @@ class Component extends DCLogic {
     };
     var wKicker = words([{ t: 'Welcome to' }], 0);
     var wTitle = words([{ t: 'The Relational River' }], 0.1);
+    var wP0 = words([{ t: 'A free website with small, gentle ways to notice and care for the living world around you, wherever you are.' }], 0.2);
     var wP1 = words([{ t: 'A Source, like the headwaters of any river, offered through the' }, { t: 'Institute of Relational Being.', link: IRB }], 0.3);
     var wP2 = words([{ t: 'Good present to you, being of the human variety. The Relational River (RR) flows as an open-source offering of reciprocity and care, gathering the practices, teachings, circles and projects already flowing, so each of us can find a way in, at our own pace, from a first spring of curiosity toward an ocean of people and places tending life.' }], 0.5);
     var probe = document.querySelector('.vhprobe'), vh = (probe && probe.offsetHeight) || window.innerHeight || 800, wrap = document.querySelector('.arrwrap'), Hc = wrap ? wrap.offsetHeight : vh;
@@ -196,7 +198,7 @@ class Component extends DCLogic {
       pieces: pieces,
       stage: 'min(62vmin, 560px)',
       logoCls: condense ? 'logo condense' : (ph >= 2 ? 'logo dissolve' : 'logo'),
-      wKicker: wKicker, wTitle: wTitle, wP1: wP1, wP2: wP2,
+      wKicker: wKicker, wTitle: wTitle, wP0: wP0, wP1: wP1, wP2: wP2,
       descCls: ph >= 6 ? 'desc flowing' : 'desc',
       btnDelay: (0.7 + wi * 0.032 + 0.6).toFixed(2) + 's',
       logoTf: condense ? 'translate(-50%, -50%) translateY(' + srcY + ') scale(0.05) rotate(-24deg)' : (ph >= 4 ? 'translate(-50%, -50%) translateY(' + hoverY + ') scale(0.36) rotate(-14deg)' : 'translate(-50%, -50%)'),

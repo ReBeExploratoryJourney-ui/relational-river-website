@@ -12,6 +12,13 @@ This follows Joe's published Issue 2 (https://onrelationalbeing.substack.com/p/s
 - **Subtitle:** two warm, conversational sentences with water imagery about the goodness bubbling up this week, inviting people to see more at the Springs on the Relational River, ending with a playful wink `;)`.
 - **Header image** right under the date: a spring bubbling up in the top left, its river flowing down to the bottom right, with this week's springs as torn-paper tags in date order (date, name, host, cost). Only IRB's own badge as a logo.
 
+**Welcoming readers from outside this world.** Many readers are new to these ideas (Joe's own mom read Issue 2 and found some of it over her head). So, in every issue:
+
+- Open the greeting with one plain line for first-time readers, such as: "New here? The Relational River (RR) is a free website with small, gentle ways to notice and care for the living world around you, and to meet the people already tending it." Link relationalriver.org.
+- The first time a specialist word appears (bioregion, watershed, wellspring, regenerative, mutual aid, degrowth, Anthropocene, Symbiocene, Sit Spot and the like), add a short plain meaning in brackets or a dash, once per issue. Use the meanings in `js/river-words.js`, which are also shown at relationalriver.org/river-words.
+- In each spring, say plainly what it is (a talk, a walk, a course, a circle, a retreat) near the start, before any poetic description.
+- Before finishing, reread the whole note as someone with no background in ecology, philosophy or activism would. Prefer everyday words, one idea per sentence, and no unexplained names or acronyms. Poetry and River language are welcome once the plain meaning is clear.
+
 Then these sections, in this order and with these headings:
 
 1. **Good present to you, being of the human variety.** (a heading) – welcome readers to this week's update from the Institute of Relational Being, wish them well for the day or season, name the season in both hemispheres, and preview the week's theme. Close with one line on the Relational River (RR) (https://relationalriver.org) as a free, gentle way back into relationship, and the springs as some of the many ways in. Weave in "All our ancestors once lived in close relationship with the land and ecology they were a part of" only where it fits naturally.
