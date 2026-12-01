@@ -2,6 +2,8 @@
 
 Each Tuesday at 5:55am Pacific (so the note reaches the US that morning and Europe in the afternoon), the scheduled "gather new Springs" run also drafts this week's note as a Claude Doc for IRB to review, edit and paste into Substack. A markdown copy is saved here as `substack/YYYY-MM-DD.md`, and `substack/log.md` records which organisation was illuminated each week so the spotlight keeps rotating.
 
+Before drafting, read `substack/next-issue.md` if it exists: it holds Joe's requests for a coming issue. Follow the notes for this week, then delete those notes (or the file, once empty).
+
 ## Shape of each issue (about 400 to 600 words)
 
 1. **Good present to you** – two or three warm sentences: what this week's springs offer, and one line inviting readers into the Relational River (RR) (https://relationalriver.org). Weave in "All our ancestors once lived in close relationship with the land and ecology they were a part of" only where it fits naturally. Do not use the phrase "Earth is every human's first home".
