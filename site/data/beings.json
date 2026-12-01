@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-25",
+ "updated": "2026-12-01",
  "labels": {
   "portland": "Portland and the Willamette",
   "dart": "The River Dart, Devon",
@@ -117,18 +117,18 @@
     "alt": "Western Barn Owl, a photo by harry beaman on iNaturalist"
    },
    {
-    "name": "Upright hedge-parsley",
-    "img": "/data/beings/dart-3.jpeg",
-    "url": "https://www.inaturalist.org/observations/126880374",
-    "credit": "no rights reserved",
-    "alt": "Upright hedge-parsley, a photo by Mathew Robinson on iNaturalist"
-   },
-   {
     "name": "Adder",
-    "img": "/data/beings/dart-4.jpeg",
+    "img": "/data/beings/dart-3.jpeg",
     "url": "https://www.inaturalist.org/observations/14690101",
     "credit": "no rights reserved",
     "alt": "Adder, a photo by Simon Tonge on iNaturalist"
+   },
+   {
+    "name": "Upright hedge-parsley",
+    "img": "/data/beings/dart-4.jpeg",
+    "url": "https://www.inaturalist.org/observations/126880374",
+    "credit": "no rights reserved",
+    "alt": "Upright hedge-parsley, a photo by Mathew Robinson on iNaturalist"
    }
   ],
   "berlin": [
@@ -193,11 +193,11 @@
   ],
   "northern-rivers": [
    {
-    "name": "Dune Glider",
+    "name": "Balsam Beast",
     "img": "/data/beings/northern-rivers-1.jpg",
-    "url": "https://www.inaturalist.org/observations/44461662",
-    "credit": "(c) John Tann, some rights reserved (CC BY)",
-    "alt": "Dune Glider, a photo by John Tann on iNaturalist"
+    "url": "https://www.inaturalist.org/observations/107183105",
+    "credit": "(c) Samuel Frankel, some rights reserved (CC BY)",
+    "alt": "Balsam Beast, a photo by Samuel Frankel on iNaturalist"
    },
    {
     "name": "Fletcherodrilus fasciatus",
@@ -297,18 +297,18 @@
     "alt": "Atrocalopteryx atrata, a photo by rachelandjun on iNaturalist"
    },
    {
-    "name": "Skunk vine",
-    "img": "/data/beings/kyoto-3.jpeg",
-    "url": "https://www.inaturalist.org/observations/90261638",
-    "credit": "(c) yajapin, some rights reserved (CC BY)",
-    "alt": "Skunk vine, a photo by yajapin on iNaturalist"
-   },
-   {
     "name": "Hondo Macaque",
-    "img": "/data/beings/kyoto-4.jpg",
+    "img": "/data/beings/kyoto-3.jpg",
     "url": "https://www.inaturalist.org/observations/142592127",
     "credit": "(c) Michael Berardozzi, some rights reserved (CC BY)",
     "alt": "Hondo Macaque, a photo by Michael Berardozzi on iNaturalist"
+   },
+   {
+    "name": "Skunk vine",
+    "img": "/data/beings/kyoto-4.jpeg",
+    "url": "https://www.inaturalist.org/observations/90261638",
+    "credit": "(c) yajapin, some rights reserved (CC BY)",
+    "alt": "Skunk vine, a photo by yajapin on iNaturalist"
    }
   ]
  }
