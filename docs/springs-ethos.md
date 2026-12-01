@@ -1,6 +1,6 @@
 # What belongs in the Springs
 
-Springs are time-sensitive offerings (cohorts, courses, gatherings, retreats, calls for participation) that rise up in the Relational River. They can be free, by donation or paid. Whether gathered by hand or noticed automatically, each spring should be in resonance with the ethos of the Institute of Relational Being.
+Springs are time-sensitive offerings (cohorts, courses, gatherings, retreats, calls for participation) that rise up in the Relational River (RR). They can be free, by donation or paid. Whether gathered by hand or noticed automatically, each spring should be in resonance with the ethos of the Institute of Relational Being.
 
 ## A spring belongs when it
 
@@ -21,7 +21,7 @@ Springs are time-sensitive offerings (cohorts, courses, gatherings, retreats, ca
 
 ## How springs are kept
 
-- Every spring has a closing date; the River hides it automatically once that date passes.
-- Each spring says how it reached the River ("Shared by …" or "Noticed by the River").
-- Springs found automatically come only from public pages, are described in the River's own words with a link to the source, and are reviewed against this page.
+- Every spring has a closing date; RR hides it automatically once that date passes.
+- Each spring says how it reached RR ("Shared by …" or "Noticed by RR").
+- Springs found automatically come only from public pages, are described in RR's own words (warm, plain, entangled language, with care for people who may be struggling) with a link to the source, and are reviewed against this page.
 - Anyone can suggest a spring in the Institute of Relational Being's group on Hylo, and any organisation can ask for its spring to be changed or removed.
