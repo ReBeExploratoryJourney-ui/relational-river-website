@@ -19,6 +19,11 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRP = 'https://www.regenerat.es/trp/'
 SPRINGS = [
+    {'id': 'winters-whispers', 'host': 'Annabelle Gayle Buck, artist and creative doula', 'hostHref': 'https://www.instagram.com/p/DgLHpq_o0uC/',
+     'title': 'Winter’s Whispers: An Invitation to Listen', 'kind': 'A 21-day listening circle for women', 'fmt': 'online',
+     'when': '11 to 31 December 2026, at least 15 minutes a day', 'where': 'Outside, wherever you are in the world, with the circle on Telegram', 'lang': 'English',
+     'text': 'Annabelle invites women to spend at least fifteen minutes a day outdoors for twenty-one days, quieting down, tuning in to the land and the more-than-human world, and writing what comes: in her words, to “become the mouthpiece of the mother”. The circle descends on 11 December, meets the solstice midway and emerges on 31 December, sharing its scribings with one another on Telegram. The listenings will be gathered into a durational art and performance installation, sharing the lore of the land.',
+     'closes': '2026-12-31', 'href': 'https://t.me/+zxpE8W9NSjFjODM8', 'cta': 'Join the circle on Telegram', 'theme': 'land', 'cost': 'free', 'costNote': 'Free to join', 'found': 'Shared by Joe, who heard about it from Annabelle herself'},
     {'id': 'reith-2026-macfarlane', 'host': 'BBC Radio 4, with Robert Macfarlane', 'hostHref': 'https://www.bbc.com/audio/play/m0034lzb',
      'title': 'The Human Superiority Complex: the 2026 Reith Lectures', 'kind': 'Four radio lectures', 'fmt': 'online',
      'when': 'From 24 November 2026, one lecture a week', 'where': 'BBC Radio 4, the BBC World Service and online', 'lang': 'English',

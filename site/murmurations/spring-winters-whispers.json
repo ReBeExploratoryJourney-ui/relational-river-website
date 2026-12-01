@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Winter’s Whispers: An Invitation to Listen",
+  "description": "Annabelle invites women to spend at least fifteen minutes a day outdoors for twenty-one days, quieting down, tuning in to the land and the more-than-human world, and writing what comes: in her words, to “become the mouthpiece of the mother”. The circle descends on 11 December, meets the solstice midway and emerges on 31 December, sharing its scribings with one another on Telegram. The listenings will be gathered into a durational art and performance installation, sharing the lore of the land. 11 to 31 December 2026, at least 15 minutes a day; Outside, wherever you are in the world, with the circle on Telegram; Free to join. Offered by Annabelle Gayle Buck, artist and creative doula. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://t.me/+zxpE8W9NSjFjODM8",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "a 21-day listening circle for women",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://t.me/+zxpE8W9NSjFjODM8"
+  },
+  "expires_at": 1798761599
+}

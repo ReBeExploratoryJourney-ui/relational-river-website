@@ -4,6 +4,7 @@
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
+    "https://relationalriver.org/murmurations/spring-winters-whispers.json",
     "https://relationalriver.org/murmurations/spring-reith-2026-macfarlane.json",
     "https://relationalriver.org/murmurations/spring-trp-lisbon.json",
     "https://relationalriver.org/murmurations/spring-trp-quebec.json",
