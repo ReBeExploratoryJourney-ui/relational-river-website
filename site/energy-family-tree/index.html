@@ -57,6 +57,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .chiplabel{font-size:14px;letter-spacing:0.08em;text-transform:uppercase;margin-right:6px}
 .care{background:#E6E2F2;padding:32px 40px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
+.near{display:flex;flex-direction:column;gap:12px;border-top:1px dashed rgba(47,43,40,.35);padding-top:14px;margin-top:6px}.nearlabel{display:flex;flex-direction:column;gap:6px;font-size:16px}.nearin{min-height:44px;font-size:17px;padding:8px 12px;border:1.5px solid #2F2B28;border-radius:10px 14px 9px 13px;background:#FFFDF8;color:#2F2B28;max-width:420px}.nearsafe{font-weight:600;margin:0}.ng{display:flex;flex-direction:column;gap:10px}.ngt{font-family:'Averia Serif Libre',Georgia,serif;font-size:19px;margin-top:4px}.ni{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.callbtn{display:inline-flex;align-items:center;min-height:44px;padding:6px 16px;border-radius:14px 10px 15px 9px;background:#2F2B28;color:#F5EEE1;text-decoration:none;font-weight:700;font-size:16px}.near a.callbtn,.near a.callbtn:visited,.near a.callbtn:hover{color:#F5EEE1 !important;text-decoration:none !important}.callbtn:focus-visible,.nearin:focus-visible{outline:3px solid #1F5C7A;outline-offset:2px}
 .field{font-family:Jost,sans-serif;font-size:16px;line-height:1.5;padding:12px 14px;box-sizing:border-box;width:100%;border:1.5px solid #8C8178;border-radius:12px 16px 12px 18px;background:#FFFFFF;color:#2F2B28}
 .hz-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
 .hz{width:100%;height:auto;display:block}
@@ -185,7 +186,17 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <sc-for list="{{paras}}" as="para" hint-placeholder-count="2"><p class="p" style="font-size: 17px">{{para}}</p></sc-for>
 </div>
 <sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}">
-<div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div></div>
+<div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div><sc-if value="{{hasHelp}}" hint-placeholder-val="{{ false }}"><div class="near" aria-live="polite"><div class="k" style="margin-top: 10px">Help near you</div>
+<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as the River can reach. Your choice stays on this device.</p>
+<div class="choices" role="group" aria-label="Choose a country"><sc-for list="{{helpQuick}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<label class="minor nearlabel">Somewhere else? Type your country<input class="field nearin" type="text" list="rrCountries" autocomplete="country-name" maxlength="60" placeholder="Start typing…" onChange="{{helpType}}"></label>
+<sc-if value="{{hasHelpMiss}}" hint-placeholder-val="{{ false }}"><p class="minor" role="status">{{helpMiss}}</p></sc-if>
+<sc-if value="{{canCancelHelp}}" hint-placeholder-val="{{ false }}"><div><button class="quietlink" onClick="{{helpCancel}}">Keep {{helpName}}</button></div></sc-if></sc-if>
+<sc-if value="{{helpShow}}" hint-placeholder-val="{{ false }}"><p class="minor" style="margin: 0">Showing help for <strong>{{helpName}}</strong>. <button class="quietlink" onClick="{{helpChange}}">Change place</button> <button class="quietlink" onClick="{{helpForget}}">Forget it</button></p>
+<p class="p nearsafe">{{helpEmergency}}</p>
+<sc-for list="{{helpGroups}}" as="g" hint-placeholder-count="2"><div class="ng"><div class="ngt">{{g.title}}</div><sc-for list="{{g.items}}" as="it" hint-placeholder-count="2"><div class="ni"><p class="p" style="margin: 0"><sc-if value="{{it.hasHref}}" hint-placeholder-val="{{ true }}"><a href="{{it.href}}" class="lnk" target="_blank" rel="noopener">{{it.name}}</a></sc-if><sc-if value="{{it.noHref}}" hint-placeholder-val="{{ false }}"><strong>{{it.name}}</strong></sc-if>: {{it.text}}</p><sc-if value="{{it.hasCall}}" hint-placeholder-val="{{ false }}"><a class="callbtn" href="{{it.tel}}">{{it.callLabel}}</a></sc-if></div></sc-for></div></sc-for>
+<p class="minor" style="margin: 0">Services change. If a number does not work, Find A Helpline above is kept up to date by the helplines themselves.</p></sc-if>
+</div></sc-if></div>
 </sc-if>
 <sc-if value="{{showThreshold}}" hint-placeholder-val="{{ true }}">
 <div class="threshold">
@@ -223,7 +234,17 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 
 <sc-if value="{{arrivedCare}}" hint-placeholder-val="{{ false }}">
-<div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div></div>
+<div class="care torn tl"><div class="k">{{careTitle}}</div><p class="p">{{careText}}</p><div class="links"><sc-for list="{{careLinks}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="{{l.target}}" rel="noopener">{{l.label}}</a></sc-for></div><sc-if value="{{hasHelp}}" hint-placeholder-val="{{ false }}"><div class="near" aria-live="polite"><div class="k" style="margin-top: 10px">Help near you</div>
+<sc-if value="{{helpAsk}}" hint-placeholder-val="{{ true }}"><p class="p">Where are you right now? Choose a country and you will see free help as close to you as the River can reach. Your choice stays on this device.</p>
+<div class="choices" role="group" aria-label="Choose a country"><sc-for list="{{helpQuick}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<label class="minor nearlabel">Somewhere else? Type your country<input class="field nearin" type="text" list="rrCountries" autocomplete="country-name" maxlength="60" placeholder="Start typing…" onChange="{{helpType}}"></label>
+<sc-if value="{{hasHelpMiss}}" hint-placeholder-val="{{ false }}"><p class="minor" role="status">{{helpMiss}}</p></sc-if>
+<sc-if value="{{canCancelHelp}}" hint-placeholder-val="{{ false }}"><div><button class="quietlink" onClick="{{helpCancel}}">Keep {{helpName}}</button></div></sc-if></sc-if>
+<sc-if value="{{helpShow}}" hint-placeholder-val="{{ false }}"><p class="minor" style="margin: 0">Showing help for <strong>{{helpName}}</strong>. <button class="quietlink" onClick="{{helpChange}}">Change place</button> <button class="quietlink" onClick="{{helpForget}}">Forget it</button></p>
+<p class="p nearsafe">{{helpEmergency}}</p>
+<sc-for list="{{helpGroups}}" as="g" hint-placeholder-count="2"><div class="ng"><div class="ngt">{{g.title}}</div><sc-for list="{{g.items}}" as="it" hint-placeholder-count="2"><div class="ni"><p class="p" style="margin: 0"><sc-if value="{{it.hasHref}}" hint-placeholder-val="{{ true }}"><a href="{{it.href}}" class="lnk" target="_blank" rel="noopener">{{it.name}}</a></sc-if><sc-if value="{{it.noHref}}" hint-placeholder-val="{{ false }}"><strong>{{it.name}}</strong></sc-if>: {{it.text}}</p><sc-if value="{{it.hasCall}}" hint-placeholder-val="{{ false }}"><a class="callbtn" href="{{it.tel}}">{{it.callLabel}}</a></sc-if></div></sc-for></div></sc-for>
+<p class="minor" style="margin: 0">Services change. If a number does not work, Find A Helpline above is kept up to date by the helplines themselves.</p></sc-if>
+</div></sc-if></div>
 </sc-if>
 <sc-if value="{{justArrived}}" hint-placeholder-val="{{ false }}">
 <details class="lookback"><summary>Look back at what you read on the way in</summary><div class="lb"><p style="font-family: 'Averia Serif Libre', Georgia, serif; font-size: 19px">{{lead}}</p><sc-for list="{{paras}}" as="para" hint-placeholder-count="2"><p>{{para}}</p></sc-for></div></details>
@@ -259,7 +280,7 @@ class Component extends DCLogic {
     var I = this.inlets(), slug = this.slugNow(I);
     var direct = false; try { direct = location.hash === '#practice'; } catch (x) {}
     var back = null; try { if (new URLSearchParams(location.search).get('landed') === '1') { var r = JSON.parse(sessionStorage.getItem('rr.inlet.return') || localStorage.getItem('rr.inlet.return') || 'null'); if (r && r.slug === slug && Date.now() - r.t < 24 * 3600 * 1000) { back = r; } } } catch (x) {}
-    this.state = { slug: slug, stage: back ? 'landed' : direct ? 'practice' : 'intro', i: 0, a: back ? back.a : {}, L: back ? back.L : {}, sel: null, arrived: !!back, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
+    this.state = { slug: slug, stage: back ? 'landed' : direct ? 'practice' : 'intro', i: 0, a: back ? back.a : {}, L: back ? back.L : {}, sel: null, arrived: !!back, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false, helpPlace: (window.RiverHelp && window.RiverHelp.saved()) || null, helpEdit: false, helpMiss: '' };
   }
   slugNow(I) {
     var q = ''; try { q = new URLSearchParams(location.search).get('i') || ''; } catch (x) {}
@@ -345,9 +366,28 @@ class Component extends DCLogic {
       v.hasResult = !!R.result; v.result = R.result || ''; v.lead = R.lead || '';
       v.hasList = !!(R.list && R.list.length); v.list = R.list || []; v.paras = clean(R.paras);
       var C = IN.care ? IN.care(s.a) : null, CM = this.careMode(s.slug, s.a);
-      if (CM) { C = CM; }
+      if (CM) { var keepNeeds = C && C.needs; C = Object.assign({}, CM); if (keepNeeds) { C.needs = keepNeeds; } }
       self.cm = !!CM;
       v.hasCare = !!C; v.arrivedCare = !!C && s.stage === 'landed' && !!s.arrived; v.careTitle = C ? C.title : ''; v.careText = C ? C.text : '';
+      var HN = window.RiverHelp, needs = C && C.needs;
+      v.hasHelp = !!(HN && needs && needs.length);
+      if (v.hasHelp) {
+        var place = s.helpPlace, sugg = HN.fromAnswer(s.a.where), q = HN.quick();
+        if (sugg) { q = [sugg].concat(q.filter(function (c) { return c !== sugg; })); }
+        var setPlace = function (cc) { HN.save(cc); self.setState({ helpPlace: cc, helpEdit: false, helpMiss: '' }); };
+        v.helpAsk = !place || s.helpEdit; v.helpShow = !!place && !s.helpEdit;
+        v.helpQuick = q.map(function (cc) { return { label: HN.nameOf(cc), pick: function () { setPlace(cc); } }; });
+        v.helpType = function (e) { var val = e && e.target ? e.target.value : ''; var cc = HN.match(val); if (cc) { setPlace(cc); } else if (val.trim()) { self.setState({ helpMiss: 'We could not find “' + val.trim() + '”. Try the full name of the country, or pick one from the list as you type.' }); } };
+        v.helpMiss = s.helpMiss || ''; v.hasHelpMiss = !!s.helpMiss;
+        v.helpChange = function () { self.setState({ helpEdit: true, helpMiss: '' }); };
+        v.helpForget = function () { HN.save(null); self.setState({ helpPlace: null, helpEdit: false }); };
+        v.canCancelHelp = !!place && s.helpEdit; v.helpCancel = function () { self.setState({ helpEdit: false, helpMiss: '' }); };
+        if (place) {
+          var HR = HN.forPlace(place, needs);
+          v.helpName = HR.name; v.helpEmergency = HR.emergency;
+          v.helpGroups = HR.groups.map(function (g) { return { title: g.title, items: g.items.map(function (it) { return { name: it.name, text: it.text, href: it.href, hasHref: !!it.href, noHref: !it.href, tel: it.tel, hasCall: !!it.tel, callLabel: it.callLabel }; }) }; });
+        } else { v.helpGroups = []; v.helpName = ''; v.helpEmergency = ''; }
+      }
       v.careLinks = C ? C.links.map(function (l) { var ext = /^https?:/.test(l[1]); return { label: l[0], href: l[1], target: ext ? '_blank' : '_self' }; }) : [];
       v.threshold = IN.threshold; v.showThreshold = s.stage === 'reveal'; v.edgeCls = s.crossing ? 'crossing' : ''; v.crossLabel = s.crossing ? 'Crossing the water…' : 'Cross into the River';
       v.cross = function () {
@@ -474,12 +514,11 @@ class Component extends DCLogic {
         var places = A(a.where), links = [], hard = has(a.who, 'me') || has(a.feel, 'hard');
         var add = function (l) { links.forEach(function (x) { if (x[1] === l[1]) { l = null; } }); if (l) { links.push(l); } };
         var us = places.some(function (k) { return ['socal', 'gulf', 'north', 'otherus'].indexOf(k) >= 0; });
-        if (us) { add(['211: free help finding shelter, warming centres, food and more, across the US', 'https://www.211.org']); }
         if (us) { add(['US National Weather Service', 'https://www.weather.gov']); add(['Ready.gov: getting ready for floods and storms', 'https://www.ready.gov']); }
         if (has(places, 'ireland')) { add(['Met Éireann', 'https://www.met.ie']); }
         if (has(places, 'aus')) { add(['Australia’s Bureau of Meteorology', 'https://www.bom.gov.au']); }
         if (!links.length || places.some(function (k) { return ['peru', 'sam', 'eaf', 'saf', 'other'].indexOf(k) >= 0; })) { add(['The World Meteorological Organization, which links national weather services', 'https://wmo.int']); }
-        return { title: hard ? 'Warmth and safety first' : has(a.feel, 'worried') ? 'Getting ready, together' : 'Staying safe, and caring for each other', text: (hard ? 'If you need a warm, dry place, shelters and warming centres often open during storms and cold snaps; in the US you can call or text 211, free, to find one near you. Libraries and community centres can be good places to rest and charge a phone. ' : '') + 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', '/local-currents']]) };
+        return { title: hard ? 'Warmth and safety first' : has(a.feel, 'worried') ? 'Getting ready, together' : 'Staying safe, and caring for each other', needs: hard ? ['basics', 'health'] : null, text: (hard ? 'If you need a warm, dry place, shelters and warming centres often open during storms and cold snaps, and the help below can point you to them, wherever you are. Libraries and community centres can be good places to rest and charge a phone. ' : '') + 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', '/local-currents']]) };
       },
       threshold: 'Would you like to get to know the weather where you live this El Niño winter, slowly, with your own senses, the way those fishers did?',
       practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes and observe the sky, the wind, the smells, the sounds, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. Who else was out there with you?'] },
@@ -503,11 +542,11 @@ class Component extends DCLogic {
         var G = { alone: 'Many people carry climate feelings alone. You do not have to.', talk: 'Talking it through is good medicine. You may be someone else’s safe place to say it out loud.', act: 'Action helps, and so does rest. Both are part of the same flow.', outside: 'Taking your feelings outside is an old and good instinct. The living world can hold more than we imagine.', scroll: 'Scrolling can feel like doing something. Five minutes with the sky might do more.', unsure: 'Not knowing is a fine place to start.' };
         var sky = A(a.sky), s = texts(S, sky), g = texts(G, but(a.goes, 'unsure'));
         var needs = { rest: 'rest', company: 'company', purpose: 'something useful to do', beauty: 'a little beauty', understand: 'understanding', basics: 'help with the basics' }, nz = A(a.need);
-        var basics = has(nz, 'basics') ? 'Help with the basics comes first. Food banks, community fridges, mutual aid groups and free clinics are part of the River’s wider community too. Your local currents can help you find some near you, and in the US, 211 is a free line to local help with food, housing and bills.' : '';
+        var basics = has(nz, 'basics') ? 'Help with the basics comes first. Food banks, community fridges, mutual aid groups and free clinics are part of the River’s wider community too. Your local currents can help you find some, and the note below shows free help as close to you as the River can reach.' : '';
         var needLine = nz.length > 1 ? 'You need ' + andJoin(texts(needs, nz)) + '. The River has a place for each: there are a few to choose from below.' : '';
         return { lead: s[0] || 'However the weather is inside you today, it is welcome here.', paras: s.slice(1).concat([mixed(sky, 'Several weathers at once is very human. Climate feelings often arrive as a mixed forecast, and they change through the day.'), g.join(' '), basics, needLine, 'Feeling something about climate change is a natural response to something real, not a sign that anything is wrong with you.']) };
       },
-      care: function (a) { return { title: 'If it feels like too much', text: 'If these feelings, or the rest of life, are weighing on you heavily, please reach out to someone you trust. Professional support can help too, where it is within reach; in the US, you can call or text 988 at any hour, free, if you are in emotional distress. Climate grief circles, like those of the Good Grief Network, meet online around the world.', links: (has(a.need, 'basics') ? [['211: free help with food, housing and bills, across the US', 'https://www.211.org']] : []).concat([['Circles and gatherings in the lakes', '/lakes'], ['Grief and gratitude in the eddies', '/eddies'], ['Your local currents', '/local-currents']]) }; },
+      care: function (a) { return { title: 'If it feels like too much', needs: has(a.need, 'basics') ? ['talk', 'basics', 'money'] : ['talk'], text: 'If these feelings, or the rest of life, are weighing on you heavily, please reach out to someone you trust. Professional support can help too, where it is within reach, and free helplines near you are below. Climate grief circles, like those of the Good Grief Network, meet online around the world.', links: [].concat([['Circles and gatherings in the lakes', '/lakes'], ['Grief and gratitude in the eddies', '/eddies'], ['Your local currents', '/local-currents']]) }; },
       threshold: 'Would you like to let these feelings find some company in the River?',
       practice: { id: 'inlet:climate-weather', title: 'A weather report for the heart', steps: ['Once a day this week, name your climate weather in one word.', 'Tell one person your word, and ask for theirs.', 'Spend five minutes outside letting the real weather touch you.', 'Notice whether naming it changes it.'] },
       waterFor: function (a) { return { rest: ['Rest in the eddies', '/eddies'], company: ['Find company in the lakes', '/lakes'], purpose: ['Find ways to help in the channels', '/channels'], beauty: ['Small, beautiful practices in the streams', '/streams'], understand: ['Films and talks in the tributaries', '/tributaries'], basics: ['Your local currents', '/local-currents'] }[has(a.need, 'basics') ? 'basics' : A(a.need)[0]]; },
@@ -584,7 +623,7 @@ class Component extends DCLogic {
       },
       care: function (a) {
         var wz = A(a.where); if (!(has(wz, 'little') || has(wz, 'debt') || has(wz, 'paycheck') || has(a.wish, 'breathe'))) { return null; }
-        return { title: 'If money is tight', text: 'Struggling with money is very common, and it is not a failing. If debt is weighing on you, free or low-cost help from nonprofit credit counsellors exists in many places; be wary of anyone who asks for large fees upfront. In the US, 211 connects you to local help with food, rent and bills, and the National Foundation for Credit Counseling lists nonprofit counsellors. Wealth comes in other forms too, and the Well gathers some of them.', links: [['211: free local help, across the US', 'https://www.211.org'], ['National Foundation for Credit Counseling', 'https://www.nfcc.org'], ['The Well: wealth of every kind, shared', '/well'], ['Your local currents, including mutual aid', '/local-currents']] };
+        return { title: 'If money is tight', needs: ['money', 'basics', 'health'], text: 'Struggling with money is very common, and it is not a failing. Free money and debt advice, from nonprofits and public services, exists in many places, and so does help with food, rent and bills; you can find some near you below. Be wary of anyone who asks for large fees upfront. Wealth comes in other forms too, and the Well gathers some of them.', links: [['The Well: wealth of every kind, shared', '/well'], ['Your local currents, including mutual aid', '/local-currents']] };
       },
       threshold: 'Would you like to follow your money into the living world?',
       practice: { id: 'inlet:money-sleep', title: 'Ask your money a question', steps: ['If you have a bank, pension or fund, look up where they say they invest. If not, simply notice where your money flows: the shop, the rent, the bus fare.', 'Notice how you feel, gently.', 'Write down what you would love money to help grow, in your life and around you.', 'Talk about money and values with one person you trust, or with someone who shares your struggles.'] },
@@ -668,10 +707,11 @@ class Component extends DCLogic {
       ],
       reveal: function (a) {
         var Sm = { love: 'You love it, and you are far from alone: it is one of the most widely loved smells there is.', memory: 'Smell is closely tied to memory, so rain can carry you back to a place, a season or a person in an instant.', relief: 'Relief is part of the story: for the land, as much as for you.', unsure: 'If you are not sure you know it, the next rain after a dry spell is your chance. Step outside in the first few minutes.', rare: 'Where rain is rare, its smell can be all the more precious when it comes.' };
-        var R = { lots: 'If you are having a lot of rain this winter, El Niño may have something to do with it.', back: 'If the rain has just come back, the ground may be waking up right now.', none: 'If it has been dry for ages, the first rain will smell all the stronger when it comes.', snow: 'Snow and frost carry their own clean, sharp smell. The microbes are waiting under the cold.', storm: 'If a big storm is coming, please stay safe. The smell before the rain often arrives on the wind first.', hard: 'If rain is hard on you, a leaking roof, a tent, a car, a long wait outside, it may be difficult to love its smell, and that is completely understandable. Please stay as dry and safe as you can. In the US, you can call or text 211, free, to find shelter and warming centres near you.' };
+        var R = { lots: 'If you are having a lot of rain this winter, El Niño may have something to do with it.', back: 'If the rain has just come back, the ground may be waking up right now.', none: 'If it has been dry for ages, the first rain will smell all the stronger when it comes.', snow: 'Snow and frost carry their own clean, sharp smell. The microbes are waiting under the cold.', storm: 'If a big storm is coming, please stay safe. The smell before the rain often arrives on the wind first.', hard: 'If rain is hard on you, a leaking roof, a tent, a car, a long wait outside, it may be difficult to love its smell, and that is completely understandable. Please stay as dry and safe as you can. The note below can help you find shelter and warmth near you, wherever you are.' };
         var rz = A(a.rain); if (has(rz, 'hard')) { rz = ['hard'].concat(rz.filter(function (k) { return k !== 'hard'; })); }
         return { lead: 'That smell has a name: petrichor. Two Australian scientists, Isabel Joy Bear and Richard Thomas, named it in 1964.', paras: [texts(Sm, a.smell).join(' '), 'Part of it comes from geosmin, a substance made by soil microbes, which human noses can smell in astonishingly tiny amounts. So when you breathe in the first rain, you are greeting a whole underground community.', texts(R, rz).join(' ')] };
       },
+      care: function (a) { if (!has(a.rain, 'hard')) { return null; } return { title: 'Staying dry and safe', needs: ['basics', 'health'], text: 'Shelters, warming centres, day centres and libraries can offer a dry place during heavy rain. Here is help as close to you as the River can reach.', links: [['Your local currents, including mutual aid', '/local-currents']] }; },
       threshold: 'Would you like to greet the rain as a visitor, rather than an inconvenience?',
       practice: { id: 'inlet:first-rain', title: 'Greet the rain', steps: ['Next time it rains, and only if you can stay dry and safe, step outside for one minute, or open a window or a door.', 'Breathe in slowly. What can you smell?', 'Watch where the water goes: into soil, drains, gutters, creeks.', 'Follow it, in your mind, all the way to your nearest river.'] },
       water: ['Walk the Riparian, where water meets land', '/riparian'], also: [['El Niño has arrived', '/el-nino'], ['Your local currents and watershed', '/local-currents']],
@@ -807,6 +847,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=381fd67c"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=3226928d"></script>
+<script src="/js/help-near.js?v=815d2f19"></script>
 <script src="/js/companion.js?v=f6a25ac6"></script>
 <script src="/js/river-runtime.js?v=a382bd22"></script>
 </body>
