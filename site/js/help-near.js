@@ -87,11 +87,44 @@
       talk: [['CVV, Centro de Valorização da Vida', 'Call 188, free, any time, or chat online.', 'https://cvv.org.br', '188']],
       basics: [['CRAS', 'Your local Centro de Referência de Assistência Social can help with food, shelter and social support.', '']],
       money: [], health: []
+    },
+    KE: {
+      name: 'Kenya', emergency: '999 or 112',
+      talk: [['Kenya Red Cross', 'Call 1199, toll-free, any time, for emotional support and urgent help. Free on most networks.', 'https://www.redcross.or.ke', '1199'],
+        ['Befrienders Kenya', 'Free, confidential support by phone, SMS and WhatsApp on weekdays, 9am to 5pm.', 'https://findahelpline.com/organizations/befrienders-kenya', '0722 178 177']],
+      basics: [], money: [], health: []
+    },
+    ZA: {
+      name: 'South Africa', emergency: '112 from a mobile phone, 10111 for the police or 10177 for an ambulance',
+      talk: [['SADAG Suicide Crisis Helpline', 'Call 0800 567 567, toll-free, any time.', 'https://www.sadag.org', '0800 567 567'],
+        ['LifeLine South Africa', 'National counselling line.', 'https://findahelpline.com/countries/za', '0861 322 322']],
+      basics: [['SASSA', 'The South African Social Security Agency, for social grants and relief.', 'https://www.sassa.gov.za', '0800 60 10 11']],
+      money: [], health: []
+    },
+    PE: {
+      name: 'Perú', emergency: '105 (police) or 106 (ambulance)',
+      talk: [['Línea 113 Salud, opción 5', 'Call 113, free, any time, and choose mental health (option 5) to talk with a psychologist. You can also write on WhatsApp to 955 557 000.', 'https://www.gob.pe/institucion/minsa/noticias/1445771-minsa-ofrece-atencion-gratuita-en-salud-mental-ante-casos-de-violencia-y-acoso-escolar', '113']],
+      basics: [], money: [],
+      health: [['Línea 113 Salud', 'Free health guidance from the Ministry of Health, any time. Community Mental Health Centres (Centros de Salud Mental Comunitaria) also offer free care.', '', '113']]
+    },
+    DE: {
+      name: 'Deutschland', emergency: '112 (police: 110)',
+      talk: [['TelefonSeelsorge', 'Free, anonymous, any time: 0800 111 0 111, 0800 111 0 222 or 116 123. Chat and email too.', 'https://www.telefonseelsorge.de', '0800 111 0 111']],
+      basics: [['Sozialamt and Wohnungslosenhilfe', 'Your town’s social services office and local homelessness services can help with emergency housing, food and income support.', '']],
+      money: [['Caritas Schuldnerberatung', 'Debt counselling in person, by phone or online.', 'https://www.caritas.de']],
+      health: [['Ärztlicher Bereitschaftsdienst', 'Call 116117 for a doctor outside surgery hours when it is not an emergency.', '', '116117']]
+    },
+    FR: {
+      name: 'France', emergency: '15 (SAMU) or 112',
+      talk: [['3114', 'The national suicide prevention line: free, confidential, any time.', 'https://3114.fr', '3114'],
+        ['SOS Amitié', 'Free, anonymous listening, any time. In English: 01 46 21 46 46, 3pm to 11pm.', 'https://www.sos-amitie.com', '09 72 39 40 50']],
+      basics: [['115, Samu social', 'Call 115, free, for emergency shelter, or to help someone sleeping outside.', 'https://solidarites.gouv.fr/tous-les-contacts-utiles', '115']],
+      money: [], health: []
     }
   };
   var QUICK = ['US', 'CA', 'GB', 'IE', 'AU', 'NZ', 'PT', 'ES', 'MX', 'BR'];
   var ALL = ('AF AX AL DZ AS AD AO AI AG AR AM AW AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BR BN BG BF BI CV KH CM CA KY CF TD CL CN CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UY UZ VU VA VE VN VG VI WF EH YE ZM ZW').split(' ');
-  var ALIAS = { usa: 'US', 'united states of america': 'US', america: 'US', us: 'US', uk: 'GB', britain: 'GB', 'great britain': 'GB', england: 'GB', scotland: 'GB', wales: 'GB', 'northern ireland': 'GB', eire: 'IE', 'éire': 'IE', aotearoa: 'NZ', mexico: 'MX', brazil: 'BR', 'españa': 'ES' };
+  var ALIAS = { usa: 'US', 'united states of america': 'US', america: 'US', us: 'US', uk: 'GB', britain: 'GB', 'great britain': 'GB', england: 'GB', scotland: 'GB', wales: 'GB', 'northern ireland': 'GB', eire: 'IE', 'éire': 'IE', aotearoa: 'NZ', mexico: 'MX', brazil: 'BR', 'españa': 'ES', kenia: 'KE', alemania: 'DE', allemagne: 'DE', germania: 'DE', francia: 'FR', frankreich: 'FR', sudafrica: 'ZA', 'afrique du sud': 'ZA', suedafrika: 'ZA' };
 
   var dn = null;
   try { dn = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (x) {}
