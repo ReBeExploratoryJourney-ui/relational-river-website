@@ -19,6 +19,11 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRP = 'https://www.regenerat.es/trp/'
 SPRINGS = [
+    {'id': 'bwl-hope-2027', 'host': 'Bioregional Weaving Labs, with Dark Matter Labs and Wire Group', 'hostHref': 'https://bioregionalweavinglabs.org/',
+     'title': 'Bioregional Hope 2027: Money with Roots', 'kind': 'Online evening gathering', 'fmt': 'online',
+     'when': 'Monday 18 January 2027, 19:00 to 21:00 CET', 'where': 'Online', 'lang': 'English',
+     'text': 'What if money could follow the needs of a whole place, helping communities care for their rivers, soils, local economies and livelihoods for generations to come? An evening of active hope with six bioregional teams from across Europe: new approaches to financing resilient places, visits to two bioregions in interactive breakout sessions, and a campfire conversation with practitioners from the field. Bring your curiosity and a cup of something warm.',
+     'closes': '2027-01-18', 'href': 'https://bioregionalweavinglabs.org/hope', 'cta': 'Register for free', 'theme': 'money', 'cost': 'free', 'costNote': 'Free to register', 'found': 'Shared by Joe, from Bioregional Weaving Labs'},
     {'id': 'winters-whispers', 'host': 'Annabelle Gayle Buck, artist and creative doula', 'hostHref': 'https://www.instagram.com/p/DgLHpq_o0uC/',
      'title': 'Winter’s Whispers: An Invitation to Listen', 'kind': 'A 21-day listening circle for women', 'fmt': 'online',
      'when': '11 to 31 December 2026, at least 15 minutes a day', 'where': 'Outside, wherever you are in the world, with the circle on Telegram', 'lang': 'English',

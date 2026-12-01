@@ -2,6 +2,25 @@
  "updated": "2026-12-01",
  "springs": [
   {
+   "id": "bwl-hope-2027",
+   "host": "Bioregional Weaving Labs, with Dark Matter Labs and Wire Group",
+   "hostHref": "https://bioregionalweavinglabs.org/",
+   "title": "Bioregional Hope 2027: Money with Roots",
+   "kind": "Online evening gathering",
+   "fmt": "online",
+   "when": "Monday 18 January 2027, 19:00 to 21:00 CET",
+   "where": "Online",
+   "lang": "English",
+   "text": "What if money could follow the needs of a whole place, helping communities care for their rivers, soils, local economies and livelihoods for generations to come? An evening of active hope with six bioregional teams from across Europe: new approaches to financing resilient places, visits to two bioregions in interactive breakout sessions, and a campfire conversation with practitioners from the field. Bring your curiosity and a cup of something warm.",
+   "closes": "2027-01-18",
+   "href": "https://bioregionalweavinglabs.org/hope",
+   "cta": "Register for free",
+   "theme": "money",
+   "cost": "free",
+   "costNote": "Free to register",
+   "found": "Shared by Joe, from Bioregional Weaving Labs"
+  },
+  {
    "id": "winters-whispers",
    "host": "Annabelle Gayle Buck, artist and creative doula",
    "hostHref": "https://www.instagram.com/p/DgLHpq_o0uC/",
