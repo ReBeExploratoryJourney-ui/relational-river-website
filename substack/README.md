@@ -6,12 +6,25 @@ Before drafting, read `substack/next-issue.md` if it exists: it holds Joe's requ
 
 ## Shape of each issue (about 400 to 600 words)
 
-1. **Good present to you** – two or three warm sentences: what this week's springs offer, and one line inviting readers into the Relational River (RR) (https://relationalriver.org). Weave in "All our ancestors once lived in close relationship with the land and ecology they were a part of" only where it fits naturally. Do not use the phrase "Earth is every human's first home".
-2. **Springs bubbling up** – the open springs closing soonest (up to 6), as a bulleted list (never a table, since tables don't paste into Substack), one spring per bullet in one paragraph: **spring title (linked)**, host. When and where. Cost. Join by (or Enrol by) date. A line linking to https://relationalriver.org/springs.
-3. **Illuminating** – one like-hearted organisation celebrated, chosen from tools/partners.py (or a host of this week's springs), not repeated within the last 8 weeks. Their own words where possible, linked to their site, credited by name.
-4. **A thread RR noticed** – one connection from tools/threads.py, in a few sentences, linking to https://relationalriver.org/groundwater.
-5. **A small practice for the week** – one practice from the Streams, Eddies or Moon pages, matched to the season or the Moon where possible.
-6. **Flow with us** – wander the River (RR); share a spring in IRB's Hylo group (https://www.hylo.com/groups/institute-of-relational-being); share this note.
+This follows Joe's published Issue 2 (https://onrelationalbeing.substack.com/p/springs-from-the-relational-river-fed), which is the model for every issue. No tables anywhere (they don't paste into Substack), no emoji, no horizontal rules: headings separate the sections.
+
+- **Title:** `Springs from the Relational River ~ Issue #N`
+- **Subtitle:** two warm, conversational sentences with water imagery about the goodness bubbling up this week, inviting people to see more at the Springs on the Relational River, ending with a playful wink `;)`.
+- **Header image** right under the date: a spring bubbling up in the top left, its river flowing down to the bottom right, with this week's springs as torn-paper tags in date order (date, name, host, cost). Only IRB's own badge as a logo.
+
+Then these sections, in this order and with these headings:
+
+1. **Good present to you, being of the human variety.** (a heading) – welcome readers to this week's update from the Institute of Relational Being, wish them well for the day or season, name the season in both hemispheres, and preview the week's theme. Close with one line on the Relational River (RR) (https://relationalriver.org) as a free, gentle way back into relationship, and the springs as some of the many ways in. Weave in "All our ancestors once lived in close relationship with the land and ecology they were a part of" only where it fits naturally.
+2. **Springs bubbling up** – the line `Closing soonest:`, then the open springs closing soonest (up to 6). Each spring is one paragraph starting with a tilde, not a bullet: `~ **[Title](link)**, with/from host. Day date, time (other time zones in brackets), online or place. Cost. Join by date.` Then the plain label `New this week:` and newly added springs in the same tilde style but as a sentence or two of fuller prose (date ranges, places), without a "Join by". End with `See every spring, with how long is left to join, at relationalriver.org/springs.` (linked).
+3. **This week's River Illumination ~ <Organisation>** – one like-hearted organisation celebrated, chosen from tools/partners.py (or a host of this week's springs), not repeated within the last 8 weeks. Their own words where possible, linked to their site, credited by name, with one or two gentle starting points and links to where they live in RR.
+4. **A thread RR noticed** – one connection from tools/threads.py, in a few sentences, linking to RR's Groundwater (https://relationalriver.org/groundwater).
+5. **A small practice for the week** – one practice anyone can do anywhere, from the Streams, Eddies or Moon pages, matched to the season or Moon where possible. Followed by a small practice card image.
+6. **New in the River** – up to three tilde or bulleted lines, each opening with a few bold words, on what changed in RR this week.
+7. **Flow with us** – wander the River, where Raven will happily show you around; share a spring in the Institute of Relational Being's group on Hylo (https://www.hylo.com/groups/institute-of-relational-being); share this note. A playful `; )` is welcome here.
+8. **Closing reflection** – one paragraph beginning `Truly,`: RR as an invitation to collaborate with and support the many forms of goodness in the living world; an encouragement to step away from screens and meet the Beings and communities of your own bioregion; remembering, belonging, humility before mystery, and kindness.
+9. **Sign-off:** `With care, curiosity, love and wonder, from the Institute of Relational Being.`
+
+Links to RR pages use the page's proper name as the link text ("RR's Tributaries", "in the Eddies", "Streams"); the home page and springs page are linked by their bare address (relationalriver.org/springs); calls to action use the page title ("Try Where does your money sleep?").
 
 ## Voice
 
