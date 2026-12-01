@@ -31,6 +31,7 @@ PAGES = {
     'Channels': ('channels.html', '/channels', 'Ways to act, from small to large.'),
     'Tributary': ('tributaries.html', '/tributaries', 'Films, talks and readings that help the moment make sense.'),
     'CapitalJourney': ('capital-journey.html', '/capital-journey', 'A journey about money as part of the living world.'),
+    'Canyon': ('canyon.html', '/canyon', 'The Canyon: walk downstream through the names offered for this time, from the Holocene and the Anthropocene to the Symbiocene, with Indigenous voices first.'),
     'Streams': ('streams.html', '/streams', 'Small practices for ordinary days: Sit Spots, listening to water, making pictures with Beings.'),
     'Lakes': ('lakes.html', '/lakes', 'Circles, fellowships and retreats where we slow down together.'),
     'Eddies': ('eddies.html', '/eddies', 'Grief, gratitude and practices that return at turning points.'),
@@ -68,6 +69,7 @@ INLETS = {
     'houseplant': ('Is your houseplant judging you?', 'Probably not. But they are paying more attention than you might think.'),
     'rate-crow': ('Rate your local crow', 'Or magpie, or pigeon, or gull: the clever neighbours who are already watching you.'),
     'relational-resources': ('Does your organisation have a Relational Resource Department?', 'Human Resources looks after people. Who looks after the relationships with the living world your work depends on?'),
+    'naming-time': ('What would you call this time?', 'Anthropocene, Capitalocene, Symbiocene… a minute with the names for this age, then one of your own.'),
 }
 
 EXT = {}

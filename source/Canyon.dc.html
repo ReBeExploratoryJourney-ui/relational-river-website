@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relational River: the Canyon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#F5EEE1;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tornbtn{-webkit-mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:transparent;border:none;padding:10px 12px;min-height:52px;cursor:pointer;border-radius:16px 20px 14px 22px}
+.step:hover{background:#EDE4D3}
+.step.on{background:#F2D3BC;font-weight:600}
+.num{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;width:30px;height:30px;border-radius:48% 52% 46% 54%;border:2px solid #9A5B32;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.field{font-family:Jost,sans-serif;font-size:17px;line-height:1.45;padding:12px 14px;box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #8C8178;border-radius:14px 18px 12px 16px;background:#FFFDF8;color:#2F2B28}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
+.canyonart{border-radius:22px 30px 18px 26px}
+@media (max-width: 700px){h1{font-size:40px!important}}
+</style>
+</helmet>
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a><a href="Canyon.dc.html"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="Boat.dc.html" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 36px">
+<a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -20px">Back to the whole River</a>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Canyon · names for this time</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 56px; letter-spacing: -0.03em; line-height: 1">What shall we call this time?</h1>
+<p style="margin: 0; font-size: 19px; max-width: 780px; line-height: 1.55">Over a very long time, a river carves a canyon, and the walls keep Earth’s memory in their layers. Here you walk downstream with the river, past one name at each bend: the names people have offered for the time we are living in. You begin at the rim, with the official Holocene, pass the Anthropocene and its many companions, and arrive where the canyon opens into the Symbiocene.</p>
+<p style="margin: 0; font-size: 16px; max-width: 780px; line-height: 1.55; font-style: italic; color: #C9CCD6">Take it slowly, one bend at a time. Some bends are heavy, and the Eddies are always close. Nobody knows exactly where this river leads: we feel our way, with curiosity, together.</p>
+</div>
+
+<svg class="canyonart" viewBox="0 0 1000 320" role="img" aria-label="A drawing of a river flowing toward you through a canyon of layered rock, under stars. Far down the canyon, the walls open onto green hills at first light." style="width: 100%; height: auto; display: block">
+<defs>
+<clipPath id="walls"><path d="M0 18 L130 34 L250 62 L330 76 L382 96 L408 126 L434 158 L452 186 L300 320 L0 320 Z"/><path d="M1000 18 L870 34 L750 62 L670 76 L618 96 L592 126 L566 158 L548 186 L700 320 L1000 320 Z"/></clipPath>
+<radialGradient id="dawn" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.75"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="500" cy="156" rx="210" ry="80" fill="url(#dawn)"/>
+<path d="M392 196 C 430 150 466 158 500 146 C 536 138 572 152 610 196 Z" fill="#7FA36B"/>
+<path d="M420 196 C 450 168 478 172 500 164 C 528 158 556 168 584 196 Z" fill="#5E8A50"/>
+<g fill="#4F7A45"><circle cx="462" cy="160" r="5"/><circle cx="478" cy="153" r="4"/><circle cx="494" cy="150" r="3"/><circle cx="524" cy="149" r="5"/><circle cx="541" cy="156" r="4"/><circle cx="452" cy="172" r="3"/><circle cx="556" cy="166" r="3"/></g>
+<g clip-path="url(#walls)"><rect x="0" y="18" width="1000" height="36" fill="#E6C394"/><rect x="0" y="54" width="1000" height="32" fill="#D9A877"/><rect x="0" y="86" width="1000" height="40" fill="#C48A5C"/><rect x="0" y="126" width="1000" height="28" fill="#A86F4A"/><rect x="0" y="154" width="1000" height="46" fill="#B9845E"/><rect x="0" y="200" width="1000" height="50" fill="#9A6545"/><rect x="0" y="250" width="1000" height="70" fill="#8C5A3C"/><path d="M0 54 C 250 60 400 68 500 72 C 600 68 750 60 1000 54" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/><path d="M0 86 C 250 92 400 100 500 104 C 600 100 750 92 1000 86" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/><path d="M0 126 C 250 132 400 140 500 144 C 600 140 750 132 1000 126" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/><path d="M0 154 C 250 160 400 168 500 172 C 600 168 750 160 1000 154" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/><path d="M0 200 C 250 206 400 214 500 218 C 600 214 750 206 1000 200" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/><path d="M0 250 C 250 256 400 264 500 268 C 600 264 750 256 1000 250" fill="none" stroke="#2F2B28" stroke-opacity="0.12" stroke-width="1.2"/></g>
+<path d="M0 18 L130 34 L250 62 L330 76 L382 96 L408 126 L434 158 L452 186 L300 320 L0 320 Z" fill="none" stroke="#2F2B28" stroke-opacity="0.25" stroke-width="1.5"/>
+<path d="M1000 18 L870 34 L750 62 L670 76 L618 96 L592 126 L566 158 L548 186 L700 320 L1000 320 Z" fill="none" stroke="#2F2B28" stroke-opacity="0.25" stroke-width="1.5"/>
+<path d="M452 186 C 470 184 530 184 548 186 L700 320 L300 320 Z" fill="#2B6F80"/>
+<g fill="none" stroke="#9FD3DC" stroke-linecap="round" opacity="0.85"><path d="M478 196 C 474 236 452 274 420 316" stroke-width="2.5"/><path d="M522 196 C 528 236 552 274 586 316" stroke-width="2"/><path d="M500 206 C 494 240 512 280 500 316" stroke-width="1.5" opacity="0.6"/></g>
+<g fill="#F5EEE1"><circle cx="120" cy="14" r="1.6"/><circle cx="300" cy="30" r="1.2"/><circle cx="430" cy="22" r="1.8"/><circle cx="560" cy="12" r="1.3"/><circle cx="690" cy="36" r="1.5"/><circle cx="840" cy="16" r="1.2"/><circle cx="500" cy="60" r="1.4"/><circle cx="620" cy="70" r="1"/><circle cx="380" cy="64" r="1.1"/></g>
+</svg>
+
+<blockquote class="torn tl" style="margin: 0; background: #DCE6D2; padding: 36px 44px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28">
+<p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1.25">“Once you start thinking about the Symbiocene, you are already in it.”</p>
+<cite style="font-size: 15px; font-style: italic">Glenn A. Albrecht, environmental philosopher</cite>
+</blockquote>
+
+<section id="bends" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<nav aria-label="Bends of the Canyon" class="torn tall tl" style="flex: 1 1 300px; max-width: 360px; background: #FBF7EF; padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 12px 10px">Down the Canyon</div>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="12"><button class="{{s.cls}}" aria-current="{{s.cur}}" onClick="{{s.pick}}"><span class="num" aria-hidden="true">{{s.n}}</span><span>{{s.name}}</span></button></sc-for>
+</nav>
+<article id="bend" aria-live="polite" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">{{water}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{title}}</h2>
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 660px">{{p.t}}</p></sc-for>
+<sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; font-style: italic; border-left: 3px solid #9FD3DC; padding-left: 12px; max-width: 640px">{{care}} <a href="Eddies.dc.html">Rest in the Eddies</a></p></sc-if>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; font-style: italic">
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
+</ul>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start" onClick="{{next}}">{{nextLabel}}</button></sc-if>
+</article>
+</section>
+
+<sc-if value="{{hasOffers}}" hint-placeholder-val="{{ true }}">
+<section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Going further at this bend</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; align-items: start">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3"><article class="{{o.cls}}" style="background: {{o.bg}}; padding: 30px 26px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{o.kind}}</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 19px">{{o.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">{{o.text}}</p><a href="{{o.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{o.cta}}</a></article></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isNaming}}" hint-placeholder-val="{{ false }}">
+<section id="name" class="torn tl" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px">Your name for this time</h2>
+<label for="nameIn" style="font-size: 17px; line-height: 1.5">A word, a phrase, two names joined, or one of your own making.</label>
+<input id="nameIn" class="field" type="text" maxlength="60" autocomplete="off" value="{{nameDraft}}" onChange="{{typeName}}" placeholder="For example: the Age of Remembering">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button class="go tornbtn" onClick="{{keepName}}">Keep it in your Boat</button>
+<a href="Waterfall.dc.html" class="lnk">Or let it tumble into the Waterfall, to see what it might feed</a>
+</div>
+<sc-if value="{{nameNote}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 16px; font-style: italic">{{nameNote}} <sc-if value="{{needsBoat}}" hint-placeholder-val="{{ false }}"><button class="linkbtn" onClick="{{buildBoat}}">Build your Boat to keep it</button></sc-if><sc-if value="{{inBoat}}" hint-placeholder-val="{{ false }}"><a href="Boat.dc.html#gathered">See it in your Boat</a></sc-if></p></sc-if>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">Your name stays on this device, inside your Boat, unless you have chosen to keep your Boat with an IRB account. You can change or remove it there at any time.</p>
+</section>
+</sc-if>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
+<div class="torn tl" style="background: #CFE1E4; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Walk it with your feet</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">A Deep Time Walk</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">A Deep Time Walk carries you 4.6 kilometres through 4.6 billion years of Earth’s story, guided by a trained facilitator. Every name in this Canyon fits within the last few steps.</p>
+<a href="https://events.deeptimewalk.org/" class="lnk">Find a Deep Time Walk near you</a>
+<a href="https://www.deeptimewalk.org/" class="lnk">About the Deep Time Walk</a>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">On the West Coast, or anywhere in the continental United States? You can also invite Joe, from the Institute of Relational Being, to lead a walk for your group.</p>
+<a href="mailto:instituteofrelationalbeing@gmail.com?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk" class="lnk">Invite Joe to lead a walk</a>
+</div>
+<div class="torn tr" style="background: #E6E2F2; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">A minute, from wherever you are</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">What would you call this time?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">A short way in, with a few questions and more than one answer welcome. Good to share with a friend, a class or a circle before walking the Canyon together.</p>
+<a href="/naming-time" class="lnk">Begin the short way in</a>
+</div>
+<div class="torn tl" style="background: #F2D3BC; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">If this stirs something</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Grief and hope can travel together</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Naming an age can bring up grief, worry or anger, and joy too. All of it belongs. If life is already heavy, these names can wait for another day.</p>
+<a href="Eddies.dc.html" class="lnk">Pause in the Eddies</a>
+<a href="Lakes.dc.html" class="lnk">Find a circle in the Lakes</a>
+</div>
+</section>
+
+<section class="torn tr" style="background: #FBF7EF; padding: 32px 40px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">How RR walks this Canyon</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; max-width: 860px">RR links each name to the people who offered it, in their own words wherever possible, and leads with Indigenous voices. Many peoples have their own ways of understanding time, land and relationship. Those are theirs to share, and RR follows their lead. The Symbiocene, and every hope for what comes next, sits alongside, and never replaces, the distinct histories, rights and sovereignty of Indigenous Peoples.</p>
+</section>
+
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to everyone whose work this journey points to, including Zoe Todd, Heather Davis, Kyle Powys Whyte, Jason W. Moore, Andreas Malm, Donna Haraway, Anna Tsing, Marco Armiero, Stephen J. Pyne, E. O. Wilson, Thomas Berry and Glenn A. Albrecht.</span><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var start = 0;
+    try { var h = (location.hash || '').replace('#', ''); var m = /^bend-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(11, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    this.draft = '';
+    this.state = { i: start, note: '', needsBoat: false, inBoat: false };
+  }
+  boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
+  nameItem(name) { return { id: 'canyon:name-for-this-time', title: 'My name for this time: ' + name, kind: 'Canyon · your name for this time', by: 'Named by you, in the Canyon', href: 'Canyon.dc.html#bend-12' }; }
+  go(k) {
+    this.setState({ i: k, note: '', needsBoat: false });
+    try { history.replaceState(null, '', '#bend-' + (k + 1)); } catch (x) {}
+    setTimeout(function () { var el = document.getElementById('bend'); if (el && el.scrollIntoView) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } }, 60);
+  }
+  renderVals() {
+    var self = this, s = this.state, i = s.i;
+    // [water, name in the list, title, paragraphs, care note or '', prompts, offers]
+    var S = [
+      ['The rim', 'Where the names stand', 'Where the names stand now', [
+        'Geologists keep Earth’s calendar of eons, eras, periods and epochs. In March 2024 the International Union of Geological Sciences turned down the proposal to add a new epoch, the Anthropocene, to that calendar. So, officially, we still live in the Holocene.',
+        'The conversation is far from over. Geologists, historians, artists and many others keep asking what to call this time, when it began, and who gets to decide. In 2026, researchers at the Max Planck Institute of Geoanthropology called for an independent review of how the decision was made. That openness leaves room for you too.'
+      ], '', ['What would you call the time you are living in, before walking any further?', 'Who do you think should get to name an age?', 'How does it feel to live in a time without an agreed name?'], [
+        ['Statement · IUGS', 'The geologists’ decision', 'The International Union of Geological Sciences explains, in its own words, why the Anthropocene was not added as an epoch in 2024.', 'https://www.iugs.org/_files/ugd/f1fc07_40d1a7ed58de458c9f8f24de5e739663.pdf', 'Read the statement'],
+        ['Research · Max Planck Society', 'Anthropocene: rejection revisited', 'Researchers at the Max Planck Institute of Geoanthropology ask for transparency and an independent review of how the decision was reached.', 'https://www.mpg.de/27010011/science-or-strategy-researchers-call-for-transparency-over-the-anthropocene-rejection', 'Read on their site']
+      ]],
+      ['First bend', 'Holocene', 'The Holocene: the long, steady warmth', [
+        'For about 11,700 years, since the last ice age ended, Earth’s climate has been unusually steady. Within that warmth people began farming, settled in villages, built cities and wrote their stories down. The name means “entirely recent”, and it is still the official name of our epoch.',
+        'Every plant, fungus and animal you know, people included, grew up in the Holocene. It has been a generous home for a short, bright moment in Earth’s long story.'
+      ], '', ['What has this steady warmth made possible where you live?', 'Which plants and other animals have shared this place with people for thousands of years?', 'What would you want to carry from the Holocene into whatever comes next?'], [
+        ['Walk · Deep Time Walk', 'Walk 4.6 billion years', 'A guided walk of 4.6 kilometres through Earth’s whole story. The Holocene takes up the very last steps.', 'https://events.deeptimewalk.org/', 'Find a walk near you'],
+        ['For young readers · Frontiers for Young Minds', 'Earth’s calendar, explained', 'A clear, friendly article on the geologic time scale and the names scientists are weighing for our time.', 'https://kids.frontiersin.org/articles/10.3389/frym.2023.1210561', 'Read the article']
+      ]],
+      ['Second bend', 'Anthropocene', 'The Anthropocene: an age of humans?', [
+        'In 2000 the atmospheric chemist Paul Crutzen and the biologist Eugene Stoermer proposed that the Holocene had ended and the Anthropocene, the age of humans, had begun. The name travelled far beyond geology, because it says something many people feel: human activity now shapes the whole Earth, from the air and oceans to the soils and the living communities within them.',
+        'The scientists who proposed it as an epoch suggested a start in the mid-twentieth century, when traces of nuclear tests, plastics and burned fuel began settling in layers all over the world. Many people still find the name useful, with or without official status. Others ask a harder question, which the next bend holds: which humans?'
+      ], '', ['When did you first hear the word Anthropocene, and how did it feel?', 'What does it leave out, for you?', 'Which changes in the living world have you seen in your own lifetime?'], [
+        ['News · Eos, from the American Geophysical Union', 'Why some scientists want another vote', 'Several scientists involved in the process explain why they think the Anthropocene deserves another chance at epoch status.', 'https://eos.org/research-spotlights/anthropocene-deserves-official-recognition-some-experts-maintain', 'Read on Eos'],
+        ['Research · Stockholm University', 'A stronger case than the Holocene?', 'A plain-language summary of researchers arguing that the evidence for the Anthropocene is stronger than it was for the Holocene.', 'https://www.su.se/english/divisions/department-of-geological-sciences/news/articles/2025-05-10-the-case-for-the-anthropocene-epoch-is-stronger-than-the-case-for-the-holocene-epoch', 'Read the summary']
+      ]],
+      ['Third bend', 'Which humans, and since when?', 'Which humans, and since when?', [
+        'Indigenous scholars have asked who the “anthropos”, the human, in Anthropocene really is. The Red River Métis scholar Zoe Todd, writing with Heather Davis, suggests dating this time from the colonisation of the Americas, around 1610, so that its story begins with colonialism, and with the peoples and lands who lived through it.',
+        'Kyle Powys Whyte, a philosopher and citizen of the Citizen Potawatomi Nation, writes that many Indigenous peoples are already living in what their ancestors would have known as a dystopia, after centuries of dispossession, forced removal and harm to land and water. Indigenous peoples carry long experience of living through great change, and of continuing.',
+        'Many peoples have their own ways of understanding time, land and relationship. Those are theirs to share. RR listens, credits and follows their lead.'
+      ], 'This bend holds painful history. Go gently, and pause whenever you need to.', ['Who lived on these lands before they became this nation or state, and do they still live here now?', 'When do you think the story of this time began, and for whom?', 'Whose voices could you listen to more closely?'], [
+        ['Essay · Heather Davis and Zoe Todd', 'On the Importance of a Date, or Decolonizing the Anthropocene', 'An open essay, free to read, on why the start date matters (ACME, 2017).', 'https://acme-journal.org/index.php/acme/article/view/1539', 'Read the essay'],
+        ['Essay · Kyle Powys Whyte', 'Our Ancestors’ Dystopia Now', 'On Indigenous conservation and the Anthropocene, from a Potawatomi philosopher and climate justice scholar.', 'https://papers.ssrn.com/abstract=2770047', 'Read the essay'],
+        ['In the River · Local currents', 'Begin where you are', 'Groups and circles tending the place you live, including Indigenous-led ones, in their own words.', 'LocalCurrents.dc.html', 'Visit your local currents']
+      ]],
+      ['Fourth bend', 'Capitalocene and Plantationocene', 'Capitalocene and Plantationocene: names that point to systems', [
+        'Some names point to the systems that drove the change. Capitalocene, the age of capital, was carried forward by the historical geographer Jason W. Moore, the human ecologist Andreas Malm and others. They locate the trouble in an economy that treats soil, water, other animals and people’s work as cheap.',
+        'Plantationocene grew from a conversation among Donna Haraway, Anna Tsing and other anthropologists, published in 2015. It remembers the plantation: forests cleared for a single crop, and people enslaved and forced to work the land. These names ask who has carried the heaviest burdens, and they tie this time to justice.'
+      ], 'These names hold real suffering, past and present. If they sit heavy, the Delta honours the communities living downstream of harm, and the Eddies are a place to pause.', ['What does your day depend on that was made cheap somewhere else?', 'Where do the heaviest burdens fall, near you and far away?', 'What would it mean for an economy to treat the living world as kin?'], [
+        ['Book · edited by Jason W. Moore', 'Anthropocene or Capitalocene?', 'Essays on nature, history and the crisis of capitalism (PM Press, 2016).', 'https://blog.pmpress.org/?p=9627', 'Read about the book'],
+        ['Conversation · Edge Effects', 'Reflections on the Plantationocene', 'Donna Haraway and Anna Tsing in conversation, moderated by Gregg Mitman, free to read.', 'https://edgeeffects.net/wp-content/uploads/2019/06/PlantationoceneReflections_Haraway_Tsing.pdf', 'Read the conversation'],
+        ['In the River · The Delta', 'Where all the waters meet', 'Environmental, racial and social justice, frontline wellsprings in their own words, and ways to stand in solidarity.', 'Delta.dc.html', 'Visit the Delta']
+      ]],
+      ['Fifth bend', 'Plasticene and Wasteocene', 'Plasticene and Wasteocene: what we leave in the layers', [
+        'Future rock will hold our traces. Since the 1950s plastics have spread into almost every corner of Earth, from the deep ocean floor to the rocks along the shore, so some scientists speak of the Plasticene, an age of plastics.',
+        'The environmental historian Marco Armiero offers the Wasteocene: a story of how waste and harm are pushed onto some places and people and not others. He also tells of the commoning practices, shared and neighbourly, that push back.'
+      ], '', ['What will the layers remember of your street?', 'Where does your rubbish go after it leaves you?', 'Who near you is already repairing, sharing and reusing?'], [
+        ['Words · Smithsonian Environmental Research Center', 'Do we live in the Plasticene?', 'Twelve new words for the age of plastics, and the lives that now make their homes on it.', 'https://sercblog.si.edu/do-we-live-in-the-plasticene-12-words-to-know-for-the-age-of-plastics', 'Read the words'],
+        ['Book · Marco Armiero', 'Wasteocene: Stories from the Global Dump', 'Journeys from Naples to Agbogbloshie, and the practices dismantling the Wasteocene (Cambridge University Press, 2021).', 'https://www.cambridge.org/core/elements/wasteocene/714CA45E810E6437D5EBB4B71E6C8F71', 'Read about the book'],
+        ['In the River · Channels', 'Ways to help, big and small', 'From repair and reuse at home to movements around the world.', 'Channels.dc.html', 'Find a way to help']
+      ]],
+      ['Sixth bend', 'Pyrocene', 'The Pyrocene: an age of fire', [
+        'The fire historian Stephen J. Pyne, once a wildland firefighter, calls this the Pyrocene: the story of a fire-wielding species meeting a fire-ready planet, from tending landscapes with fire to burning the buried remains of ancient life as fossil fuels. He also imagines people coming back into many kinds of good relationship with fire, as a way toward a better future.',
+        'Many Indigenous peoples have tended land with fire for thousands of years. After the Eaton fire in January 2025, Tongva leaders in Los Angeles said traditional land-tending had lessened the damage at Huhuunga, land returned to the Tongva in Altadena.'
+      ], 'If fire has touched your life, please go gently with this bend. You never need to read on.', ['What is your own relationship with fire: a candle, a stove, a hearth, a fear?', 'Who tended the land near you with fire, long before now?', 'What would a kinder relationship with fire look like where you live?'], [
+        ['Book · Stephen J. Pyne', 'The Pyrocene', 'How we created an age of fire, and what happens next (University of California Press, 2021).', 'https://www.ucpress.edu/books/the-pyrocene/paper', 'Read about the book'],
+        ['Wellspring · Tongva Taraxat Paxaavxa Conservancy', 'Tending Tovaangar', 'A Tongva-led conservancy caring for returned land in greater Los Angeles, in their own words.', 'https://www.tongva.land/purpose', 'Visit their site'],
+        ['In the River · Eddies', 'Rest after fire', 'Places to pause, grieve and catch your breath.', 'Eddies.dc.html', 'Visit the Eddies']
+      ]],
+      ['Seventh bend', 'Eremocene', 'The Eremocene: the Age of Loneliness', [
+        'The biologist E. O. Wilson warned that if extinctions continue, the Anthropocene could give way to the Eremocene, the Age of Loneliness: a world with far fewer kinds of life to share it with.',
+        'It is a sad name, and a tender one. It reminds us that the other lives around us are company: neighbours, teachers and kin. Every Being you come to know makes the world a little less lonely, for both of you.'
+      ], '', ['Who used to live near you that you rarely see now?', 'Who keeps you company who is not human?', 'Which wild neighbour could you get to know this week?'], [
+        ['Book · E. O. Wilson', 'Half-Earth', 'Wilson’s proposal for protecting half the planet for the rest of life (2016), from the E.O. Wilson Biodiversity Foundation.', 'https://eowilsonfoundation.org/?p=9335', 'Read about the book'],
+        ['A way in · the River', 'Who’s missing from your street?', 'A gentle way into one of the biggest stories of our time, starting from where you live.', '/whos-missing', 'Begin the way in'],
+        ['In the River · The Riparian', 'The Kinship Current', 'A guided journey into kinship with one Being near you.', 'Riparian.dc.html', 'Walk the living edge']
+      ]],
+      ['Eighth bend', 'Chthulucene', 'The Chthulucene: staying with the trouble', [
+        'In Staying with the Trouble (2016), the multispecies feminist thinker Donna Haraway offers the Chthulucene, from the Greek for earth and for now: a time of earthly, many-armed lives, of making kin across species, and of staying present with damaged places rather than escaping into either rescue fantasies or despair.',
+        'It is less a date than an invitation into a practice. You keep showing up, with others, for the place you are in.'
+      ], '', ['What troubled place near you could you keep showing up for?', 'Who could you make kin with: a tree, a creek, a neighbour?', 'What helps you stay, when you want to look away?'], [
+        ['Book · Donna J. Haraway', 'Staying with the Trouble', 'Making kin in the Chthulucene (Duke University Press, 2016).', 'https://www.dukeupress.edu/staying-with-the-trouble', 'Read about the book'],
+        ['In the River · Streams', 'A Sit Spot', 'Return to the same living place, again and again, and let the relationship grow.', 'Streams.dc.html', 'See the streams'],
+        ['In the River · Islands of coherence', 'Steady places in fast water', 'Households, groups and places that stay kind and steady when the world feels shaky.', 'Islands.dc.html', 'Visit the islands']
+      ]],
+      ['The fork', 'Ecozoic or Technozoic', 'A fork in the river: Ecozoic or Technozoic', [
+        'In 1991, in the Eleventh Annual E. F. Schumacher Lecture, the cultural historian Thomas Berry said that we are living through the end of the Cenozoic era, sixty-five million years of life’s flowering, and named what might come next the Ecozoic era: a time of mutually enhancing relationships between humans and the whole Earth community. In later writing he named the other fork the Technozoic, in which people try ever harder to master and control the Earth through technology.',
+        'Berry called the work of moving toward the Ecozoic “the Great Work”. The way is not known to anyone, and that is part of it. Small choices and large ones lean one way or the other, and we feel our way, together.'
+      ], '', ['Where in your life do you feel the pull of each fork?', 'What is one small choice this week that leans toward the Ecozoic?', 'Which technologies would you keep, and which would you set down?'], [
+        ['Lecture · Schumacher Center for a New Economics', 'The Ecozoic Era', 'Thomas Berry’s 1991 E. F. Schumacher Lecture, to read in full.', 'https://centerforneweconomics.org/?p=609', 'Read the lecture'],
+        ['Foundation · Thomas Berry Foundation', 'Thomas Berry and the Ecozoic', 'The life and thought of Thomas Berry, from the foundation he helped create.', 'https://thomasberry.org/life-and-thought/about-thomas-berry/the-ecozoic-era/', 'Visit the foundation'],
+        ['Wellspring · Center for Ecozoic Studies', 'An ecological age', 'Research, stories, gatherings and a free journal, The New Ecozoic Reader, inspired by Berry’s vision.', 'https://ecozoicstudies.org/', 'Visit the center']
+      ]],
+      ['Where the canyon opens', 'Symbiocene', 'The Symbiocene: where the canyon opens', [
+        'Here the walls fall away and the river spreads into a wide green valley. The environmental philosopher Glenn A. Albrecht, who also gave us the word solastalgia, the homesickness you can feel at home when a beloved place changes, proposes the Symbiocene, from the Greek sumbiosis, companionship.',
+        'He imagines an era of re-integration between humans and the rest of nature, with symbiosis at its heart: ways of living, making, governing and feeling that let all life flourish together. In his book Earth Emotions he names joys to grow alongside our griefs, such as soliphilia, a love of and responsibility for the places we share, and sumbiophilia, the love of living together. He calls the people building this era Generation Symbiocene.',
+        'All our ancestors once lived in close relationship with the land and ecology they were a part of. The Symbiocene is a remembering as much as a beginning, and it sits alongside, never replacing, the distinct histories, rights and sovereignty of Indigenous Peoples.'
+      ], '', ['Where have you already glimpsed the Symbiocene: a community garden, a repair café, a creek coming back to life?', 'Which joy of the Earth would you like to feel more often?', 'What could you make or mend this month in partnership with the rest of life?'], [
+        ['Essay · Glenn A. Albrecht', 'Exiting the Anthropocene and entering the Symbiocene', 'Albrecht’s own introduction to the Symbiocene and sumbiocracy, government for all the relationships in a place.', 'https://www.kosmosjournal.org/?p=12365', 'Read the essay'],
+        ['Writing · Glenn A. Albrecht', 'Psychoterratica', 'Albrecht’s own site, with his writing on Earth emotions, solastalgia and the Symbiocene.', 'https://glennaalbrecht.com/', 'Visit his site'],
+        ['In the River · Tributaries', 'Earth Emotions', 'Albrecht’s book, with a gentle way in, among RR’s films, talks and readings.', 'Tributary.dc.html#glenn-albrecht', 'Open the tributary']
+      ]],
+      ['Your own bend', 'Name it yourself', 'Name it yourself', [
+        'Names shape what we notice, and what we do next. Now that you have walked the Canyon, what would you call the time you are living in?',
+        'There are no wrong answers. Choose a name from this journey, join two, or make one of your own. You can change it whenever it changes.'
+      ], '', ['What would your name help people notice?', 'Who would you like to tell?', 'Would it still fit in a hundred years?'], []]
+    ];
+    var bgs = ['#CFE1E4', '#F2D3BC', '#DCE6D2', '#E6E2F2'];
+    var cur = S[i], last = S.length - 1;
+    return {
+      steps: S.map(function (st, k) { var on = k === i; return { n: String(k + 1), name: st[1], cls: on ? 'step on' : 'step', cur: on ? 'step' : 'false', pick: function () { self.go(k); } }; }),
+      water: 'Bend ' + (i + 1) + ' of ' + S.length + ' · ' + cur[0], title: cur[2],
+      paras: cur[3].map(function (t) { return { t: t }; }),
+      hasCare: !!cur[4], care: cur[4],
+      prompts: cur[5].map(function (t) { return { t: t }; }),
+      hasNext: i < last, nextLabel: i < last ? 'On to the next bend: ' + S[i + 1][1] : '', next: function () { self.go(Math.min(last, i + 1)); },
+      hasOffers: cur[6].length > 0,
+      offers: cur[6].map(function (o, k) { return { kind: o[0], title: o[1], text: o[2], href: o[3], cta: o[4], bg: bgs[k % bgs.length], cls: 'torn ' + (k % 2 ? 'tr' : 'tl') }; }),
+      isNaming: i === last,
+      nameDraft: this.draft,
+      typeName: function (e) { self.draft = e && e.target ? String(e.target.value || '').slice(0, 60) : ''; },
+      nameNote: s.note, needsBoat: s.needsBoat, inBoat: s.inBoat,
+      keepName: function () {
+        var el = document.getElementById('nameIn'); var v = String((el && el.value) || self.draft || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+        if (!v) { self.setState({ note: 'Write a name first, then keep it.', needsBoat: false, inBoat: false }); return; }
+        self.draft = v;
+        var b = self.boatRead();
+        if (b) {
+          b.gathered = Array.isArray(b.gathered) ? b.gathered : [];
+          var it = self.nameItem(v); it.at = new Date().toISOString();
+          b.gathered = b.gathered.filter(function (g) { return g && g.id !== it.id; }); b.gathered.push(it); b.dirty = true;
+          try { localStorage.setItem('rr.boat.v1', JSON.stringify(b)); } catch (x) {}
+          if (window.RiverBoat) { window.RiverBoat.touched(); }
+          self.setState({ note: 'Kept in your Boat: “' + v + '”.', needsBoat: false, inBoat: true });
+        } else {
+          self.setState({ note: 'A good name: “' + v + '”.', needsBoat: true, inBoat: false });
+        }
+      },
+      buildBoat: function () { var v = self.draft; try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: 'gathered', item: self.nameItem(v) })); } catch (x) {} window.location.href = 'Boat.dc.html'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

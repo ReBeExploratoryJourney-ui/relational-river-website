@@ -243,7 +243,7 @@
     '/eddies': 'Eddies', '/lakes': 'Lakes', '/islands': 'Islands of coherence', '/waterfall': 'Waterfall',
     '/local-currents': 'Local currents', '/channels': 'Channels', '/estuary': 'Estuary', '/confluences': 'Confluences',
     '/capital-journey': 'Confluences', '/ocean': 'Ocean', '/groundwater': 'Groundwater', '/well': 'The Well',
-    '/moon': 'Moon', '/lunar-journal': 'Moon', '/riparian': 'The Riparian', '/delta': 'The Delta' };
+    '/moon': 'Moon', '/lunar-journal': 'Moon', '/riparian': 'The Riparian', '/delta': 'The Delta', '/canyon': 'The Canyon' };
   function markWake() {
     var path = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
     var w = WATERS[path]; if (!w) { return; }
