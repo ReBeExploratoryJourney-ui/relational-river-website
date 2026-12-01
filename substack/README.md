@@ -5,7 +5,7 @@ Each Tuesday at 5:55am Pacific (so the note reaches the US that morning and Euro
 ## Shape of each issue (about 400 to 600 words)
 
 1. **Good present to you** – two or three warm sentences: what this week's springs offer, and one line inviting readers into the Relational River (RR) (https://relationalriver.org). Weave in "All our ancestors once lived in close relationship with the land and ecology they were a part of" only where it fits naturally. Do not use the phrase "Earth is every human's first home".
-2. **Springs bubbling up** – the open springs closing soonest (up to 6), as a table: spring (linked) · when and where · cost · enrol by. A line linking to https://relationalriver.org/springs.
+2. **Springs bubbling up** – the open springs closing soonest (up to 6), as a bulleted list (never a table, since tables don't paste into Substack), one spring per bullet in one paragraph: **spring title (linked)**, host. When and where. Cost. Join by (or Enrol by) date. A line linking to https://relationalriver.org/springs.
 3. **Illuminating** – one like-hearted organisation celebrated, chosen from tools/partners.py (or a host of this week's springs), not repeated within the last 8 weeks. Their own words where possible, linked to their site, credited by name.
 4. **A thread RR noticed** – one connection from tools/threads.py, in a few sentences, linking to https://relationalriver.org/groundwater.
 5. **A small practice for the week** – one practice from the Streams, Eddies or Moon pages, matched to the season or the Moon where possible.
