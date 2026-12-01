@@ -26,6 +26,10 @@
   };
   var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
   var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
+  // The order the River flows in, from the Source to Moon.
+  var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/ocean', '/groundwater', '/well', '/moon'];
+  // Where each kind of keeping lives in your Boat.
+  var SHELF = { tending: ['among the practices you are tending', 'tending'], gathered: ['among what you have gathered', 'gathered'], kinship: ['among your kin', 'kinship'], constellation: ['in your constellation', 'constellation'], offerings: ['among your offerings to the Well', 'offerings'], began: ['with your beginnings at the Source', 'began'] };
   // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.
   var INLET = { '/el-nino': 1, '/climate-weather': 1, '/whos-missing': 1, '/energy-family-tree': 1, '/money-sleep': 1, '/tree-vs-ai': 1, '/scroll-swap': 1, '/tonight-sky': 1, '/first-rain': 1, '/what-water': 1, '/houseplant': 1, '/rate-crow': 1, '/relational-resources': 1 };
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
@@ -103,10 +107,24 @@
     '.rc-moor.rc-l i{left:0;transform:none}' +
     '.rc-moor i{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:Jost,sans-serif;font-size:12px;font-style:italic;color:#EFE6D2;background:rgba(14,30,58,.82);padding:2px 8px;border-radius:10px}' +
     '.rc.rc-tucked .rc-boat{min-width:52px;min-height:52px;justify-content:center}' +
+    '.rc-kept{position:relative;width:min(300px,calc(100vw - 32px));background:#FBF7EF;color:#2F2B28;border-radius:16px 22px 14px 20px;padding:12px 40px 10px 14px;box-shadow:0 14px 32px rgba(0,0,0,.4);font-size:15px;line-height:1.45}' +
+    '.rc-kept[hidden]{display:none}' +
+    '.rc-kept p{margin:0 0 4px}' +
+    '.rc-kept a{display:inline-flex;align-items:center;min-height:44px;color:#2F2B28;font-weight:600}' +
+    '.rc-kept button{position:absolute;top:4px;right:4px;width:44px;height:44px;border:none;background:none;font-size:22px;color:#5A524B;cursor:pointer}' +
+    '.rc-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;max-width:1100px;margin:28px auto 8px;padding:0 20px;font-family:Jost,sans-serif;box-sizing:border-box;width:100%}' +
+    '.rc-flow a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:10px 16px;background:rgba(14,30,58,.88);color:#EFE6D2;text-decoration:none;border:1.5px solid rgba(159,211,220,.55);border-radius:22px 28px 20px 26px}' +
+    '.rc-flow a:hover{border-color:#9FD3DC}' +
+    '.rc-flow a:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}' +
+    '.rc-flow i{font-size:13px;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#C9D6E0}' +
+    '.rc-flow b{font-size:17px;font-weight:600}' +
+    '.rc-flow .rc-up i:before{content:"↑ "}.rc-flow .rc-down{text-align:right}.rc-flow .rc-down i:after{content:" ↓"}' +
+    '.rc-flow .rc-whole{justify-content:center;text-align:center;font-size:15px;background:transparent;color:inherit;border-style:dashed}' +
+    '@media (max-width:620px){.rc-flow{grid-template-columns:1fr 1fr}.rc-flow .rc-whole{grid-column:1 / -1;grid-row:2}}' +
     '@media print{.rc{display:none}}' +
     '@media (prefers-reduced-motion: reduce){.rc-art svg,.rc-pulse .rc-boat{animation:none}.rc{transition:none}}';
 
-  var root, btn, menu, open = false;
+  var root, btn, menu, open = false, snap = {};
   function art(b) {
     var L = window.RiverBoatLooks;
     if (!L) { return ''; }
@@ -165,6 +183,32 @@
     m.innerHTML = '<img src="' + L.uri(L.lookOf(b), L.keepsakesFor(b)) + '" alt=""><i>' + esc((b.name || 'Your Boat') + ' is moored here') + '</i>';
     inner.appendChild(m);
   }
+  // ---- Follow the flow: Upstream and Downstream at the foot of each water ----
+  function flowNav() {
+    var i = ORDER.indexOf(here()); if (i < 0) { return; }
+    if (document.querySelector('.rc-flow')) { return; }
+    var foot = document.querySelector('.rr-root footer'); if (!foot || !foot.parentNode) { return; }
+    var up = ORDER[i - 1], down = ORDER[i + 1];
+    var nav = document.createElement('nav'); nav.className = 'rc-flow'; nav.setAttribute('aria-label', 'Follow the River'); nav.setAttribute('data-rr-keep', '');
+    nav.innerHTML = (up ? '<a class="rc-up" href="' + up + '"><i>Upstream</i><b>' + esc(NODE[up][0]) + '</b></a>' : '<span></span>') +
+      '<a class="rc-whole" href="/flow">See the whole River</a>' +
+      (down ? '<a class="rc-down" href="' + down + '"><i>Downstream</i><b>' + esc(NODE[down][0]) + '</b></a>' : '<span></span>');
+    foot.parentNode.insertBefore(nav, foot);
+  }
+  // ---- Kept: a short note saying what just came aboard, and where it lives ----
+  function counts(b) { var c = {}; if (b) { Object.keys(SHELF).forEach(function (k) { c[k] = Array.isArray(b[k]) ? b[k].length : 0; }); } return c; }
+  function kept() {
+    var b = boat(); if (!b) { return; }
+    var now = counts(b), hit = null;
+    Object.keys(SHELF).forEach(function (k) { if (!hit && (now[k] || 0) > (snap[k] || 0)) { hit = k; } });
+    snap = now; if (!hit) { return; }
+    var arr = b[hit], it = arr[arr.length - 1] || {}, title = it.title || it.name || '';
+    var t = document.querySelector('.rc-kept'); if (!t) { t = document.createElement('div'); t.className = 'rc-kept'; t.setAttribute('role', 'status'); root.insertBefore(t, menu); }
+    t.innerHTML = '<p>' + (title ? '“' + esc(title) + '” is now in ' : 'Now in ') + esc(b.name || 'your Boat') + ', ' + SHELF[hit][0] + '.</p><a href="/boat#' + SHELF[hit][1] + '">See it in your Boat</a><button type="button" aria-label="Close this note">×</button>';
+    t.hidden = false;
+    t.querySelector('button').addEventListener('click', function () { t.hidden = true; });
+    clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 9000);
+  }
   function close() { open = false; menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
   function toggle() { open = !open; menu.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { var f = menu.querySelector('a'); if (f) { try { f.focus(); } catch (e) {} } } }
   function pulse() { render(); root.classList.add('rc-pulse'); setTimeout(function () { root.classList.remove('rc-pulse'); }, 2600); }
@@ -182,7 +226,9 @@
     document.addEventListener('click', function (e) { if (open && !root.contains(e.target)) { close(); } });
     window.addEventListener('storage', function (e) { if (e.key === 'rr.boat.v1') { render(); } });
     var rb = window.RiverBoat;
-    if (rb && rb.touched && !rb._rcWrapped) { var orig = rb.touched; rb.touched = function () { var r = orig.apply(rb, arguments); setTimeout(pulse, 60); return r; }; rb._rcWrapped = true; }
+    snap = counts(boat());
+    if (rb && rb.touched && !rb._rcWrapped) { var orig = rb.touched; rb.touched = function () { var r = orig.apply(rb, arguments); setTimeout(pulse, 60); setTimeout(kept, 80); return r; }; rb._rcWrapped = true; }
+    flowNav(); setInterval(flowNav, 1500);
     render();
     // Remember the water you are in, so your Boat can wait for you there on the whole River's map.
     if (NODE[here()]) { try { localStorage.setItem(HKEY, JSON.stringify({ p: here(), at: Date.now() })); } catch (e) {} }

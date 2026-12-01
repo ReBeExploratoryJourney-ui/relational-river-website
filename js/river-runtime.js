@@ -159,10 +159,12 @@
     if (el.tagName === 'A') { markLink(el); }
     patchKids(el, v.kids);
   }
+  function kept(n) { return n && n.nodeType === 1 && n.hasAttribute('data-rr-keep'); }
   function patchKids(parent, kids) {
     var cur = parent.firstChild, i = 0;
     for (; i < kids.length; i++) {
       var v = kids[i];
+      while (kept(cur)) { cur = cur.nextSibling; }
       if (cur && same(cur, v)) { patch(cur, v); cur = cur.nextSibling; }
       else {
         var fresh = create(v);
@@ -170,7 +172,7 @@
         else { parent.appendChild(fresh); }
       }
     }
-    while (cur) { var nx = cur.nextSibling; parent.removeChild(cur); cur = nx; }
+    while (cur) { var nx = cur.nextSibling; if (!kept(cur)) { parent.removeChild(cur); } cur = nx; }
   }
 
   function render() {
