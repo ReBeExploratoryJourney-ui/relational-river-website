@@ -2,6 +2,26 @@
  "updated": "2026-12-01",
  "springs": [
   {
+   "id": "dtw-winter-2026",
+   "host": "The Deep Time Walk Project and its facilitators",
+   "hostHref": "https://www.deeptimewalk.org/",
+   "title": "Deep Time Walks this winter",
+   "kind": "Guided walks",
+   "fmt": "person",
+   "when": "Through the winter, including 5 December in London, 19 December near Antwerp and 24 January in Paris",
+   "where": "Outdoors, in many places around the world",
+   "lang": "English, French, Dutch and more",
+   "text": "A Deep Time Walk carries you 4.6 kilometres through 4.6 billion years of Earth’s story, one step for every million years or so, guided by a trained facilitator. The walk finder shows walks coming up near you, with more added often. If you are on the West Coast or anywhere in the continental US, you can also invite Joe from IRB to lead one.",
+   "closes": "2027-01-24",
+   "href": "https://events.deeptimewalk.org/",
+   "cta": "Find a walk near you",
+   "theme": "land",
+   "cost": "open",
+   "costNote": "Each walk sets its own price, and some are free; see the walk finder",
+   "found": "Noticed by RR, from the Deep Time Walk walk finder",
+   "noticed": true
+  },
+  {
    "id": "voicecraft-earth-magic-matriarch",
    "host": "The Voicecraft Project, guided by Simon van der Els",
    "hostHref": "https://www.voicecraft.io",

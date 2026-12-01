@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Deep Time Walks this winter",
+  "description": "A Deep Time Walk carries you 4.6 kilometres through 4.6 billion years of Earth’s story, one step for every million years or so, guided by a trained facilitator. The walk finder shows walks coming up near you, with more added often. If you are on the West Coast or anywhere in the continental US, you can also invite Joe from IRB to lead one. Through the winter, including 5 December in London, 19 December near Antwerp and 24 January in Paris; Outdoors, in many places around the world; Each walk sets its own price, and some are free; see the walk finder. Offered by The Deep Time Walk Project and its facilitators. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://events.deeptimewalk.org/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "guided walks"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://events.deeptimewalk.org/"
+  },
+  "expires_at": 1800835199
+}

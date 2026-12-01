@@ -19,6 +19,11 @@ import json, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TRP = 'https://www.regenerat.es/trp/'
 SPRINGS = [
+    {'id': 'dtw-winter-2026', 'host': 'The Deep Time Walk Project and its facilitators', 'hostHref': 'https://www.deeptimewalk.org/',
+     'title': 'Deep Time Walks this winter', 'kind': 'Guided walks', 'fmt': 'person',
+     'when': 'Through the winter, including 5 December in London, 19 December near Antwerp and 24 January in Paris', 'where': 'Outdoors, in many places around the world', 'lang': 'English, French, Dutch and more',
+     'text': 'A Deep Time Walk carries you 4.6 kilometres through 4.6 billion years of Earth’s story, one step for every million years or so, guided by a trained facilitator. The walk finder shows walks coming up near you, with more added often. If you are on the West Coast or anywhere in the continental US, you can also invite Joe from IRB to lead one.',
+     'closes': '2027-01-24', 'href': 'https://events.deeptimewalk.org/', 'cta': 'Find a walk near you', 'theme': 'land', 'cost': 'open', 'costNote': 'Each walk sets its own price, and some are free; see the walk finder', 'found': 'Noticed by RR, from the Deep Time Walk walk finder', 'noticed': True},
     {'id': 'voicecraft-earth-magic-matriarch', 'host': 'The Voicecraft Project, guided by Simon van der Els', 'hostHref': 'https://www.voicecraft.io',
      'title': 'Earth Magic: Matriarch', 'kind': 'Online imaginal practice', 'fmt': 'online',
      'when': 'Sunday 6 December 2026, 3:30 to 5:00 EST: 08:30 in the UK, 19:30 in Sydney, or 00:30 Sunday on the US West Coast', 'where': 'Online, on Voicecraft’s conversation platform; a join link comes after booking', 'lang': 'English',
