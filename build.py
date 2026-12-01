@@ -55,7 +55,7 @@ PAGES = {
 }
 
 INLETS = {
-    'el-nino': ('El Niño has arrived. How is this impacting you and your greater community?', 'A few quick questions about the weather where you live, and who else is feeling it.'),
+    'el-nino': ('El Niño has arrived. What is the weather doing where you are?', 'A few quick questions about the weather where you live, and who else is feeling it.'),
     'climate-weather': ('How’s your climate weather inside?', 'A one-minute check-in for anyone who thinks about climate change and feels… something.'),
     'whos-missing': ('Who’s missing from your street?', 'A gentle way into one of the biggest stories of our time, starting from where you live.'),
     'energy-family-tree': ('Your energy family tree', 'Where did this morning’s coffee get its power? A short journey back through the ancestors of your energy.'),

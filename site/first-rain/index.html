@@ -258,13 +258,22 @@ class Component extends DCLogic {
     super(props);
     var I = this.inlets(), slug = this.slugNow(I);
     var direct = false; try { direct = location.hash === '#practice'; } catch (x) {}
-    var back = null; try { if (new URLSearchParams(location.search).get('landed') === '1') { var r = JSON.parse(sessionStorage.getItem('rr.inlet.return') || 'null'); if (r && r.slug === slug && Date.now() - r.t < 6 * 3600 * 1000) { back = r; } } } catch (x) {}
+    var back = null; try { if (new URLSearchParams(location.search).get('landed') === '1') { var r = JSON.parse(sessionStorage.getItem('rr.inlet.return') || localStorage.getItem('rr.inlet.return') || 'null'); if (r && r.slug === slug && Date.now() - r.t < 24 * 3600 * 1000) { back = r; } } } catch (x) {}
     this.state = { slug: slug, stage: back ? 'landed' : direct ? 'practice' : 'intro', i: 0, a: back ? back.a : {}, L: back ? back.L : {}, sel: null, arrived: !!back, timer: 'idle', left: 300, keepNote: '', shareNote: '', crossing: false };
   }
   slugNow(I) {
     var q = ''; try { q = new URLSearchParams(location.search).get('i') || ''; } catch (x) {}
     var p = ''; try { p = (location.pathname || '').replace(/^\/+|\/+$/g, '').split('/')[0]; } catch (x) {}
     return I[q] ? q : I[p] ? p : 'el-nino';
+  }
+  // Keep your place in this inlet (answers and all), so the Arrival, your Boat or a new tab can bring you back.
+  keepPlace() {
+    var s = this.state, IN = (this.inlets() || {})[s.slug] || null;
+    try {
+      var r = JSON.stringify({ slug: s.slug, a: s.a, L: s.L, kicker: IN ? IN.kicker : '', practice: IN && IN.practice ? IN.practice.title : '', t: Date.now() });
+      sessionStorage.setItem('rr.inlet.return', r); localStorage.setItem('rr.inlet.return', r);
+      if (window.RiverTrail) { window.RiverTrail.mark('/' + s.slug + (Object.keys(s.a || {}).length ? '?landed=1' : '#practice'), (IN ? String(IN.kicker || '').replace(/, \d{4}$/, '') : '') + ': your practice'); }
+    } catch (x) {}
   }
   componentDidMount() { if (this.state.arrived && this.state.stage === 'landed') { this.jump('landed'); } }
   componentWillUnmount() { if (this.tick) { clearInterval(this.tick); } }
@@ -344,7 +353,7 @@ class Component extends DCLogic {
       v.cross = function () {
         var go = function () {
           self.count('arrive');
-          try { sessionStorage.setItem('rr.inlet.return', JSON.stringify({ slug: s.slug, a: s.a, L: s.L, kicker: IN.kicker, practice: IN.practice.title, t: Date.now() })); window.location.href = '/?from=' + encodeURIComponent(s.slug); return; } catch (x) {}
+          try { self.keepPlace(); window.location.href = '/?from=' + encodeURIComponent(s.slug); return; } catch (x) {}
           self.setState({ stage: 'landed', crossing: false, arrived: true }); self.jump('landed');
         };
         if (self.state.crossing) { return; }
@@ -369,6 +378,7 @@ class Component extends DCLogic {
           self.setState({ keepNote: 'It is among the practices you are tending. When you try it, write a note about it in your Boat.' });
         } else {
           try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: 'tending', item: item })); } catch (x) {}
+          self.keepPlace();
           window.location.href = '/boat';
         }
       };
@@ -740,7 +750,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=381fd67c"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=3226928d"></script>
-<script src="/js/companion.js?v=628077aa"></script>
+<script src="/js/companion.js?v=6e243559"></script>
 <script src="/js/river-runtime.js?v=ed73740b"></script>
 </body>
 </html>

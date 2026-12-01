@@ -29,6 +29,38 @@
   // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.
   var INLET = { '/el-nino': 1, '/climate-weather': 1, '/whos-missing': 1, '/energy-family-tree': 1, '/money-sleep': 1, '/tree-vs-ai': 1, '/scroll-swap': 1, '/tonight-sky': 1, '/first-rain': 1, '/what-water': 1, '/houseplant': 1, '/rate-crow': 1, '/relational-resources': 1 };
   function here() { return (location.pathname || '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/\/+$/, '') || '/'; }
+  // ---- The trail: the last few places you have been on the River, so there is always a way back ----
+  // Kept on this device only (localStorage), so it survives the River opening in a new tab.
+  var TRAIL = 'rr.trail', RESTORE = 'rr.trail.restore', NOTRAIL = { '/': 1, '/boat': 1 };
+  function trailRead() { try { var t = JSON.parse(localStorage.getItem(TRAIL) || '[]'); return Array.isArray(t) ? t : []; } catch (e) { return []; } }
+  function trailWrite(t) { try { localStorage.setItem(TRAIL, JSON.stringify(t.slice(-8))); } catch (e) {} }
+  function placeName() {
+    var n = NODE[here()]; if (n) { return n[0]; }
+    var t = String(document.title || '').replace(/\s*·\s*Relational River\s*$/, '').replace(/^\s*Relational River\s*·\s*/, '');
+    t = t.split(/[.?!]/)[0]; t = t.charAt(0).toUpperCase() + t.slice(1);
+    return t.length > 42 ? t.slice(0, 40) + '…' : (t || 'where you were');
+  }
+  function trailMark(href, name) {
+    if (NOTRAIL[here()]) { return; }
+    var t = trailRead(), top = t[t.length - 1], e = { path: here(), href: href || (location.pathname + location.search + location.hash), n: name || (top && top.path === here() && top.n) || placeName(), y: 0, at: Date.now() };
+    if (top && top.path === here()) { e.y = href ? top.y : 0; t[t.length - 1] = e; } else { t.push(e); }
+    trailWrite(t);
+  }
+  function trailPrev() {
+    var t = trailRead(), cur = here();
+    for (var i = t.length - 1; i >= 0; i--) { var e = t[i]; if (e && e.path !== cur && !NOTRAIL[e.path] && Date.now() - (e.at || 0) < 12 * 3600 * 1000) { return e; } }
+    return null;
+  }
+  function trailGo(e) { try { localStorage.setItem(RESTORE, JSON.stringify({ path: e.path, y: e.y || 0, at: Date.now() })); } catch (x) {} }
+  window.RiverTrail = { mark: trailMark, prev: trailPrev, go: trailGo };
+  if (!NOTRAIL[here()]) {
+    trailMark(null, null);
+    // Remember how far down the page you were, so coming back brings you to the same place.
+    var saveY = function () { var t = trailRead(), top = t[t.length - 1]; if (top && top.path === here()) { top.y = Math.round(window.scrollY || 0); trailWrite(t); } };
+    window.addEventListener('pagehide', saveY); document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { saveY(); } });
+    document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a[href]'); if (a) { saveY(); } }, true);
+    try { var rs = JSON.parse(localStorage.getItem(RESTORE) || 'null'); if (rs && rs.path === here() && Date.now() - rs.at < 10 * 60 * 1000) { localStorage.removeItem(RESTORE); if (rs.y > 0) { [700, 1600].forEach(function (ms) { setTimeout(function () { try { window.scrollTo(0, rs.y); } catch (x) {} }, ms); }); } } } catch (e) {}
+  }
   if (SKIP[here()]) { return; }
   function boat() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (e) { return null; } }
   function tucked() { try { return localStorage.getItem(TKEY) === '1'; } catch (e) { return false; } }
@@ -85,7 +117,9 @@
     root.className = 'rc' + (b ? '' : ' rc-ghost') + (tucked() || INLET[here()] ? ' rc-tucked' : '') + (root.className.indexOf('rc-pulse') >= 0 ? ' rc-pulse' : '') + (root.className.indexOf('rc-hide') >= 0 ? ' rc-hide' : '');
     btn.innerHTML = '<span class="rc-art">' + art(b) + '</span><span class="rc-label"><b>' + esc(name) + '</b><i>' + esc(b ? where : 'never required') + '</i></span>';
     btn.setAttribute('aria-label', (b ? (b.name ? b.name + ', your Boat, ' : 'Your Boat, ') + where : 'No Boat yet. Build your Boat') + '. Open the Boat menu');
+    var pv = trailPrev(), backLink = pv ? '<a href="' + esc(pv.href) + '" data-rc="back">← Back to ' + esc(pv.n) + '</a>' : '';
     var items = b ? [
+      backLink,
       '<p>' + esc((b.name || 'Your Boat') + (NODE[here()] ? ' is moored here while you explore. You are ' + where + '.' : ' is with you, ' + where + '.')) + '</p>',
       mini(b),
       '<a href="/boat"><b>Open your Boat</b></a>',
@@ -94,6 +128,7 @@
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>')
     ] : [
+      backLink,
       '<p>A Boat can carry what you gather along the River: practices, Beings, keepsakes. It is never required.</p>',
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
@@ -102,6 +137,7 @@
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>')
     ];
     menu.innerHTML = items.join('');
+    var bk = menu.querySelector('[data-rc="back"]'); if (bk && pv) { bk.addEventListener('click', function () { trailGo(pv); }); }
     var t = menu.querySelector('[data-rc="tuck"]');
     if (t) { t.addEventListener('click', function () { setTucked(!tucked()); close(); render(); }); }
   }
