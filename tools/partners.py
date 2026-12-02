@@ -68,6 +68,20 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Deep Time Walk",
+  "place": "From the UK, with walks led by volunteer facilitators around the world",
+  "text": "A guided walk of about 4.6 kilometres through 4.6 billion years of Earth’s story, so that each metre carries about a million years, and all of human history fits into the last few steps. Co-created in 2007 at Schumacher College by Dr Stephan Harding and geologist Sergio Maraschin, and offered by Deep Time Walk CIC, a small not-for-profit. Walks are led by a global community of volunteer facilitators, and an app lets you walk it yourself, anywhere.",
+  "theme": "Earth-centred learning",
+  "k": "see",
+  "href": "https://www.deeptimewalk.org/",
+  "links": [["Find a Deep Time Walk near you", "https://events.deeptimewalk.org/"]],
+  "also": "On the West Coast, or anywhere in the continental United States? You can also invite Joe, from the Institute of Relational Being, to lead a walk for your group.",
+  "alsoHref": "mailto:instituteofrelationalbeing@gmail.com?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk",
+  "alsoCta": "Invite Joe to lead a walk",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "7th Generation Labs",
   "place": "Oak Harbor, Washington, gathering online with people in the Americas and Europe",
   "text": "Creating the space to learn what matters. 7th Generation Labs shares the work of Paula Underwood (1932–2000), Turtle Woman Singing, keeper of The Walking People, an oral history that carries the Learning Way, with permission from her publishing house, Tribe of Two Press. They host the Learning Way Lodge, a free monthly listening circle, and offer the Walking People Audio Library of stories as documents and recordings.",
