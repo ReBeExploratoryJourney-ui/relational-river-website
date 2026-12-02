@@ -137,6 +137,8 @@
     btn.innerHTML = '<span class="rc-art">' + art(b) + '</span><span class="rc-label"><b>' + esc(name) + '</b><i>' + esc(b ? where : 'never required') + '</i></span>';
     btn.setAttribute('aria-label', (b ? (b.name ? b.name + ', your Boat, ' : 'Your Boat, ') + where : 'No Boat yet. Build your Boat') + '. Open the Boat menu');
     var pv = trailPrev(), backLink = pv ? '<a href="' + esc(pv.href) + '" data-rc="back">← Back to ' + esc(pv.n) + '</a>' : '';
+    // Once someone has found their way through the mist, the way back to Wyrdos Bay stays in their Boat's menu.
+    function wyrdBack() { var W = window.RiverWyrd; return (W && W.arrived() && here() !== '/wyrdos-bay') ? '<a href="/wyrdos-bay">Through the mist to Wyrdos Bay</a>' : ''; }
     var items = b ? [
       backLink,
       '<p>' + esc((b.name || 'Your Boat') + (NODE[here()] ? ' is moored here while you explore. You are ' + where + '.' : ' is with you, ' + where + '.')) + '</p>',
@@ -144,6 +146,7 @@
       '<a href="/boat"><b>Open your Boat</b></a>',
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
+      wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>')
     ] : [
@@ -152,6 +155,7 @@
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
+      wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to begin? Ask Raven</a>',
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>')
     ];

@@ -54,6 +54,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .node:hover{transform:translate(-50%,-50%) rotate(-2deg) scale(1.05)}
 .wymist{position:absolute;transform:translate(-50%,-50%);width:120px;height:70px;padding:0;border:none;background:transparent;cursor:default;opacity:.75;transition:opacity 1.2s ease}
 .wymist:hover,.wymist:focus-visible{opacity:1}
+.wymist.wy-open{cursor:pointer;opacity:.95}
+.wylabel{position:absolute;transform:translate(-50%,0);font-family:Lora,Georgia,serif;font-style:italic;font-size:14px;color:#E6EEF5;text-shadow:0 1px 3px rgba(20,24,40,.8);white-space:nowrap;pointer-events:none}
 .wymist svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes wydrift{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
 @keyframes wydrift2{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
@@ -278,7 +280,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="15">
 <button class="{{n.cls}}" style="left: {{n.x}}; top: {{n.y}}" aria-pressed="{{n.on}}" onClick="{{n.pick}}">{{n.name}}</button>
 </sc-for>
-<button class="wymist" style="left: 91%; top: 84%" aria-label="Mist" onClick="{{mistClick}}"><svg viewBox="0 0 120 70" aria-hidden="true"><defs><radialGradient id="wyMistG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E6EEF5" stop-opacity="0.5"></stop><stop offset="0.6" stop-color="#C9D8E6" stop-opacity="0.18"></stop><stop offset="1" stop-color="#C9D8E6" stop-opacity="0"></stop></radialGradient></defs><ellipse class="wym1" cx="52" cy="38" rx="50" ry="22" fill="url(#wyMistG)"></ellipse><ellipse class="wym2" cx="72" cy="30" rx="40" ry="18" fill="url(#wyMistG)"></ellipse><ellipse class="wym3" cx="40" cy="44" rx="34" ry="14" fill="url(#wyMistG)"></ellipse></svg></button>
+<button class="{{mistCls}}" style="left: 91%; top: 84%" aria-label="{{mistLabel}}" onClick="{{mistClick}}"><svg viewBox="0 0 120 70" aria-hidden="true"><defs><radialGradient id="wyMistG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E6EEF5" stop-opacity="0.5"></stop><stop offset="0.6" stop-color="#C9D8E6" stop-opacity="0.18"></stop><stop offset="1" stop-color="#C9D8E6" stop-opacity="0"></stop></radialGradient></defs><ellipse class="wym1" cx="52" cy="38" rx="50" ry="22" fill="url(#wyMistG)"></ellipse><ellipse class="wym2" cx="72" cy="30" rx="40" ry="18" fill="url(#wyMistG)"></ellipse><ellipse class="wym3" cx="40" cy="44" rx="34" ry="14" fill="url(#wyMistG)"></ellipse></svg></button><sc-if value="{{wyOpen}}" hint-placeholder-val="{{ false }}"><span class="wylabel" aria-hidden="true" style="left: 91%; top: calc(84% + 30px)">Wyrdos Bay</span></sc-if>
 </div>
 </div>
 
@@ -1148,6 +1150,7 @@ class Component extends DCLogic {
     var go = function (k) { self.stopTour(); self.setState({ i: (k + count) % count, tour: false }); };
     var season = this.seasonNow(), LONG = this.longings(), lk = this.state.longing;
     var gv = this.guideVals();
+    var wyOpen = !!(window.RiverWyrd && window.RiverWyrd.arrived());
     return {
       seasonLens: season.lens, seasonText: season.text, seasonLensLink: season.lensLink, seasonLensHref: season.lensHref, seasonPartner: season.partner, seasonPartnerHref: season.partnerHref, seasonPractice: season.practice, seasonPracticeHref: season.practiceHref, seasonUntil: season.until,
       longChips: LONG.map(function (l) { var on = l.k === lk; return { label: l.label, on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ longing: on ? null : l.k }); } }; }),
@@ -1156,6 +1159,7 @@ class Component extends DCLogic {
       guideCls: gv.guideCls, logoCls: gv.logoCls, birdCls: gv.birdCls, peelCls: gv.peelCls, heroCls: gv.heroCls, cosmosCls: gv.cosmosCls, guideLabel: gv.guideLabel, startGuide: gv.startGuide, guidingOn: this.state.guiding ? 'true' : 'false',
       moonLit: moon.d,
       mistClick: function () { if (window.RiverWyrd) { window.RiverWyrd.atMist(); } },
+      wyOpen: wyOpen, mistCls: wyOpen ? 'wymist wy-open' : 'wymist', mistLabel: wyOpen ? 'The mist: the way through to Wyrdos Bay' : 'Mist',
       nodes: N.map(function (n, k) { var on = k === i; return { name: n.k, x: n.x + '%', y: n.y + '%', on: on ? 'true' : 'false', cls: on ? 'node on' : 'node', pick: function () { go(k); self.showCard(); } }; }),
       hasIdLink: /Relational ID/.test((cur.eg || '') + ' ' + cur.text), hasInvite: !!cur.invite, invite: cur.invite || '', inviteCta: cur.inviteCta || '',
       step: (i + 1) + ' of ' + count, name: cur.k, line: cur.line, text: cur.text, eg: cur.eg, href: cur.href, cta: cur.cta, hasHref2: !!cur.href2, href2: cur.href2 || '', cta2: cur.cta2 || '', hasPrompt: !!cur.prompt, prompt: cur.prompt || '', promptOpen: this.state.promptFor === i, promptExpanded: this.state.promptFor === i ? 'true' : 'false', promptLabel: this.state.promptFor === i ? 'Fold it away' : 'Try something now', togglePrompt: function () { self.stopTour(); self.setState({ tour: false, promptFor: self.state.promptFor === i ? -1 : i }); },
