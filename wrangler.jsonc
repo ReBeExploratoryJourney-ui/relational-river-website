@@ -16,5 +16,10 @@
   // The Well's offerings live in this D1 database (the table is created on first use).
   "d1_databases": [
     { "binding": "WELL_DB", "database_name": "relational-river-well", "database_id": "a49a43a3-682e-4801-a69c-8c05e5f39619" }
+  ],
+  // Offerings to the River are emailed to IRB through Cloudflare Email Routing on relationalriver.org.
+  // This binding can only send to the verified address below.
+  "send_email": [
+    { "name": "RIVER_MAIL", "destination_address": "info@instituteofrelationalbeing.org" }
   ]
 }

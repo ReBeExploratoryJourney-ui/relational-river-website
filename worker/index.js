@@ -394,7 +394,7 @@ async function suggest(request, env, ctx) {
   await env.WELL_DB.prepare('INSERT INTO suggestions (id, created, kind, page, text, link, name, contact) VALUES (?,?,?,?,?,?,?,?)')
     .bind(x.id, x.created, x.kind, x.page || null, x.text, x.link || null, x.name || null, x.contact || null).run();
   ctx.waitUntil((async () => {
-    try { if (await mailSuggestion(env, x)) { await env.WELL_DB.prepare('UPDATE suggestions SET emailed = 1 WHERE id = ?').bind(x.id).run(); } } catch (e) {}
+    try { if (await mailSuggestion(env, x)) { await env.WELL_DB.prepare('UPDATE suggestions SET emailed = 1 WHERE id = ?').bind(x.id).run(); } } catch (e) { console.error('offer email failed', e && e.message); }
   })());
   return json({ ok: true }, 201);
 }
