@@ -156,6 +156,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .constgrid{grid-template-columns:1fr}
 .boatart{width:220px;flex-basis:220px}
 }
+.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.toggle{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:transparent;border:1.5px solid #2F2B28;border-radius:10px 14px 10px 12px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -169,7 +171,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <nav class="vnav" aria-label="Main">
 <div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="/flow"><b>The River</b><span>the whole River at a glance</span></a><a href="/source"><b>The source</b><span>a minute of gentle questions</span></a><a href="/ways-in"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="/"><b>The arrival</b><span>watch the Beings gather</span></a><a href="/river-words"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
 <div class="vgroup"><button class="vbtn">Learn</button><div class="vmenu"><a href="/streams"><b>Streams</b><span>small practices for ordinary days</span></a><a href="/tributaries"><b>Tributaries</b><span>films, talks and readings</span></a><a href="/ways-of-seeing"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="/riparian"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="/delta"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="/eddies"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="/moon"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="/capital-journey"><b>Capital journey</b><span>money as part of the living world</span></a><a href="/canyon"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a></div></div>
-<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="/springs"><b>Springs</b><span>offerings to join soon</span></a><a href="/lakes"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="/islands"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="/local-currents"><b>Local currents</b><span>groups and circles near you</span></a><a href="/ocean"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="/confluences"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="/harbour"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="/hylo"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="/well"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="/springs"><b>Springs</b><span>offerings to join soon</span></a><a href="/lakes"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="/islands"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="/local-currents"><b>Local currents</b><span>groups and circles near you</span></a><a href="/ocean"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="/confluences"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="/harbour"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="/wooville"><b>WooVille</b><span>take the ferry to the Woos</span></a><a href="/hylo"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="/well"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
 <div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="/channels"><b>Channels</b><span>ways to act, from small to large</span></a><a href="/waterfall"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="/estuary"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="/canal"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="/groundwater"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
 <a href="/boat" class="vmine here">Your Boat</a>
 </nav>
@@ -383,6 +385,24 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 </div>
 <p class="p minor">Inspired by Relational ID, an exploration from the Institute of Relational Being. <a href="https://onrelationalbeing.substack.com/p/relational-identity-ecological-intersectionality">Read about Relational ID</a></p>
+</section>
+
+<section id="turning" class="torn tr panel" style="background: #F5E3B0; padding: 30px 36px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28" aria-labelledby="turning-title">
+<div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">This turning of the year</div>
+<h2 id="turning-title" style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em">{{seasonTitle}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 760px">{{seasonLine}}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 760px"><b>This week:</b> {{seasonInvite}}</p>
+<p style="margin: 0; font-size: 15px; font-style: italic; line-height: 1.5">{{seasonNext}} The year comes round, and so does the River: each turning finds it a little different, and you too.</p>
+<div><button type="button" style="font: inherit; font-size: 15px; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; color: inherit; min-height: 44px" onClick="{{seasonFlip}}">{{seasonFlipLabel}}</button></div>
+</section>
+
+<section id="fellow" class="torn tl panel" style="background: #E6E2F2">
+<div class="k">Bring a fellow traveller</div>
+<h2 class="h2 dark">The River has room for everyone</h2>
+<p class="p">Nobody wins here, and nothing ends: the play goes on, and it grows richer with each person who joins. If someone comes to mind, send them a way in that might suit them. They will need no account, and nothing about you travels with the link.</p>
+<div class="chips" role="group" aria-label="Choose a way in to send"><sc-for list="{{fellowChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<p class="p" style="font-style: italic">{{fellowLine}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="toggle" onClick="{{fellowShare}}">Send it</button><button class="toggle" onClick="{{fellowCopy}}">Copy the link</button><span class="minor" role="status">{{fellowNote}}</span></div>
 </section>
 
 <section id="kinship" class="torn tr panel" style="background: #DCE6D2">
@@ -777,6 +797,7 @@ class Component extends DCLogic {
     return { t: 'Follow the water a little further', x: 'When you feel ready, the Tributaries hold films, talks and readings that help these times make sense.', h: '/tributaries', c: 'Open the Tributaries' };
   }
   // ---- render ----
+  copyText(text, done) { try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); } }
   renderVals() {
     var self = this, s = this.state, b = s.boat;
     var LABEL = { curious: 'Curious', worried: 'Worried', numb: 'Numb', overwhelmed: 'Overwhelmed', hopeful: 'Hopeful', rather: 'Rather not think about it', tree: 'A tree', water: 'Water', garden: 'A garden', animals: 'Mammals and birds', sky: 'The sky and Moon', park: 'A city park', watching: 'Watching', reading: 'Reading', listening: 'Listening', doing: 'Doing', others: 'Being with others' };
@@ -875,6 +896,29 @@ class Component extends DCLogic {
       };
       rd.readAsText(f);
     };
+    var SE = window.RiverSeason ? window.RiverSeason.now({ south: s.south }) : null;
+    Object.assign(out, {
+      // The turning of the year (js/season.js): a season, a weekly invitation, the next solstice or equinox.
+      seasonTitle: SE ? SE.title + (SE.south ? ', in the southern half of the world' : ', in the northern half of the world') : '',
+      seasonLine: SE ? SE.line : '', seasonInvite: SE ? SE.invite : '', seasonNext: SE ? SE.nextLine : '',
+      seasonFlipLabel: SE ? (SE.south ? 'Living in the northern half of the world? Turn the wheel' : 'Living in the southern half of the world? Turn the wheel') : '',
+      seasonFlip: function () { var cur = window.RiverSeason ? window.RiverSeason.now({ south: self.state.south }).south : false; self.setState({ south: !cur }); },
+    });
+    // Bring a fellow traveller: a way in to send to someone, chosen by you.
+    var FW = [['the-river', 'The whole River', '/flow', 'The Relational River: an open, unhurried place for remembering that we belong to the living world.'],
+      ['whos-missing', 'Who’s missing from your street?', '/whos-missing', 'A gentle way into one of the biggest stories of our time, starting from where you live.'],
+      ['scroll-swap', 'Clouds for scrolling', '/scroll-swap', 'Trade five minutes of scrolling for five minutes of clouds.'],
+      ['tree-vs-ai', 'A tree and AI', '/tree-vs-ai', 'Five things a tree can do that AI can’t. A quick game, then a walk.'],
+      ['tonight-sky', 'Tonight’s sky', '/tonight-sky', 'Meteor showers, solstices, the next full Moon: an invitation to look up.'],
+      ['climate-weather', 'Climate weather inside', '/climate-weather', 'A one-minute check-in for anyone who thinks about climate change and feels… something.']];
+    var fw = FW.filter(function (f) { return f[0] === s.fellow; })[0] || FW[0];
+    var fwUrl = 'https://relationalriver.org' + fw[2];
+    Object.assign(out, {
+      fellowChips: FW.map(function (f) { var on = f === fw; return { label: f[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ fellow: f[0], fellowNote: '' }); } }; }),
+      fellowLine: fw[3], fellowNote: s.fellowNote || '',
+      fellowShare: function () { var d = { title: fw[1], text: fw[3], url: fwUrl }; if (navigator.share) { navigator.share(d).then(function () { self.setState({ fellowNote: 'Sent. Welcome aboard, fellow traveller.' }); }, function () {}); } else { self.copyText(fwUrl, function (ok) { self.setState({ fellowNote: ok ? 'Link copied, ready to send.' : fwUrl }); }); } },
+      fellowCopy: function () { self.copyText(fwUrl, function (ok) { self.setState({ fellowNote: ok ? 'Link copied, ready to send.' : fwUrl }); }); }
+    });
     if (!b) { return out; }
     var r = this.round(b), bd = this.bend(b);
     var prevDays = s.prev ? Math.floor((Date.now() - new Date(s.prev).getTime()) / 86400000) : null;
@@ -972,8 +1016,8 @@ class Component extends DCLogic {
     if (kn) {
       var kdone = {}; kn.done.forEach(function (d) { if (d.r === kn.round) { kdone[d.b] = 1; } });
       var kc = Object.keys(kdone).length;
-      out.kinLine = (kn.round === 1 ? 'Your first journey along the current: ' : 'Round ' + kn.round + ' along the current: ') + kc + ' of 6 bends travelled' + (kn.since ? ', since ' + self.day(kn.since) : '') + '.' + (kc === 6 ? ' When a new season comes, you can swirl back and go deeper.' : '');
-      out.kinBends = KB.map(function (n, i) { var on = !!kdone[i + 1]; return { label: (i + 1) + ' · ' + n + (on ? ' ✓' : ''), cls: on ? 'chip on' : 'chip' }; });
+      out.kinLine = (kn.round === 1 ? 'Your first round along the current' : 'Round ' + kn.round + ' along the current') + (kn.since ? ', since ' + self.day(kn.since) : '') + ': ' + (kc ? kc + (kc === 1 ? ' bend' : ' bends') + ' travelled this round.' : 'just setting off.') + (kc === 6 ? ' The current comes round again: when a new season comes, you can swirl back and go deeper.' : ' There is no hurry, and no finish line.');
+      out.kinBends = KB.map(function (n, i) { var on = !!kdone[i + 1]; return { label: (i + 1) + ' · ' + n + (on ? ' · this round' : ''), cls: on ? 'chip on' : 'chip' }; });
       out.kinGo = kc === 6 ? 'Return to the Riparian' : 'Continue along the current';
       var kns = kn.notes.slice().reverse();
       out.kinHasNotes = kns.length > 0; out.kinNoteCount = kns.length;
@@ -1150,15 +1194,16 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=fe3c5edb"></script>
+<script src="/js/boat-sync.js?v=926ab675"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=46845888"></script>
-<script src="/js/river-words.js?v=1435eca6"></script>
-<script src="/js/offer.js?v=6f8959e6"></script>
+<script src="/js/companion.js?v=cf1987dc"></script>
+<script src="/js/river-words.js?v=5d71cafe"></script>
+<script src="/js/offer.js?v=fffb7d7c"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
 <script src="/js/river-runtime.js?v=a8172196"></script>
 </body>
 </html>

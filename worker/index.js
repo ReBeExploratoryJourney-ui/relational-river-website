@@ -466,7 +466,7 @@ const KINDS = {
   spring: 'A spring (an offering with a closing date)', group: 'A group or circle', current: 'A kindred platform or network',
   canal: 'A guided path for the Canal', tributary: 'A film, talk or reading', wellspring: 'A wellspring', entry: 'A change to an entry',
   bay: 'Something for Wyrdos Bay', word: 'A River word', care: 'A question or concern', idea: 'An idea for the River',
-  pour: 'Would like to pour into the Well', story: 'What the River has meant to someone',
+  pour: 'Would like to pour into the Well', story: 'What the River has meant to someone', woo: 'A Woo for WooVille',
 };
 const SHARE = { private: 'No, just for IRB to read', anon: 'Yes, IRB may share it without their name', named: 'Yes, IRB may share it with their name' };
 const MAIL_TO = 'info@instituteofrelationalbeing.org';

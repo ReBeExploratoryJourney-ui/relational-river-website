@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relational River · WooVille</title>
+<meta name="description" content="WooVille: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.">
+<meta property="og:title" content="Relational River · WooVille">
+<meta property="og:description" content="WooVille: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.">
+<meta property="og:image" content="https://relationalriver.org/og/page-wooville.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/assets/621b5e5167095299f6f29e7b96675bac.png);mask-image:url(/assets/621b5e5167095299f6f29e7b96675bac.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/assets/9949bcc23a8bf2593838a70af72f248c.png);mask-image:url(/assets/9949bcc23a8bf2593838a70af72f248c.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#F5EEE1;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tornbtn{-webkit-mask-image:url(/assets/232fefe1f5d15d4abbe5b6dde9a575e8.png);mask-image:url(/assets/232fefe1f5d15d4abbe5b6dde9a575e8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:transparent;border:none;padding:10px 12px;min-height:52px;cursor:pointer;border-radius:16px 20px 14px 22px}
+.step:hover{background:#EDE4D3}
+.step.on{background:#F2D3BC;font-weight:600}
+.num{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;width:30px;height:30px;border-radius:48% 52% 46% 54%;border:2px solid #9A5B32;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.field{font-family:Jost,sans-serif;font-size:17px;line-height:1.45;padding:12px 14px;box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #8C8178;border-radius:14px 18px 12px 16px;background:#FFFDF8;color:#2F2B28}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
+@media (max-width: 700px){h1{font-size:40px!important}}
+.ferry-scene{position:relative;border-radius:26px 34px 22px 30px;overflow:hidden;background:linear-gradient(180deg,#1A1440 0%,#3A2A6B 55%,#5B4A8B 100%)}
+.ferry-scene svg{display:block;width:100%;height:auto}
+.ferry{animation:ferry-cross 11s cubic-bezier(.45,.05,.35,1) 1 both}
+.ferry-bob{animation:ferry-bob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+.wave{animation:wave-drift 9s linear infinite}
+.wave.w2{animation-duration:13s;animation-direction:reverse}
+.star{animation:twinkle 4s ease-in-out infinite}
+.lamp{animation:lamp 2.6s ease-in-out infinite}
+.wake{animation:wake 11s ease-out 1 both}
+@keyframes ferry-cross{0%{transform:translateX(-430px)}100%{transform:translateX(0)}}
+@keyframes ferry-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(3px) rotate(1deg)}}
+@keyframes wave-drift{from{transform:translateX(0)}to{transform:translateX(-120px)}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes lamp{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes wake{0%{opacity:0}30%{opacity:.7}100%{opacity:0}}
+.ticket{background:#F5E3B0;color:#2F2B28;border-radius:16px 22px 14px 20px;padding:18px 22px;display:flex;flex-direction:column;gap:4px;position:relative;border:2px dashed #9A5B32}
+.ticket b{font-family:'Averia Serif Libre',Georgia,serif;font-size:20px}
+.woos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.woo{background:#F3ECF8;padding:30px 30px;display:flex;flex-direction:column;gap:9px}
+.woo .lantern{font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:16px;color:#5B4A8B}
+.k{font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.h2{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:32px;letter-spacing:-.02em}
+.h3{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:23px}
+.p{margin:0;font-size:17px;line-height:1.55}
+.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.lanterns .card{padding:26px 28px;display:flex;flex-direction:column;gap:7px}
+.empty-house{border:2px dashed rgba(232,199,122,.6);border-radius:22px 30px 18px 26px;padding:26px 28px;display:flex;flex-direction:column;gap:8px;color:#EDEDED}
+.gold{color:#E8C77A}
+@media (prefers-reduced-motion: reduce){.ferry{transform:none!important}}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div style="background: linear-gradient(180deg, #2A1F55 0%, #231C4D 30%, #1A1440 60%, #0E2849 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="/flow" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="/flow"><b>The River</b><span>the whole River at a glance</span></a><a href="/source"><b>The source</b><span>a minute of gentle questions</span></a><a href="/ways-in"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="/"><b>The arrival</b><span>watch the Beings gather</span></a><a href="/river-words"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Learn</button><div class="vmenu"><a href="/streams"><b>Streams</b><span>small practices for ordinary days</span></a><a href="/tributaries"><b>Tributaries</b><span>films, talks and readings</span></a><a href="/ways-of-seeing"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="/riparian"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="/delta"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="/eddies"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="/moon"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="/capital-journey"><b>Capital journey</b><span>money as part of the living world</span></a><a href="/canyon"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Connect</button><div class="vmenu"><a href="/springs"><b>Springs</b><span>offerings to join soon</span></a><a href="/lakes"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="/islands"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="/local-currents"><b>Local currents</b><span>groups and circles near you</span></a><a href="/ocean"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="/confluences"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="/harbour"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="/wooville"><b>WooVille</b><span>take the ferry to the Woos</span></a><a href="/hylo"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="/well"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="/channels"><b>Channels</b><span>ways to act, from small to large</span></a><a href="/waterfall"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="/estuary"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="/canal"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="/groundwater"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="/boat" class="vmine">Your Boat</a>
+</nav>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+<a href="/harbour" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -24px">Back to the Harbour, where the ferry leaves</a>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<div class="k gold">Take the ferry</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 54px; letter-spacing: -0.03em; line-height: 1">WooVille</h1>
+<p class="p" style="font-size: 20px; max-width: 760px">A small town across the water where the more mystical and magical offerings live: witches and oracles, dreamers, myth-tellers and those who listen for the world talking back.</p>
+<div class="ferry-scene" role="img" aria-label="A little ferry with a glowing lantern crosses dusky water from the Harbour to WooVille, a hill of crooked houses with lit windows under a crescent Moon and stars.">
+<svg viewBox="0 0 1000 380" aria-hidden="true">
+<g fill="#F5E3B0">
+<circle class="star" cx="70" cy="48" r="2"></circle><circle class="star" cx="180" cy="90" r="1.6" style="animation-delay: -1s"></circle><circle class="star" cx="300" cy="40" r="2.2" style="animation-delay: -2.2s"></circle><circle class="star" cx="420" cy="80" r="1.5" style="animation-delay: -0.6s"></circle><circle class="star" cx="560" cy="34" r="1.8" style="animation-delay: -3s"></circle><circle class="star" cx="640" cy="96" r="1.4" style="animation-delay: -1.7s"></circle><circle class="star" cx="930" cy="52" r="2" style="animation-delay: -2.6s"></circle><circle class="star" cx="860" cy="120" r="1.5" style="animation-delay: -0.3s"></circle>
+</g>
+<path d="M788 62 a34 34 0 1 0 30 50 a27 27 0 1 1 -30 -50 z" fill="#F5E3B0" opacity="0.92"></path>
+<path d="M600 262 C 640 200, 700 168, 760 160 C 830 152, 900 176, 1000 214 L 1000 300 L 600 300 Z" fill="#2A1F55"></path>
+<g>
+<path d="M664 232 l18 -26 l18 26 v26 h-36 z" fill="#4A3A7D"></path><rect x="676" y="236" width="9" height="11" rx="3" fill="#E8C77A" class="lamp"></rect>
+<path d="M712 214 l22 -34 l20 34 v40 h-42 z" fill="#5B4A8B"></path><rect x="725" y="222" width="10" height="13" rx="4" fill="#E8C77A" class="lamp" style="animation-delay: -1s"></rect><rect x="738" y="240" width="8" height="10" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -0.4s"></rect>
+<path d="M764 206 q14 -36 30 -40 q16 4 30 40 v48 h-60 z" fill="#3E3270"></path><circle cx="794" cy="214" r="7" fill="#E8C77A" class="lamp" style="animation-delay: -1.8s"></circle><rect x="784" y="232" width="9" height="12" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -0.9s"></rect>
+<path d="M836 214 l20 -24 l22 26 v38 h-42 z" fill="#4A3A7D"></path><rect x="850" y="226" width="10" height="12" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -2.2s"></rect>
+<path d="M888 222 l16 -18 l18 20 v32 h-34 z" fill="#5B4A8B"></path><rect x="898" y="232" width="8" height="10" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -1.3s"></rect>
+<path d="M940 226 l14 -14 l16 16 v28 h-30 z" fill="#3E3270"></path>
+</g>
+<path d="M600 258 h70 v8 h-70 z" fill="#8C6B4E"></path><path d="M612 266 v24 M640 266 v24 M664 266 v24" stroke="#5E4532" stroke-width="5"></path>
+<path d="M0 270 h120 v8 h-120 z" fill="#8C6B4E"></path><path d="M20 278 v24 M60 278 v24 M100 278 v24" stroke="#5E4532" stroke-width="5"></path>
+<g class="ferry"><g transform="translate(430 0)">
+<path class="wake" d="M60 296 C 0 300, -60 292, -140 298" stroke="#CFE1E4" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+<g class="ferry-bob">
+<path d="M40 270 L160 270 L146 298 L54 298 Z" fill="#F5EEE1" stroke="#2F2B28" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="72" y="244" width="62" height="26" rx="6" fill="#E6E2F2" stroke="#2F2B28" stroke-width="2.5"></rect>
+<rect x="82" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp"></rect><rect x="101" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -0.8s"></rect>
+<path d="M146 244 v-26" stroke="#2F2B28" stroke-width="2.5"></path><circle cx="146" cy="214" r="7" fill="#E8C77A" class="lamp" style="animation-delay: -1.5s"></circle>
+<path d="M60 270 v-10 M120 244 v-8" stroke="#2F2B28" stroke-width="2"></path>
+</g></g></g>
+<g opacity="0.85"><path class="wave" d="M0 300 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v80 h-1140 z" fill="#2E2266"></path></g>
+<g opacity="0.9"><path class="wave w2" d="M0 322 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 v60 h-1200 z" fill="#1E1650"></path></g>
+</svg>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch">
+<div class="ticket" style="flex: 0 1 300px">
+<span class="k">Ferry ticket</span>
+<b>Harbour to WooVille</b>
+<span>Fare: one sense of wonder. A little scepticism floats too; bring both.</span>
+<span style="font-style: italic; font-size: 14px">Valid for every crossing, there and back, as often as you like.</span>
+</div>
+<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2" style="font-size: 26px">About the word</h2>
+<p class="p">Some people say “woo” to wave away whatever can’t be measured. In WooVille the word is said with a smile and a bow: in reverence, and in play, never as a put-down. Woo is the felt sense that the world is alive and mysterious, and sometimes answers back.</p>
+<p class="p" style="font-size: 16px; font-style: italic">Like the rest of the Relational River (RR), WooVille asks nobody to believe anything. Come curious, take what helps, and leave the rest on the pier.</p>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 18px" aria-labelledby="woos-title">
+<div class="k gold">Meet the Woos</div>
+<h2 id="woos-title" class="h2">Lanterns along the lanes</h2>
+<p class="p" style="max-width: 780px">Each Woo keeps a lantern lit in WooVille. Follow the links to meet them in their own words, and support their work in the ways they ask.</p>
+<div class="woos">
+<sc-for list="{{woos}}" as="w" hint-placeholder-count="1">
+<article class="torn woo {{w.tilt}}">
+<div class="k">{{w.kicker}}</div>
+<h3 class="h3">{{w.name}}</h3>
+<p class="lantern">{{w.lantern}}</p>
+<p class="p" style="font-size: 16px">{{w.text}}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px"><sc-for list="{{w.links}}" as="l" hint-placeholder-count="2"><a href="{{l.href}}" class="lnk" target="_blank" rel="noopener">{{l.label}}</a></sc-for></div>
+</article>
+</sc-for>
+<div class="empty-house">
+<div class="k gold">A house with the lights just coming on</div>
+<h3 class="h3" style="color: #EDEDED">More Woos are on their way</h3>
+<p class="p" style="font-size: 16px">Know someone who brings magic to the world with care? Tell RR who they are, and why they belong in WooVille.</p>
+<button type="button" class="go tornbtn" style="background: #F5E3B0; align-self: flex-start" data-offer="woo">Suggest a Woo</button>
+</div>
+</div>
+</section>
+
+<sc-if value="{{hasLanterns}}" hint-placeholder-val="{{ false }}">
+<section class="lanterns" style="display: flex; flex-direction: column; gap: 18px" aria-labelledby="pier-title">
+<div class="k gold">Lanterns on the pier</div>
+<h2 id="pier-title" class="h2">Springs with a little Woo</h2>
+<p class="p" style="max-width: 780px">Offerings bubbling up in the River just now that carry a touch of magic, myth or ritual. They drift over from Springs by themselves, and slip away when their doors close.</p>
+<div class="cards">
+<sc-for list="{{lanterns}}" as="s" hint-placeholder-count="2">
+<article class="{{s.cls}}" style="background: {{s.bg}}">
+<div class="k">{{s.left}}</div>
+<h3 class="h3" style="font-size: 20px">{{s.title}}</h3>
+<div style="font-size: 14px; font-style: italic">With {{s.host}}</div>
+<p class="p" style="font-size: 15px">{{s.text}}</p>
+<a href="{{s.href}}" class="lnk">{{s.cta}}</a>
+</article>
+</sc-for>
+</div>
+<a href="/springs" class="lnk">See every spring</a>
+</section>
+</sc-if>
+
+<section style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div class="torn tl" style="flex: 1 1 440px; background: #FBF7EF; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px">
+<div class="k">Small Woo you can do</div>
+<h2 class="h2" style="font-size: 26px">No supplies, no fee</h2>
+<ol class="steps">
+<li>Greet Moon tonight, aloud or quietly, and notice what shape Moon is in. <a href="/moon">Moon and the tides</a></li>
+<li>Ask a tree a question, then stay a while and listen. Write down whatever comes, even if it seems to be nothing.</li>
+<li>Open a book at random and read the first line your eye lands on, as if it were written for you today.</li>
+<li>Before you check your phone in the morning, write one line from a dream.</li>
+<li>Make a small ritual of something ordinary: pause before a meal and name who made it possible, from the soil and the rain to the hands.</li>
+</ol>
+</div>
+<div class="torn tr" style="flex: 1 1 380px; background: #E6E2F2; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px">
+<div class="k">Woo with care</div>
+<h2 class="h2" style="font-size: 26px">Keep one foot on the deck</h2>
+<ul class="steps">
+<li>Real magic does not pressure you, frighten you, or ask for money you do not have. Many gifts here are free or by donation.</li>
+<li>No Woo should ask you to stop medical care or turn away from help you need.</li>
+<li>The ceremonies and sacred teachings of Indigenous peoples belong to their keepers, and are shared only with their consent. WooVille does not list anyone selling them.</li>
+<li>Wonder and discernment travel well together.</li>
+</ul>
+<button type="button" class="lnk" data-offer="care" style="font: inherit; font-weight: 600; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; color: inherit; align-self: flex-start; min-height: 44px">Something here does not sit right? Tell RR</button>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<h2 class="h2" style="font-size: 26px">The ferry back</h2>
+<p class="p" style="max-width: 760px">The ferry runs whenever you like. WooVille is one more shore of the same River: everything here flows back into the rest.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/harbour" class="go tornbtn" style="background: #F5EEE1">Back to the Harbour</a><a href="/moon" class="lnk" style="align-self: center">On to Moon</a><a href="/eddies" class="lnk" style="align-self: center">Rest in the Eddies</a></div>
+</section>
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>WooVille is tended by the Institute of Relational Being, with gratitude to every Woo who keeps a lantern lit.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { springs: null }; }
+  componentDidMount() {
+    var self = this;
+    try { fetch('/data/springs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.springs) { self.setState({ springs: d.springs }); } }).catch(function () {}); } catch (e) {}
+  }
+  renderVals() {
+    // The Woos of WooVille: each described from their own public pages, and linked to them.
+    var W = [
+      { name: 'Amanda Yates Garcia', kicker: 'The Oracle of Los Angeles · Los Angeles and online',
+        lantern: 'Her lantern is lit at each full Moon, when Mystery Cult gathers for ritual.',
+        text: 'A writer, artist and public witch, and a lover of the Mysteries. She hosts Between the Worlds, a tarot podcast that explores the Western Mystery traditions through a mythopoetic lens, and Mystery Cult, a community on Substack with live full Moon rituals, reading groups and tarot studios. Her book Initiated: Memoir of a Witch has been translated into six languages.',
+        links: [['The Oracle of Los Angeles', 'https://www.oracleoflosangeles.com/about'], ['Mystery Cult, on Substack', 'https://amandayatesgarcia.substack.com/'], ['Initiated: Memoir of a Witch', 'https://www.hachettebookgroup.com/titles/amanda-yates-garcia/initiated/9781538763070/']] }
+    ];
+    // Lanterns on the pier: springs whose own words carry a little magic, myth or ritual.
+    var WOO = /\b(magic|magical|ritual|oracle|tarot|chant|chanting|mystic|mystical|myster|dream|enchant|witch|myth|mythic|spirit|sacred|sonic rewilding|whisper|soundscape)/i;
+    var S = this.state.springs || [];
+    var now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var BG = ['#F5E3B0', '#E6E2F2', '#CFE1E4', '#F2D3BC'];
+    var fmt = function (c) { try { return new Date(c).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return ''; } };
+    var L = S.map(function (s) { var p = String(s.closes || '').split('-'); var c = Date.UTC(+p[0], +p[1] - 1, +p[2]); return { s: s, c: c, d: Math.round((c - today) / 864e5) }; })
+      .filter(function (o) { return o.d >= 0 && WOO.test(o.s.title + ' ' + o.s.text + ' ' + o.s.kind); })
+      .sort(function (a, b) { return a.c - b.c; }).slice(0, 6);
+    return {
+      woos: W.map(function (w, i) { return { name: w.name, kicker: w.kicker, lantern: w.lantern, text: w.text, tilt: i % 2 ? 'tr' : 'tl', links: w.links.map(function (l) { return { label: l[0], href: l[1] }; }) }; }),
+      hasLanterns: L.length > 0,
+      lanterns: L.map(function (o, k) { return { title: o.s.title, host: o.s.host, text: o.s.text, href: o.s.href, cta: o.s.cta || 'Learn more', bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), left: o.d === 0 ? 'Closes today' : (o.d === 1 ? 'Closes tomorrow' : (o.d <= 21 ? 'Closes in ' + o.d + ' days' : 'Open until ' + fmt(o.c))) }; })
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=926ab675"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=cf1987dc"></script>
+<script src="/js/river-words.js?v=5d71cafe"></script>
+<script src="/js/offer.js?v=fffb7d7c"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/river-runtime.js?v=a8172196"></script>
+</body>
+</html>

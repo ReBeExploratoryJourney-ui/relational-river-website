@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'offer', 'pulse', 'schools')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'offer', 'pulse', 'schools', 'season')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -32,6 +32,7 @@ PAGES = {
     'Tributary': ('tributaries.html', '/tributaries', 'Films, talks and readings that help the moment make sense.'),
     'CapitalJourney': ('capital-journey.html', '/capital-journey', 'A journey about money as part of the living world.'),
     'Canyon': ('canyon.html', '/canyon', 'The Canyon: walk downstream through the names offered for this time, from the Holocene and the Anthropocene to the Symbiocene, with Indigenous voices first.'),
+    'WooVille': ('wooville.html', '/wooville', 'WooVille: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.'),
     'Streams': ('streams.html', '/streams', 'Small practices for ordinary days: Sit Spots, listening to water, making pictures with Beings.'),
     'Lakes': ('lakes.html', '/lakes', 'Circles, fellowships and retreats where we slow down together.'),
     'Eddies': ('eddies.html', '/eddies', 'Grief, gratitude and practices that return at turning points.'),
@@ -150,6 +151,7 @@ def convert(name, text, override=None):
         + '<script src="/js/offer.js?v=' + JSV['offer'] + '"></script>\n'
         + '<script src="/js/pulse.js?v=' + JSV['pulse'] + '"></script>\n'
         + '<script src="/js/schools.js?v=' + JSV['schools'] + '"></script>\n'
+        + '<script src="/js/season.js?v=' + JSV['season'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )
