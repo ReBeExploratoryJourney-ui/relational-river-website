@@ -125,7 +125,18 @@
     '.wy-note button{font-family:Jost,sans-serif;font-size:15px;min-height:44px;cursor:pointer;border-radius:12px 16px 10px 14px}' +
     '.wy-note .wy-go{background:#E8C77A;color:#14163A;border:none;padding:10px 18px;font-weight:600}' +
     '.wy-note .wy-soft{background:none;border:none;color:#EFE6D2;text-decoration:underline;padding:0 4px}' +
-    '.wy-note button:focus-visible,.wy-note input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}';
+    '.wy-note button:focus-visible,.wy-note input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}' +
+    '.wy-veil{position:relative;min-height:236px}' +
+    '.wy-veil .wy-lines{transition:filter 3.2s ease,opacity 3.2s ease}' +
+    '.wy-veil.fogged .wy-lines{filter:blur(7px);opacity:.28}' +
+    '.wy-fog{position:absolute;inset:-10px -12px;border-radius:22px 28px 18px 26px;pointer-events:none;opacity:0;transition:opacity 3.2s ease;background:radial-gradient(60% 45% at 30% 35%,rgba(239,230,210,.46),rgba(239,230,210,0) 72%),radial-gradient(55% 50% at 72% 60%,rgba(201,214,224,.42),rgba(201,214,224,0) 72%),radial-gradient(80% 60% at 50% 100%,rgba(239,230,210,.34),rgba(239,230,210,0) 70%)}' +
+    '.wy-veil.fogged .wy-fog{opacity:1;animation:wydrift 14s ease-in-out infinite alternate}' +
+    '@keyframes wydrift{0%{background-position:0 0,0 0,0 0}100%{background-position:18px -6px,-14px 8px,6px -4px}}' +
+    '.wy-q{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity 1.6s ease 1.4s,visibility 0s linear 3s}' +
+    '.wy-veil.fogged .wy-q{opacity:1;visibility:visible;transition:opacity 1.6s ease 1.4s,visibility 0s}' +
+    '.wy-q label{font-family:"Averia Serif Libre",Georgia,serif;font-size:19px;margin-bottom:8px;text-shadow:0 1px 8px rgba(20,22,58,.9)}' +
+    '.wy-gather{font-size:13px !important;color:#C9D6E0}' +
+    '@media (prefers-reduced-motion: reduce){.wy-veil .wy-lines,.wy-fog,.wy-q{transition:none !important}.wy-veil.fogged .wy-fog{animation:none}}';
   function addCss() { if (document.getElementById('wy-css')) { return; } var st = document.createElement('style'); st.id = 'wy-css'; st.textContent = css; document.head.appendChild(st); }
 
   var GLYPH = '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="wyHalo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.35"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient></defs><circle cx="16" cy="17" r="16" fill="url(#wyHalo)"/><path d="M16 5 C 24 5, 28 11, 27 16 C 26 22, 20 25, 16 24 C 12 23, 10.5 19.5, 11.5 16.5 C 12.5 13.5, 15.5 12.5, 17.5 13.5 C 19.2 14.4, 19 16.4, 17.8 17.2" fill="none" stroke="#E8C77A" stroke-width="1.7" stroke-linecap="round"/><path d="M4 27 C 8 25, 12 29, 16 27 S 24 25, 28 27" fill="none" stroke="#9FD3DC" stroke-width="1.3" stroke-linecap="round"/></svg>';
@@ -251,16 +262,42 @@
       return;
     }
     var lines = ORDER.map(function (k) { return s.frags[k] ? '<span>' + esc(FRAG[k]) + '</span>' : '<span class="wy-gap">…</span>'; }).join('');
-    var el = openNote('<div class="wy-k">The mist</div><div class="wy-lines">' + lines + '</div>' +
-      '<label for="wy-ans" style="display:block;font-size:16px;margin-bottom:4px">The mist asks: <i>what do you know?</i></label>' +
-      '<input id="wy-ans" autocomplete="off" maxlength="120">' +
+    // First the riddle, alone. After a while the mist drifts over the words, and its question rises out of the fog.
+    var el = openNote('<div class="wy-k">The mist</div>' +
+      '<div class="wy-veil"><div class="wy-lines">' + lines + '</div><div class="wy-fog" aria-hidden="true"></div>' +
+      '<div class="wy-q" aria-hidden="true"><label for="wy-ans">The mist asks: <i>what do you know?</i></label>' +
+      '<input id="wy-ans" autocomplete="off" maxlength="120" tabindex="-1">' +
       '<p class="wy-reply" aria-live="polite" style="min-height:1.5em;font-style:italic"></p>' +
-      '<div class="wy-row"><button class="wy-go wy-answer">Answer</button><button class="wy-soft" data-wy-close>Not now</button></div>', 'The mist asks a question');
+      '<div class="wy-row"><button class="wy-go wy-answer" tabindex="-1">Answer</button></div></div></div>' +
+      '<p class="wy-gather" aria-live="polite">Read slowly. The mist is gathering.</p>' +
+      '<div class="wy-row"><button class="wy-soft wy-toggle">Let the mist gather now</button><button class="wy-soft" data-wy-close>Not now</button></div>', 'The mist');
+    var veil = el.querySelector('.wy-veil'), q = el.querySelector('.wy-q'), toggle = el.querySelector('.wy-toggle'), hint = el.querySelector('.wy-gather');
     var input = el.querySelector('#wy-ans'), reply = el.querySelector('.wy-reply'), go = el.querySelector('.wy-answer');
+    var timer = null, myNote = el;
+    var gather = function (focus) {
+      if (note !== myNote) { return; }
+      clearTimeout(timer); veil.classList.add('fogged');
+      q.setAttribute('aria-hidden', 'false'); input.tabIndex = 0; go.tabIndex = 0;
+      el.querySelector('.wy-lines').setAttribute('aria-hidden', 'true');
+      toggle.textContent = 'Clear the mist, to read the words again';
+      hint.textContent = 'The mist has covered the words. It asks you something.';
+      if (focus) { setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 1500); }
+    };
+    var clear = function () {
+      clearTimeout(timer); veil.classList.remove('fogged');
+      q.setAttribute('aria-hidden', 'true'); input.tabIndex = -1; go.tabIndex = -1;
+      el.querySelector('.wy-lines').removeAttribute('aria-hidden');
+      toggle.textContent = 'Let the mist gather now';
+      hint.textContent = 'The mist draws back for a while, so you can read again.';
+      timer = setTimeout(function () { gather(false); }, 11000);
+    };
+    toggle.onclick = function () { if (veil.classList.contains('fogged')) { clear(); } else { gather(true); } };
+    timer = setTimeout(function () { gather(el.contains(document.activeElement)); }, 11000);
+    setTimeout(function () { try { toggle.focus({ preventScroll: true }); } catch (e) {} }, 40);
     var answer = function () {
       if (accepts(input.value)) {
         reply.textContent = 'The mist opens. Somewhere ahead, a lantern.';
-        go.textContent = 'Go through'; go.onclick = through; input.disabled = true; try { go.focus(); } catch (e) {}
+        go.textContent = 'Go through'; go.onclick = through; input.disabled = true; clearTimeout(timer); try { go.focus(); } catch (e) {}
         return;
       }
       reply.textContent = NOTYET[tries % NOTYET.length] + (tries >= 2 ? ' What would a mist say, if asked what it knows?' : '');
