@@ -104,7 +104,29 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-for list="{{costChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
 <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="p" style="color: #EDEDED; font-size: 17px">Nothing is bubbling up with those choices just now. New springs rise all the time, so do come back.</p></sc-if>
-<div class="cards">
+<sc-if value="{{sInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{sSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body">
+<sc-for list="{{sc.members}}" as="s" hint-placeholder-count="3">
+<article id="{{s.anchor}}" class="{{s.cls}}" style="--i: {{s.i}}; background: {{s.bg}}">
+<div class="soon">{{s.left}}</div>
+<div class="k">{{s.kind}}</div>
+<h3 class="h3">{{s.title}}</h3>
+<div class="minor">With <a href="{{s.hostHref}}" style="color: inherit">{{s.host}}</a></div>
+<p class="p">{{s.text}}</p>
+<div class="minor">{{s.when}} · {{s.where}} · in {{s.lang}}</div>
+<div class="minor"><b>{{s.cost}}</b><sc-if value="{{s.noticed}}" hint-placeholder-val="{{ false }}"> · Noticed by RR</sc-if></div>
+<a href="{{s.href}}" class="lnk">{{s.cta}}</a>
+<sc-if value="{{s.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{s.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{s.aboardOn}}" onClick="{{s.aboard}}">{{s.aboardLabel}}</button>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{sFlat}}" hint-placeholder-val="{{ false }}"><div class="cards">
 <sc-for list="{{springs}}" as="s" hint-placeholder-count="3">
 <article id="{{s.anchor}}" class="{{s.cls}}" style="background: {{s.bg}}">
 <div class="soon">{{s.left}}</div>
@@ -118,7 +140,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{s.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{s.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{s.aboardOn}}" onClick="{{s.aboard}}">{{s.aboardLabel}}</button>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <section class="torn tl" style="background: #FBF7EF; padding: 34px 40px; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; color: #2F2B28">
 <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 8px">
 <h2 class="h2" style="font-size: 26px; color: #2F2B28">Know of a spring?</h2>
@@ -175,7 +197,12 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { fmt: 'all', cost: 'all' }; }
+  constructor(props) {
+    super(props); this.state = { fmt: 'all', cost: 'all', schoolOpen: {} };
+    // A spring linked from beyond the River (?spring=<id>) opens its school, so it can be brought into view.
+    var q = ''; try { q = new URLSearchParams(location.search).get('spring') || ''; } catch (e) {}
+    this.hashId = /^[a-z0-9-]+$/.test(q) ? 'spring-' + q : (location.hash || '').replace(/^#/, '');
+  }
   componentDidMount() { var self = this; try { fetch('/data/springs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.springs) { self.setState({ data: d.springs }); } self.showLinked(); }).catch(function () { self.showLinked(); }); } catch (e) {} }
   // Links shared beyond the River (Murmurations profiles) point to /springs?spring=<id>: bring that spring into view.
   showLinked() { try { var id = new URLSearchParams(location.search).get('spring'); if (!id || !/^[a-z0-9-]+$/.test(id)) { return; } setTimeout(function () { var el = document.getElementById('spring-' + id); if (el) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } }, 300); } catch (e) {} }
@@ -192,15 +219,42 @@ class Component extends DCLogic {
       .filter(function (o) { return o.days >= 0; }).sort(function (a, b) { return a.c - b.c; });
     var list = open.filter(function (o) { return (st.fmt === 'all' || o.s.fmt === st.fmt || (st.fmt === 'hybrid' && o.s.fmt === 'person')) && (st.cost === 'all' || (st.cost === 'free' ? (o.s.cost === 'free' || o.s.cost === 'gift') : o.s.cost === 'paid')); });
     var fmtDate = function (c) { try { return new Date(c).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return ''; } };
+    var sCards = list.map(function (o, k) {
+        var d = o.days, left = d === 0 ? 'Closes today' : (d === 1 ? 'Closes tomorrow' : (d <= 21 ? 'Closes in ' + d + ' days · ' + fmtDate(o.c) : 'Open until ' + fmtDate(o.c)));
+        var ab = self.aboardFor('gathered', { id: 'spring:' + o.s.id, title: o.s.title, kind: 'Spring · ' + o.s.kind, by: o.s.host, href: o.s.href, closes: o.s.closes || '' });
+        return { anchor: 'spring-' + o.s.id, aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, left: left, kind: o.s.kind, title: o.s.title, host: o.s.host, hostHref: o.s.hostHref, text: o.s.text, when: o.s.when, where: o.s.where, lang: o.s.lang, cost: o.s.costNote || ({ free: 'Free', gift: 'By donation', paid: 'Paid' }[o.s.cost] || ''), noticed: !!o.s.noticed, href: o.s.href, cta: o.s.cta, bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') + (d <= 21 ? ' soonest' : '') };
+      });
+    // Schools of fish (js/schools.js). Springs closing within a week swim together first, open;
+    // the rest gather into kindred schools, each showing when its next spring closes.
+    var RS = window.RiverSchools, sSchools = null;
+    if (RS && sCards.length > 6) {
+      var so = this.state.schoolOpen || {}, hashId = this.hashId || '';
+      var soonRaw = list.filter(function (o) { return o.days <= 7; }), restRaw = list.filter(function (o) { return o.days > 7; });
+      var cardOf = new Map(list.map(function (o, k) { return [o, sCards[k]]; }));
+      var withHash = function (mem) { return mem.some(function (c) { return c.anchor === hashId; }); };
+      var nextOf = function (raws) { return raws.length ? 'Next closes ' + fmtDate(raws[0].c) : ''; };
+      var rest = RS.view(self, 's:', restRaw.map(function (o) { return cardOf.get(o); }), restRaw, { min: 0, prior: function (o) { return [o.s.theme]; }, name: function (o) { return o.s.title + ' ' + o.s.kind; }, text: function (o) { return o.s.text + ' ' + o.s.host; }, one: ' spring', many: ' springs' }) || [];
+      rest.forEach(function (sc) {
+        var raws = restRaw.filter(function (o) { return sc.members.indexOf(cardOf.get(o)) >= 0; });
+        sc.who = nextOf(raws) + ' · ' + sc.who;
+        if (!sc.isOpen && withHash(sc.members)) { sc.isOpen = true; sc.open = 'true'; sc.cls += ' open'; }
+      });
+      if (soonRaw.length) {
+        var soonOpen = so['s:soon'] !== false, soonMem = soonRaw.map(function (o, i) { var c = cardOf.get(o); c.i = i; return c; });
+        rest.unshift({ cls: 'school' + (soonOpen ? ' open' : ''), si: 0, name: 'Closing within a week', line: 'Move soon for these: their doors close in the next seven days.',
+          fish: RS.shoal('soon', soonMem.length), who: soonMem.map(function (c) { return c.title; }).slice(0, 4).join(' · '),
+          count: soonMem.length + (soonMem.length === 1 ? ' spring' : ' springs'), open: soonOpen ? 'true' : 'false', isOpen: soonOpen, members: soonMem,
+          toggle: function () { var o = Object.assign({}, self.state.schoolOpen || {}); o['s:soon'] = !soonOpen; self.setState({ schoolOpen: o }); } });
+      }
+      rest.forEach(function (sc, k) { sc.si = k; });
+      sSchools = rest;
+    }
     return {
       fmtChips: this.chipVals([['all', 'All'], ['online', 'Online'], ['hybrid', 'In person and online']], 'fmt'),
       costChips: this.chipVals([['all', 'All'], ['free', 'Free or by donation'], ['paid', 'Paid']], 'cost'),
       none: list.length === 0,
-      springs: list.map(function (o, k) {
-        var d = o.days, left = d === 0 ? 'Closes today' : (d === 1 ? 'Closes tomorrow' : (d <= 21 ? 'Closes in ' + d + ' days · ' + fmtDate(o.c) : 'Open until ' + fmtDate(o.c)));
-        var ab = self.aboardFor('gathered', { id: 'spring:' + o.s.id, title: o.s.title, kind: 'Spring · ' + o.s.kind, by: o.s.host, href: o.s.href, closes: o.s.closes || '' });
-        return { anchor: 'spring-' + o.s.id, aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, left: left, kind: o.s.kind, title: o.s.title, host: o.s.host, hostHref: o.s.hostHref, text: o.s.text, when: o.s.when, where: o.s.where, lang: o.s.lang, cost: o.s.costNote || ({ free: 'Free', gift: 'By donation', paid: 'Paid' }[o.s.cost] || ''), noticed: !!o.s.noticed, href: o.s.href, cta: o.s.cta, bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') + (d <= 21 ? ' soonest' : '') };
-      })
+      springs: sCards,
+      sSchools: sSchools || [], sInSchools: !!sSchools, sFlat: !sSchools
     };
   }
 }

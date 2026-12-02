@@ -96,7 +96,29 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <button type="button" class="go tornbtn" style="background: #FBF7EF" data-offer="entry">Shape your entry</button>
 </div>
 
-<div aria-live="polite" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div class="schools" aria-live="polite">
+<sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><div class="schools-bar"><p>{{schoolNote}}</p><button type="button" class="chip" aria-pressed="{{flatOn}}" onClick="{{toggleFlat}}">{{flatLabel}}</button></div></sc-if>
+<sc-if value="{{inSchools}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{schools}}" as="sc" hint-placeholder-count="4">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body">
+<sc-for list="{{sc.members}}" as="p" hint-placeholder-count="3">
+<article class="torn {{p.tilt}}" style="--i: {{p.i}}; background: #FBF7EF; padding: 28px 28px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{p.place}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">{{p.name}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{p.text}}</p>
+<sc-if value="{{p.hasFounder}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{p.founder}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">{{p.theme}}</span><sc-if value="{{p.shaped}}" hint-placeholder-val="{{ false }}"><span class="tag">Shaped with them</span></sc-if></div>
+<a href="{{p.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Visit their site</a>
+<sc-if value="{{p.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{p.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{p.aboardOn}}" onClick="{{p.aboard}}">{{p.aboardLabel}}</button>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</sc-if>
+<sc-if value="{{flat}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
 <sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
 <article class="torn {{p.tilt}}" style="background: #FBF7EF; padding: 28px 28px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{p.place}}</div>
@@ -108,8 +130,9 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{p.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{p.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{p.aboardOn}}" onClick="{{p.aboard}}">{{p.aboardLabel}}</button>
 </article>
 </sc-for>
+</div></sc-if>
 </div>
-<p style="margin: -12px 0 0; font-size: 14px; font-style: italic; color: #C9CCD6">These are real projects, described from their own public pages and linked to them. If you are part of one and would like your entry changed or removed, just let us know on Hylo.</p>
+<p style="margin: -12px 0 0; font-size: 14px; font-style: italic; color: #C9CCD6">These are real projects, described from their own public pages and linked to them. If you are part of one and would like your entry changed or removed, <button type="button" data-offer="entry" style="font: inherit; color: inherit; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer">just let RR know</button>.</p>
 
 <section style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
@@ -129,7 +152,26 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">How the work is already connected</h2>
 <p style="margin: 0; font-size: 18px; max-width: 760px; line-height: 1.5">Networks, maps and movements whose work flows into each other, gathered by RR from open, public sources. The hope is simple: that every project working to heal Earth can find the others, and all can flourish together. The theme above filters these too.</p>
 </div>
-<div class="thcards">
+<sc-if value="{{thInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{thSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body thcards">
+<sc-for list="{{sc.members}}" as="th" hint-placeholder-count="2">
+<article class="{{th.cls}}" style="--i: {{th.i}}; background: {{th.bg}}">
+<div class="thk">{{th.kindLabel}}</div>
+<h3 class="thh">{{th.title}}</h3>
+<p class="thp">{{th.text}}</p>
+<div class="orgs"><sc-for list="{{th.orgs}}" as="o" hint-placeholder-count="2"><a href="{{o.url}}" class="org" target="_blank" rel="noopener">{{o.name}}<span>{{o.where}}</span></a></sc-for></div>
+<p class="thp how">{{th.how}}</p>
+<details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{thFlat}}" hint-placeholder-val="{{ false }}"><div class="thcards">
 <sc-for list="{{threadCards}}" as="th" hint-placeholder-count="3">
 <article class="{{th.cls}}" style="background: {{th.bg}}">
 <div class="thk">{{th.kindLabel}}</div>
@@ -140,7 +182,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <sc-if value="{{noThreads}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">No threads under this theme yet. As RR grows, they will surface.</p></sc-if>
 <p style="margin: 0; font-size: 14px; font-style: italic; color: #C9CCD6">Only organisations and projects are threaded. Connections between people stay private and by choice. <a href="Groundwater.dc.html" style="color: #EDEDED">How RR weaves threads</a></p>
 </section>
@@ -190,7 +232,7 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { t: 'all', threads: null, partners: null }; }
+  constructor(props) { super(props); this.state = { t: 'all', threads: null, partners: null, flat: false, schoolOpen: {} }; }
   componentDidMount() {
     var self = this;
     try { fetch('/data/partners.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.partners) { self.setState({ partners: d }); } }).catch(function () {}); } catch (e) {}
@@ -210,7 +252,18 @@ class Component extends DCLogic {
         orgs: x.orgs.map(function (o) { return { name: o[0], url: o[1], where: o[2] }; }),
         sources: x.sources.map(function (s) { return { label: s[0], url: s[1] }; }) };
     });
+    // Schools of fish: kindred entries swim together in small schools (js/schools.js).
+    var RS = window.RiverSchools, flatAsked = !!this.state.flat;
+    function schoolsOf(prefix, cards, raw, opts) { return RS ? RS.view(self, prefix, cards, raw, opts) : null; }
+    var rawShown = P.filter(function (p) { return t === 'all' || p.k === t; });
+    var schools = flatAsked ? null : schoolsOf('p:', shown, rawShown, { prior: function (p) { return [p.k]; }, text: function (p) { return p.text + ' ' + p.place; } });
+    var thSchools = flatAsked ? null : schoolsOf('t:', threadCards, thMine, { name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } });
     return {
+      schools: schools || [], inSchools: !!schools, flat: !schools, showBar: !!RS && shown.length > 6,
+      schoolNote: schools ? 'Kindred projects swim together in small schools. Open a school to meet them.' : (flatAsked ? 'Every entry, all at once.' : ''),
+      flatOn: flatAsked ? 'true' : 'false', flatLabel: flatAsked ? 'Swim in schools' : 'See every entry at once',
+      toggleFlat: function () { self.setState({ flat: !self.state.flat }); },
+      thSchools: thSchools || [], thInSchools: !!thSchools, thFlat: !thSchools,
       threadCards: threadCards, noThreads: thMine.length === 0,
       themes: T.map(function (x) { var on = x[0] === t; return { label: x[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ t: x[0] }); } }; }),
       projects: shown

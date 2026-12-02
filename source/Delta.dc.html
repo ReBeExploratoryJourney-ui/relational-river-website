@@ -176,7 +176,26 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h2 class="h2">In their own words, wherever you are</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">People and organisations leading this work in the places they love. Each links to their own site, so you can learn from them directly and support them in the ways they ask. Start near you, and wander far.</p>
 <div class="chips" role="group" aria-label="Choose a place"><span class="chiplabel">Where</span><sc-for list="{{placeChips}}" as="c" hint-placeholder-count="7"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
-<div class="cards">
+<sc-if value="{{wInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{wSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body">
+<sc-for list="{{sc.members}}" as="w" hint-placeholder-count="3">
+<article class="{{w.cls}}" style="--i: {{w.i}}; background: {{w.bg}}">
+<div class="k">{{w.kind}}</div>
+<h3 class="h3">{{w.name}}</h3>
+<div class="minor">{{w.place}}</div>
+<p class="p">{{w.text}}</p>
+<a href="{{w.href}}" class="lnk" target="_blank" rel="noopener">{{w.cta}}</a>
+<button class="aboard" aria-pressed="{{w.aboardOn}}" onClick="{{w.aboard}}">{{w.aboardLabel}}</button>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{wFlat}}" hint-placeholder-val="{{ false }}"><div class="cards">
 <sc-for list="{{springs}}" as="w" hint-placeholder-count="6">
 <article class="{{w.cls}}" style="background: {{w.bg}}">
 <div class="k">{{w.kind}}</div>
@@ -187,7 +206,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <button class="aboard" aria-pressed="{{w.aboardOn}}" onClick="{{w.aboard}}">{{w.aboardLabel}}</button>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <p class="minor" style="color: #C9CCD6">{{springNote}}</p>
 </section>
 
@@ -340,6 +359,20 @@ class Component extends DCLogic {
       { id: 'offer', kind: 'Offer your gifts', title: 'Bring what you are good at', text: 'Translation, law, design, cooking, data, childcare, gardening: every skill can serve, when it is asked for.', list: ['Ask a local group what skills they are missing.', 'Pour what you can offer into the Well, so projects can find you.', 'At work, bring justice into how your organisation decides, through the Estuary.'], href: 'Well.dc.html', cta: 'Visit the Well' },
       { id: 'stay', kind: 'Stay', title: 'Stay for the long haul', text: 'Justice is the work of generations. Staying in relationship matters more than doing everything at once.', list: ['Choose one relationship, with a group or a place, to keep for a whole year.', 'Rest, and tend your grief in the eddies, so you can keep going.', 'Celebrate the wins, and tell their stories.'], href: 'Eddies.dc.html', cta: 'Visit the eddies' }
     ];
+    var wCards = list.map(function (w, k) {
+        var ab = self.aboardFor('gathered', { id: 'delta:' + w.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: w.name, kind: 'The Delta · ' + w.kind, by: '', href: w.href });
+        return { kind: w.kind, name: w.name, place: w.place, text: w.text, href: w.href, cta: w.cta, bg: bgs[k % bgs.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), aboardOn: ab.aboardOn, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
+      });
+    // Schools of fish (js/schools.js): kindred wellsprings swim together in small schools.
+    var DELTA_SCHOOLS = [
+      ['air', 'Clean air, water and health', 'Neighbourhoods beside freeways, ports and refineries, caring for the air and water they share.', ['environmental health', 'clean air', 'air$', 'water$', 'pollution', 'inspector', 'clean up green up', 'valley', 'harbor', 'harbour', 'port', 'freeway', 'refiner', 'toxic', 'breathe', 'people power']],
+      ['roots', 'Where environmental justice began', 'The people and principles the movement grew from.', ['where it began', 'principles', 'summit', '1991', 'mother of the environmental justice']],
+      ['land', 'Indigenous-led, land and homelands', 'Land back, homelands and rivers, led by the peoples of those places.', ['indigenous-led', 'indigenous youth', 'kaupapa m', 'tūhoe', 'land back', 'homeland', 'river who is a person', 'te urewera', 'tongva', 'land trust']],
+      ['aid', 'Mutual aid and neighbours', 'Neighbours meeting each other’s needs, and changing what causes them.', ['mutual aid', 'neighbour', 'fridge', 'pantr', 'solidarity']],
+      ['justice', 'Climate justice, led by those most affected', 'Alliances and young people asking that the climate movement answer to those closest to the harm.', ['just transition', 'climate justice', 'migrant', 'frontline', 'alliance', 'accountable', 'racism', 'youth', 'young', 'warriors', 'pacific']],
+      ['tools', 'Maps, law and learning', 'Atlases, legal help, reports and guides for the road.', ['atlas', 'map$', 'toolkit', 'manual', 'legal', 'law$', 'advice', 'report', 'research', 'book', 'guide']]
+    ];
+    var wSchools = window.RiverSchools ? window.RiverSchools.view(self, 'w:', wCards, list, { schools: DELTA_SCHOOLS, name: function (w) { return w.kind + ' ' + w.name; }, text: function (w) { return w.text; } }) : null;
     var open = s.open || {};
     var FULL = [
       'Write down the lands and lineages you come from, as far back as you know. Then consider who lived on the land where you live now before it became this nation or state, and whether they still live here.',
@@ -358,10 +391,8 @@ class Component extends DCLogic {
       askChips: this.chipVals([['air', 'The air'], ['water', 'The water'], ['heat', 'The heat'], ['land', 'The land and food'], ['unsure', 'I am not sure yet']], 'ask'),
       hasAsk: !!A, askKind: A ? A[0] : '', askText: A ? A[1] : '', askWiden: A ? A[2] : '',
       placeChips: this.chipVals(P, 'place'),
-      springs: list.map(function (w, k) {
-        var ab = self.aboardFor('gathered', { id: 'delta:' + w.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: w.name, kind: 'The Delta · ' + w.kind, by: '', href: w.href });
-        return { kind: w.kind, name: w.name, place: w.place, text: w.text, href: w.href, cta: w.cta, bg: bgs[k % bgs.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), aboardOn: ab.aboardOn, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
-      }),
+      springs: wCards,
+      wSchools: wSchools || [], wInSchools: !!wSchools, wFlat: !wSchools,
       springNote: 'Listed from their own public pages, and open to correction or removal at their request. Not yet listed: many more. Stewards are reaching out, starting with those nearest the Relational River’s (RR’s) home places and widening from there.',
       steps: STEPS.map(function (p, k) {
         var on = !!open[p.id];
