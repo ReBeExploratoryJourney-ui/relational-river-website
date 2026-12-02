@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'offer')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -147,6 +147,7 @@ def convert(name, text, override=None):
         + '<script src="/js/help-near.js?v=' + JSV['help-near'] + '"></script>\n'
         + '<script src="/js/companion.js?v=' + JSV['companion'] + '"></script>\n'
         + '<script src="/js/river-words.js?v=' + JSV['river-words'] + '"></script>\n'
+        + '<script src="/js/offer.js?v=' + JSV['offer'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )

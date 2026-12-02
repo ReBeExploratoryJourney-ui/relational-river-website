@@ -27,7 +27,7 @@ Then these sections, in this order and with these headings:
 4. **A thread RR noticed** – one connection from tools/threads.py, in a few sentences, linking to RR's Groundwater (https://relationalriver.org/groundwater).
 5. **A small practice for the week** – one practice anyone can do anywhere, from the Streams, Eddies or Moon pages, matched to the season or Moon where possible. Followed by a small practice card image.
 6. **New in the River** – up to three tilde or bulleted lines, each opening with a few bold words, on what changed in RR this week.
-7. **Flow with us** – wander the River, where Raven will happily show you around; share a spring in the Institute of Relational Being's group on Hylo (https://www.hylo.com/groups/institute-of-relational-being); share this note. A playful `; )` is welcome here.
+7. **Flow with us** – wander the River, where Raven will happily show you around; share a spring with RR at relationalriver.org/springs (the Share a spring button sends it straight to IRB); join IRB on Hylo (https://www.hylo.com/groups/institute-of-relational-being) to meet others; share this note. A playful `; )` is welcome here.
 8. **Closing reflection** – one paragraph beginning `Truly,`: RR as an invitation to collaborate with and support the many forms of goodness in the living world; an encouragement to step away from screens and meet the Beings and communities of your own bioregion; remembering, belonging, humility before mystery, and kindness.
 9. **Sign-off:** `With care, curiosity, love and wonder, from the Institute of Relational Being.`
 

@@ -10,6 +10,8 @@
 // offering can be read and withdrawn with its own private link, and a
 // withdrawal deletes it completely.
 
+import { EmailMessage } from 'cloudflare:email';
+
 const W = ['wonder', 'wit', 'wisdom', 'wealth'];
 const TIME = ['hours', 'month', 'week', 'season', 'project'];
 const REACH = ['local', 'online', 'anywhere'];
@@ -318,12 +320,102 @@ async function inletCounts(env) {
   return new Response(JSON.stringify({ ok: true, counts: out }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
 }
 
+// ---- Offerings to the River: suggestions sent from any page ----
+// Kept in the same D1 database. If the RIVER_MAIL send-email binding exists (Cloudflare Email Routing,
+// with info@instituteofrelationalbeing.org verified as a destination), each one is also emailed there.
+// Kept for one year. Nothing about the sender is stored beyond what they choose to write.
+const SUGGEST_SCHEMA = `CREATE TABLE IF NOT EXISTS suggestions (
+  id TEXT PRIMARY KEY, created TEXT NOT NULL, kind TEXT NOT NULL, page TEXT, text TEXT NOT NULL,
+  link TEXT, name TEXT, contact TEXT, emailed INTEGER NOT NULL DEFAULT 0
+)`;
+const KINDS = {
+  spring: 'A spring (an offering with a closing date)', group: 'A group or circle', current: 'A kindred platform or network',
+  canal: 'A guided path for the Canal', tributary: 'A film, talk or reading', wellspring: 'A wellspring', entry: 'A change to an entry',
+  bay: 'Something for Wyrdos Bay', word: 'A River word', care: 'A question or concern', idea: 'An idea for the River',
+};
+const MAIL_TO = 'info@instituteofrelationalbeing.org';
+const MAIL_FROM = 'river@relationalriver.org';
+
+function b64(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+async function mailSuggestion(env, x) {
+  if (!env.RIVER_MAIL) return false;
+  const subject = 'Offered to the River: ' + (KINDS[x.kind] || 'an idea').replace(/^A /, 'a ').replace(/^An /, 'an ');
+  const body = [
+    'Someone offered this to the Relational River' + (x.page ? ', from ' + x.page : '') + ':',
+    '',
+    'What: ' + (KINDS[x.kind] || x.kind),
+    '',
+    x.text,
+    '',
+    x.link ? 'Link: ' + x.link : '',
+    x.name ? 'Name: ' + x.name : '',
+    x.contact ? 'To reply: ' + x.contact : 'They left no way to reply.',
+    '',
+    '(Sent from the Relational River. Offerings are kept for one year.)',
+  ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
+  const headers = [
+    'From: Relational River <' + MAIL_FROM + '>',
+    'To: ' + MAIL_TO,
+    x.contact ? 'Reply-To: ' + x.contact : '',
+    'Subject: =?UTF-8?B?' + b64(subject) + '?=',
+    'Date: ' + new Date().toUTCString(),
+    'Message-ID: <' + x.id + '@relationalriver.org>',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    'Content-Transfer-Encoding: base64',
+  ].filter(Boolean).join('\r\n');
+  const raw = headers + '\r\n\r\n' + (b64(body).match(/.{1,76}/g) || []).join('\r\n');
+  await env.RIVER_MAIL.send(new EmailMessage(MAIL_FROM, MAIL_TO, raw));
+  return true;
+}
+
+async function suggest(request, env, ctx) {
+  let b;
+  try { b = await request.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
+  if (!b || typeof b !== 'object') return json({ error: 'bad_request' }, 400);
+  if (b.website) return json({ ok: true }); // the field people never see: quietly ignore robots
+  if (typeof b.dwell === 'number' && b.dwell < 2500) return json({ ok: true }); // sent faster than anyone could type
+  const x = {
+    id: crypto.randomUUID(), created: new Date().toISOString().slice(0, 10),
+    kind: Object.prototype.hasOwnProperty.call(KINDS, b.kind) ? b.kind : 'idea',
+    page: clean(b.page, 80).replace(/[^\w\-\/#]/g, ''), text: clean(b.text, 2000), link: clean(b.link, 400),
+    name: clean(b.name, 80), contact: clean(b.contact, 200),
+  };
+  if (x.text.length < 3) return json({ error: 'empty' }, 400);
+  if (x.link && !/^https?:\/\/[^\s]+$/i.test(x.link)) x.link = '';
+  if (x.contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.contact)) return json({ error: 'contact' }, 400);
+  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  await env.WELL_DB.prepare('INSERT INTO suggestions (id, created, kind, page, text, link, name, contact) VALUES (?,?,?,?,?,?,?,?)')
+    .bind(x.id, x.created, x.kind, x.page || null, x.text, x.link || null, x.name || null, x.contact || null).run();
+  ctx.waitUntil((async () => {
+    try { if (await mailSuggestion(env, x)) { await env.WELL_DB.prepare('UPDATE suggestions SET emailed = 1 WHERE id = ?').bind(x.id).run(); } } catch (e) {}
+  })());
+  return json({ ok: true }, 201);
+}
+
+async function suggestSteward(request, env) {
+  const auth = request.headers.get('authorization') || '';
+  if (!env.STEWARD_KEY || !sameText(auth, 'Bearer ' + env.STEWARD_KEY)) return json({ error: 'not_allowed' }, 401);
+  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  const { results } = await env.WELL_DB.prepare('SELECT * FROM suggestions ORDER BY created DESC LIMIT 500').all();
+  return json({ suggestions: results, mail: !!env.RIVER_MAIL });
+}
+
 // Offerings are kept no longer than three years.
 async function tidy(env) {
   if (!env.WELL_DB) return;
   await ready(env);
   const cutoff = new Date(Date.now() - 3 * 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
   await env.WELL_DB.prepare('DELETE FROM offerings WHERE created < ?').bind(cutoff).run();
+  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  const yearAgo = new Date(Date.now() - 365 * 24 * 3600 * 1000).toISOString().slice(0, 10);
+  await env.WELL_DB.prepare('DELETE FROM suggestions WHERE created < ?').bind(yearAgo).run();
 }
 
 export default {
@@ -349,6 +441,8 @@ export default {
           return await mine(request, env, request.headers.get('x-well-key'));
         }
         if (url.pathname === '/api/well/steward' && request.method === 'GET') return await steward(request, env);
+        if (url.pathname === '/api/suggest' && request.method === 'POST') return await suggest(request, env, ctx);
+        if (url.pathname === '/api/suggest/steward' && request.method === 'GET') return await suggestSteward(request, env);
         if (url.pathname === '/api/inlet' && request.method === 'POST') return await inletTick(request, env);
         if (url.pathname === '/api/inlet/counts' && request.method === 'GET') return await inletCounts(env);
         return json({ error: 'not_found' }, 404);
