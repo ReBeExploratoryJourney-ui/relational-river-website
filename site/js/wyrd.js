@@ -15,11 +15,11 @@
   var DEEP = { '/well': 'well', '/groundwater': 'groundwater', '/moon': 'moon', '/eddies': 'eddies', '/waterfall': 'waterfall' };
   var ORDER = ['well', 'groundwater', 'moon', 'eddies', 'waterfall'];
   var FRAG = {
-    well: 'Where the River forgets its name,',
-    groundwater: 'beneath what all the maps agree on,',
-    moon: 'a tide keeps time with what is not yet.',
-    eddies: 'Bring no map. Bring a question you can carry.',
-    waterfall: 'Then seek the mist at the River’s far edge, and when it asks what you know, answer as the mist would.'
+    well: 'In the Well, the old weavers spin a thread that has no end,',
+    groundwater: 'under the roots, where every map goes quiet and the stones keep listening,',
+    moon: 'a tide turns that Moon has not yet told the sea about.',
+    eddies: 'Turn back once, the way water does. Bring a question; let it bring you.',
+    waterfall: 'Then seek the fog at the River’s far edge, where even the River forgets its name. When the mist asks what you know, answer as fog would: softly, and without edges.'
   };
   var SPOT = { well: 0.97, groundwater: 0.55, moon: 0.5, eddies: 0.42, waterfall: 0.62 };
   // Each water keeps its sign in its own way, and each fragment murmurs toward the next.
@@ -270,7 +270,7 @@
       '<p class="wy-reply" aria-live="polite" style="min-height:1.5em;font-style:italic"></p>' +
       '<div class="wy-row"><button class="wy-go wy-answer" tabindex="-1">Answer</button></div></div></div>' +
       '<p class="wy-gather" aria-live="polite">Read slowly. The mist is gathering.</p>' +
-      '<div class="wy-row"><button class="wy-soft wy-toggle">Let the mist gather now</button><button class="wy-soft" data-wy-close>Not now</button></div>', 'The mist');
+      '<div class="wy-row"><button class="wy-soft wy-toggle" style="display:none">Clear the mist, to read the words again</button><button class="wy-soft" data-wy-close>Not now</button></div>', 'The mist');
     var veil = el.querySelector('.wy-veil'), q = el.querySelector('.wy-q'), toggle = el.querySelector('.wy-toggle'), hint = el.querySelector('.wy-gather');
     var input = el.querySelector('#wy-ans'), reply = el.querySelector('.wy-reply'), go = el.querySelector('.wy-answer');
     var timer = null, myNote = el;
@@ -279,7 +279,7 @@
       clearTimeout(timer); veil.classList.add('fogged');
       q.setAttribute('aria-hidden', 'false'); input.tabIndex = 0; go.tabIndex = 0;
       el.querySelector('.wy-lines').setAttribute('aria-hidden', 'true');
-      toggle.textContent = 'Clear the mist, to read the words again';
+      toggle.style.display = '';
       hint.textContent = 'The mist has covered the words. It asks you something.';
       if (focus) { setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 1500); }
     };
@@ -287,13 +287,13 @@
       clearTimeout(timer); veil.classList.remove('fogged');
       q.setAttribute('aria-hidden', 'true'); input.tabIndex = -1; go.tabIndex = -1;
       el.querySelector('.wy-lines').removeAttribute('aria-hidden');
-      toggle.textContent = 'Let the mist gather now';
+      toggle.style.display = 'none';
       hint.textContent = 'The mist draws back for a while, so you can read again.';
       timer = setTimeout(function () { gather(false); }, 11000);
     };
-    toggle.onclick = function () { if (veil.classList.contains('fogged')) { clear(); } else { gather(true); } };
+    toggle.onclick = function () { clear(); try { el.querySelector('[data-wy-close]').focus({ preventScroll: true }); } catch (e) {} };
     timer = setTimeout(function () { gather(el.contains(document.activeElement)); }, 11000);
-    setTimeout(function () { try { toggle.focus({ preventScroll: true }); } catch (e) {} }, 40);
+    setTimeout(function () { try { el.querySelector('[data-wy-close]').focus({ preventScroll: true }); } catch (e) {} }, 40);
     var answer = function () {
       if (accepts(input.value)) {
         reply.textContent = 'The mist opens. Somewhere ahead, a lantern.';
