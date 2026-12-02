@@ -106,6 +106,55 @@
    ]
   },
   {
+   "id": "la-neighborhoods-climate",
+   "regions": [
+    "la"
+   ],
+   "themes": [
+    "land"
+   ],
+   "kind": "documented",
+   "title": "Neighborhoods tending LA’s climate future",
+   "waters": [
+    "local",
+    "channels",
+    "estuary"
+   ],
+   "text": "The Neighborhood Council Sustainability Alliance brings together neighborhood councils and people from across Los Angeles to advance sustainability and resilience through advocacy, shared practice and community action. It began in 2015 with a first gathering at TreePeople’s center in Coldwater Canyon Park, organised Cool Blocks LA to connect neighbours, and meets on Zoom on the second Sunday of each month. Its workshops and conversations reach into energy, trees, water and heat, including inviting people into the City’s plan for meeting extreme heat, led by the Climate Emergency Mobilization Office.",
+   "how": "The first gathering at TreePeople is documented by TreePeople and by the Alliance; the monthly meetings and Cool Blocks LA by the City’s Department of Neighborhood Empowerment; its current workshops by its own newsletter.",
+   "orgs": [
+    [
+     "Neighborhood Council Sustainability Alliance",
+     "https://www.ncsa.la/",
+     "Across Los Angeles"
+    ],
+    [
+     "TreePeople",
+     "https://www.treepeople.org/home",
+     "Coldwater Canyon, Santa Monica Mountains"
+    ],
+    [
+     "Climate Emergency Mobilization Office",
+     "https://dpw.lacity.org/commissioners-boardroom/climate-emergency-mobilization-office",
+     "City of Los Angeles"
+    ]
+   ],
+   "sources": [
+    [
+     "TreePeople: the Alliance takes its first steps at TreePeople Center (2015)",
+     "https://treepeople.org/2015/02/26/la-neighborhood-council-sustainability-alliance-takes-steps-treepeople-center/"
+    ],
+    [
+     "EmpowerLA: alliances and coalitions",
+     "https://neighborhoodempowerment.lacity.gov/?p=16895"
+    ],
+    [
+     "EmpowerLA: 25 years of Neighborhood Councils, on Cool Blocks LA",
+     "https://neighborhoodempowerment.lacity.gov/?p=66130"
+    ]
+   ]
+  },
+  {
    "id": "la-watershed",
    "regions": [
     "la"

@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Electrify with Incentives and Savings",
+  "description": "A friendly walk-through of the incentives that can help households in Los Angeles move from gas to electric, and how the switch is likely to change your energy bills. The Alliance, which brings together neighborhood councils from across the city, will also talk about LA28’s choice of an oil company as an Olympic partner, and what people can do. Sunday 13 December 2026, 6:30 to 8:30pm Pacific; Online, on Zoom; Open to all; please RSVP. Offered by Neighborhood Council Sustainability Alliance. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.ncsa.la/home_electrification_12-13_2026",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "online evening workshop for angelenos",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.ncsa.la/home_electrification_12-13_2026"
+  },
+  "expires_at": 1797206399
+}
