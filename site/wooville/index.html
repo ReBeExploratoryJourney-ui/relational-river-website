@@ -142,8 +142,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <path d="M0 270 h120 v8 h-120 z" fill="#8C6B4E"></path><path d="M20 278 v24 M60 278 v24 M100 278 v24" stroke="#5E4532" stroke-width="5"></path>
 <g class="ferry"><g transform="translate(430 0)">
 <path class="wake" d="M60 296 C 0 300, -60 292, -140 298" stroke="#CFE1E4" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
-<g class="ferry-bob" style="display: {{ownBoatShow}}"><image href="{{ownBoatUri}}" x="8" y="180" width="182" height="131"></image><path d="M158 276 L165 250" stroke="#2F2B28" stroke-width="2.2" stroke-linecap="round"></path><circle cx="166" cy="245" r="10" fill="#FFD98A" opacity="0.3" class="lamp"></circle><circle cx="166" cy="245" r="4.5" fill="#E8C77A" stroke="#2F2B28" stroke-width="1.2" class="lamp"></circle></g>
-<g class="ferry-bob" style="display: {{ferryShow}}">
+<g class="ferry-bob" style="display: {{ownBoatShow}}; animation-delay: -1.4s"><image href="{{ownBoatUri}}" x="-178" y="190" width="160" height="115"></image></g>
+<g class="ferry-bob">
 <path d="M40 270 L160 270 L146 298 L54 298 Z" fill="#F5EEE1" stroke="#2F2B28" stroke-width="2.5" stroke-linejoin="round"></path>
 <rect x="72" y="244" width="62" height="26" rx="6" fill="#E6E2F2" stroke="#2F2B28" stroke-width="2.5"></rect>
 <rect x="82" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp"></rect><rect x="101" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -0.8s"></rect>
@@ -320,14 +320,14 @@ class Component extends DCLogic {
     // A house with no light in the window, on the far right of the hill. Knock three times.
     var self = this, k = this.state.knocks || 0;
     var LINES = ['', 'Knock…', 'Knock… knock…', 'A light comes on in the dark window. Something has been left on the pier.'];
-    // If you have a Boat, your own Boat carries you across, with a lantern lit at the stern.
+    // The ferry offers the ride; if you have a Boat, your Boat follows the ferry's lantern across, close behind in its wake.
     var ob = null; try { var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); if (bb && bb.v === 1) { ob = bb; } } catch (x) {}
     var BL = window.RiverBoatLooks, obUri = ob && BL ? BL.uri(BL.lookOf(ob), BL.keepsakesFor(ob)) : '';
     var obName = ob ? (ob.name || 'Your Boat') : '';
     return {
-      hasOwnBoat: !!obUri, ownBoatUri: obUri, ownBoatShow: obUri ? 'inline' : 'none', ferryShow: obUri ? 'none' : 'inline',
-      ownBoatLine: obUri ? (ob.name ? ob.name + ', your Boat, carried you across.' : 'Your Boat carried you across.') : '',
-      sceneLabel: obUri ? (obName + ', your Boat, crosses dusky water with a lantern lit, from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.') : 'A little ferry with a glowing lantern crosses dusky water from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.',
+      hasOwnBoat: !!obUri, ownBoatUri: obUri, ownBoatShow: obUri ? 'inline' : 'none',
+      ownBoatLine: obUri ? (ob.name ? ob.name + ', your Boat, followed the ferry’s lantern across.' : 'Your Boat followed the ferry’s lantern across.') : '',
+      sceneLabel: obUri ? ('A little ferry with a glowing lantern crosses dusky water from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars, and ' + obName + ', your Boat, follows close behind in its wake.') : 'A little ferry with a glowing lantern crosses dusky water from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.',
       docked: !!this.state.docked && k < 3, knocked: k > 0, found: k >= 3, knockLine: LINES[Math.min(k, 3)],
       knockCls: 'knock' + (k === 1 ? ' k1' : (k === 2 ? ' k2' : '')),
       knockLabel: k ? 'Knock again on the house with no light' : 'A house with no light in the window',
