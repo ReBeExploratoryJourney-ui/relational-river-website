@@ -97,7 +97,29 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="chips" role="group" aria-label="Format"><span class="chiplabel">Format</span>
 <sc-for list="{{fmtChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
-<div class="cards">
+<sc-if value="{{lInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{lSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body">
+<sc-for list="{{sc.members}}" as="l" hint-placeholder-count="3">
+<article class="{{l.cls}}" style="--i: {{l.i}}; background: {{l.bg}}">
+<div class="k">{{l.kind}}</div>
+<h3 class="h3">{{l.title}}</h3>
+<p class="p">{{l.text}}</p>
+<sc-if value="{{l.idLink}}" hint-placeholder-val="{{ false }}"><a href="https://onrelationalbeing.substack.com/p/relational-identity-ecological-intersectionality" class="minor" style="min-height: 44px; display: inline-flex; align-items: center">What is Relational ID? Read the exploration on IRB’s Substack</a></sc-if>
+<div class="minor">{{l.notes}}</div>
+<a href="{{l.href}}" class="lnk">{{l.cta}}</a>
+<sc-if value="{{l.hasLink2}}" hint-placeholder-val="{{ false }}"><a href="{{l.href2}}" class="lnk">{{l.cta2}}</a></sc-if>
+<sc-if value="{{l.hasAlso}}" hint-placeholder-val="{{ false }}"><div class="minor">{{l.also}}</div><a href="{{l.alsoHref}}" class="lnk">{{l.alsoCta}}</a></sc-if>
+<sc-if value="{{l.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{l.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{l.aboardOn}}" onClick="{{l.aboard}}">{{l.aboardLabel}}</button>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{lFlat}}" hint-placeholder-val="{{ false }}"><div class="cards">
 <sc-for list="{{lakes}}" as="l" hint-placeholder-count="4">
 <article class="{{l.cls}}" style="background: {{l.bg}}">
 <div class="k">{{l.kind}}</div>
@@ -111,7 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{l.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{l.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{l.aboardOn}}" onClick="{{l.aboard}}">{{l.aboardLabel}}</button>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <section style="display: flex; flex-direction: column; gap: 18px">
 <h2 class="h2">What a circle can feel like</h2>
 <div class="cards">
@@ -174,7 +196,7 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { fmt: 'all' }; }
+  constructor(props) { super(props); this.state = { fmt: 'all', schoolOpen: {} }; }
 
   chipVals(opts, key) {
     var self = this, cur = this.state[key];
@@ -197,9 +219,19 @@ class Component extends DCLogic {
  { "kind": "Grief and care", "title": "Circles near you", "fmt": ["online", "person"], "text": "Grief circles, restoration days and other local gatherings, listed by bioregion.", "notes": "From the groups’ own listings", "href": "LocalCurrents.dc.html", "cta": "See local currents", "bg": "#FBF7EF" }
 ];
     var list = L.filter(function (l) { return s.fmt === 'all' || l.fmt.indexOf(s.fmt) >= 0; });
+    var lCards = list.map(function (l, k) { var ab = self.aboardFor('gathered', { id: 'lake:' + l.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: l.title, kind: 'Lake · ' + l.kind, by: '', href: l.href }); return { aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, idLink: /Relational ID/.test(l.title), kind: l.kind, title: l.title, text: l.text, notes: l.notes, href: l.href, cta: l.cta, href2: l.href2 || '', cta2: l.cta2 || '', hasLink2: !!l.href2, also: l.also || '', alsoHref: l.alsoHref || '', alsoCta: l.alsoCta || '', hasAlso: !!l.also, bg: l.bg, cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') }; });
+    // Schools of fish (js/schools.js): kindred circles swim together, and open when you tap them.
+    var LAKE_SCHOOLS = [
+      ['grief', 'Circles for grief and hard times', 'Company for heavy feelings about the world, and for living through endings.', ['grief', 'heavy feelings', 'pain for the world', 'endings', 'peer support', 'peer-support', 'restoration']],
+      ['land', 'Time on the land', 'Walks, solos, stays and learning with hands in the soil.', ['land$', 'on the land', 'soil', 'forest', 'walk', 'solo', 'overnight', 'residenc', 'stay', 'volunteer', 'village', 'farm']],
+      ['listen', 'Listening and story circles', 'Gatherings that begin by slowing down, listening and sharing stories.', ['listening', 'story', 'stories', 'meditation', 'lodge', 'playground', 'notice', 'moon', 'circle']],
+      ['learn', 'Fellowships, courses and retreats', 'Learning together over weeks and months, with others on the same path.', ['fellowship', 'course', 'workshop', 'retreat', 'programme', 'explore big questions', 'futures', 'leadership']]
+    ];
+    var lSchools = window.RiverSchools ? window.RiverSchools.view(self, 'l:', lCards, list, { schools: LAKE_SCHOOLS, name: function (l) { return l.title + ' ' + l.kind; }, text: function (l) { return l.text; }, one: ' circle', many: ' circles' }) : null;
     return {
       fmtChips: this.chipVals([['all', 'All'], ['online', 'Online'], ['person', 'In person']], 'fmt'),
-      lakes: list.map(function (l, k) { var ab = self.aboardFor('gathered', { id: 'lake:' + l.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: l.title, kind: 'Lake · ' + l.kind, by: '', href: l.href }); return { aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, idLink: /Relational ID/.test(l.title), kind: l.kind, title: l.title, text: l.text, notes: l.notes, href: l.href, cta: l.cta, href2: l.href2 || '', cta2: l.cta2 || '', hasLink2: !!l.href2, also: l.also || '', alsoHref: l.alsoHref || '', alsoCta: l.alsoCta || '', hasAlso: !!l.also, bg: l.bg, cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') }; })
+      lakes: lCards,
+      lSchools: lSchools || [], lInSchools: !!lSchools, lFlat: !lSchools
     };
   }
 }

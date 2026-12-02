@@ -176,7 +176,23 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{hyloLoading}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-style: italic">Looking along the watershed…</p></sc-if>
 <sc-if value="{{hyloProblem}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px">Hylo couldn’t be reached just now. You can still <a href="{{hyloMap}}" target="_blank" rel="noopener">look around this place on Hylo’s map</a> directly.</p></sc-if>
 <sc-if value="{{hyloEmpty}}" hint-placeholder-val="{{ false }}"><div class="torn tl" style="background: #FBF7EF; padding: 26px 30px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><p style="margin: 0; font-size: 17px; line-height: 1.5">No public Hylo groups have marked a home in this watershed yet. Perhaps you will be one of the first to gather people here.</p><a href="{{hyloMap}}" target="_blank" rel="noopener" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; color: #2F2B28">See the wider region on Hylo’s map</a></div></sc-if>
-<div class="hylogrid">
+<sc-if value="{{hgInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{hgSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body hylogrid">
+<sc-for list="{{sc.members}}" as="hg" hint-placeholder-count="3">
+<article class="torn {{hg.tilt}} hylocard" style="--i: {{hg.i}}; ">
+<div class="hylohead"><sc-if value="{{hg.hasAvatar}}" hint-placeholder-val="{{ false }}"><img class="hyloav" src="{{hg.avatar}}" alt="" loading="lazy"></sc-if><sc-if value="{{hg.noAvatar}}" hint-placeholder-val="{{ true }}"><span class="hyloav hyloini" aria-hidden="true">{{hg.initial}}</span></sc-if><div><h3 class="hyloname">{{hg.name}}</h3><div class="hylowhere">{{hg.where}}</div></div></div>
+<sc-if value="{{hg.hasAbout}}" hint-placeholder-val="{{ false }}"><p class="hyloabout">{{hg.about}}</p></sc-if>
+<div class="hylofoot"><span class="hylomem">{{hg.members}}</span><a href="{{hg.url}}" target="_blank" rel="noopener" class="hylolink" aria-label="{{hg.label}}"><img src="/assets/hylo-merkaba.svg" alt="" style="width: 22px; height: 25px">Visit on Hylo</a></div>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{hgFlat}}" hint-placeholder-val="{{ false }}"><div class="hylogrid">
 <sc-for list="{{hyloGroups}}" as="hg" hint-placeholder-count="3">
 <article class="torn {{hg.tilt}} hylocard">
 <div class="hylohead"><sc-if value="{{hg.hasAvatar}}" hint-placeholder-val="{{ false }}"><img class="hyloav" src="{{hg.avatar}}" alt="" loading="lazy"></sc-if><sc-if value="{{hg.noAvatar}}" hint-placeholder-val="{{ true }}"><span class="hyloav hyloini" aria-hidden="true">{{hg.initial}}</span></sc-if><div><h3 class="hyloname">{{hg.name}}</h3><div class="hylowhere">{{hg.where}}</div></div></div>
@@ -184,7 +200,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="hylofoot"><span class="hylomem">{{hg.members}}</span><a href="{{hg.url}}" target="_blank" rel="noopener" class="hylolink" aria-label="{{hg.label}}"><img src="/assets/hylo-merkaba.svg" alt="" style="width: 22px; height: 25px">Visit on Hylo</a></div>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <sc-if value="{{hasHyloMap}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px"><a href="{{hyloMap}}" target="_blank" rel="noopener">See public groups and happenings around {{hyloPlace}} on Hylo’s map</a></p></sc-if>
 <sc-if value="{{hasGathering}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 17px">Next River gathering: <a href="{{gatheringUrl}}" target="_blank" rel="noopener">{{gatheringTitle}}</a>, {{gatheringWhen}}. <a href="/hylo#gatherings">All River gatherings</a></p></sc-if>
 <p style="margin: 0; font-size: 14px; font-style: italic; color: #C9CCD6">From Hylo’s public directory, read by the Relational River (RR) and refreshed about once an hour. Only groups that choose to be public appear, and joining always happens on Hylo, with the group’s own welcome.</p>
@@ -196,7 +212,26 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">Who is already weaving here</h2>
 <p style="margin: 0; font-size: 18px; max-width: 760px; line-height: 1.5">Organisations and projects in {{placeName}} whose work runs alongside each other, gathered by RR from open, public sources. Each thread shows how it was noticed and where the facts come from.</p>
 </div>
-<div class="thcards">
+<sc-if value="{{thInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
+<sc-for list="{{thSchools}}" as="sc" hint-placeholder-count="3">
+<section class="{{sc.cls}}" style="--si: {{sc.si}}">
+<button type="button" class="school-head" aria-expanded="{{sc.open}}" onClick="{{sc.toggle}}"><span class="shoal" aria-hidden="true"><sc-for list="{{sc.fish}}" as="f" hint-placeholder-count="5"><i class="fish" style="--x: {{f.x}}px; --y: {{f.y}}px; --d: {{f.d}}; --s: {{f.s}}; --c: {{f.c}}"></i></sc-for></span><span class="sh-words"><span class="sh-name">{{sc.name}}</span><span class="sh-line">{{sc.line}}</span><span class="sh-who">{{sc.who}}</span></span><span class="sh-n">{{sc.count}}</span></button>
+<sc-if value="{{sc.isOpen}}" hint-placeholder-val="{{ false }}"><div class="school-body thcards">
+<sc-for list="{{sc.members}}" as="th" hint-placeholder-count="3">
+<article class="{{th.cls}}" style="--i: {{th.i}}; background: {{th.bg}}">
+<div class="thk">{{th.kindLabel}}</div>
+<h3 class="thh">{{th.title}}</h3>
+<p class="thp">{{th.text}}</p>
+<div class="orgs"><sc-for list="{{th.orgs}}" as="o" hint-placeholder-count="2"><a href="{{o.url}}" class="org" target="_blank" rel="noopener">{{o.name}}<span>{{o.where}}</span></a></sc-for></div>
+<p class="thp how">{{th.how}}</p>
+<details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
+</article>
+</sc-for>
+</div></sc-if>
+</section>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{thFlat}}" hint-placeholder-val="{{ false }}"><div class="thcards">
 <sc-for list="{{threadCards}}" as="th" hint-placeholder-count="3">
 <article class="{{th.cls}}" style="background: {{th.bg}}">
 <div class="thk">{{th.kindLabel}}</div>
@@ -207,7 +242,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
 </article>
 </sc-for>
-</div>
+</div></sc-if>
 <p style="margin: 0; font-size: 14px; font-style: italic; color: #C9CCD6">Only organisations and projects are threaded. Connections between people stay private and by choice. <a href="/groundwater" style="color: #EDEDED">How RR weaves threads</a></p>
 </section>
 
@@ -249,7 +284,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { r: 'la', n: 0, threads: null, ep: '', epLabel: '', epLoc: '', found: [], finding: false, findNote: '', hylo: {}, events: null }; this.cache = {}; this.hyloLoading = {}; this.loading = {}; this.labels = null; }
+  constructor(props) { super(props); this.state = { r: 'la', n: 0, schoolOpen: {}, threads: null, ep: '', epLabel: '', epLoc: '', found: [], finding: false, findNote: '', hylo: {}, events: null }; this.cache = {}; this.hyloLoading = {}; this.loading = {}; this.labels = null; }
   componentDidMount() {
     var self = this;
     try { fetch('/data/beings.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) { self.saved = d; self.labels = d.labels || {}; self.setState({ n: self.state.n + 1 }); } }).catch(function () {}); } catch (e) {}
@@ -342,11 +377,17 @@ class Component extends DCLogic {
     var hereName = ep ? this.state.epLabel : (r === 'la' ? 'the ' : '') + cur[0];
     var nextEv = (this.state.events || [])[0];
     var whenOf = function (e) { try { var d = new Date(e.start); return d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' }) + ', ' + d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + (e.online ? ' (online)' : e.where ? ' · ' + e.where : ''); } catch (x) { return ''; } };
+    var hgCards = hlist.map(function (g, i) { return { tilt: i % 2 ? 'tr' : 'tl', name: g.name, where: [g.where, g.km !== null && g.km !== undefined ? (g.km < 2 ? 'right here' : 'about ' + g.km + ' km away') : ''].filter(Boolean).join(' · '), about: g.about, hasAbout: !!g.about, avatar: g.avatar, hasAvatar: !!g.avatar, noAvatar: !g.avatar, initial: (g.name || '?').charAt(0).toUpperCase(), members: g.members ? g.members + (g.members === 1 ? ' member' : ' members') : '', url: g.url, label: 'Visit ' + g.name + ' on Hylo (opens in a new tab)' }; });
+    // Schools of fish (js/schools.js): kindred threads and nearby groups swim together in small schools.
+    var RS = window.RiverSchools;
+    var thSchools = RS ? RS.view(self, 't:' + r + ':', threadCards, thMine, { min: 8, name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } }) : null;
+    var hgSchools = RS ? RS.view(self, 'h:' + r + ':', hgCards, hlist, { name: function (g) { return g.name; }, text: function (g) { return g.about || ''; }, one: ' group', many: ' groups' }) : null;
     return {
       hyloIntro: pt ? 'Public groups on Hylo with a home within about 60 km of ' + hereName + '. Each links to the group’s own page, where you can read their welcome and ask to join.' : 'Choose a place above to see public groups gathering on Hylo in that watershed.',
       hyloMap: pt ? 'https://www.hylo.com/public/map?center=' + pt[0].toFixed(2) + ',' + pt[1].toFixed(2) + '&zoom=8' : 'https://www.hylo.com/public/map?zoom=2', hasHyloMap: !!(pt && hres && hres.groups && hres.groups.length), hyloPlace: hereName,
       hyloLoading: !!pt && !hres, hyloProblem: !!(hres && hres.problem), hyloEmpty: !!(hres && hres.groups && hres.groups.length === 0),
-      hyloGroups: hlist.map(function (g, i) { return { tilt: i % 2 ? 'tr' : 'tl', name: g.name, where: [g.where, g.km !== null && g.km !== undefined ? (g.km < 2 ? 'right here' : 'about ' + g.km + ' km away') : ''].filter(Boolean).join(' · '), about: g.about, hasAbout: !!g.about, avatar: g.avatar, hasAvatar: !!g.avatar, noAvatar: !g.avatar, initial: (g.name || '?').charAt(0).toUpperCase(), members: g.members ? g.members + (g.members === 1 ? ' member' : ' members') : '', url: g.url, label: 'Visit ' + g.name + ' on Hylo (opens in a new tab)' }; }),
+      hyloGroups: hgCards, hgSchools: hgSchools || [], hgInSchools: !!hgSchools, hgFlat: !hgSchools,
+      thSchools: thSchools || [], thInSchools: !!thSchools, thFlat: !thSchools,
       hasGathering: !!nextEv, gatheringTitle: nextEv ? nextEv.title : '', gatheringUrl: nextEv ? nextEv.url : '', gatheringWhen: nextEv ? whenOf(nextEv) : '',
       threadCards: threadCards, placeName: r === 'else' ? 'many places at once' : (r === 'la' ? 'the ' : '') + cur[0],
       hasBeings: list.length > 0, noBeings: list.length === 0, beings: list, beingsNote: note,
@@ -376,10 +417,10 @@ class Component extends DCLogic {
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=46845888"></script>
-<script src="/js/river-words.js?v=5fb08ce5"></script>
+<script src="/js/river-words.js?v=1435eca6"></script>
 <script src="/js/offer.js?v=6f8959e6"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
-<script src="/js/schools.js?v=a21a591f"></script>
+<script src="/js/schools.js?v=546180ae"></script>
 <script src="/js/river-runtime.js?v=a8172196"></script>
 </body>
 </html>

@@ -23,6 +23,7 @@
     ['grief', 'Grief, care and endings', 'Company for hard times: grief for the world, endings, and care.', ['grief', 'griev', 'overwhelm', 'ending', 'mourn', 'heal$', 'healing', 'sanctuary', 'peer support', 'care$', 'listening', 'circle']],
     ['learning', 'Learning, art and imagination', 'Places to learn with head, heart and hands, and to imagine anew.', ['learn', 'college', 'educat', 'course', 'academy', 'school', 'fellowship', 'workshop', 'arts$', 'artist', 'imagin', 'philosoph', 'journal', 'gym', 'mystery', 'story', 'stories']],
     ['regen', 'Regenerative practice and systems change', 'Regenerative design, systems thinking and new ways of working together.', ['regenerat', 'systems', 'innovation', 'design', 'repattern', 'polycrisis', 'third horizon', 'three horizons', 'emergence', 'pioneer', 'leadership', 'cooperat', 'prosocial', 'practitioner', 'postactivism']],
+    ['health', 'Health of people and planet', 'Caring for the health of people and the living Earth, together.', ['planetary health', 'health', 'wellbeing', 'well-being', 'medicin']],
     ['time', 'Deep time and future generations', 'Long views: ancestors, deep time and the generations to come.', ['deep time', 'future', 'generation', 'ancestor', 'seventh', '7th', 'walking people', 'long-term', 'kinship', 'kin$', 'kincentric']]
   ];
   var SOLO = ['solo', 'Swimming their own way', 'Entries finding their school. More kin may swim in soon.'];
