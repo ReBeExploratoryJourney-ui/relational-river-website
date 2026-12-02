@@ -1058,6 +1058,84 @@
    ]
   },
   {
+   "id": "more-than-rights",
+   "kind": "documented",
+   "title": "More than rights: responsibility, reciprocity, repair",
+   "waters": [
+    "tributaries",
+    "confluences",
+    "ocean"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "see",
+    "land"
+   ],
+   "text": "As rivers, forests and whales are recognised in law, César Rodríguez-Garavito of the MOTH Program at NYU Law proposes four Rs for a living law: rights, responsibility, reciprocity and reparation. He builds on Indigenous declarations that put responsibilities first, among them the Kichwa People of Sarayaku’s Kawsak Sacha, the Living Forest, and He Whakaputanga Moana, the Māori and Pacific Declaration for the Ocean.",
+   "how": "Documented: each source describes this work in its own words. You can meet the four Rs in the Riparian.",
+   "orgs": [
+    [
+     "Kichwa People of Sarayaku: Kawsak Sacha",
+     "https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/",
+     "Ecuadorian Amazon"
+    ],
+    [
+     "More-Than-Human Life (MOTH) Program, NYU Law",
+     "https://mothrights.org",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "MOTH Dispatch: We need more than rights, by César Rodríguez-Garavito (December 2026)",
+     "https://mothrights.org"
+    ],
+    [
+     "Te Ao Māori News: leaders sign He Whakaputanga Moana (28 March 2024)",
+     "https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/"
+    ]
+   ]
+  },
+  {
+   "id": "underground-advocates",
+   "kind": "documented",
+   "title": "Underground advocates: fungi, science and law",
+   "waters": [
+    "streams",
+    "confluences",
+    "ocean"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "bio",
+    "land"
+   ],
+   "text": "Mycorrhizal fungi weave much of life together underground. SPUN, the Society for the Protection of Underground Networks, supports local researchers and communities around the world to map them through its Underground Explorers. Since January 2026, SPUN and the MOTH Program at NYU Law have run the Underground Advocates Program, helping those researchers carry fungal science into real protection and policy.",
+   "how": "Documented: SPUN and MOTH describe this partnership on their own pages.",
+   "orgs": [
+    [
+     "SPUN: Society for the Protection of Underground Networks",
+     "https://www.spun.earth/",
+     "Worldwide"
+    ],
+    [
+     "More-Than-Human Life (MOTH) Program, NYU Law",
+     "https://mothrights.org",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "SPUN: Launching the Underground Advocates Program (14 January 2026)",
+     "https://www.spun.earth/articles/launching-the-underground-advocates-program"
+    ]
+   ]
+  },
+  {
    "id": "rooted-in-place",
    "kind": "noticed",
    "title": "From global dread to local roots",

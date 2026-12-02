@@ -11,3 +11,9 @@ Joe asked for the Canyon to be the main feature of Issue 3.
 - Credit by name and link where the Canyon does: Zoe Todd and Heather Davis, Kyle Powys Whyte, Thomas Berry, Glenn A. Albrecht. Describe Indigenous scholars' work in their own framing, and don't add stories or teachings that aren't in their published work.
 - The small practice can be "Name this time": notice one very old and one very new thing near you, and ask what you would call this time.
 - Use the Canyon drawing (a river through layered canyon walls opening onto green hills at first light) as inspiration for a header if graphics are made. Keep RR's voice rules: "the Relational River (RR)" once, never "it", Beings are they/them, "you/your", nobody "knows the way".
+
+## Also new in the River (for Issue 3 or 4)
+
+- "Four Rs for a living law" in the Riparian (https://relationalriver.org/riparian#more-than-rights), from César Rodríguez-Garavito's MOTH Dispatch "We need more than rights": rights, responsibility, reciprocity and reparation, with Sarayaku's Kawsak Sacha (Living Forest) and He Whakaputanga Moana linked first. Paraphrase; at most one short quote ("responsibility in movement").
+- Two new Groundwater threads: "More than rights: responsibility, reciprocity, repair" and "Underground advocates: fungi, science and law" (SPUN with MOTH).
+- A possible River Illumination ~ the More-Than-Human Life (MOTH) Program at NYU Law (https://mothrights.org), if Joe hasn't chosen another. The small practice could be the Riparian's question: what have you received today from the lives around you, and what might you give back?
