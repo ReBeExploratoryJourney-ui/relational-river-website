@@ -301,7 +301,7 @@ async function still(request, url, ctx) {
 }
 
 // Ways in: a cookie-free tally of journeys begun and arrived, per inlet and day. No IP, no identifiers.
-const INLET_SLUGS = ["el-nino", "climate-weather", "whos-missing", "energy-family-tree", "money-sleep", "tree-vs-ai", "scroll-swap", "tonight-sky", "first-rain", "what-water", "houseplant", "rate-crow", "relational-resources"];
+const INLET_SLUGS = ["el-nino", "climate-weather", "whos-missing", "energy-family-tree", "money-sleep", "tree-vs-ai", "scroll-swap", "tonight-sky", "first-rain", "what-water", "houseplant", "rate-crow", "relational-resources", "naming-time"];
 const INLET_SCHEMA = 'CREATE TABLE IF NOT EXISTS inlet_counts (day TEXT NOT NULL, inlet TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, inlet, kind))';
 async function inletTick(request, env) {
   let b;
@@ -318,6 +318,132 @@ async function inletCounts(env) {
   const out = {};
   results.forEach(function (r) { (out[r.inlet] = out[r.inlet] || { start: 0, arrive: 0 })[r.kind] = r.n; });
   return new Response(JSON.stringify({ ok: true, counts: out }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=300' } });
+}
+
+// ---- RR's pulse: daily totals of visits by people (see js/pulse.js) ----
+// Only totals are kept: day, page, country (from Cloudflare, two letters) and a broad kind of source.
+// No cookie, no identifiers, no IP address. Totals are kept so RR can see how the River grows over years.
+const PULSE_SCHEMA = 'CREATE TABLE IF NOT EXISTS pulse_counts (day TEXT NOT NULL, page TEXT NOT NULL, country TEXT NOT NULL, source TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, page, country, source))';
+const SOURCES = [
+  [/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|perplexity\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/, 'AI assistants'],
+  [/(^|\.)substack\.com$/, 'Substack'],
+  [/(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|search\.yahoo\.com|search\.brave\.com|startpage\.com|qwant\.com|kagi\.com)$/, 'Search engines'],
+  [/(^|\.)(facebook\.com|fb\.com|instagram\.com|threads\.net|threads\.com)$/, 'Facebook, Instagram, Threads'],
+  [/(^|\.)(linkedin\.com|lnkd\.in)$/, 'LinkedIn'],
+  [/(^|\.)hylo\.com$/, 'Hylo'],
+  [/(^|\.)(x\.com|twitter\.com|t\.co)$/, 'X'],
+  [/(^|\.)bsky\.app$/, 'Bluesky'],
+  [/(^|\.)reddit\.com$/, 'Reddit'],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'],
+  [/(^|\.)instituteofrelationalbeing\.org$/, 'IRB website'],
+  [/(^|\.)(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|mail\.proton\.me|mail\.yahoo\.com)$/, 'Email'],
+];
+function pulseSource(r) {
+  if (!r) return 'Direct or app';
+  if (r === 'within') return 'within';
+  if (!/^[a-z0-9.-]{1,120}$/.test(r)) return 'Other websites';
+  for (const [re, name] of SOURCES) { if (re.test(r)) return name; }
+  return 'Other websites';
+}
+async function pulse(request, env) {
+  let b;
+  try { b = await request.json(); } catch (e) { return json({ error: 'bad_request' }, 400); }
+  const page = String((b && b.p) || '');
+  if (!/^\/[a-z0-9\-\/]{0,60}$/.test(page)) return json({ error: 'bad_request' }, 400);
+  const country = (request.cf && /^[A-Z]{2}$/.test(request.cf.country || '')) ? request.cf.country : 'XX';
+  await env.WELL_DB.prepare(PULSE_SCHEMA).run();
+  await env.WELL_DB.prepare('INSERT INTO pulse_counts (day, page, country, source, n) VALUES (?, ?, ?, ?, 1) ON CONFLICT(day, page, country, source) DO UPDATE SET n = n + 1')
+    .bind(new Date().toISOString().slice(0, 10), page, country, pulseSource(String((b && b.r) || '').toLowerCase())).run();
+  return json({ ok: true });
+}
+
+// A summary of signs of people, between two days (inclusive): visits, where they came from,
+// countries, pages, journeys through the ways in, Well offerings and offerings to the River.
+async function pulseSummary(env, from, to) {
+  await env.WELL_DB.prepare(PULSE_SCHEMA).run();
+  await env.WELL_DB.prepare(INLET_SCHEMA).run();
+  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  await ready(env);
+  const db = env.WELL_DB, R = 'day >= ? AND day <= ?';
+  const one = async (sql, ...a) => (await db.prepare(sql).bind(...a).first()) || {};
+  const all = async (sql, ...a) => (await db.prepare(sql).bind(...a).all()).results || [];
+  return {
+    from, to,
+    arrivals: (await one('SELECT COALESCE(SUM(n),0) AS n FROM pulse_counts WHERE ' + R + " AND source != 'within'", from, to)).n,
+    pages_lingered: (await one('SELECT COALESCE(SUM(n),0) AS n FROM pulse_counts WHERE ' + R, from, to)).n,
+    countries: await all('SELECT country, SUM(n) AS n FROM pulse_counts WHERE ' + R + ' GROUP BY country ORDER BY n DESC', from, to),
+    sources: await all('SELECT source, SUM(n) AS n FROM pulse_counts WHERE ' + R + " AND source != 'within' GROUP BY source ORDER BY n DESC", from, to),
+    pages: await all('SELECT page, SUM(n) AS n FROM pulse_counts WHERE ' + R + ' GROUP BY page ORDER BY n DESC LIMIT 20', from, to),
+    by_month: await all("SELECT substr(day,1,7) AS month, SUM(CASE WHEN source != 'within' THEN n ELSE 0 END) AS arrivals, SUM(n) AS pages_lingered FROM pulse_counts WHERE " + R + ' GROUP BY month ORDER BY month', from, to),
+    ways_in: await all('SELECT inlet, kind, SUM(n) AS n FROM inlet_counts WHERE ' + R + ' GROUP BY inlet, kind ORDER BY inlet', from, to),
+    well_offerings: (await one('SELECT COUNT(*) AS n FROM offerings WHERE created >= ? AND created <= ?', from, to)).n,
+    river_offerings: (await one('SELECT COUNT(*) AS n FROM suggestions WHERE created >= ? AND created <= ?', from, to)).n,
+  };
+}
+async function pulseSteward(request, env, url) {
+  const auth = request.headers.get('authorization') || '';
+  if (!env.STEWARD_KEY || !sameText(auth, 'Bearer ' + env.STEWARD_KEY)) return json({ error: 'not_allowed' }, 401);
+  const day = /^\d{4}-\d{2}-\d{2}$/;
+  const to = day.test(url.searchParams.get('to') || '') ? url.searchParams.get('to') : new Date().toISOString().slice(0, 10);
+  const from = day.test(url.searchParams.get('from') || '') ? url.searchParams.get('from') : '2026-01-01';
+  return json({ ok: true, pulse: await pulseSummary(env, from, to) });
+}
+
+// On the first of each month, a short letter to info@ with last month's pulse.
+function countryName(c) {
+  if (c === 'XX') return 'Unknown';
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (e) { return c; }
+}
+async function monthlyPulse(env) {
+  if (!env.RIVER_MAIL || !env.WELL_DB) return;
+  const now = new Date();
+  const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  const last = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0));
+  const from = first.toISOString().slice(0, 10), to = last.toISOString().slice(0, 10);
+  const label = first.toLocaleString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const s = await pulseSummary(env, from, to);
+  const inlets = {};
+  s.ways_in.forEach((r) => { (inlets[r.inlet] = inlets[r.inlet] || { start: 0, arrive: 0 })[r.kind] = r.n; });
+  const none = (a) => (a.length ? a : ['  none yet']);
+  const lines = [
+    'Good present to you.',
+    '',
+    'Here is how the Relational River was visited in ' + label + '.',
+    'These are visits by people: a page counts only when it stayed open for twenty seconds and someone scrolled, tapped or typed. So they are a floor, not a ceiling.',
+    '',
+    'Visits that arrived from outside RR: ' + s.arrivals,
+    'Pages lingered with, in all: ' + s.pages_lingered,
+    'Countries: ' + s.countries.length,
+    '',
+    'Where visits came from:',
+    ...none(s.sources.map((r) => '  ' + r.source + ': ' + r.n)),
+    '',
+    'Countries:',
+    ...none(s.countries.slice(0, 20).map((r) => '  ' + countryName(r.country) + ': ' + r.n)),
+    '',
+    'Most visited waters:',
+    ...none(s.pages.slice(0, 12).map((r) => '  ' + (r.page === '/' ? 'The arrival' : r.page) + ': ' + r.n)),
+    '',
+    'Ways in, journeys begun and arrived:',
+    ...(Object.keys(inlets).length ? Object.keys(inlets).map((k) => '  ' + k + ': ' + inlets[k].start + ' begun, ' + inlets[k].arrive + ' arrived') : ['  none this month']),
+    '',
+    'Offerings poured into the Well: ' + s.well_offerings,
+    'Offerings to the River (suggestions): ' + s.river_offerings,
+    '',
+    'With care, from RR.',
+  ];
+  const subject = 'RR’s pulse for ' + label;
+  const raw = [
+    'From: Relational River <' + MAIL_FROM + '>',
+    'To: ' + MAIL_TO,
+    'Subject: =?UTF-8?B?' + b64(subject) + '?=',
+    'Date: ' + new Date().toUTCString(),
+    'Message-ID: <pulse-' + from + '-' + crypto.randomUUID() + '@relationalriver.org>',
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    'Content-Transfer-Encoding: base64',
+  ].join('\r\n') + '\r\n\r\n' + (b64(lines.join('\n')).match(/.{1,76}/g) || []).join('\r\n');
+  await env.RIVER_MAIL.send(new EmailMessage(MAIL_FROM, MAIL_TO, raw));
 }
 
 // ---- Offerings to the River: suggestions sent from any page ----
@@ -418,8 +544,11 @@ async function tidy(env) {
   await env.WELL_DB.prepare('DELETE FROM suggestions WHERE created < ?').bind(yearAgo).run();
 }
 
+const MONTHLY_CRON = '23 15 1 * *';
+
 export default {
   async scheduled(event, env, ctx) {
+    if (event.cron === MONTHLY_CRON) { ctx.waitUntil(monthlyPulse(env).catch((e) => console.error('pulse letter failed', e && e.message))); return; }
     ctx.waitUntil(tidy(env));
   },
   async fetch(request, env, ctx) {
@@ -444,6 +573,8 @@ export default {
         if (url.pathname === '/api/suggest' && request.method === 'POST') return await suggest(request, env, ctx);
         if (url.pathname === '/api/suggest/steward' && request.method === 'GET') return await suggestSteward(request, env);
         if (url.pathname === '/api/inlet' && request.method === 'POST') return await inletTick(request, env);
+        if (url.pathname === '/api/pulse' && request.method === 'POST') return await pulse(request, env);
+        if (url.pathname === '/api/steward/pulse' && request.method === 'GET') return await pulseSteward(request, env, url);
         if (url.pathname === '/api/inlet/counts' && request.method === 'GET') return await inletCounts(env);
         return json({ error: 'not_found' }, 404);
       } catch (e) {
