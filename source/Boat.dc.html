@@ -64,6 +64,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .light{color:#EDEDED}
 .light a{color:#EDEDED}
 .k{font-size:13px;letter-spacing:0.1em;text-transform:uppercase}
+.sendways{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.sendways a.toggle{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
 .minor{font-size:14px;font-style:italic}
 .flash{margin:0;background:#F5EEE1;color:#2F2B28;padding:14px 18px;border-radius:16px 20px 14px 22px;font-size:16px}
 .choices,.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
@@ -394,7 +395,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p">Nobody wins here, and nothing ends: the play goes on, and it grows richer with each person who joins. If someone comes to mind, send them a way in that might suit them. They will need no account, and nothing about you travels with the link.</p>
 <div class="chips" role="group" aria-label="Choose a way in to send"><sc-for list="{{fellowChips}}" as="c" hint-placeholder-count="5"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
 <p class="p" style="font-style: italic">{{fellowLine}}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="toggle" onClick="{{fellowShare}}">Send it</button><button class="toggle" onClick="{{fellowCopy}}">Copy the link</button><span class="minor" role="status">{{fellowNote}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center"><button class="toggle" aria-expanded="{{fellowWaysOpen}}" onClick="{{fellowShare}}">Send it</button><button class="toggle" onClick="{{fellowCopy}}">Copy the link</button><span class="minor" role="status">{{fellowNote}}</span></div>
+<sc-if value="{{fellowWays}}" hint-placeholder-val="{{ false }}"><div class="sendways" role="group" aria-label="Ways to send it"><a class="toggle" href="{{fellowMail}}">By email</a><a class="toggle" href="{{fellowSms}}">By text message</a><a class="toggle" href="{{fellowWa}}" target="_blank" rel="noopener">By WhatsApp</a><sc-if value="{{fellowCanShare}}" hint-placeholder-val="{{ false }}"><button class="toggle" onClick="{{fellowSheet}}">More ways on this device</button></sc-if></div></sc-if>
 </section>
 
 <section id="kinship" class="torn tr panel" style="background: #DCE6D2">
@@ -908,7 +910,20 @@ class Component extends DCLogic {
     Object.assign(out, {
       fellowChips: FW.map(function (f) { var on = f === fw; return { label: f[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ fellow: f[0], fellowNote: '' }); } }; }),
       fellowLine: fw[3], fellowNote: s.fellowNote || '',
-      fellowShare: function () { var d = { title: fw[1], text: fw[3], url: fwUrl }; if (navigator.share) { navigator.share(d).then(function () { self.setState({ fellowNote: 'Sent. Welcome aboard, fellow traveller.' }); }, function () {}); } else { self.copyText(fwUrl, function (ok) { self.setState({ fellowNote: ok ? 'Link copied, ready to send.' : fwUrl }); }); } },
+      fellowWays: !!s.fellowWays, fellowWaysOpen: s.fellowWays ? 'true' : 'false', fellowCanShare: !!navigator.share,
+      fellowMail: 'mailto:?subject=' + encodeURIComponent(fw[1] + ' · Relational River') + '&body=' + encodeURIComponent(fw[3] + '\n\n' + fwUrl),
+      fellowSms: 'sms:?&body=' + encodeURIComponent(fw[3] + ' ' + fwUrl),
+      fellowWa: 'https://wa.me/?text=' + encodeURIComponent(fw[3] + ' ' + fwUrl),
+      // Phones open their own share menu; elsewhere (or if that menu can't open) the ways to send appear right here.
+      fellowShare: function () {
+        var touch = false; try { touch = window.matchMedia('(pointer: coarse)').matches; } catch (x) {}
+        if (navigator.share && touch && !s.fellowWays) {
+          navigator.share({ title: fw[1], text: fw[3], url: fwUrl }).then(function () { self.setState({ fellowNote: 'Sent. Welcome aboard, fellow traveller.' }); }, function (err) { if (!err || err.name !== 'AbortError') { self.setState({ fellowWays: true, fellowNote: '' }); } });
+          return;
+        }
+        self.setState({ fellowWays: !s.fellowWays, fellowNote: '' });
+      },
+      fellowSheet: function () { try { navigator.share({ title: fw[1], text: fw[3], url: fwUrl }).then(function () { self.setState({ fellowNote: 'Sent. Welcome aboard, fellow traveller.' }); }, function (err) { if (!err || err.name !== 'AbortError') { self.setState({ fellowNote: 'That menu could not open here. Email, text or copy the link instead.' }); } }); } catch (x) { self.setState({ fellowNote: 'That menu could not open here. Email, text or copy the link instead.' }); } },
       fellowCopy: function () { self.copyText(fwUrl, function (ok) { self.setState({ fellowNote: ok ? 'Link copied, ready to send.' : fwUrl }); }); }
     });
     if (!b) { return out; }

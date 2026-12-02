@@ -930,7 +930,9 @@ class Component extends DCLogic {
     this.setState({ emerging: true });
     var pe = e.peel, rv = e.rv, bw = start.w || 38, bh = start.h || 41;
     var sm = this.gSm, GLOW = this.gGlow;
-    var T1 = 900, p0 = null;
+    // When someone has asked Raven for help finding their way, Raven comes straight to them: a short, direct flight.
+    var quick = this.gEntry === 'find';
+    var T1 = quick ? 450 : 900, p0 = null;
     rv.classList.add('flying', 'glide'); rv.classList.remove('perched', 'flip', 'on');
     rv.style.transition = 'none'; rv.style.opacity = '0';
     pe.style.width = bw + 'px'; pe.style.height = bh + 'px';
@@ -946,9 +948,9 @@ class Component extends DCLogic {
         pe.style.opacity = '0'; rv.style.filter = ''; rv.style.opacity = ''; rv.style.transition = ''; rv.classList.add('on');
         self.setState({ emerging: false });
         next();
-      }, { ps: 1.12, d: 1700 });
+      }, { ps: 1.12, d: quick ? 1000 : 1700 });
     };
-    setTimeout(function () { if (self.gActive) { self.raf = requestAnimationFrame(emerge); } }, 350);
+    setTimeout(function () { if (self.gActive) { self.raf = requestAnimationFrame(emerge); } }, quick ? 150 : 350);
     var next = function () {
       if (!self.gActive) { return; }
       self.gMoonScroll = true; self.gMapX(document.querySelector('.mapinner svg'));
@@ -957,6 +959,16 @@ class Component extends DCLogic {
       var lx = W * (W < 700 ? 0.16 : 0.1), X = function (f) { return lx + (moon.x - lx) * f; };
       // The same gentle arc as Raven's flight home, in reverse: down and around, then across to Moon.
       var m = W < 700;
+      if (quick) {
+        // Straight down to Moon, with one easy bend.
+        var qp = [from, { x: (from.x + moon.x) / 2 + (m ? 40 : 80), y: (from.y + moon.y) / 2 }, moon];
+        self.gPath(qp, { fromScale: self.gRS || 0.55, toScale: 1, speed: W < 700 ? 0.3 : 0.38, minDur: 2600, maxDur: 4200, face: 'left' }, function () {
+          if (!self.gActive) { return; }
+          self.gPerch('moon');
+          self.gGo('find', 0);
+        });
+        return;
+      }
       var pts = [from,
         { x: from.x - (m ? 60 : 90), y: from.y + 70 },
         { x: from.x - (m ? 100 : 150), y: from.y + vh * 0.3 },
