@@ -19,7 +19,7 @@
     groundwater: 'under the roots, where every map goes quiet and the stones keep listening,',
     moon: 'a tide turns that Moon has not yet told the sea about.',
     eddies: 'Turn back once, the way water does. Bring a question; let it bring you.',
-    waterfall: 'Then seek the fog at the River’s far edge, where even the River forgets its name. When the mist asks what you know, answer as fog would: softly, and without edges.'
+    waterfall: 'At the edge where even the River forgets its name, the mist wonders what you know. Answer as fog would: softly, and without edges.'
   };
   var SPOT = { well: 0.97, groundwater: 0.55, moon: 0.5, eddies: 0.42, waterfall: 0.62 };
   // Each water keeps its sign in its own way, and each fragment murmurs toward the next.
@@ -164,7 +164,7 @@
   function showFragment(name) {
     var s = state(), n = held(s);
     openNote('<div class="wy-k">A fragment, drifting</div><div class="wy-f">' + esc(FRAG[name]) + '</div>' +
-      '<p>You carry ' + WORDS[n] + '.' + (n === 5 ? ' Read together, they might point somewhere.' : '') + '</p>' +
+      '<p>You carry ' + WORDS[n] + '.' + (n === 5 ? ' Read together, they might lead you back to where you first touched the mist.' : '') + '</p>' +
       (n < 5 ? '<p style="font-style:italic;color:#C9D6E0">A murmur, under the water: ' + esc(MURMUR[name]) + '</p>' : '') +
       '<div class="wy-row"><button class="wy-go" data-wy-close>Fold it away</button></div>', 'A fragment');
   }
@@ -265,7 +265,7 @@
     // First the riddle, alone. After a while the mist drifts over the words, and its question rises out of the fog.
     var el = openNote('<div class="wy-k">The mist</div>' +
       '<div class="wy-veil"><div class="wy-lines">' + lines + '</div><div class="wy-fog" aria-hidden="true"></div>' +
-      '<div class="wy-q" aria-hidden="true"><label for="wy-ans">The mist asks: <i>what do you know?</i></label>' +
+      '<div class="wy-q" aria-hidden="true"><label for="wy-ans">The mist wonders, <i>what do you know?</i></label>' +
       '<input id="wy-ans" autocomplete="off" maxlength="120" tabindex="-1">' +
       '<p class="wy-reply" aria-live="polite" style="min-height:1.5em;font-style:italic"></p>' +
       '<div class="wy-row"><button class="wy-go wy-answer" tabindex="-1">Answer</button></div></div></div>' +
@@ -280,7 +280,7 @@
       q.setAttribute('aria-hidden', 'false'); input.tabIndex = 0; go.tabIndex = 0;
       el.querySelector('.wy-lines').setAttribute('aria-hidden', 'true');
       toggle.style.display = '';
-      hint.textContent = 'The mist has covered the words. It asks you something.';
+      hint.textContent = 'The mist has covered the words. It wonders something.';
       if (focus) { setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 1500); }
     };
     var clear = function () {
