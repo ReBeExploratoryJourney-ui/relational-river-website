@@ -99,7 +99,7 @@ CARDS = {
     'channels': ('Channels', 'Ways to help, from small to large.'),
     'tributaries': ('Tributaries', 'Films, talks and readings that help these times make sense.'),
     'capital-journey': ('The Capital journey', 'A journey about money as part of the living world.'),
-    'wooville': ('WooVille', 'Take the ferry to a small town of mystical and magical offerings.'),
+    'wooville': ('Wooville', 'Take the ferry to a small town of mystical and magical offerings.'),
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
     'streams': ('Streams', 'Small practices for ordinary days, like sitting with a tree or listening to water.'),
     'lakes': ('Lakes', 'Circles, fellowships and retreats where people slow down together.'),

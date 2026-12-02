@@ -16,7 +16,7 @@
     idea: ['Offer an idea to the River', 'What would you like to offer?', 'Thank you. RR has passed your idea to the Institute of Relational Being.', false],
     pour: ['You would like to pour in', 'What would you like to offer, or what are you hoping to find?', 'Thank you. The Institute of Relational Being will let you know when the Well opens.', false],
     story: ['What has the River meant to you?', 'A moment, a change, a question that stayed with you. Small things are welcome. Share only what you are comfortable sharing.', 'Thank you for telling RR. Your words have gone to the Institute of Relational Being, who read every one.', false],
-    woo: ['Suggest a Woo', 'Who brings mystical or magical offerings to the world with care? Tell RR who they are, and why they belong in WooVille.', 'Thank you. RR has passed this to the Institute of Relational Being, who will take the ferry over and say hello.', true],
+    woo: ['Suggest a Woo', 'Who brings mystical or magical offerings to the world with care? Tell RR who they are, and why they belong in Wooville.', 'Thank you. RR has passed this to the Institute of Relational Being, who will take the ferry over and say hello.', true],
     bay: ['Leave it with the tide', 'What might pass the lantern? Tell the tide what it is, and why it belongs here.', 'The tide takes it. If it passes the lantern, it may wash up here one day.', true]
   };
   var MAIL = 'info@instituteofrelationalbeing.org';

@@ -48,7 +48,7 @@
     ['groundwater', 'Groundwater', 'waters', 'Quiet connections RR notices between projects and places, from what they share publicly.', ['Groundwater']],
     ['canal', 'The Canal', 'waters', 'Guided paths toward deeper learning and offerings, climbed one step at a time, only when you are ready.', ['the Canal']],
     ['the-well', 'The Well', 'waters', 'Where you can offer what you can give, such as time or skills, and ask for what you need.', ['the Well']],
-    ['wooville', 'WooVille', 'waters', 'A small town across the water, reached by ferry from the Harbour, where mystical and magical offerings live. “Woo” is said there with reverence and play, never as a put-down.', ['WooVille']],
+    ['wooville', 'Wooville', 'waters', 'A small town across the water, reached by ferry from the Harbour, where mystical and magical offerings live. “Woo” is said there with reverence and play, never as a put-down.', ['Wooville']],
     ['canyon', 'The Canyon', 'waters', 'A walk through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']]
   ];
   var GROUPS = [['everyday', 'Everyday River words'], ['place', 'Place'], ['people', 'People and gathering'], ['ideas', 'Ideas'], ['time', 'Names for this time'], ['waters', 'The waters of the River']];
