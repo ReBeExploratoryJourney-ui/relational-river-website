@@ -15,6 +15,7 @@
     word: ['Suggest a River word', 'Which word lost you, or which one is missing?', 'Thank you. Plain words help everyone find their way in.', false],
     idea: ['Offer an idea to the River', 'What would you like to offer?', 'Thank you. RR has passed your idea to the Institute of Relational Being.', false],
     pour: ['You would like to pour in', 'What would you like to offer, or what are you hoping to find?', 'Thank you. The Institute of Relational Being will let you know when the Well opens.', false],
+    story: ['What has the River meant to you?', 'A moment, a change, a question that stayed with you. Small things are welcome. Share only what you are comfortable sharing.', 'Thank you for telling RR. Your words have gone to the Institute of Relational Being, who read every one.', false],
     bay: ['Leave it with the tide', 'What might pass the lantern? Tell the tide what it is, and why it belongs here.', 'The tide takes it. If it passes the lantern, it may wash up here one day.', true]
   };
   var MAIL = 'info@instituteofrelationalbeing.org';
@@ -40,6 +41,7 @@
       '#offer.bay .of-send{background:#E8C77A;color:#14163A}' +
       '#offer .of-soft{background:none;border:none;color:inherit;text-decoration:underline;padding:0 4px}' +
       '#offer .of-msg{font-size:15px;line-height:1.5;min-height:1.2em;margin:8px 0 0}' +
+      '#offer .of-share{border:none;margin:14px 0 0;padding:0}#offer .of-share legend{font-size:15px;padding:0;margin-bottom:4px}#offer .of-share label{display:flex;gap:10px;align-items:center;margin:2px 0;min-height:40px}#offer .of-share input{width:20px;height:20px;margin:0;accent-color:#2E7F93}' +
       '#offer .of-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
       '#offer :focus-visible{outline:2px dashed #2E7F93;outline-offset:3px}#offer.bay :focus-visible{outline-color:#9FD3DC}';
     document.head.appendChild(st);
@@ -69,6 +71,11 @@
       '<form novalidate>' +
       '<label for="offer-text">' + esc(c[1]) + '</label><textarea id="offer-text" maxlength="2000" required></textarea>' +
       (c[3] ? '<label for="offer-link">A link <span class="of-hint">(if there is one)</span></label><input id="offer-link" type="url" inputmode="url" maxlength="400" autocomplete="off" placeholder="https://">' : '') +
+      (kind === 'story' ? '<fieldset class="of-share"><legend>May IRB share your words?</legend>' +
+        '<label><input type="radio" name="of-share" value="private" checked> No, they are just for IRB to read</label>' +
+        '<label><input type="radio" name="of-share" value="anon"> Yes, without my name</label>' +
+        '<label><input type="radio" name="of-share" value="named"> Yes, with my name</label>' +
+        '<p class="of-hint" style="margin:6px 0 0">For example on the River, or when IRB asks for funding to keep the River flowing. You can change your mind at any time by writing to ' + MAIL + '.</p></fieldset>' : '') +
       '<label for="offer-name">Your name <span class="of-hint">(optional)</span></label><input id="offer-name" maxlength="80" autocomplete="name">' +
       '<label for="offer-contact">Your email <span class="of-hint">(optional, only if you would like a reply)</span></label><input id="offer-contact" type="email" maxlength="200" autocomplete="email">' +
       '<div class="of-trap" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
@@ -88,8 +95,10 @@
     var text = val('#offer-text'), link = val('#offer-link'), name = val('#offer-name'), contact = val('#offer-contact');
     if (text.length < 3) { msg.textContent = 'Write a few words first.'; box.querySelector('#offer-text').focus(); return; }
     if (contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) { msg.textContent = 'That email does not look quite right. You can also leave it empty.'; box.querySelector('#offer-contact').focus(); return; }
+    var sh = box.querySelector('input[name=of-share]:checked'), share = sh ? sh.value : '';
+    if (share === 'named' && !name) { msg.textContent = 'Add the name you would like shown, or choose to share without your name.'; box.querySelector('#offer-name').focus(); return; }
     btn.disabled = true; msg.textContent = 'Sending…';
-    var body = { kind: kind, page: (location.pathname + location.hash).slice(0, 80), text: text, link: link, name: name, contact: contact, website: box.querySelector('input[name=website]').value, dwell: Date.now() - opened };
+    var body = { kind: kind, share: share, page: (location.pathname + location.hash).slice(0, 80), text: text, link: link, name: name, contact: contact, website: box.querySelector('input[name=website]').value, dwell: Date.now() - opened };
     fetch('/api/suggest', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { if (!r.ok) { throw new Error(String(r.status)); } return r.json(); })
       .then(function () {

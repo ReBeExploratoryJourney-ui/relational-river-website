@@ -362,7 +362,7 @@ async function pulse(request, env) {
 async function pulseSummary(env, from, to) {
   await env.WELL_DB.prepare(PULSE_SCHEMA).run();
   await env.WELL_DB.prepare(INLET_SCHEMA).run();
-  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  await suggestReady(env);
   await ready(env);
   const db = env.WELL_DB, R = 'day >= ? AND day <= ?';
   const one = async (sql, ...a) => (await db.prepare(sql).bind(...a).first()) || {};
@@ -378,6 +378,8 @@ async function pulseSummary(env, from, to) {
     ways_in: await all('SELECT inlet, kind, SUM(n) AS n FROM inlet_counts WHERE ' + R + ' GROUP BY inlet, kind ORDER BY inlet', from, to),
     well_offerings: (await one('SELECT COUNT(*) AS n FROM offerings WHERE created >= ? AND created <= ?', from, to)).n,
     river_offerings: (await one('SELECT COUNT(*) AS n FROM suggestions WHERE created >= ? AND created <= ?', from, to)).n,
+    stories: (await one("SELECT COUNT(*) AS n FROM suggestions WHERE kind = 'story' AND created >= ? AND created <= ?", from, to)).n,
+    stories_to_share: (await one("SELECT COUNT(*) AS n FROM suggestions WHERE kind = 'story' AND share IN ('anon','named') AND created >= ? AND created <= ?", from, to)).n,
   };
 }
 async function pulseSteward(request, env, url) {
@@ -429,6 +431,7 @@ async function monthlyPulse(env) {
     '',
     'Offerings poured into the Well: ' + s.well_offerings,
     'Offerings to the River (suggestions): ' + s.river_offerings,
+    'Stories of what the River has meant to people: ' + s.stories + (s.stories ? ' (' + s.stories_to_share + ' may be shared)' : ''),
     '',
     'With care, from RR.',
   ];
@@ -452,13 +455,20 @@ async function monthlyPulse(env) {
 // Kept for one year. Nothing about the sender is stored beyond what they choose to write.
 const SUGGEST_SCHEMA = `CREATE TABLE IF NOT EXISTS suggestions (
   id TEXT PRIMARY KEY, created TEXT NOT NULL, kind TEXT NOT NULL, page TEXT, text TEXT NOT NULL,
-  link TEXT, name TEXT, contact TEXT, emailed INTEGER NOT NULL DEFAULT 0
+  link TEXT, name TEXT, contact TEXT, emailed INTEGER NOT NULL DEFAULT 0, share TEXT
 )`;
+// Tables made before stories existed gain the share column the first time it is needed.
+async function suggestReady(env) {
+  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
+  try { await env.WELL_DB.prepare('ALTER TABLE suggestions ADD COLUMN share TEXT').run(); } catch (e) {}
+}
 const KINDS = {
   spring: 'A spring (an offering with a closing date)', group: 'A group or circle', current: 'A kindred platform or network',
   canal: 'A guided path for the Canal', tributary: 'A film, talk or reading', wellspring: 'A wellspring', entry: 'A change to an entry',
   bay: 'Something for Wyrdos Bay', word: 'A River word', care: 'A question or concern', idea: 'An idea for the River',
+  pour: 'Would like to pour into the Well', story: 'What the River has meant to someone',
 };
+const SHARE = { private: 'No, just for IRB to read', anon: 'Yes, IRB may share it without their name', named: 'Yes, IRB may share it with their name' };
 const MAIL_TO = 'info@instituteofrelationalbeing.org';
 const MAIL_FROM = 'river@relationalriver.org';
 
@@ -481,6 +491,7 @@ async function mailSuggestion(env, x) {
     '',
     x.link ? 'Link: ' + x.link : '',
     x.name ? 'Name: ' + x.name : '',
+    x.share ? 'May IRB share it? ' + SHARE[x.share] : '',
     x.contact ? 'To reply: ' + x.contact : 'They left no way to reply.',
     '',
     '(Sent from the Relational River. Offerings are kept for one year.)',
@@ -512,13 +523,16 @@ async function suggest(request, env, ctx) {
     kind: Object.prototype.hasOwnProperty.call(KINDS, b.kind) ? b.kind : 'idea',
     page: clean(b.page, 80).replace(/[^\w\-\/#]/g, ''), text: clean(b.text, 2000), link: clean(b.link, 400),
     name: clean(b.name, 80), contact: clean(b.contact, 200),
+    share: Object.prototype.hasOwnProperty.call(SHARE, b.share) ? b.share : '',
   };
+  if (x.kind === 'story' && !x.share) x.share = 'private';
+  if (x.share === 'named' && !x.name) x.share = 'anon';
   if (x.text.length < 3) return json({ error: 'empty' }, 400);
   if (x.link && !/^https?:\/\/[^\s]+$/i.test(x.link)) x.link = '';
   if (x.contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x.contact)) return json({ error: 'contact' }, 400);
-  await env.WELL_DB.prepare(SUGGEST_SCHEMA).run();
-  await env.WELL_DB.prepare('INSERT INTO suggestions (id, created, kind, page, text, link, name, contact) VALUES (?,?,?,?,?,?,?,?)')
-    .bind(x.id, x.created, x.kind, x.page || null, x.text, x.link || null, x.name || null, x.contact || null).run();
+  await suggestReady(env);
+  await env.WELL_DB.prepare('INSERT INTO suggestions (id, created, kind, page, text, link, name, contact, share) VALUES (?,?,?,?,?,?,?,?,?)')
+    .bind(x.id, x.created, x.kind, x.page || null, x.text, x.link || null, x.name || null, x.contact || null, x.share || null).run();
   ctx.waitUntil((async () => {
     try { if (await mailSuggestion(env, x)) { await env.WELL_DB.prepare('UPDATE suggestions SET emailed = 1 WHERE id = ?').bind(x.id).run(); } } catch (e) { console.error('offer email failed', e && e.message); }
   })());
