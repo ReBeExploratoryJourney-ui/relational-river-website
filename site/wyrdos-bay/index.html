@@ -611,7 +611,7 @@ class Component extends DCLogic {
     };
     out.scReady = !!sc.link; out.scLink = sc.link;
     out.scCanShare = !!(navigator && navigator.share);
-    out.scShare = function () { try { navigator.share({ title: 'A scroll for you', text: scText, url: self.state.sc.link }).catch(function () {}); } catch (x) {} };
+    out.scShare = function () { try { navigator.share({ title: 'A scroll for you', text: scText, url: self.state.sc.link }).catch(function (err) { if (!err || err.name !== 'AbortError') { out.scCopy(); } }); } catch (x) { out.scCopy(); } };
     out.scCopyLabel = sc.copied ? 'Copied' : 'Copy the link';
     out.scCopy = function () {
       var link = self.state.sc.link, done = function () { scSet({ copied: true }); };
@@ -623,11 +623,11 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=15d5488c"></script>
+<script src="/js/boat-sync.js?v=ca3d978b"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=d3065f49"></script>
+<script src="/js/companion.js?v=f44ce6cd"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>

@@ -280,6 +280,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <path d="{{moonLit}}" fill="#F5EEE1"></path>
 <g fill="#2F2B28" fill-opacity="0.08"><circle cx="910" cy="84" r="6"></circle><circle cx="928" cy="102" r="4.5"></circle><circle cx="926" cy="78" r="3"></circle></g>
 </g>
+<g aria-hidden="true" transform="translate(770 892)"><g stroke="#8A6E52" stroke-width="3" stroke-linecap="round"><line x1="-44" y1="-6" x2="-44" y2="12"></line><line x1="-20" y1="-6" x2="-20" y2="12"></line><line x1="4" y1="-6" x2="4" y2="12"></line><line x1="28" y1="-6" x2="28" y2="12"></line></g><rect x="-52" y="-10" width="88" height="6" rx="2" fill="#B8956F"></rect><g transform="translate(52 0)"><path d="M-16 -2 L16 -2 Q13 8 0 8 Q-13 8 -16 -2 Z" fill="#E8DCC4"></path><rect x="-7" y="-10" width="12" height="8" rx="1.5" fill="#E8C77A"></rect></g></g>
 <circle cx="500" cy="70" r="11" fill="#F5EEE1"></circle>
 </svg>
 <sc-for list="{{nodes}}" as="n" hint-placeholder-count="15">
@@ -421,6 +422,7 @@ class Component extends DCLogic {
       { at: 'Estuary', node: 'Estuary', text: 'And the estuary brings all of this into work, school and community life.' },
       { at: 'The Delta', node: 'The Delta', text: 'Near the mouth of the River is the Delta, where everything from upstream arrives. It honours the communities living downstream of harm, and offers ways to stand with them in solidarity and mutual aid.' },
       { at: 'Confluences', node: 'Confluences', text: 'Further on, the River widens. At the confluences, organisations meet and join forces.' },
+      { at: 'The Harbour', node: 'The Harbour', text: 'Where the River meets the sea is the Harbour. Boats moor here side by side when their people are open to connecting, and a little ferry crosses to Wooville.' },
       { at: 'Ocean', node: 'Ocean', text: 'In the ocean, you can discover projects caring for land, water and people all over the world.' },
       { at: 'Groundwater', node: 'Groundwater', text: 'Underneath it all is the groundwater: the quiet connections forming between projects and places.' },
       { at: 'The Well', node: 'The Well', text: 'And at the Well, people share what they can offer and ask for what they need. It works like stone soup: everyone brings a little, and together it becomes a meal.' },
@@ -442,6 +444,7 @@ class Component extends DCLogic {
       ['Estuary', 'In the estuary, river meets sea. This is where caring for the living world comes into work, school and community life.'],
       ['The Delta', 'This is the Delta, where all the waters meet. Environmental, racial and social justice flow together here. The people closest to a harm speak for themselves, and there are many ways to stand with them, and to tend your own place in the water.'],
       ['Confluences', 'At the confluences, streams meet and grow stronger. Organisations find each other here, and there is a journey about money as part of the living world.'],
+      ['The Harbour', 'This is the Harbour, where the River meets the sea. If you choose to open your Boat to connecting, others can see what you are working on and meet you on Hylo. From the end of the pier, a small ferry crosses to Wooville.'],
       ['Ocean', 'Everything flows to the ocean. Here are projects all over the world caring for land, water and each other, ready to be met and supported.'],
       ['Groundwater', 'Underneath it all runs the groundwater: quiet connections forming between projects and places. RR notices them, so new friendships and collaborations can grow.'],
       ['The Well', 'This is the Well of Wonder, Wit, Wisdom and Wealth. Share what you can offer, ask for what you need, and help bring projects to life. Like stone soup, everyone brings a little.'],
@@ -462,7 +465,7 @@ class Component extends DCLogic {
     if (!b || b.v !== 1) {
       return [{ at: 'moon', text: 'There is no Boat on this device yet, so there is nowhere to sail from. You can build your Boat at the Source, then come back and set sail.', voyageEnd: true, recs: [{ label: 'Build your Boat at the Source', href: '/source#boat' }] }];
     }
-    var order = (this.nodeNames && this.nodeNames.length) ? this.nodeNames : ['Source', 'Springs', 'Streams', 'The Riparian', 'Tributaries', 'Eddies', 'Lakes', 'Islands of coherence', 'Waterfall', 'Local currents', 'Channels', 'Estuary', 'The Delta', 'Confluences', 'Ocean', 'Groundwater', 'The Well', 'Moon'];
+    var order = (this.nodeNames && this.nodeNames.length) ? this.nodeNames : ['Source', 'Springs', 'Streams', 'The Riparian', 'Tributaries', 'Eddies', 'Lakes', 'Islands of coherence', 'Waterfall', 'Local currents', 'Channels', 'Estuary', 'The Delta', 'Confluences', 'The Harbour', 'Ocean', 'Groundwater', 'The Well', 'Moon'];
     var days = {}, allDays = {};
     (Array.isArray(b.wake) ? b.wake : []).forEach(function (x) { if (x && x.w) { days[x.w] = (days[x.w] || 0) + 1; allDays[x.at] = 1; } });
     var visited = order.filter(function (k) { return days[k]; });
@@ -498,6 +501,7 @@ class Component extends DCLogic {
       'Estuary': 'In the estuary you carried all of this toward work, school or community life.',
       'The Delta': 'In the Delta you met the communities living downstream of harm, in their own words. Who might you stand with, near where you live?',
       'Confluences': 'At the confluences you explored where streams meet, and the many ways in.',
+      'The Harbour': 'You moored a while in the Harbour, where Boats meet and the ferry leaves for Wooville.',
       'Ocean': 'You sailed out to the ocean, to projects caring for land, water and people around the world.',
       'Groundwater': 'You noticed the groundwater, the quiet connections running underneath.',
       'The Well': 'You visited the Well, where gifts and needs meet, like stone soup.',
@@ -513,7 +517,7 @@ class Component extends DCLogic {
     }
     // Gentle next steps: a few ways on, chosen from what is not yet in the Boat or the wake.
     var recs = [], has = function (k) { return !!days[k]; }, add = function (label, href) { if (recs.length < 3) { recs.push({ label: label, href: href }); } };
-    var page = { 'Source': '/source', 'Springs': '/springs', 'Streams': '/streams', 'The Riparian': '/riparian', 'Tributaries': '/tributaries', 'Eddies': '/eddies', 'Lakes': '/lakes', 'Islands of coherence': '/islands', 'Waterfall': '/waterfall', 'Local currents': '/local-currents', 'Channels': '/channels', 'Estuary': '/estuary', 'The Delta': '/delta', 'Confluences': '/confluences', 'Ocean': '/ocean', 'Groundwater': '/groundwater', 'The Well': '/well', 'Moon': '/moon' };
+    var page = { 'Source': '/source', 'Springs': '/springs', 'Streams': '/streams', 'The Riparian': '/riparian', 'Tributaries': '/tributaries', 'Eddies': '/eddies', 'Lakes': '/lakes', 'Islands of coherence': '/islands', 'Waterfall': '/waterfall', 'Local currents': '/local-currents', 'Channels': '/channels', 'Estuary': '/estuary', 'The Delta': '/delta', 'Confluences': '/confluences', 'The Harbour': '/harbour', 'Ocean': '/ocean', 'Groundwater': '/groundwater', 'The Well': '/well', 'Moon': '/moon' };
     if (!has('Source') && !began) { add('Begin at the Source', page['Source']); }
     if (!tending.length) { add('Try a small practice in the streams', page['Streams']); }
     var next = order.filter(function (k) { return !has(k) && k !== 'Source' && k !== 'Moon'; })[0];
@@ -1141,6 +1145,7 @@ class Component extends DCLogic {
       { k: 'Estuary', x: 64, y: 75, line: 'Bringing the living world into work, school and community life.', text: 'Simple ways to bring care for the living world into the places we spend our days, from meetings that begin outside to learning who lived where your workplace now stands.', eg: 'Start with a walk, or a meeting outside', href: '/estuary', cta: 'Visit the estuary', prompt: 'At your next meeting, class or gathering, invite everyone to begin with one slow breath and one look at something alive, through a window or in the room.' },
       { k: 'The Delta', x: 62, y: 86, line: 'Where all the waters meet, and justice flows.', text: 'Near the river mouth, everything from upstream arrives: the richest soil, and too often the heaviest burdens. The Delta honours the communities living downstream of harm, shares frontline groups around the world in their own words, and offers ways to stand in solidarity, join mutual aid and tend your own place in the water.', eg: 'East Yard Communities for Environmental Justice, Para Kore, Mutual Aid Hub', href: '/delta', cta: 'Visit the Delta', prompt: 'Next time you go outside, notice who has shade on your street, and who does not.' },
       { k: 'Confluences', x: 86, y: 70, line: 'Where streams meet and grow stronger.', text: 'Where kindred platforms, networks and organisations meet and work together, so there are many ways in. And a short journey, open to everyone, about money as part of the living world.', eg: 'Hylo, Catalist, Murmurations and more · money journey with thanks to Nate Hagens, Indy Johar and Dark Matter Labs', href: '/confluences', cta: 'Explore the confluences', href2: '/capital-journey', cta2: 'Open the money journey', prompt: 'Think of two people or groups you know who have not met yet but share a love. Could you introduce them?' },
+      { k: 'The Harbour', x: 77, y: 84, line: 'Where Boats moor to meet.', text: 'Where the River reaches the sea, Boats tie up side by side. If you choose to open your Boat to connecting, others can see what you are working on and the invitation you offer, and you can meet on Hylo. From the end of the pier, a small ferry crosses to Wooville, home of the Woos.', eg: 'Boats open to connecting, ways to meet on Hylo, the ferry to Wooville', href: '/harbour', cta: 'Visit the Harbour' },
       { k: 'Ocean', x: 50, y: 93, line: 'Projects all over the world.', text: 'Projects caring for land, water, culture and each other. Find them by theme or place, and meet them as relationships, not just names on a list.', eg: 'Hometree, Siendo Naturaleza, Post Growth Institute and more', href: '/ocean', cta: 'Explore the ocean', prompt: 'Bring to mind one project, anywhere in the world, that moves you. What is it about their work that stirs you? Let that guide what you look for here.' },
       { k: 'Groundwater', x: 13, y: 80, line: 'Quiet connections, under the surface.', text: 'RR notices where projects and places are starting to connect, from what they share publicly, so new friendships and collaborations can grow. The dotted lines on the map show these hidden flows.', eg: 'Threads noticed by RR', href: '/groundwater', cta: 'See the threads', prompt: 'Think of a time an unexpected connection changed something for you. Who made it possible? Consider sending them a word of thanks.' },
       { k: 'The Well', x: 28, y: 88, line: 'Share what you can offer, ask for what you need.', text: 'Pour in your skills, experience, passions and ideas, and say what you need too. RR helps gather people to bring projects to life, nearby and worldwide. Like stone soup, everyone brings a little.', eg: 'Gifts, time, skill swaps, paid work and funding', href: '/well', cta: 'Visit the Well', prompt: 'Name one thing you could offer someone this month, like a skill, an hour or a meal, and one thing you would love help with. Both are gifts to the whole.' },
@@ -1173,11 +1178,11 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=15d5488c"></script>
+<script src="/js/boat-sync.js?v=ca3d978b"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=d3065f49"></script>
+<script src="/js/companion.js?v=f44ce6cd"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>

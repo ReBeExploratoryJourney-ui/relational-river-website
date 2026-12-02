@@ -420,7 +420,8 @@ class Component extends DCLogic {
       v.shareLine = direct ? '' : IN.share(s.a, s.L, self, IN); v.shareAsk = IN.shareAsk || ''; v.shareNote = s.shareNote; v.showShare = !direct && !self.cm;
       var text = v.shareLine + ' ' + (IN.shareAsk || '') + ' Come and try it with me:';
       v.share = function () {
-        if (navigator.share) { navigator.share({ title: IN.title, text: text, url: url }).catch(function () {}); return; }
+        // If the device's share menu can't open (common on desktop), copy the link instead of failing quietly.
+        if (navigator.share) { try { navigator.share({ title: IN.title, text: text, url: url }).catch(function (err) { if (!err || err.name !== 'AbortError') { v.copy(); } }); } catch (x) { v.copy(); } return; }
         v.copy();
       };
       v.copy = function () {

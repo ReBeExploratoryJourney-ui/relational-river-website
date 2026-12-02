@@ -22,12 +22,12 @@
     '/source': ['Source', 50, 4], '/springs': ['Springs', 63, 13], '/streams': ['Streams', 37, 25], '/riparian': ['The Riparian', 47, 35],
     '/tributaries': ['Tributaries', 69, 41], '/eddies': ['Eddies', 20, 44], '/lakes': ['Lakes', 41, 59], '/islands': ['Islands of coherence', 65, 47],
     '/waterfall': ['Waterfall', 36, 70], '/local-currents': ['Local currents', 83, 57], '/channels': ['Channels', 69, 64], '/estuary': ['Estuary', 64, 75], '/delta': ['The Delta', 62, 86],
-    '/confluences': ['Confluences', 86, 70], '/ocean': ['Ocean', 50, 93], '/groundwater': ['Groundwater', 13, 80], '/well': ['The Well', 28, 88], '/moon': ['Moon', 92, 16], '/canyon': ['The Canyon', 16, 27]
+    '/confluences': ['Confluences', 86, 70], '/harbour': ['The Harbour', 77, 84], '/ocean': ['Ocean', 50, 93], '/groundwater': ['Groundwater', 13, 80], '/well': ['The Well', 28, 88], '/moon': ['Moon', 92, 16], '/canyon': ['The Canyon', 16, 27]
   };
   var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
   var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
   // The order the River flows in, from the Source to Moon.
-  var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/canyon', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/ocean', '/groundwater', '/well', '/moon'];
+  var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/canyon', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/harbour', '/ocean', '/groundwater', '/well', '/moon'];
   // Where each kind of keeping lives in your Boat.
   var SHELF = { tending: ['among the practices you are tending', 'tending'], gathered: ['among what you have gathered', 'gathered'], kinship: ['among your kin', 'kinship'], constellation: ['in your constellation', 'constellation'], offerings: ['among your offerings to the Well', 'offerings'], began: ['with your beginnings at the Source', 'began'] };
   // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.
@@ -102,10 +102,11 @@
     '.rc-menu a.rc-mini:hover{background:#1B3560}' +
     '.rc-mini svg{display:block;width:100%;height:auto;max-height:200px}' +
     '.rc-mini span{display:block;font-size:14px;color:#EFE6D2;text-align:center;padding:4px 0 2px}' +
-    '.rc-moor{position:absolute;z-index:3;width:64px;height:48px;pointer-events:none;transform:translate(-50%,0)}' +
+    '.rc-moor{position:absolute;z-index:3;width:56px;height:44px;transform:translate(-50%,0);display:block;border-radius:12px}' +
     '.rc-moor img{display:block;width:100%;height:100%}' +
-    '.rc-moor.rc-l i{left:0;transform:none}' +
-    '.rc-moor i{position:absolute;left:50%;top:44px;transform:translateX(-50%);white-space:nowrap;font-family:Jost,sans-serif;font-size:12px;font-style:italic;color:#EFE6D2;background:rgba(14,30,58,.82);padding:2px 8px;border-radius:10px}' +
+    '.rc-moor:focus-visible{outline:2px solid #E8C77A;outline-offset:3px}' +
+    '.rc-moor i{opacity:0;pointer-events:none;transition:opacity .2s}.rc-moor:hover i,.rc-moor:focus-visible i{opacity:1}' +
+    '.rc-moor i{position:absolute;left:50%;top:-24px;z-index:4;transform:translateX(-50%);white-space:nowrap;font-family:Jost,sans-serif;font-size:12px;font-style:italic;color:#EFE6D2;background:rgba(14,30,58,.82);padding:2px 8px;border-radius:10px}' +
     '.rc.rc-tucked .rc-boat{min-width:52px;min-height:52px;justify-content:center}' +
     '.rc-kept{position:relative;width:min(300px,calc(100vw - 32px));background:#FBF7EF;color:#2F2B28;border-radius:16px 22px 14px 20px;padding:12px 40px 10px 14px;box-shadow:0 14px 32px rgba(0,0,0,.4);font-size:15px;line-height:1.45}' +
     '.rc-kept[hidden]{display:none}' +
@@ -178,9 +179,20 @@
     var sailing = !!document.querySelector('.vboat.on');
     if (old && old.getAttribute('data-p') === last.p && inner.contains(old)) { old.style.display = sailing ? 'none' : ''; return; }
     if (old) { old.remove(); }
-    var m = document.createElement('div'); m.className = 'rc-moor' + (n[1] < 30 ? ' rc-l' : ''); m.setAttribute('data-p', last.p); m.setAttribute('aria-hidden', 'true');
-    m.style.left = n[1] + '%'; m.style.top = 'calc(' + n[2] + '% + 18px)';
-    m.innerHTML = '<img src="' + L.uri(L.lookOf(b), L.keepsakesFor(b)) + '" alt=""><i>' + esc((b.name || 'Your Boat') + ' is moored here') + '</i>';
+    // Moor beside the water, on whichever side has the most open space, so no card is covered.
+    var Wd = inner.offsetWidth || 760, Ht = inner.offsetHeight || Wd, nx = n[1] / 100 * Wd, ny = n[2] / 100 * Ht;
+    var spots = [[0, 34], [-96, 6], [96, 6], [0, -64], [-80, 34], [80, 34]], best = spots[0], bestD = -1;
+    spots.forEach(function (sp) {
+      var bx = nx + sp[0], by = ny + sp[1], near = 1e9;
+      if (bx < 34 || bx > Wd - 34 || by < 20 || by > Ht - 30) { return; }
+      Object.keys(NODE).forEach(function (k) { if (k === last.p) { return; } var o = NODE[k], dx = (o[1] / 100 * Wd - bx) / 1.7, dy = o[2] / 100 * Ht - by; near = Math.min(near, Math.sqrt(dx * dx + dy * dy)); });
+      if (near > bestD + 6) { bestD = near; best = sp; }
+    });
+    var label = (b.name || 'Your Boat') + ' is moored here';
+    var m = document.createElement('a'); m.className = 'rc-moor'; m.href = '/boat'; m.setAttribute('data-p', last.p);
+    m.setAttribute('aria-label', label + ', by ' + n[0] + '. Open your Boat'); m.title = label;
+    m.style.left = 'calc(' + n[1] + '% + ' + best[0] + 'px)'; m.style.top = 'calc(' + n[2] + '% + ' + (best[1] - 24) + 'px)';
+    m.innerHTML = '<img src="' + L.uri(L.lookOf(b), L.keepsakesFor(b)) + '" alt=""><i>' + esc(label) + '</i>';
     inner.appendChild(m);
   }
   // ---- Follow the flow: Upstream and Downstream at the foot of each water ----
