@@ -86,6 +86,17 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .lanterns .card{padding:26px 28px;display:flex;flex-direction:column;gap:7px}
 .empty-house{border:2px dashed rgba(232,199,122,.6);border-radius:22px 30px 18px 26px;padding:26px 28px;display:flex;flex-direction:column;gap:8px;color:#EDEDED}
 .gold{color:#E8C77A}
+.knock{position:absolute;left:calc(95.5% - 22px);top:calc(61% - 22px);width:44px;height:44px;border:none;background:transparent;cursor:default;border-radius:50%;padding:0}
+.knock:focus-visible{outline:2px dashed rgba(232,199,122,.7);outline-offset:2px}
+.knock.k1,.knock.k2{animation:knock-ring .7s ease-out}
+@keyframes knock-ring{0%{box-shadow:0 0 0 0 rgba(232,199,122,.35)}100%{box-shadow:0 0 0 16px rgba(232,199,122,0)}}
+.lit-window{position:absolute;left:calc(95.5% - 4px);top:calc(61.5% - 6px);width:8px;height:10px;border-radius:3px;background:#E8C77A;box-shadow:0 0 14px 4px rgba(232,199,122,.55);animation:lamp 2.6s ease-in-out infinite}
+.pier-scroll{position:absolute;left:calc(63.5% - 22px);top:calc(66% - 22px);width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.pier-scroll span{display:block;width:22px;height:9px;background:#F5E3B0;border-radius:5px;box-shadow:inset 3px 0 0 #C9A867,inset -3px 0 0 #C9A867,0 0 10px 2px rgba(245,227,176,.45);animation:scroll-glint 3s ease-in-out infinite}
+@keyframes scroll-glint{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-8deg) translateY(-2px)}}
+.pier-scroll:focus-visible{outline:2px dashed #E8C77A;outline-offset:2px;border-radius:10px}
+.knock-line{margin:-6px 0 0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:16px;color:#E8C77A}
+@media (prefers-reduced-motion: reduce){.knock.k1,.knock.k2,.lit-window,.pier-scroll span{animation:none}}
 @media (prefers-reduced-motion: reduce){.ferry{transform:none!important}}
 </style>
 <style>body{background:#0E2849}</style>
@@ -141,7 +152,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <g opacity="0.85"><path class="wave" d="M0 300 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 v80 h-1140 z" fill="#2E2266"></path></g>
 <g opacity="0.9"><path class="wave w2" d="M0 322 q40 -9 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 v60 h-1200 z" fill="#1E1650"></path></g>
 </svg>
+<sc-if value="{{docked}}" hint-placeholder-val="{{ false }}"><button type="button" class="{{knockCls}}" aria-label="{{knockLabel}}" onClick="{{knock}}"></button></sc-if>
+<sc-if value="{{found}}" hint-placeholder-val="{{ false }}"><span class="lit-window" aria-hidden="true"></span><a class="pier-scroll" href="{{scrollHref}}" aria-label="A small scroll, left on the pier"><span></span></a></sc-if>
 </div>
+<sc-if value="{{knocked}}" hint-placeholder-val="{{ false }}"><p class="knock-line" role="status">{{knockLine}}</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch">
 <div class="ticket" style="flex: 0 1 300px">
 <span class="k">Ferry ticket</span>
@@ -231,7 +245,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 
 <section style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
 <h2 class="h2" style="font-size: 26px">The ferry back</h2>
-<p class="p" style="max-width: 760px">The ferry runs whenever you like. Wooville is one more shore of the same River: everything here flows back into the rest.</p>
+<p class="p" style="max-width: 760px">The ferry runs whenever you like. Wooville is one more shore of the same River: everything here flows back into the rest. Not every house here keeps its lantern lit. Some are only waiting for a knock.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/harbour" class="go tornbtn" style="background: #F5EEE1">Back to the Harbour</a><a href="/moon" class="lnk" style="align-self: center">On to Moon</a><a href="/eddies" class="lnk" style="align-self: center">Rest in the Eddies</a></div>
 </section>
 </main>
@@ -240,9 +254,12 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { springs: null }; }
+  constructor(props) { super(props); this.state = { springs: null, docked: false, knocks: 0 }; }
   componentDidMount() {
     var self = this;
+    // The ferry docks before anything on the far shore can be knocked on.
+    var still = false; try { still = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    setTimeout(function () { self.setState({ docked: true }); }, still ? 0 : 11500);
     try { fetch('/data/springs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.springs) { self.setState({ springs: d.springs }); } }).catch(function () {}); } catch (e) {}
   }
   renderVals() {
@@ -290,7 +307,15 @@ class Component extends DCLogic {
     var L = S.map(function (s) { var p = String(s.closes || '').split('-'); var c = Date.UTC(+p[0], +p[1] - 1, +p[2]); return { s: s, c: c, d: Math.round((c - today) / 864e5) }; })
       .filter(function (o) { return o.d >= 0 && WOO.test(o.s.title + ' ' + o.s.text + ' ' + o.s.kind); })
       .sort(function (a, b) { return a.c - b.c; }).slice(0, 6);
+    // A house with no light in the window, on the far right of the hill. Knock three times.
+    var self = this, k = this.state.knocks || 0;
+    var LINES = ['', 'Knock…', 'Knock… knock…', 'A light comes on in the dark window. Something has been left on the pier.'];
     return {
+      docked: !!this.state.docked && k < 3, knocked: k > 0, found: k >= 3, knockLine: LINES[Math.min(k, 3)],
+      knockCls: 'knock' + (k === 1 ? ' k1' : (k === 2 ? ' k2' : '')),
+      knockLabel: k ? 'Knock again on the house with no light' : 'A house with no light in the window',
+      knock: function () { self.setState({ knocks: (self.state.knocks || 0) + 1 }); },
+      scrollHref: '/scroll#s=eyJ0IjogIndob2V2ZXIga25vY2tlZCIsICJmIjogInRoZSBXb29zIG9mIFdvb3ZpbGxlIiwgIm4iOiAiWW91IGtub2NrZWQgdGhyZWUgdGltZXMgb24gYSBob3VzZSB3aXRoIG5vIGxpZ2h0LCBhbmQgdGhlIGhvdXNlIGFuc3dlcmVkLiBOb3QgZXZlcnlvbmUgbm90aWNlcyBhIGRhcmsgd2luZG93LiBLZWVwIHRoaXMgc2Nyb2xsOyBpdCBtYXkgbGVhZCB5b3Ugc29tZXdoZXJlIGEgbGl0dGxlIHd5cmQuIn0',
       woos: W.map(function (w, i) { return { name: w.name, kicker: w.kicker, lantern: w.lantern, text: w.text, tilt: i % 2 ? 'tr' : 'tl', links: w.links.map(function (l) { return { label: l[0], href: l[1] }; }) }; }),
       hasLanterns: L.length > 0,
       lanterns: L.map(function (o, k) { return { title: o.s.title, host: o.s.host, text: o.s.text, href: o.s.href, cta: o.s.cta || 'Learn more', bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), left: o.d === 0 ? 'Closes today' : (o.d === 1 ? 'Closes tomorrow' : (o.d <= 21 ? 'Closes in ' + o.d + ' days' : 'Open until ' + fmt(o.c))) }; })
