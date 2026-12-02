@@ -123,7 +123,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="k gold">Take the ferry</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 54px; letter-spacing: -0.03em; line-height: 1">Wooville</h1>
 <p class="p" style="font-size: 20px; max-width: 760px">A small town across the water where the more mystical and magical offerings live: witches and oracles, dreamers, myth-tellers and those who listen for the world talking back.</p>
-<div class="ferry-scene" role="img" aria-label="A little ferry with a glowing lantern crosses dusky water from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.">
+<div class="ferry-scene" role="img" aria-label="{{sceneLabel}}">
 <svg viewBox="0 0 1000 380" aria-hidden="true">
 <g fill="#F5E3B0">
 <circle class="star" cx="70" cy="48" r="2"></circle><circle class="star" cx="180" cy="90" r="1.6" style="animation-delay: -1s"></circle><circle class="star" cx="300" cy="40" r="2.2" style="animation-delay: -2.2s"></circle><circle class="star" cx="420" cy="80" r="1.5" style="animation-delay: -0.6s"></circle><circle class="star" cx="560" cy="34" r="1.8" style="animation-delay: -3s"></circle><circle class="star" cx="640" cy="96" r="1.4" style="animation-delay: -1.7s"></circle><circle class="star" cx="930" cy="52" r="2" style="animation-delay: -2.6s"></circle><circle class="star" cx="860" cy="120" r="1.5" style="animation-delay: -0.3s"></circle>
@@ -142,7 +142,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <path d="M0 270 h120 v8 h-120 z" fill="#8C6B4E"></path><path d="M20 278 v24 M60 278 v24 M100 278 v24" stroke="#5E4532" stroke-width="5"></path>
 <g class="ferry"><g transform="translate(430 0)">
 <path class="wake" d="M60 296 C 0 300, -60 292, -140 298" stroke="#CFE1E4" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
-<g class="ferry-bob">
+<g class="ferry-bob" style="display: {{ownBoatShow}}"><image href="{{ownBoatUri}}" x="8" y="180" width="182" height="131"></image><path d="M158 276 L165 250" stroke="#2F2B28" stroke-width="2.2" stroke-linecap="round"></path><circle cx="166" cy="245" r="10" fill="#FFD98A" opacity="0.3" class="lamp"></circle><circle cx="166" cy="245" r="4.5" fill="#E8C77A" stroke="#2F2B28" stroke-width="1.2" class="lamp"></circle></g>
+<g class="ferry-bob" style="display: {{ferryShow}}">
 <path d="M40 270 L160 270 L146 298 L54 298 Z" fill="#F5EEE1" stroke="#2F2B28" stroke-width="2.5" stroke-linejoin="round"></path>
 <rect x="72" y="244" width="62" height="26" rx="6" fill="#E6E2F2" stroke="#2F2B28" stroke-width="2.5"></rect>
 <rect x="82" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp"></rect><rect x="101" y="252" width="12" height="10" rx="3" fill="#E8C77A" class="lamp" style="animation-delay: -0.8s"></rect>
@@ -156,6 +157,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{found}}" hint-placeholder-val="{{ false }}"><span class="lit-window" aria-hidden="true"></span><a class="pier-scroll" href="{{scrollHref}}" aria-label="A small scroll, left on the pier"><span></span></a></sc-if>
 </div>
 <sc-if value="{{knocked}}" hint-placeholder-val="{{ false }}"><p class="knock-line" role="status">{{knockLine}}</p></sc-if>
+<sc-if value="{{hasOwnBoat}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-size: 15px; font-style: italic; margin: -6px 0 0">{{ownBoatLine}}</p></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: stretch">
 <div class="ticket" style="flex: 0 1 300px">
 <span class="k">Ferry ticket</span>
@@ -318,7 +320,14 @@ class Component extends DCLogic {
     // A house with no light in the window, on the far right of the hill. Knock three times.
     var self = this, k = this.state.knocks || 0;
     var LINES = ['', 'Knock…', 'Knock… knock…', 'A light comes on in the dark window. Something has been left on the pier.'];
+    // If you have a Boat, your own Boat carries you across, with a lantern lit at the stern.
+    var ob = null; try { var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); if (bb && bb.v === 1) { ob = bb; } } catch (x) {}
+    var BL = window.RiverBoatLooks, obUri = ob && BL ? BL.uri(BL.lookOf(ob), BL.keepsakesFor(ob)) : '';
+    var obName = ob ? (ob.name || 'Your Boat') : '';
     return {
+      hasOwnBoat: !!obUri, ownBoatUri: obUri, ownBoatShow: obUri ? 'inline' : 'none', ferryShow: obUri ? 'none' : 'inline',
+      ownBoatLine: obUri ? (ob.name ? ob.name + ', your Boat, carried you across.' : 'Your Boat carried you across.') : '',
+      sceneLabel: obUri ? (obName + ', your Boat, crosses dusky water with a lantern lit, from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.') : 'A little ferry with a glowing lantern crosses dusky water from the Harbour to Wooville, a hill of crooked houses with lit windows under a crescent Moon and stars.',
       docked: !!this.state.docked && k < 3, knocked: k > 0, found: k >= 3, knockLine: LINES[Math.min(k, 3)],
       knockCls: 'knock' + (k === 1 ? ' k1' : (k === 2 ? ' k2' : '')),
       knockLabel: k ? 'Knock again on the house with no light' : 'A house with no light in the window',

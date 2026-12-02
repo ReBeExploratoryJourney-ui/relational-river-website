@@ -85,8 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h1 id="sh1" class="sh1" tabindex="-1">{{openTitle}}</h1>
 <sc-if value="{{hasFrom}}" hint-placeholder-val="{{ false }}"><p class="sfrom">{{fromLine}}</p></sc-if>
 <sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><blockquote class="snote">{{note}}</blockquote></sc-if>
-<p class="sp">You are invited to the <b>Relational River</b>: a map of waters for remembering that we belong to the living world. Along it are small practices, circles, films and projects to wander, slowly, and often away from the screen, among the trees, rivers, birds and people you share your days with.</p>
-<div class="sgo"><a href="Welcome.dc.html" class="sbtn">Enter the River</a></div>
+<sc-if value="{{newcomer}}" hint-placeholder-val="{{ true }}"><p class="sp">You are invited to the <b>Relational River</b>: a map of waters for remembering that we belong to the living world. Along it are small practices, circles, films and projects to wander, slowly, and often away from the screen, among the trees, rivers, birds and people you share your days with.</p></sc-if>
 <div class="sorn" aria-hidden="true">~ ✦ ~</div>
 <p class="sp">Somewhere past the River’s fog lies a cove called <b>Wyrdos Bay</b>, where liminal agents and Wyrd Workers gather, and quest alone or together. It cannot be reached by address alone. If you would like to find it, the clues are below. Unfold them one at a time, or all at once. There is no hurry, and no wrong way to wander.</p>
 <ol class="clues" aria-live="polite"><sc-for list="{{clues}}" as="c" hint-placeholder-count="2"><li><span class="cno">{{c.no}}</span><span>{{c.text}}</span></li></sc-for></ol>
@@ -95,6 +94,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{hasHint}}" hint-placeholder-val="{{ false }}"><p class="swhisper"><span>{{whisperLabel}}</span> {{hint}}</p></sc-if>
 <p class="sp send">That is all a scroll can tell you. The rest is yours to find, and the finding is the point.</p>
 </sc-if>
+<div class="sgo"><a href="Welcome.dc.html" class="sbtn">{{goLabel}}</a></div>
 <p class="sfine">Whatever you find, step outside sometimes. The Relational River (RR) is only a map. The waters are out there.</p>
 </article>
 <div class="roller"></div>
@@ -115,6 +115,11 @@ class Component extends DCLogic {
       if (m) { var b64 = m[1].replace(/-/g, '+').replace(/_/g, '/'); while (b64.length % 4) { b64 += '='; } data = JSON.parse(decodeURIComponent(escape(window.atob(b64)))) || {}; }
     } catch (x) { data = {}; }
     var str = function (v, n) { return typeof v === 'string' ? v.replace(/\s+$/, '').slice(0, n) : ''; };
+    // Someone already wandering the River (who found this scroll along the way) needs no invitation to it.
+    var known = false;
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) { known = true; } } catch (x) {}
+    try { if (localStorage.getItem('rr.here') || localStorage.getItem('rr.boat.v1')) { known = true; } var tr = JSON.parse(localStorage.getItem('rr.trail') || '[]'); if (Array.isArray(tr) && tr.some(function (e) { return e && e.path && e.path !== '/scroll'; })) { known = true; } } catch (x) {}
+    this.known = known;
     this.state = { opened: false, shown: 0, to: str(data.t, 40), from: str(data.f, 40), note: str(data.n, 300), hint: str(data.h, 200) };
   }
   renderVals() {
@@ -140,6 +145,7 @@ class Component extends DCLogic {
       unfoldLabel: s.shown === 0 ? 'Unfold the first clue' : 'Unfold the next clue',
       unfold: function () { self.setState({ shown: Math.min(CLUES.length, self.state.shown + 1) }); },
       showAll: function () { self.setState({ shown: CLUES.length }); },
+      newcomer: !this.known, goLabel: this.known ? 'Back to the River' : 'Enter the River',
       hasHint: !!s.hint, hint: s.hint, whisperLabel: s.from ? 'A whisper from ' + s.from + ':' : 'A whisper:'
     };
   }
