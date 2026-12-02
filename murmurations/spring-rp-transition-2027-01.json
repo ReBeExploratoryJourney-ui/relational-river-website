@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Regeneration Pollination with Transition Network: Towards Cooperative Commonwealth",
+  "description": "The monthly Regeneration Pollination gathering, beginning with an hour of one-to-one conversations and then opening into wider conversation. Transition Network shares the renewed Towards Cooperative Commonwealth online course, which it now stewards for the Synergia Institute: the vision of economic democracy behind it, a taste of its regenerative solutions and systems-thinking activities, and how to join before the course begins on 24 January. Thursday 14 January 2027, 10:00 to 11:30am Pacific: 18:00 in the UK and Ireland; Online, on Zoom; Regeneration Pollination gatherings are usually free; check when you register. Offered by Regeneration Pollination, with Transition Network. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.regenerationpollination.earth/event-details-registration/rp-with-transition-network-towards-cooperative-commonwealth",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "online gathering of one-to-one conversations",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.regenerationpollination.earth/event-details-registration/rp-with-transition-network-towards-cooperative-commonwealth"
+  },
+  "expires_at": 1799971199
+}

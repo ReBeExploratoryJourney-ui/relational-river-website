@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "springs": [
   {
    "id": "dtw-winter-2026",
@@ -39,6 +39,44 @@
    "cost": "free",
    "costNote": "A public City workshop; please RSVP",
    "found": "Shared by Joe, from the Neighborhood Council Sustainability Alliance"
+  },
+  {
+   "id": "rp-cofundeco-2026-12",
+   "host": "Regeneration Pollination, with Ben Roberts and the CoFundEco community",
+   "hostHref": "https://www.regenerationpollination.earth",
+   "title": "Regeneration Pollination: First Friday with CoFundEco",
+   "kind": "Online gathering of one-to-one conversations",
+   "fmt": "online",
+   "when": "Friday 4 December 2026, 10:00 to 11:30am Pacific: 18:00 in the UK and Ireland",
+   "where": "Online, on Zoom",
+   "lang": "English",
+   "text": "A monthly gathering for people regenerating their lives, communities, bioregions, businesses and futures. The first hour is one-to-one conversations in breakout rooms, so you meet a handful of fellow travellers; the second is open conversation. Ben Roberts and the CoFundEco community, who have met since 2023 to co-create funding ecosystems for regeneration, will share what they learned at their 2026 CoFund-e-Fest, and the experiments that may grow from it. Joe from IRB, which has collaborated with Regeneration Pollination before, hopes to be there.",
+   "closes": "2026-12-04",
+   "href": "https://www.regenerationpollination.earth/event-details-registration/rp-with-cofundeco-for-1st-friday-december-2026",
+   "cta": "Learn more and register",
+   "theme": "money",
+   "cost": "free",
+   "costNote": "Free, on Zoom",
+   "found": "Shared by Joe, from Regeneration Pollination"
+  },
+  {
+   "id": "rp-transition-2027-01",
+   "host": "Regeneration Pollination, with Transition Network",
+   "hostHref": "https://www.regenerationpollination.earth",
+   "title": "Regeneration Pollination with Transition Network: Towards Cooperative Commonwealth",
+   "kind": "Online gathering of one-to-one conversations",
+   "fmt": "online",
+   "when": "Thursday 14 January 2027, 10:00 to 11:30am Pacific: 18:00 in the UK and Ireland",
+   "where": "Online, on Zoom",
+   "lang": "English",
+   "text": "The monthly Regeneration Pollination gathering, beginning with an hour of one-to-one conversations and then opening into wider conversation. Transition Network shares the renewed Towards Cooperative Commonwealth online course, which it now stewards for the Synergia Institute: the vision of economic democracy behind it, a taste of its regenerative solutions and systems-thinking activities, and how to join before the course begins on 24 January.",
+   "closes": "2027-01-14",
+   "href": "https://www.regenerationpollination.earth/event-details-registration/rp-with-transition-network-towards-cooperative-commonwealth",
+   "cta": "Learn more and register",
+   "theme": "money",
+   "cost": "free",
+   "costNote": "Regeneration Pollination gatherings are usually free; check when you register",
+   "found": "Shared by Joe, from Regeneration Pollination"
   },
   {
    "id": "ncsa-home-electrification-2026",

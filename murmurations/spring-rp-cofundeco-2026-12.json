@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Regeneration Pollination: First Friday with CoFundEco",
+  "description": "A monthly gathering for people regenerating their lives, communities, bioregions, businesses and futures. The first hour is one-to-one conversations in breakout rooms, so you meet a handful of fellow travellers; the second is open conversation. Ben Roberts and the CoFundEco community, who have met since 2023 to co-create funding ecosystems for regeneration, will share what they learned at their 2026 CoFund-e-Fest, and the experiments that may grow from it. Joe from IRB, which has collaborated with Regeneration Pollination before, hopes to be there. Friday 4 December 2026, 10:00 to 11:30am Pacific: 18:00 in the UK and Ireland; Online, on Zoom; Free, on Zoom. Offered by Regeneration Pollination, with Ben Roberts and the CoFundEco community. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.regenerationpollination.earth/event-details-registration/rp-with-cofundeco-for-1st-friday-december-2026",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "online gathering of one-to-one conversations",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.regenerationpollination.earth/event-details-registration/rp-with-cofundeco-for-1st-friday-december-2026"
+  },
+  "expires_at": 1796428799
+}
