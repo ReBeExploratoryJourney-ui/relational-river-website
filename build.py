@@ -119,6 +119,10 @@ def convert(name, text, override=None):
         card = 'summary_large_image'
     else:
         out_file, url, desc = PAGES[name]
+        # the page's own River share card (tools/page_cards.py), when there is one
+        pc = ROOT / 'og' / ('page-' + (url.strip('/') or 'home') + '.png')
+        if pc.exists():
+            og, card = 'https://relationalriver.org/og/' + pc.name + '?v=2', 'summary_large_image'
         title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
         title = title.replace('Relational River: ', 'Relational River · ').strip()
     helmet = re.search(r'<helmet>(.*?)</helmet>', text, re.S)
