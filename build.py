@@ -175,6 +175,8 @@ HEADERS = '''/murmurations/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /scroll/*
   X-Robots-Tag: noindex, nofollow, noarchive
+/assets/eco-cosmic-*
+  Access-Control-Allow-Origin: *
 '''
 
 
