@@ -123,6 +123,7 @@ CARDS = {
     'wyrdos-bay': ('Wyrdos Bay', 'A quiet cove beyond the fog.'),
     'river-words': ('River words', 'Plain, one-sentence meanings for the River’s own words.'),
     'moon': ('Moon', 'Moon moves the waters, and we are water too.'),
+    'becoming-quest': ('The Becoming Quest', 'A Solstice quest with Raven: seven waters, and what you are becoming.'),
 }
 
 def short(desc):
