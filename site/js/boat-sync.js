@@ -100,6 +100,8 @@
         done: uni(ka.done, kb.done, function (e) { return e.b + '|' + e.r; }), visits: uni(ka.visits, kb.visits, function (e) { return e.r + '|' + e.at; }),
         notes: uni(ka.notes, kb.notes, function (e) { return e.id || (e.at + '|' + e.b); }).sort(function (p, q) { return (p.at || '') < (q.at || '') ? -1 : 1; }) };
     }
+    // The Becoming Quest: the latest of each seed wins, from either side.
+    if (b.quest || out.quest) { out.quest = window.RiverQuest ? window.RiverQuest.join(out.quest, b.quest) : (b.quest || out.quest); }
     out.launched = [out.launched, b.launched].filter(Boolean).sort()[0] || new Date().toISOString();
     out.v = 1;
     return out;

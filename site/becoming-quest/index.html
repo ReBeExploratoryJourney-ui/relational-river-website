@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Becoming Quest · Relational River</title>
+<meta name="description" content="The Becoming Quest: a Solstice quest on the Relational River. Wander seven waters with Raven, gather seeds of what you are becoming, and help the River become what it is becoming.">
+<meta property="og:title" content="The Becoming Quest · Relational River">
+<meta property="og:description" content="The Becoming Quest: a Solstice quest on the Relational River. Wander seven waters with Raven, gather seeds of what you are becoming, and help the River become what it is becoming.">
+<meta property="og:image" content="https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+.troot{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#2A2560 0%,#15183F 45%,#0B1428 100%);font-family:Jost,sans-serif;color:#EFE6D2}
+.troot a{color:#EFE6D2}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.tw{max-width:920px;margin:0 auto;padding:18px 22px 64px;box-sizing:border-box}
+.tlogo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:20px}
+.banner{margin:14px 0 26px;padding:14px 18px;border:1px dashed rgba(232,199,122,.6);border-radius:14px 18px 12px 16px;font-size:15px;line-height:1.55;color:#E9DFC9;background:rgba(232,199,122,.06)}
+.kick{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.h1{margin:0 0 12px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.lede{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:720px}
+.h2{margin:0 0 10px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:26px;line-height:1.2}
+.h3{margin:0 0 6px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:19px}
+.p{margin:0 0 12px;font-size:16px;line-height:1.6}
+.small{font-size:14px;line-height:1.5;color:#C9CCD6}
+.credit{margin:0 0 28px;padding:18px 20px;background:#F5EEE1;color:#2F2B28;border-radius:16px 12px 18px 14px;transform:rotate(-.3deg)}
+.credit a{color:#2F2B28;font-weight:600}
+.credit ul{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tab{min-height:44px;padding:8px 16px;border-radius:22px 18px 20px 16px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:#E8C77A;color:#1B1A33;border-color:#E8C77A}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(239,230,210,.18);border-radius:18px 14px 20px 16px;padding:22px 22px;margin:0 0 20px}
+.raven{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
+.raven .who{flex:0 0 auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3DC;padding-top:4px}
+.raven p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.btn.solid{background:#EFE6D2;color:#1B1A33}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{width:100%;box-sizing:border-box;min-height:120px;padding:12px 14px;border-radius:12px;border:1px solid rgba(239,230,210,.4);background:rgba(11,20,40,.6);color:#EFE6D2;font-family:Jost,sans-serif;font-size:16px;line-height:1.55}
+.field.short{min-height:70px}
+.postcard{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:6px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1deg);max-width:620px}
+.postcard .stamp{float:right;width:64px;height:76px;border:2px dashed #7A5A3E;border-radius:4px;margin:0 0 8px 12px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A5A3E;text-align:center}
+.postcard .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.6;white-space:pre-wrap}
+.map{position:relative;width:100%;aspect-ratio:5/3;border-radius:10px;overflow:hidden;background:#EBDDBE url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;box-shadow:inset 0 0 60px rgba(90,60,30,.45),0 10px 30px rgba(0,0,0,.35)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;left:var(--x);top:var(--y);transform:translate(-19px,-50%);white-space:nowrap;min-width:44px;min-height:44px;padding:4px 10px 4px 6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;color:#3A2E24;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:15px}
+.stop i{display:block;width:26px;height:26px;border-radius:48% 52% 46% 54%;border:2px solid #7A5A3E;background:#F5EEE1;box-sizing:border-box;flex:0 0 auto}
+.stop.got i{background:#6E8F5A;border-color:#3F5A31;box-shadow:0 0 0 3px rgba(110,143,90,.25)}
+.stop.on i{outline:3px solid #B5562E;outline-offset:2px}
+.stop span{background:rgba(245,238,225,.85);padding:2px 6px;border-radius:6px}
+.xmark{position:absolute;left:88%;top:66%;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;color:#B5562E;font-size:42px;line-height:1;pointer-events:none;text-shadow:0 1px 0 #F5EEE1}
+.stopcard{margin-top:16px}
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 16px;border-radius:14px 18px 12px 16px;background:#F5EEE1;color:#2F2B28 !important;text-decoration:none;line-height:1.45;font-size:14px;transform:rotate(-.4deg)}
+.tcard:nth-child(even){transform:rotate(.4deg)}
+.tcard b{font-family:'Averia Serif Libre',Georgia,serif;font-size:17px}
+.tcard:hover{background:#FFF8EA}
+.flowsteps{margin:0 0 6px;padding-left:22px;line-height:1.6}
+.deeper{margin-top:20px;padding:18px 20px;border-radius:16px 12px 18px 14px;border:1px solid rgba(232,199,122,.5);background:rgba(232,199,122,.08)}
+.thanks{margin:10px 0 0;font-size:14px;line-height:1.5;color:#C9CCD6}
+.thanks a{color:#E8C77A}
+.seeds{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.frames{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.frame{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(239,230,210,.35);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;line-height:1.45;cursor:pointer}
+.frame[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.12)}
+.treasure{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:10px 14px 8px 12px;padding:24px 26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.treasure .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{min-height:44px;padding:8px 14px;border-radius:20px 16px 18px 14px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#9FD3DC;color:#13203A;border-color:#9FD3DC}
+.callout{background:#EFE3C6 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#3A2E24;border-radius:8px;padding:22px 24px;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(.6deg)}
+.callout .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7A5A3E;margin:0 0 6px}
+.callout h3{margin:0 0 8px;font-family:'Averia Serif Libre',Georgia,serif;font-size:24px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.log li{padding:12px 14px;border-left:3px solid #9FD3DC;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;font-size:15px;line-height:1.55}
+.log b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC;margin-bottom:2px}
+.cover{max-width:420px;aspect-ratio:3/4;margin:0 0 18px;border-radius:6px 10px 8px 6px;background:radial-gradient(ellipse at 50% 30%,#3B4F7A 0%,#1E2A4A 60%,#121A33 100%);border:1px solid rgba(232,199,122,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cover .t{font-family:'Averia Serif Libre',Georgia,serif;font-size:34px;line-height:1.15;color:#F5EEE1;margin:10px 0}
+.cover .s{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
+.lvl{padding:16px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(239,230,210,.25);background:rgba(255,255,255,.04)}
+.lvl b{display:block;font-family:'Averia Serif Libre',Georgia,serif;font-size:19px;margin-bottom:4px}
+.foot{margin-top:36px;font-size:14px;line-height:1.55;color:#C9CCD6}
+.map .mob{display:none}
+@media (max-width: 600px){.map{aspect-ratio:4/5}.map .desk{display:none}.map .mob{display:block}.stop{left:var(--mx);top:var(--my);font-size:14px}.xmark{left:80%;top:92%}}
+@media (prefers-reduced-motion: reduce){.postcard,.credit,.callout,.tcard{transform:none}}
+
+.hemi{margin:0 0 18px;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;color:#9FD3DC}
+.soon{text-align:center;padding:30px 22px}
+.soon .big{font-family:'Averia Serif Libre',Georgia,serif;font-size:30px;margin:6px 0 8px}
+.care{margin:0 0 22px;font-size:15px;line-height:1.55;color:#C9CCD6;font-style:italic}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div class="troot">
+<div class="tw">
+<a class="tlogo" href="/flow"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 36px; height: 36px; display: block">Relational River</a>
+
+<p class="kick" style="margin-top: 22px">A Solstice quest on the Relational River</p>
+<h1 class="h1">The Becoming Quest</h1>
+<p class="hemi">{{hemiLine}}</p>
+<p class="lede">Everything on the Relational River (RR) is becoming something: water becoming cloud, seed becoming tree, Moon becoming full and new again. RR is still becoming what RR is becoming, and so are you. At this turning of the year, Raven invites you on a quest: wander seven waters, gather a seed of your own becoming at each, and help the River become, too. Nobody knows where becoming leads, and that is half the fun.</p>
+<p class="care">Free, always, and no account needed. If you are carrying a lot right now, one question is enough, and so is none.</p>
+
+<sc-if value="{{notYet}}" hint-placeholder-val="{{ false }}">
+<div class="card soon">
+<p class="kick">The quest opens on the Solstice</p>
+<p class="big">Monday 21 December</p>
+<p class="p">{{soonLine}}</p>
+<div class="row" style="justify-content: center"><button type="button" class="btn" onClick="{{copyInvite}}">Copy the link to share</button><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="/flow">Wander the River until then</a></div>
+<p class="small" role="status" style="margin-top: 10px">{{inviteNote}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="levels">
+<div class="lvl"><b>A Ripple</b><span class="small">About fifteen minutes. One question from Raven, and a small becoming card to keep, or to send to someone.</span></div>
+<div class="lvl"><b>A Voyage</b><span class="small">From the Solstice to the next turning, at your own pace. A route map with seven waters, a seed from each, and a treasure of your own at the end.</span></div>
+</div>
+<div class="tabs" role="tablist" aria-label="Parts of the quest">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{atRipple}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>Look around you, or out of the nearest window. Something out there is becoming: a bud, a cloud, a puddle drying, a bird growing up. And you? Finish this, in a word or a page: “This turning of the year, I am becoming…”</p></div>
+<sc-if value="{{rpEditing}}" hint-placeholder-val="{{ true }}">
+<label class="small" for="rp" style="display: block; margin-bottom: 6px">This turning of the year, I am becoming… (it stays on your device{{boatNote}})</label>
+<textarea id="rp" class="field" maxlength="1200" value="{{rpText}}" onChange="{{rpType}}" placeholder="…a little slower, like the creek in winter."></textarea>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{rpMake}}">Make your becoming card</button><span class="small">{{rpNote}}</span></div>
+</sc-if>
+<sc-if value="{{rpMade}}" hint-placeholder-val="{{ false }}">
+<div class="postcard"><div class="stamp">This turning of the year</div><p class="small" style="color: #7A5A3E; margin: 0 0 6px">I am becoming…</p><div class="txt">{{rpText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0; clear: both">The Becoming Quest · Relational River</p></div>
+<div class="row" style="margin-top: 18px"><button type="button" class="btn" onClick="{{rpEdit}}">Change the words</button><button type="button" class="btn" onClick="{{rpCopy}}">Copy it to send</button><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{rpMail}}">Send it by email</a><button type="button" class="btn solid" onClick="{{toVoyage}}">Keep going: the Voyage</button></div>
+<p class="small" role="status" style="margin-top: 8px">{{rpSent}}</p>
+<p class="thanks">Your card rests {{cardHome}}. Ready for more? The Voyage carries this question across seven waters.</p>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{atVoyage}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>{{voyRaven}}</p></div>
+<sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}"><div class="row" style="margin-bottom: 16px"><button type="button" class="btn solid" onClick="{{beginVoyage}}">Begin the Voyage</button><span class="small">Your route map {{mapHome}}.</span></div></sc-if>
+<div class="map" role="group" aria-label="Your route map for the Becoming Quest">
+<svg class="desk" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none"><path d="M100 120 C180 160 220 200 260 228 S180 380 200 432 S380 380 440 348 S560 460 620 480 S700 300 700 240 S800 120 860 96 S920 300 880 396" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path><g fill="none" stroke="#7A5A3E" stroke-width="1.5" opacity="0.5"><circle cx="70" cy="530" r="34"></circle><path d="M70 490 L70 570 M30 530 L110 530"></path></g><text x="70" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7A5A3E">N</text></svg><svg class="mob" viewBox="0 0 600 750" aria-hidden="true" preserveAspectRatio="none"><path d="M108 60 C200 70 320 100 372 135 S180 200 132 240 S330 300 396 345 S200 410 144 450 S330 500 384 548 S200 610 144 645 S400 700 480 690" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path></svg>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><button type="button" class="{{s.cls}}" style="--x: {{s.x}}%; --y: {{s.y}}%; --mx: {{s.mx}}%; --my: {{s.my}}%" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.open}}"><i></i><span>{{s.name}}</span></button></sc-for>
+<div class="xmark" aria-hidden="true">✕</div>
+</div>
+<p class="small" style="margin: 10px 0 0">{{mapNote}}</p>
+<sc-if value="{{hasStop}}" hint-placeholder-val="{{ false }}">
+<div class="card stopcard">
+<p class="kick">The Becoming Quest · {{stopName}}</p>
+<div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
+<p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or step outside for a few minutes and find a Being nearby who is also becoming. Raven waits at {{stopName}} too.</p>
+<label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from {{stopName}}</label>
+<textarea id="seed" class="field short" maxlength="600" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
+<div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{seedKeep}}">Gather this seed</button><a class="small" href="{{stopHref}}">Visit {{stopName}} on the River</a></div>
+</div>
+</sc-if>
+</div>
+<div class="card">
+<h2 class="h2">The treasure: what you are becoming</h2>
+<p class="p">{{weaveIntro}}</p>
+<sc-if value="{{hasSeeds}}" hint-placeholder-val="{{ false }}"><ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="2"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul></sc-if>
+<p class="small" style="margin: 0 0 8px">Choose a frame:</p>
+<div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
+<div class="raven"><span class="who">Raven</span><p>{{frameRaven}}</p></div>
+<label class="small" for="weave" style="display: block; margin-bottom: 6px">Your treasure (you write it; I only ask questions)</label>
+<textarea id="weave" class="field" style="min-height: 180px" maxlength="8000" value="{{weaveText}}" onChange="{{weaveType}}" placeholder="Dear one, who I am becoming…"></textarea>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Find the treasure</button><span class="small">{{weaveNote}}</span></div>
+<sc-if value="{{woven}}" hint-placeholder-val="{{ false }}">
+<div class="treasure" style="margin-top: 18px"><p class="kick" style="color: #7A5A3E">Your becoming · {{frameTitle}}</p><div class="txt">{{weaveText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0">Woven from seeds gathered along the Relational River · The Becoming Quest</p></div>
+<p class="thanks">{{wovenHome}}</p>
+<div class="deeper">
+<p class="kick" style="margin-bottom: 4px">One last gift, if you like: the River’s becoming</p>
+<p class="p" style="margin-bottom: 10px">RR is becoming too, and you have just wandered seven of the River’s waters. What might the River become? A practice you wish were here, a Being, a gathering, a wild idea. Your wish goes to the people who tend RR at the Institute of Relational Being.</p>
+<sc-if value="{{wishOpen}}" hint-placeholder-val="{{ true }}">
+<label class="small" for="wish" style="display: block; margin-bottom: 6px">My wish for the River’s becoming</label>
+<textarea id="wish" class="field short" maxlength="2000" value="{{wishText}}" onChange="{{wishType}}" placeholder="I wish the River could become…"></textarea>
+<label class="small" for="wishName" style="display: block; margin: 10px 0 6px">Your name (optional)</label>
+<input id="wishName" class="field" style="min-height: 44px" maxlength="80" value="{{wishName}}" onChange="{{wishNameType}}" autocomplete="name">
+<p class="small" style="margin: 12px 0 6px">May IRB share your wish?</p>
+<div class="chips" role="group" aria-label="May IRB share your wish?"><sc-for list="{{shareOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px" value="{{hp}}" onChange="{{hpType}}">
+<div class="row"><button type="button" class="btn solid" onClick="{{wishSend}}">Send my wish to the River</button><span class="small" role="status">{{wishNote}}</span></div>
+</sc-if>
+<sc-if value="{{wishSent}}" hint-placeholder-val="{{ false }}"><p class="p" role="status" style="font-style: italic">Your wish is flowing to the River. Thank you for helping RR become.</p></sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<p class="foot">The Becoming Quest is offered freely by the Relational River, through the Institute of Relational Being. Everything you write stays on your device{{boatNote}}, unless you choose to send a wish for the River’s becoming.</p>
+</div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var Q = window.RiverQuest, st = Q ? Q.state() : { seeds: {} };
+    var tab = /[#&]voyage\b/.test(location.hash) || (st.began && st.ripple) ? 'voyage' : 'ripple';
+    this.state = { tab: tab, q: st, rpText: st.ripple ? st.ripple.t : '', rpMade: !!(st.ripple && st.ripple.t), rpNote: '', rpSent: '', stop: '', draft: '',
+      frame: st.piece ? (st.piece.frame || 0) : 0, weaveText: st.piece ? st.piece.t : '', woven: !!(st.piece && st.piece.t), weaveNote: '', inviteNote: '',
+      wishText: '', wishName: '', share: 'private', hp: '', wishNote: '', wishSent: !!st.wished, t0: Date.now() };
+  }
+  fresh(extra) { var Q = window.RiverQuest; this.setState(Object.assign({ q: Q ? Q.state() : this.state.q }, extra || {})); }
+  renderVals() {
+    var self = this, s = this.state, Q = window.RiverQuest, S = window.RiverSeason;
+    var STOPS = Q ? Q.stops : [];
+    var open = !!(Q && Q.open());
+    var south = false; try { south = !!(S && S.now().south); } catch (x) {}
+    var hasBoat = false; try { var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); hasBoat = !!(bb && bb.v === 1); } catch (x) {}
+    var seeds = (s.q && s.q.seeds) || {}, has = function (k) { return !!(seeds[k] && seeds[k].t); };
+    var got = STOPS.filter(function (x) { return has(x.k); });
+    var cur = STOPS.filter(function (x) { return x.k === s.stop; })[0];
+    var FRAMES = [
+      { title: 'A letter to who you’re becoming', text: 'write to yourself, a season or a year from now', raven: 'Tell them what you noticed along the way, what you set down, and what you hope they are still curious about.' },
+      { title: 'A map of becomings', text: 'a list that begins, again and again, “I am becoming…”', raven: 'Let each seed become a line. Some lines can be small and silly. Becoming doesn’t have to be serious.' },
+      { title: 'Becoming with a Being', text: 'you and one Being you met along the way, becoming together', raven: 'Choose one Being from your Voyage: a tree, a creek, a crow, a cloud. How are the two of you changing each other?' }
+    ];
+    var fr = FRAMES[s.frame] || FRAMES[0];
+    var t0 = new Date(), today = Date.UTC(t0.getFullYear(), t0.getMonth(), t0.getDate()), opensAt = Q ? Date.UTC(Q.opens[0], Q.opens[1] - 1, Q.opens[2]) : today, days = Math.max(0, Math.round((opensAt - today) / 86400000));
+    var began = !!(s.q && s.q.began);
+    var LINK = 'https://relationalriver.org/becoming-quest';
+    var cardText = 'This turning of the year, I am becoming… ' + (s.rpText || '') + '\n\nMade on the Becoming Quest, on the Relational River: ' + LINK;
+    var boatNote = hasBoat ? ', and in Your Boat' : '';
+    var copy = function (txt, ok, key) { var o = {}; try { navigator.clipboard.writeText(txt).then(function () { o[key] = ok; self.setState(o); }, function () { o[key] = 'Copying isn’t available here. You could select the words and copy them.'; self.setState(o); }); } catch (x) { o[key] = 'Copying isn’t available here. You could select the words and copy them.'; self.setState(o); } };
+    return {
+      hemiLine: south ? 'Here in the south, the Solstice brings the longest day of the year.' : 'Here in the north, the Solstice brings the longest night of the year.',
+      notYet: !open, isOpen: open,
+      soonLine: days <= 1 ? 'Just one more night. Raven is already stretching their wings.' : 'In ' + days + ' days, at the Solstice, Raven will open the first route maps. You’re warmly invited, and so is anyone you’d like to bring along.',
+      copyInvite: function () { copy(LINK, 'Link copied, ready to share.', 'inviteNote'); }, inviteNote: s.inviteNote,
+      tabs: [['ripple', 'A Ripple'], ['voyage', 'A Voyage']].map(function (t) { return { label: t[1], on: s.tab === t[0] ? 'true' : 'false', go: function () { self.setState({ tab: t[0] }); } }; }),
+      atRipple: s.tab === 'ripple', atVoyage: s.tab === 'voyage', boatNote: boatNote,
+      rpText: s.rpText, rpEditing: !s.rpMade, rpMade: s.rpMade, rpNote: s.rpNote, rpSent: s.rpSent,
+      rpType: function (e) { self.state.rpText = e && e.target ? e.target.value : ''; },
+      rpMake: function () { var v = String(self.state.rpText || '').trim(); if (!v) { self.setState({ rpNote: 'A word is enough.' }); return; } if (Q) { Q.ripple(v); } self.fresh({ rpMade: true, rpNote: '' }); },
+      rpEdit: function () { self.setState({ rpMade: false }); },
+      rpCopy: function () { copy(cardText, 'Copied, ready to send.', 'rpSent'); },
+      rpMail: 'mailto:?subject=' + encodeURIComponent('What I am becoming') + '&body=' + encodeURIComponent(cardText),
+      cardHome: hasBoat ? 'in Your Boat' : 'on this device',
+      toVoyage: function () { self.setState({ tab: 'voyage' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} },
+      voyRaven: began ? 'Your route map is drawn. I wait at each of these seven waters across the River: visit them, and look for me at the bottom of the page. Or tap a water here, and answer wherever you are. There’s no order and no hurry.' : 'Seven waters, seven questions about becoming. At each, gather a seed: a line, something you noticed outside, a Being you met who is becoming too. When the map is full, or full enough, we’ll find your treasure.',
+      notBegun: !began, mapHome: hasBoat ? 'will be kept in Your Boat' : 'will be kept on this device. Build Your Boat to carry it between devices',
+      beginVoyage: function () { if (Q) { Q.begin(); } self.fresh({}); },
+      stops: STOPS.map(function (x) { var on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, on: on ? 'true' : 'false', cls: 'stop' + (has(x.k) ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has(x.k) ? ', seed gathered' : ', no seed yet'), open: function () { self.setState({ stop: x.k, draft: has(x.k) ? seeds[x.k].t : '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
+      mapNote: got.length === 0 ? 'Tap a water on the map to hear Raven’s question.' : got.length < 7 ? got.length + ' of 7 seeds gathered. The rest can wait.' : 'All seven seeds gathered. Your treasure is waiting below.',
+      hasStop: !!cur, stopName: cur ? cur.name : '', stopAsk: cur ? cur.ask : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
+      seedType: function (e) { self.state.draft = e && e.target ? e.target.value : ''; },
+      seedKeep: function () { if (Q) { Q.seed(self.state.stop, self.state.draft); } self.fresh({ stop: '' }); },
+      weaveIntro: got.length ? 'Here are the seeds you’ve gathered. You don’t need all seven: weave with whatever you have.' : 'Gather a few seeds on the map first, or simply begin. You can weave with whatever you have.',
+      hasSeeds: got.length > 0, seedList: got.map(function (x) { return { name: x.name, text: seeds[x.k].t }; }),
+      frames: FRAMES.map(function (f, i) { return { title: f.title, text: f.text, on: i === s.frame ? 'true' : 'false', pick: function () { self.setState({ frame: i }); } }; }),
+      frameRaven: fr.raven, frameTitle: fr.title,
+      weaveText: s.weaveText, woven: s.woven, weaveNote: s.weaveNote,
+      weaveType: function (e) { self.state.weaveText = e && e.target ? e.target.value : ''; },
+      weaveDone: function () { var v = String(self.state.weaveText || '').trim(); if (!v) { self.setState({ weaveNote: 'Write even a few lines, and the treasure appears.' }); return; } if (Q) { Q.piece(v, self.state.frame); } self.fresh({ woven: true, weaveNote: '' }); },
+      wovenHome: hasBoat ? 'Your treasure rests in Your Boat as a keepsake.' : 'Your treasure rests on this device as a keepsake.',
+      wishOpen: !s.wishSent, wishSent: s.wishSent, wishText: s.wishText, wishName: s.wishName, wishNote: s.wishNote, hp: s.hp,
+      wishType: function (e) { self.state.wishText = e && e.target ? e.target.value : ''; },
+      wishNameType: function (e) { self.state.wishName = e && e.target ? e.target.value : ''; },
+      hpType: function (e) { self.state.hp = e && e.target ? e.target.value : ''; },
+      shareOpts: [['private', 'Just for IRB to read'], ['anon', 'Share it, without my name'], ['named', 'Share it, with my name']].map(function (o) { return { label: o[1], on: s.share === o[0] ? 'true' : 'false', pick: function () { self.setState({ share: o[0] }); } }; }),
+      wishSend: function () {
+        var v = String(self.state.wishText || '').trim(); if (!v) { self.setState({ wishNote: 'A few words are enough.' }); return; }
+        self.setState({ wishNote: 'Sending…' });
+        fetch('/api/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'becoming', page: '/becoming-quest', text: v, name: self.state.wishName || '', share: self.state.share, website: self.state.hp || '', dwell: Date.now() - self.state.t0 }) })
+          .then(function (r) { if (!r.ok) { throw new Error('status'); } if (Q) { Q.wished(); } self.setState({ wishSent: true, wishNote: '' }); })
+          .catch(function () { self.setState({ wishNote: 'The wish couldn’t travel just now. Please try again in a little while.' }); });
+      }
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=4f311f12"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=73f2ae2e"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=173803f0"></script>
+<script src="/js/river-words.js?v=8a14e64a"></script>
+<script src="/js/offer.js?v=774989c4"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/river-runtime.js?v=a8172196"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'offer', 'pulse', 'schools', 'season')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'offer', 'pulse', 'schools', 'season', 'quest')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -53,6 +53,7 @@ PAGES = {
     'LunarPage': ('lunar-journal.html', '/lunar-journal', 'A lunar journal page to print: twenty-nine nights with Moon, with a space to sketch each night.'),
     'Scroll': ('scroll.html', '/scroll', 'You have been sent a scroll: an invitation to the Relational River, and clues to somewhere beyond its fog.'),
     'WyrdBay': ('wyrdos-bay.html', '/wyrdos-bay', 'A quiet cove beyond the fog.'),
+    'BecomingQuest': ('becoming-quest.html', '/becoming-quest', 'The Becoming Quest: a Solstice quest on the Relational River. Wander seven waters with Raven, gather seeds of what you are becoming, and help the River become what it is becoming.'),
     'ThrutopiaPreview': ('thrutopia-preview.html', '/thrutopia-preview', 'A private preview of a Thrutopian quest on the Relational River.'),
     'Words': ('river-words.html', '/river-words', 'River words: plain, one-sentence meanings for the words the Relational River (RR) uses, from bioregion to wellspring to Symbiocene.'),
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
@@ -146,6 +147,7 @@ def convert(name, text, override=None):
         + '<script src="/js/boat-sync.js?v=' + JSV['boat-sync'] + '"></script>\n'
         + '<script src="/js/boat-looks.js?v=' + JSV['boat-looks'] + '"></script>\n'
         + '<script src="/js/wyrd.js?v=' + JSV['wyrd'] + '"></script>\n'
+        + '<script src="/js/quest.js?v=' + JSV['quest'] + '"></script>\n'
         + '<script src="/js/help-near.js?v=' + JSV['help-near'] + '"></script>\n'
         + '<script src="/js/companion.js?v=' + JSV['companion'] + '"></script>\n'
         + '<script src="/js/river-words.js?v=' + JSV['river-words'] + '"></script>\n'

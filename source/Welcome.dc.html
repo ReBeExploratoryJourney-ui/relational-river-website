@@ -324,6 +324,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li><b>Learn:</b> <a href="{{seasonLensHref}}">{{seasonLensLink}}</a></li>
 <li><b>Meet:</b> <a href="{{seasonPartnerHref}}">{{seasonPartner}}</a></li>
 <li><b>Try:</b> <a href="{{seasonPracticeHref}}">{{seasonPractice}}</a></li>
+<sc-if value="{{questShow}}" hint-placeholder-val="{{ false }}"><li><b>{{questHead}}</b> <a href="BecomingQuest.dc.html">{{questCta}}</a></li></sc-if>
 </ul>
 <p class="fsmall">Each Moon, RR shines a light on one idea, one wellspring and one thing to try. This one flows until the next new Moon, {{seasonUntil}}.</p>
 </div>
@@ -1152,6 +1153,7 @@ class Component extends DCLogic {
     var gv = this.guideVals();
     var wyOpen = !!(window.RiverWyrd && window.RiverWyrd.arrived());
     return {
+      questShow: !!window.RiverQuest, questHead: (window.RiverQuest && window.RiverQuest.open()) ? 'Quest:' : 'Coming at the Solstice:', questCta: (window.RiverQuest && window.RiverQuest.open()) ? (window.RiverQuest.begun() ? 'your Becoming Quest route map' : 'The Becoming Quest, with Raven') : 'The Becoming Quest, from 21 December',
       seasonLens: season.lens, seasonText: season.text, seasonLensLink: season.lensLink, seasonLensHref: season.lensHref, seasonPartner: season.partner, seasonPartnerHref: season.partnerHref, seasonPractice: season.practice, seasonPracticeHref: season.practiceHref, seasonUntil: season.until,
       longChips: LONG.map(function (l) { var on = l.k === lk; return { label: l.label, on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ longing: on ? null : l.k }); } }; }),
       hasLong: !!lk, longIntro: lk ? LONG.filter(function (l) { return l.k === lk; })[0].intro + ':' : '', longLinks: lk ? LONG.filter(function (l) { return l.k === lk; })[0].links : [],

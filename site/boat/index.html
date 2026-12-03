@@ -394,6 +394,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 760px">{{seasonLine}}</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 760px"><b>This week:</b> {{seasonInvite}}</p>
 <p style="margin: 0; font-size: 15px; font-style: italic; line-height: 1.5">{{seasonNext}} The year comes round, and so does the River: each turning finds it a little different, and you too.</p>
+<sc-if value="{{questShow}}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 17px; line-height: 1.5; max-width: 760px; padding: 12px 16px; border-radius: 12px 16px 10px 14px; background: rgba(47,43,40,.07)"><b>{{questHead}}</b> {{questLine}} <a href="/becoming-quest" style="color: inherit; font-weight: 600">{{questCta}}</a></p></sc-if>
 <div><button type="button" style="font: inherit; font-size: 15px; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; color: inherit; min-height: 44px" onClick="{{seasonFlip}}">{{seasonFlipLabel}}</button></div>
 </section>
 
@@ -678,6 +679,7 @@ class Component extends DCLogic {
         done: arr(k.done, 120).filter(function (x) { return x && x.b >= 1 && x.b <= 6; }).map(function (x) { return { b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 10) }; }),
         visits: arr(k.visits, 120).filter(function (x) { return x && typeof x.at === 'string'; }).map(function (x) { return { r: int(x.r, 1, 99), at: str(x.at, 30) }; }),
         notes: arr(k.notes, 150).filter(function (x) { return x && typeof x.text === 'string'; }).map(function (x) { return { id: str(x.id, 60), b: int(x.b, 1, 6), r: int(x.r, 1, 99), at: str(x.at, 30), q: str(x.q, 200), text: str(x.text, 800) }; }) }; })(b.kin) : null,
+      quest: b.quest && typeof b.quest === 'object' ? (function (q) { var sd = q.seeds && typeof q.seeds === 'object' ? q.seeds : {}, seeds = {}; ['source', 'springs', 'groundwater', 'lakes', 'ocean', 'well', 'moon'].forEach(function (k) { var x = sd[k]; if (x && typeof x === 'object') { seeds[k] = { t: str(x.t, 600), at: str(x.at, 30) }; } }); var one = function (x, n) { if (!x || typeof x !== 'object') { return undefined; } var o = { t: str(x.t, n), at: str(x.at, 30) }; if (typeof x.frame === 'number') { o.frame = Math.max(0, Math.min(2, x.frame | 0)); } return o; }; var o = { round: str(q.round, 40), began: str(q.began, 10), seeds: seeds }, r = one(q.ripple, 1200), pz = one(q.piece, 8000); if (r) { o.ripple = r; } if (pz) { o.piece = pz; } if (q.wished) { o.wished = str(q.wished, 30); } return o; })(b.quest) : undefined,
       log: arr(b.log, 300).filter(function (x) { return x && typeof x.id === 'string'; }).map(function (x) { return { id: str(x.id, 120), t: str(x.t, 140), h: /^https?:\/\//i.test(x.h || '') ? str(x.h, 400) : '', k: str(x.k, 60), w: str(x.w, 40), at: str(x.at, 10), first: str(x.first, 10), n: Math.max(1, Math.min(9999, parseInt(x.n, 10) || 1)) }; })
     };
   }
@@ -901,6 +903,9 @@ class Component extends DCLogic {
     var SE = window.RiverSeason ? window.RiverSeason.now({ south: s.south }) : null;
     Object.assign(out, {
       // The turning of the year (js/season.js): a season, a weekly invitation, the next solstice or equinox.
+      questShow: !!window.RiverQuest, questHead: (window.RiverQuest && window.RiverQuest.open()) ? 'A Solstice quest has begun.' : 'On the Solstice, Monday 21 December, a quest begins.',
+      questLine: (window.RiverQuest && window.RiverQuest.open()) ? (window.RiverQuest.begun() ? (function () { var sd = window.RiverQuest.state().seeds || {}, n = Object.keys(sd).filter(function (k) { return sd[k] && sd[k].t; }).length; return 'Raven is waiting at the waters on your route map' + (n ? ': ' + n + ' of 7 seeds gathered so far.' : '.'); })() : 'The Becoming Quest: wander seven waters with Raven, and gather seeds of what you are becoming.') : 'The Becoming Quest: seven waters, seven questions from Raven, and a treasure of your own.',
+      questCta: (window.RiverQuest && window.RiverQuest.open()) ? (window.RiverQuest.begun() ? 'Open your route map' : 'Begin the Becoming Quest') : 'Find out more',
       seasonTitle: SE ? SE.title + (SE.south ? ', in the southern half of the world' : ', in the northern half of the world') : '',
       seasonLine: SE ? SE.line : '', seasonInvite: SE ? SE.invite : '', seasonNext: SE ? SE.nextLine : '',
       seasonFlipLabel: SE ? (SE.south ? 'Living in the northern half of the world? Turn the wheel' : 'Living in the southern half of the world? Turn the wheel') : '',
@@ -1209,11 +1214,12 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=ca3d978b"></script>
+<script src="/js/boat-sync.js?v=4f311f12"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=73f2ae2e"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=71974766"></script>
+<script src="/js/companion.js?v=173803f0"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>

@@ -332,6 +332,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li><b>Learn:</b> <a href="{{seasonLensHref}}">{{seasonLensLink}}</a></li>
 <li><b>Meet:</b> <a href="{{seasonPartnerHref}}">{{seasonPartner}}</a></li>
 <li><b>Try:</b> <a href="{{seasonPracticeHref}}">{{seasonPractice}}</a></li>
+<sc-if value="{{questShow}}" hint-placeholder-val="{{ false }}"><li><b>{{questHead}}</b> <a href="/becoming-quest">{{questCta}}</a></li></sc-if>
 </ul>
 <p class="fsmall">Each Moon, RR shines a light on one idea, one wellspring and one thing to try. This one flows until the next new Moon, {{seasonUntil}}.</p>
 </div>
@@ -1160,6 +1161,7 @@ class Component extends DCLogic {
     var gv = this.guideVals();
     var wyOpen = !!(window.RiverWyrd && window.RiverWyrd.arrived());
     return {
+      questShow: !!window.RiverQuest, questHead: (window.RiverQuest && window.RiverQuest.open()) ? 'Quest:' : 'Coming at the Solstice:', questCta: (window.RiverQuest && window.RiverQuest.open()) ? (window.RiverQuest.begun() ? 'your Becoming Quest route map' : 'The Becoming Quest, with Raven') : 'The Becoming Quest, from 21 December',
       seasonLens: season.lens, seasonText: season.text, seasonLensLink: season.lensLink, seasonLensHref: season.lensHref, seasonPartner: season.partner, seasonPartnerHref: season.partnerHref, seasonPractice: season.practice, seasonPracticeHref: season.practiceHref, seasonUntil: season.until,
       longChips: LONG.map(function (l) { var on = l.k === lk; return { label: l.label, on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ longing: on ? null : l.k }); } }; }),
       hasLong: !!lk, longIntro: lk ? LONG.filter(function (l) { return l.k === lk; })[0].intro + ':' : '', longLinks: lk ? LONG.filter(function (l) { return l.k === lk; })[0].links : [],
@@ -1182,11 +1184,12 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=ca3d978b"></script>
+<script src="/js/boat-sync.js?v=4f311f12"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=73f2ae2e"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=71974766"></script>
+<script src="/js/companion.js?v=173803f0"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>

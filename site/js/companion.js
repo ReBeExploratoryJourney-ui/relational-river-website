@@ -138,6 +138,8 @@
     btn.setAttribute('aria-label', (b ? (b.name ? b.name + ', your Boat, ' : 'Your Boat, ') + where : 'No Boat yet. Build your Boat') + '. Open the Boat menu');
     var pv = trailPrev(), backLink = pv ? '<a href="' + esc(pv.href) + '" data-rc="back">← Back to ' + esc(pv.n) + '</a>' : '';
     // Once someone has found their way through the mist, the way back to Wyrdos Bay stays in their Boat's menu.
+    // The Becoming Quest, from the Solstice: an invitation, or the way back to your route map.
+    function questLink() { var Q = window.RiverQuest; if (!Q || !Q.open() || here() === '/becoming-quest') { return ''; } return Q.begun() ? '<a href="/becoming-quest#voyage">Your Becoming Quest route map</a>' : '<a href="/becoming-quest">The Becoming Quest: a Solstice quest</a>'; }
     function wyrdBack() { var W = window.RiverWyrd; return (W && W.arrived() && here() !== '/wyrdos-bay') ? '<a href="/wyrdos-bay">Through the mist to Wyrdos Bay</a>' : ''; }
     var items = b ? [
       backLink,
@@ -146,6 +148,7 @@
       '<a href="/boat"><b>Open your Boat</b></a>',
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
+      questLink(),
       wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring your Boat back into view' : 'Tuck your Boat away') + '</button>')
@@ -155,6 +158,7 @@
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
+      questLink(),
       wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to begin? Ask Raven</a>',
       (INLET[here()] ? '' : '<button type="button" class="rc-quiet" data-rc="tuck">' + (tucked() ? 'Bring this back into view' : 'Tuck this away') + '</button>')
