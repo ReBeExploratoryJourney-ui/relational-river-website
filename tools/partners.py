@@ -68,6 +68,17 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Center for Humans & Nature",
+  "place": "Libertyville, Illinois, forty miles north of Chicago, on the ancestral homelands of the Council of Three Fires (Potawatomi, Ojibwa and Ottawa), and online",
+  "text": "A publisher, forum and place for exploring, connecting and nurturing our understandings of the natural world, and our responsibilities to the wider community of life. Humans & Nature Press publishes books and digital writing on what it means to be human in an interconnected world, including the Questions for a Resilient Future series and Minding Nature. Recent books include Invitation to Listen, by Robin Wall Kimmerer, in English with Potawatomi translation, and A Stone Made of Circle: An Island Waybook, by Hannah Close, a friend and colleague of IRB. Humans & Nature Farm is where, in their words, ideas take root.",
+  "theme": "Imagination and story",
+  "k": "see",
+  "href": "https://humansandnature.org/",
+  "links": [["Humans & Nature Press", "https://humansandnature.org/press/"], ["Questions for a Resilient Future", "https://humansandnature.org/questions/"], ["A Stone Made of Circle, by Hannah Close", "https://humansandnature.org/shop/a-stone-made-of-circle-an-island-waybook/"]],
+  "founder": "Founded by Strachan Donnelley",
+  "shaped": False
+ },
+ {
   "name": "Accidental Gods",
   "place": "England, gathering online with people around the world",
   "text": "A podcast and membership programme exploring how we might create a future we would be proud to leave to the generations to come. Each week the podcast meets people at the leading edge of regenerative change, living that future into being. Two sister strands grow from the same soil: Dreaming Awake, a training in contemporary shamanic practice, and the Thrutopia Writing Masterclass, for writers who want to tell the stories we lack, of how we come through to a future worth living in. Open Gatherings run online, and a free newsletter is on offer.",
