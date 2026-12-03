@@ -1058,6 +1058,56 @@
    ]
   },
   {
+   "id": "reclaiming-progress",
+   "kind": "documented",
+   "title": "Reclaiming progress: counting what growth leaves out",
+   "waters": [
+    "groundwater",
+    "tributaries",
+    "ocean"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "see",
+    "money"
+   ],
+   "text": "On Accidental Gods (episode 364, December 2026), Manda Scott talks with Alex Randall of the Center for Humane Technology about what counts as real progress. Alex, once a UK government policy adviser and a neuroscientist by training, finds our usual idea of progress, measured by growth and technical advance, narrow and young: its side effects are too often passed on to other people, the rest of the living world and the generations to come. Leaded petrol and long-lasting synthetic chemicals show how one innovation can do great harm no one foresaw. He points to practices such as prudent problem solving and yellow teaming, from the Consilience Project and the Civilization Research Institute, which map the wider effects of a change before it is built, and says there is no quick fix.",
+   "how": "Documented by the episode itself: Alex Randall of the Center for Humane Technology was Manda Scott’s guest on Accidental Gods, and the episode page links the papers they discussed.",
+   "orgs": [
+    [
+     "Accidental Gods",
+     "https://accidentalgods.life/",
+     "England, and online"
+    ],
+    [
+     "Center for Humane Technology",
+     "https://www.humanetech.com/",
+     "Worldwide"
+    ],
+    [
+     "The Consilience Project",
+     "https://consilienceproject.org/",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "#364 Reclaiming Progress, with Alex Randall of the Center for Humane Technology",
+     "https://accidentalgods.life/reclaiming-progress-with-alex-randall-of-the-center-for-humane-technology/"
+    ],
+    [
+     "Development in Progress, from the Consilience Project",
+     "https://consilienceproject.org/development-in-progress/"
+    ],
+    [
+     "Prudent Problem Solving, from the Civilization Research Institute",
+     "https://www.civilizationresearchinstitute.org/research/prudent-problem-solving/"
+    ]
+   ]
+  },
+  {
    "id": "more-than-rights",
    "kind": "documented",
    "title": "More than rights: responsibility, reciprocity, repair",

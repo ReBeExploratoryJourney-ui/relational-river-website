@@ -68,6 +68,17 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Accidental Gods",
+  "place": "England, gathering online with people around the world",
+  "text": "A podcast and membership programme exploring how we might create a future we would be proud to leave to the generations to come. Each week the podcast meets people at the leading edge of regenerative change, living that future into being. Two sister strands grow from the same soil: Dreaming Awake, a training in contemporary shamanic practice, and the Thrutopia Writing Masterclass, for writers who want to tell the stories we lack, of how we come through to a future worth living in. Open Gatherings run online, and a free newsletter is on offer.",
+  "theme": "Imagination and story",
+  "k": "see",
+  "href": "https://accidentalgods.life/",
+  "links": [["The Accidental Gods podcast", "https://accidentalgods.life/our-podcast/"], ["Thrutopia Writing Masterclass", "https://thrutopia.life/"], ["Dreaming Awake", "https://dreamingawake.co.uk/"]],
+  "founder": "Hosted by novelist Manda Scott, author of the Thrutopian novel Any Human Power",
+  "shaped": False
+ },
+ {
   "name": "Deep Time Walk",
   "place": "From the UK, with walks led by volunteer facilitators around the world",
   "text": "A guided walk of about 4.6 kilometres through 4.6 billion years of Earth’s story, so that each metre carries about a million years, and all of human history fits into the last few steps. Co-created in 2007 at Schumacher College by Dr Stephan Harding and geologist Sergio Maraschin, and offered by Deep Time Walk CIC, a small not-for-profit. Walks are led by a global community of volunteer facilitators, and an app lets you walk it yourself, anywhere.",
