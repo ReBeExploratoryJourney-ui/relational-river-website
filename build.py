@@ -53,6 +53,7 @@ PAGES = {
     'LunarPage': ('lunar-journal.html', '/lunar-journal', 'A lunar journal page to print: twenty-nine nights with Moon, with a space to sketch each night.'),
     'Scroll': ('scroll.html', '/scroll', 'You have been sent a scroll: an invitation to the Relational River, and clues to somewhere beyond its fog.'),
     'WyrdBay': ('wyrdos-bay.html', '/wyrdos-bay', 'A quiet cove beyond the fog.'),
+    'ThrutopiaPreview': ('thrutopia-preview.html', '/thrutopia-preview', 'A private preview of a Thrutopian quest on the Relational River.'),
     'Words': ('river-words.html', '/river-words', 'River words: plain, one-sentence meanings for the words the Relational River (RR) uses, from bioregion to wellspring to Symbiocene.'),
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
 }
@@ -174,6 +175,8 @@ HEADERS = '''/murmurations/*
 /wyrd-bay/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /scroll/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/thrutopia-preview/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /assets/eco-cosmic-*
   Access-Control-Allow-Origin: *

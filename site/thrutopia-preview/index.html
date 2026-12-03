@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relational River · a Thrutopian quest (a preview for Manda Scott)</title>
+<meta name="description" content="A private preview of a Thrutopian quest on the Relational River.">
+<meta property="og:title" content="Relational River · a Thrutopian quest (a preview for Manda Scott)">
+<meta property="og:description" content="A private preview of a Thrutopian quest on the Relational River.">
+<meta property="og:image" content="https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+.troot{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#2A2560 0%,#15183F 45%,#0B1428 100%);font-family:Jost,sans-serif;color:#EFE6D2}
+.troot a{color:#EFE6D2}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.tw{max-width:920px;margin:0 auto;padding:18px 22px 64px;box-sizing:border-box}
+.tlogo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:20px}
+.banner{margin:14px 0 26px;padding:14px 18px;border:1px dashed rgba(232,199,122,.6);border-radius:14px 18px 12px 16px;font-size:15px;line-height:1.55;color:#E9DFC9;background:rgba(232,199,122,.06)}
+.kick{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.h1{margin:0 0 12px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.lede{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:720px}
+.h2{margin:0 0 10px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:26px;line-height:1.2}
+.h3{margin:0 0 6px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:19px}
+.p{margin:0 0 12px;font-size:16px;line-height:1.6}
+.small{font-size:14px;line-height:1.5;color:#C9CCD6}
+.credit{margin:0 0 28px;padding:18px 20px;background:#F5EEE1;color:#2F2B28;border-radius:16px 12px 18px 14px;transform:rotate(-.3deg)}
+.credit a{color:#2F2B28;font-weight:600}
+.credit ul{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tab{min-height:44px;padding:8px 16px;border-radius:22px 18px 20px 16px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:#E8C77A;color:#1B1A33;border-color:#E8C77A}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(239,230,210,.18);border-radius:18px 14px 20px 16px;padding:22px 22px;margin:0 0 20px}
+.raven{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
+.raven .who{flex:0 0 auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3DC;padding-top:4px}
+.raven p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.btn.solid{background:#EFE6D2;color:#1B1A33}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{width:100%;box-sizing:border-box;min-height:120px;padding:12px 14px;border-radius:12px;border:1px solid rgba(239,230,210,.4);background:rgba(11,20,40,.6);color:#EFE6D2;font-family:Jost,sans-serif;font-size:16px;line-height:1.55}
+.field.short{min-height:70px}
+.postcard{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:6px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1deg);max-width:620px}
+.postcard .stamp{float:right;width:64px;height:76px;border:2px dashed #7A5A3E;border-radius:4px;margin:0 0 8px 12px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A5A3E;text-align:center}
+.postcard .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.6;white-space:pre-wrap}
+.map{position:relative;width:100%;aspect-ratio:5/3;border-radius:10px;overflow:hidden;background:#EBDDBE url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;box-shadow:inset 0 0 60px rgba(90,60,30,.45),0 10px 30px rgba(0,0,0,.35)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;left:var(--x);top:var(--y);transform:translate(-19px,-50%);white-space:nowrap;min-width:44px;min-height:44px;padding:4px 10px 4px 6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;color:#3A2E24;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:15px}
+.stop i{display:block;width:26px;height:26px;border-radius:48% 52% 46% 54%;border:2px solid #7A5A3E;background:#F5EEE1;box-sizing:border-box;flex:0 0 auto}
+.stop.got i{background:#6E8F5A;border-color:#3F5A31;box-shadow:0 0 0 3px rgba(110,143,90,.25)}
+.stop.on i{outline:3px solid #B5562E;outline-offset:2px}
+.stop span{background:rgba(245,238,225,.85);padding:2px 6px;border-radius:6px}
+.xmark{position:absolute;left:88%;top:66%;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;color:#B5562E;font-size:42px;line-height:1;pointer-events:none;text-shadow:0 1px 0 #F5EEE1}
+.stopcard{margin-top:16px}
+.deeper{margin-top:20px;padding:18px 20px;border-radius:16px 12px 18px 14px;border:1px solid rgba(232,199,122,.5);background:rgba(232,199,122,.08)}
+.thanks{margin:10px 0 0;font-size:14px;line-height:1.5;color:#C9CCD6}
+.thanks a{color:#E8C77A}
+.seeds{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.frames{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.frame{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(239,230,210,.35);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;line-height:1.45;cursor:pointer}
+.frame[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.12)}
+.treasure{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:10px 14px 8px 12px;padding:24px 26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.treasure .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{min-height:44px;padding:8px 14px;border-radius:20px 16px 18px 14px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#9FD3DC;color:#13203A;border-color:#9FD3DC}
+.callout{background:#EFE3C6 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#3A2E24;border-radius:8px;padding:22px 24px;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(.6deg)}
+.callout .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7A5A3E;margin:0 0 6px}
+.callout h3{margin:0 0 8px;font-family:'Averia Serif Libre',Georgia,serif;font-size:24px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.log li{padding:12px 14px;border-left:3px solid #9FD3DC;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;font-size:15px;line-height:1.55}
+.log b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC;margin-bottom:2px}
+.cover{max-width:420px;aspect-ratio:3/4;margin:0 0 18px;border-radius:6px 10px 8px 6px;background:radial-gradient(ellipse at 50% 30%,#3B4F7A 0%,#1E2A4A 60%,#121A33 100%);border:1px solid rgba(232,199,122,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cover .t{font-family:'Averia Serif Libre',Georgia,serif;font-size:34px;line-height:1.15;color:#F5EEE1;margin:10px 0}
+.cover .s{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
+.lvl{padding:16px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(239,230,210,.25);background:rgba(255,255,255,.04)}
+.lvl b{display:block;font-family:'Averia Serif Libre',Georgia,serif;font-size:19px;margin-bottom:4px}
+.foot{margin-top:36px;font-size:14px;line-height:1.55;color:#C9CCD6}
+.map .mob{display:none}
+@media (max-width: 600px){.map{aspect-ratio:4/5}.map .desk{display:none}.map .mob{display:block}.stop{left:var(--mx);top:var(--my);font-size:14px}.xmark{left:80%;top:92%}}
+@media (prefers-reduced-motion: reduce){.postcard,.credit,.callout{transform:none}}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div class="troot">
+<div class="tw">
+<a class="tlogo" href="/flow"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 36px; height: 36px; display: block">Relational River</a>
+
+<p class="banner"><b>A private preview, made for Manda Scott</b> by Joe Culhane and the Institute of Relational Being (IRB). This page isn’t public: the River doesn’t link to it, and it’s hidden from search. Everything you write here stays on this device. It’s a sketch of what a Thrutopian quest could feel like on the Relational River (RR), offered as an invitation to shape it together.</p>
+
+<p class="kick">A Thrutopian quest on the Relational River</p>
+<h1 class="h1">Route maps through to a future we’d be proud to leave behind</h1>
+<p class="lede">Thrutopia asks for the stories we are missing: not utopias a leap away, not dystopias, but route maps from a recognisable present toward a future we’d be proud to leave to the coming generations. This preview imagines RR as a place to wander toward such stories: a little at a time, often away from the screen, alone or with a crew, with Raven asking questions along the way.</p>
+
+<div class="credit">
+<h2 class="h3" style="margin-bottom: 4px">Whose work this grows from</h2>
+<p class="p" style="margin: 0; font-size: 15px">The idea of Thrutopia came from Rupert Read, and has been carried into story and craft by <a href="https://mandascott.co.uk/">Manda Scott</a>, who leads the <a href="https://thrutopia.life/">Thrutopia Writing Masterclass</a> and hosts <a href="https://accidentalgods.life/">Accidental Gods</a>. In every level of this quest:</p>
+<ul>
+<li>Thrutopia is named as Manda’s and Rupert’s work, never RR’s, with a link to thrutopia.life wherever the word appears.</li>
+<li>Each provocation says where it comes from, and links back to the Accidental Gods episode, gathering or Thrutopia page it grows out of.</li>
+<li>Each level ends with an invitation to go deeper at thrutopia.life: the Masterclass, Accidental Gods and Any Human Power. It’s less a promotion than an honouring: RR offers a taste, and Thrutopia is the source.</li>
+<li>RR keeps the quest free for everyone; it never charges for it or uses it to sell anything.</li>
+<li>If Manda would like, all of this could be shaped and hosted together, as a collaboration.</li>
+</ul>
+</div>
+
+<div class="levels">
+<div class="lvl"><b>1 · A Postcard</b><span class="small">About fifteen minutes. One question from Raven, and a postcard from a future we came through to.</span></div>
+<div class="lvl"><b>2 · A Voyage</b><span class="small">A season, solo. A route map kept in your Boat, seven waters, seven seeds, and a Thrutopian piece of your own at the end.</span></div>
+<div class="lvl"><b>3 · A Crew Voyage</b><span class="small">A season, together. A call-out raises a crew of two to six, who write one piece side by side, with Raven tending the voyage.</span></div>
+</div>
+
+<div class="tabs" role="tablist" aria-label="Parts of the quest">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+</div>
+
+<sc-if value="{{atPostcard}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>I don’t know how we get there. Nobody does, and that’s the doorway. Imagine it’s some years from now, and something went right. Write a postcard home, to someone living today. Begin with what you can see from where you are standing.</p></div>
+<sc-if value="{{pcEditing}}" hint-placeholder-val="{{ true }}">
+<label class="small" for="pc" style="display: block; margin-bottom: 6px">Your postcard (it stays on this device)</label>
+<textarea id="pc" class="field" maxlength="900" value="{{pcText}}" onChange="{{pcType}}" placeholder="From the bridge I can see the river running clear again…"></textarea>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{pcMake}}">Make the postcard</button><span class="small">{{pcNote}}</span></div>
+</sc-if>
+<sc-if value="{{pcMade}}" hint-placeholder-val="{{ false }}">
+<div class="postcard"><div class="stamp">From a future we came through to</div><div class="txt">{{pcText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0; clear: both">A Thrutopian postcard, made on the Relational River · Thrutopia: thrutopia.life</p></div>
+<div class="row" style="margin-top: 18px"><button type="button" class="btn" onClick="{{pcEdit}}">Change the words</button><button type="button" class="btn" onClick="{{toVoyage}}">Keep going: a Voyage</button></div>
+<p class="thanks">In the full quest, your postcard would rest in your Boat, and you could choose to send it to a friend, or offer it to the seasonal anthology.</p>
+<div class="deeper"><p class="kick" style="margin-bottom: 4px">If this stirred something</p><p class="p" style="margin-bottom: 10px">Your postcard is a first step into Thrutopia, a growing body of stories and craft for writing the path through. Thrutopia.life gathers it all: the ideas, the Masterclass led by Manda Scott, and a community of Thrutopian writers.</p><div class="row"><a class="btn solid" href="https://thrutopia.life/" style="text-decoration: none; display: inline-flex; align-items: center">Explore Thrutopia</a><a class="btn" href="https://thrutopia.life/the-thrutopia-masterclass/" style="text-decoration: none; display: inline-flex; align-items: center">The Thrutopia Writing Masterclass</a><a class="btn" href="https://accidentalgods.life/our-podcast/" style="text-decoration: none; display: inline-flex; align-items: center">Listen to Accidental Gods</a></div></div>
+</sc-if>
+<p class="thanks">With thanks to the <a href="https://thrutopia.life/the-thrutopia-masterclass/">Thrutopia Writing Masterclass</a>, which asks writers to write the path through to a future we’d be proud to leave to the coming generations.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{atVoyage}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>This map would live in your Boat for a season. Seven waters, seven questions. At each, gather a seed: a line, something you noticed outside, a Being you met. There’s no order and no hurry. When the map is full, we’ll weave a route map of your own.</p></div>
+<div class="map" role="group" aria-label="Your Thrutopian route map">
+<svg class="desk" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none"><path d="M100 120 C180 160 220 200 260 228 S180 380 200 432 S380 380 440 348 S560 460 620 480 S700 300 700 240 S800 120 860 96 S920 300 880 396" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path><g fill="none" stroke="#7A5A3E" stroke-width="1.5" opacity="0.5"><circle cx="70" cy="530" r="34"></circle><path d="M70 490 L70 570 M30 530 L110 530"></path></g><text x="70" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7A5A3E">N</text></svg><svg class="mob" viewBox="0 0 600 750" aria-hidden="true" preserveAspectRatio="none"><path d="M108 60 C200 70 320 100 372 135 S180 200 132 240 S330 300 396 345 S200 410 144 450 S330 500 384 548 S200 610 144 645 S400 700 480 690" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path></svg>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><button type="button" class="{{s.cls}}" style="--x: {{s.x}}%; --y: {{s.y}}%; --mx: {{s.mx}}%; --my: {{s.my}}%" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.open}}"><i></i><span>{{s.name}}</span></button></sc-for>
+<div class="xmark" aria-hidden="true">✕</div>
+</div>
+<p class="small" style="margin: 10px 0 0">{{mapNote}}</p>
+<sc-if value="{{hasStop}}" hint-placeholder-val="{{ false }}">
+<div class="card stopcard">
+<p class="kick">{{stopKick}}</p>
+<h3 class="h3">{{stopTitle}}</h3>
+<div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
+<label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from this water</label>
+<textarea id="seed" class="field short" maxlength="400" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
+<div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{seedKeep}}">Gather this seed</button><a class="small" href="{{stopHref}}">Visit {{stopName}} on the River</a></div>
+<p class="thanks">{{stopThanks}} <a href="{{stopThanksHref}}">{{stopThanksLink}}</a></p>
+</div>
+</sc-if>
+</div>
+<div class="card">
+<h2 class="h2">The treasure: weave your route map</h2>
+<p class="p">{{weaveIntro}}</p>
+<sc-if value="{{hasSeeds}}" hint-placeholder-val="{{ false }}"><ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="2"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul></sc-if>
+<p class="small" style="margin: 0 0 8px">Choose a frame:</p>
+<div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
+<div class="raven"><span class="who">Raven</span><p>{{frameRaven}}</p></div>
+<label class="small" for="weave" style="display: block; margin-bottom: 6px">Your Thrutopian piece (you write it; I only ask questions)</label>
+<textarea id="weave" class="field" style="min-height: 180px" maxlength="6000" value="{{weaveText}}" onChange="{{weaveType}}" placeholder="Begin in a moment we would recognise today…"></textarea>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Find the treasure</button><span class="small">{{weaveNote}}</span></div>
+<sc-if value="{{woven}}" hint-placeholder-val="{{ false }}">
+<div class="treasure" style="margin-top: 18px"><p class="kick" style="color: #7A5A3E">Your Thrutopian route map · {{frameTitle}}</p><div class="txt">{{weaveText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0">Woven from seeds gathered along the Relational River · Thrutopia: thrutopia.life</p></div>
+<p class="thanks">In the full quest, this would rest in your Boat as a keepsake, and you could choose to offer it to the seasonal anthology, with the credit you choose.</p>
+<div class="deeper"><p class="kick" style="margin-bottom: 4px">If this stirred something</p><p class="p" style="margin-bottom: 10px">You’ve made a route map of your own. Thrutopia is where this kind of writing is being grown as a craft: the Thrutopia Writing Masterclass, led by Manda Scott, the Accidental Gods podcast, and Any Human Power, Manda’s Thrutopian novel, which shows what a whole world written through can feel like.</p><div class="row"><a class="btn solid" href="https://thrutopia.life/" style="text-decoration: none; display: inline-flex; align-items: center">Explore Thrutopia</a><a class="btn" href="https://thrutopia.life/the-thrutopia-masterclass/" style="text-decoration: none; display: inline-flex; align-items: center">The Thrutopia Writing Masterclass</a><a class="btn" href="https://accidentalgods.life/our-podcast/" style="text-decoration: none; display: inline-flex; align-items: center">Listen to Accidental Gods</a></div></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{atCrew}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>Some stories want more than one pair of hands. Anyone could raise a crew from the Harbour, where Boats moor to meet. I’d help the crew find its roles, keep a shared logbook, and remind you, gently, when the season is turning.</p></div>
+<h2 class="h2">The call-out</h2>
+<div class="callout"><p class="k">A crew is forming · Thrutopian Crew Voyage</p><h3>Seeking two to five fellow travellers</h3><p style="margin: 0 0 8px; line-height: 1.55">{{crewCall}}</p><p style="margin: 0; font-size: 14px; line-height: 1.5">Begins at the Winter Solstice, and lands at the Spring Equinox. No experience needed, only curiosity. Free, and open to everyone. Thrutopia: thrutopia.life</p></div>
+<div class="row" style="margin-top: 16px"><button type="button" class="btn" onClick="{{crewCopy}}">Copy the call-out text</button><span class="small" role="status">{{crewNote}}</span></div>
+</div>
+<div class="card">
+<h2 class="h2">Roles Raven might offer</h2>
+<p class="p">Roles are playful and optional. Anyone can swap, share or leave one empty.</p>
+<div class="chips"><sc-for list="{{roles}}" as="r" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.name}}</button></sc-for></div>
+<sc-if value="{{hasRole}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">{{roleText}}</p></sc-if>
+</div>
+<div class="card">
+<h2 class="h2">The shared logbook</h2>
+<p class="small" style="margin: 0 0 12px">Example entries, written for this preview:</p>
+<ul class="log">
+<li><b>The Cartographer · Groundwater</b>Our town measures the health of its children’s lungs, the clarity of the creek and the number of evenings people eat together. We stopped counting tonnes.</li>
+<li><b>The Listener · Ocean</b>I sat by the estuary at dawn. The herons had come back first. What would they want written into the story?</li>
+<li><b>The Doubter · The Well</b>But how did the council actually vote for it? Someone has to have been afraid, and done it anyway. Who?</li>
+<li><b>The Elder from the future · Moon</b>Writing from 2061: the first thing that went right was small. A school garden. Then the street asked to join.</li>
+</ul>
+<p class="thanks">The crew would write one piece together over the season. People who want deeper craft would be pointed to the <a href="https://thrutopia.life/the-thrutopia-masterclass/">Thrutopia Writing Masterclass</a> and its community of Thrutopian writers.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{atAnthology}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<div class="raven"><span class="who">Raven</span><p>At each turning of the year, the River could gather what was offered, with care, and set it out for anyone to read.</p></div>
+<div class="cover"><span class="s">An anthology of route maps</span><span class="t">Through</span><span class="s">Winter Solstice 2026 · gathered on the Relational River</span><span class="small" style="margin-top: 16px">in honour of Thrutopia</span></div>
+<h2 class="h2">How the anthology might work</h2>
+<ul class="seeds">
+<li>Gathered at the solstices and equinoxes (or twice a year, at the solstices), and published on the River and in RR’s Substack, Springs.</li>
+<li>Only with clear consent: writers keep their rights, choose their name or a pen name, and can ask for their piece to be taken down at any time.</li>
+<li>Writers can choose an open licence, such as Creative Commons, if they wish.</li>
+<li>Thrutopia’s own writing anthology is already in progress. With Manda’s blessing, pieces could be offered onward to it, so the River feeds Thrutopia rather than running alongside it.</li>
+<li>Free to read, and free to offer, with care for people writing from hard places.</li>
+</ul>
+</div>
+</sc-if>
+
+<div class="card">
+<h2 class="h2">An open invitation</h2>
+<p class="p">This is a sketch, not a plan. If any of it resonates, Joe would love to shape it with you: the questions, the levels, the timing, the name, and whether this becomes a shared offering of Thrutopia, Accidental Gods and IRB. If it doesn’t feel right, that’s welcome too.</p>
+<div class="row"><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="mailto:info@instituteofrelationalbeing.org?subject=A%20Thrutopian%20quest%20on%20the%20Relational%20River">Write to Joe</a><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="https://thrutopia.life/">Visit Thrutopia</a><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="/flow">Wander the River</a></div>
+</div>
+<p class="foot">Made with care by the Institute of Relational Being. The idea of Thrutopia came from Rupert Read; the Thrutopia Writing Masterclass is led by Manda Scott. Accidental Gods, Dreaming Awake and Thrutopia belong to their makers, and are linked here with gratitude.</p>
+</div>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var saved = {}; try { saved = JSON.parse(localStorage.getItem('rr.thru.preview') || '{}') || {}; } catch (x) { saved = {}; }
+    this.state = { tab: 'postcard', pcText: saved.pc || '', pcMade: !!saved.pc, pcNote: '', stop: '', draft: '', seeds: saved.seeds || {}, frame: 0, weaveText: saved.weave || '', woven: !!saved.weave, weaveNote: '', role: '', crewNote: '' };
+  }
+  keep(n) { var s = Object.assign({}, this.state, n || {}); try { localStorage.setItem('rr.thru.preview', JSON.stringify({ pc: s.pcMade ? s.pcText : '', seeds: s.seeds, weave: s.woven ? s.weaveText : '' })); } catch (x) {} }
+  renderVals() {
+    var self = this, s = this.state;
+    var STOPS = [
+      { k: 'source', name: 'Source', x: 10, y: 20, mx: 18, my: 8, href: '/source', kick: 'Connection within', ask: 'Thrutopia says that total systemic change begins inside. What do you carry, from the people and places that made you, that a good future will need?', thanks: 'Grows from Thrutopia’s three connections: within ourselves, between people, and with the wider web of life.', tl: 'thrutopia.life', th: 'https://thrutopia.life/' },
+      { k: 'springs', name: 'Springs', x: 26, y: 38, mx: 62, my: 18, href: '/springs', kick: 'A recognisable present', ask: 'A route map begins somewhere we would recognise today. Where, near you, is something of that future already bubbling up?', thanks: 'Grows from Thrutopia’s route maps, which begin in a recognisable present.', tl: 'thrutopia.life', th: 'https://thrutopia.life/' },
+      { k: 'groundwater', name: 'Groundwater', x: 20, y: 72, mx: 22, my: 32, href: '/groundwater', kick: 'Reclaiming progress', ask: 'In a future we’d be proud to leave behind, what counts as progress? What do people notice, and measure, instead of growth?', thanks: 'Grows from Accidental Gods #364, Reclaiming Progress, with Alex Randall of the Center for Humane Technology.', tl: 'Listen to the episode', th: 'https://accidentalgods.life/reclaiming-progress-with-alex-randall-of-the-center-for-humane-technology/' },
+      { k: 'lakes', name: 'Lakes', x: 44, y: 58, mx: 66, my: 46, href: '/lakes', kick: 'Connection between people', ask: 'Who gathers, and how are decisions made? Who else is listened to: a river, a forest, children not yet born?', thanks: 'Grows from Thrutopia’s connection between people, in communities.', tl: 'thrutopia.life', th: 'https://thrutopia.life/' },
+      { k: 'ocean', name: 'Ocean', x: 62, y: 80, mx: 24, my: 60, href: '/ocean', kick: 'Clean air, clean water, clean soil', ask: 'Walk through one ordinary morning when clean air, clean water and clean soil are simply true. What do you hear first?', thanks: 'Grows from the baselines Thrutopia names as non-negotiable: clean air, clean water, clean soil.', tl: 'thrutopia.life', th: 'https://thrutopia.life/' },
+      { k: 'well', name: 'The Well', x: 70, y: 40, mx: 64, my: 73, href: '/well', kick: 'Courage on the way through', ask: 'Every turning asks for courage. Which fear became a teacher along the way, and what did it teach?', thanks: 'Grows from Accidental Gods, whose gatherings have explored honouring fear as a mentor.', tl: 'Accidental Gods gatherings', th: 'https://accidentalgods.life/gatherings-2027/' },
+      { k: 'moon', name: 'Moon', x: 86, y: 16, mx: 24, my: 86, href: '/moon', kick: 'Writing from the future', ask: 'What year are you writing from, and what was the very first thing that went right?', thanks: 'Grows from Any Human Power, Manda Scott’s Thrutopian novel, which looks forward to a future we could come through to.', tl: 'Manda Scott’s books', th: 'https://mandascott.co.uk/' }
+    ];
+    var FRAMES = [
+      { title: 'Five turnings', text: 'begin in a moment we would recognise today, then show each turning until we arrive', raven: 'Start somewhere ordinary, today. Then let one thing change, and then another. Don’t skip the hard part: how did people find the courage?' },
+      { title: 'A letter back', text: 'someone living in that future writes to you, now', raven: 'Who is writing to you? Let them tell you what they are grateful you did, and what they wish you knew.' },
+      { title: 'One ordinary day', text: 'a single day, after the turning', raven: 'Follow someone from waking to sleep. Let the big changes show up in small things: breakfast, the walk to work, who they listen to.' }
+    ];
+    var ROLES = [
+      ['The Cartographer', 'Keeps the route map: where the story begins, each turning, and where it arrives.'],
+      ['The Elder from the future', 'Speaks from the far side of the turning, with patience and gratitude.'],
+      ['The Doubter', 'Lovingly asks “but how?”, so the path through stays believable.'],
+      ['The Listener', 'Speaks for the rest of the living world: rivers, trees, birds, and the generations not yet born.']
+    ];
+    var cur = STOPS.filter(function (x) { return x.k === s.stop; })[0];
+    var got = Object.keys(s.seeds).filter(function (k) { return s.seeds[k]; });
+    var fr = FRAMES[s.frame] || FRAMES[0];
+    var TABS = [['postcard', '1 · A Postcard'], ['voyage', '2 · A Voyage'], ['crew', '3 · A Crew Voyage'], ['anthology', 'The anthology']];
+    var crewCall = 'I’m gathering a small crew to write a Thrutopian piece together on the Relational River: a route map from today toward a future we’d be proud to leave behind. Raven will offer questions at seven waters, and we’ll keep a shared logbook as we go.';
+    return {
+      tabs: TABS.map(function (t) { return { label: t[1], on: s.tab === t[0] ? 'true' : 'false', go: function () { self.setState({ tab: t[0] }); } }; }),
+      atPostcard: s.tab === 'postcard', atVoyage: s.tab === 'voyage', atCrew: s.tab === 'crew', atAnthology: s.tab === 'anthology',
+      pcText: s.pcText, pcEditing: !s.pcMade, pcMade: s.pcMade, pcNote: s.pcNote,
+      pcType: function (e) { self.state.pcText = e && e.target ? e.target.value : ''; },
+      pcMake: function () { if (!String(self.state.pcText || '').trim()) { self.setState({ pcNote: 'A few words are enough.' }); return; } self.setState({ pcMade: true, pcNote: '' }); self.keep({ pcMade: true }); },
+      pcEdit: function () { self.setState({ pcMade: false }); },
+      toVoyage: function () { self.setState({ tab: 'voyage' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} },
+      stops: STOPS.map(function (x) { var has = !!s.seeds[x.k], on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, on: on ? 'true' : 'false', cls: 'stop' + (has ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has ? ', seed gathered' : ', no seed yet'), open: function () { self.setState({ stop: x.k, draft: self.state.seeds[x.k] || '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
+      mapNote: got.length === 0 ? 'Tap a water on the map to hear its question.' : got.length < 7 ? got.length + ' of 7 seeds gathered. The rest can wait.' : 'All seven seeds gathered. The treasure is waiting below.',
+      hasStop: !!cur, stopKick: cur ? cur.kick : '', stopTitle: cur ? cur.name : '', stopName: cur ? cur.name : '', stopAsk: cur ? cur.ask : '', stopHref: cur ? cur.href : '#',
+      stopSeed: s.draft, stopThanks: cur ? cur.thanks : '', stopThanksLink: cur ? cur.tl : '', stopThanksHref: cur ? cur.th : '#',
+      seedType: function (e) { self.state.draft = e && e.target ? e.target.value : ''; },
+      seedKeep: function () { var sd = Object.assign({}, self.state.seeds); var v = String(self.state.draft || '').trim(); if (v) { sd[self.state.stop] = v; } else { delete sd[self.state.stop]; } self.setState({ seeds: sd, stop: '' }); self.keep({ seeds: sd }); },
+      weaveIntro: got.length ? 'Here are the seeds you’ve gathered. You don’t need all seven: weave with whatever you have.' : 'Gather a few seeds on the map first, or simply begin. You can weave with whatever you have.',
+      hasSeeds: got.length > 0, seedList: STOPS.filter(function (x) { return s.seeds[x.k]; }).map(function (x) { return { name: x.name, text: s.seeds[x.k] }; }),
+      frames: FRAMES.map(function (f, i) { return { title: f.title, text: f.text, on: i === s.frame ? 'true' : 'false', pick: function () { self.setState({ frame: i }); } }; }),
+      frameRaven: fr.raven, frameTitle: fr.title,
+      weaveText: s.weaveText, woven: s.woven, weaveNote: s.weaveNote,
+      weaveType: function (e) { self.state.weaveText = e && e.target ? e.target.value : ''; },
+      weaveDone: function () { if (!String(self.state.weaveText || '').trim()) { self.setState({ weaveNote: 'Write even a few lines, and the treasure appears.' }); return; } self.setState({ woven: true, weaveNote: '' }); self.keep({ woven: true }); },
+      crewCall: crewCall, crewNote: s.crewNote,
+      crewCopy: function () { var t = 'A crew is forming: a Thrutopian Crew Voyage.\n\n' + crewCall + '\n\nBegins at the Winter Solstice, and lands at the Spring Equinox. Free and open to everyone. (A preview: not yet live.)'; var done = function () { self.setState({ crewNote: 'Copied. (In this preview, the call-out isn’t live yet.)' }); }; try { navigator.clipboard.writeText(t).then(done, function () { self.setState({ crewNote: 'Copying isn’t available here.' }); }); } catch (x) { self.setState({ crewNote: 'Copying isn’t available here.' }); } },
+      roles: ROLES.map(function (r) { return { name: r[0], on: s.role === r[0] ? 'true' : 'false', pick: function () { self.setState({ role: self.state.role === r[0] ? '' : r[0] }); } }; }),
+      hasRole: !!s.role, roleText: (ROLES.filter(function (r) { return r[0] === s.role; })[0] || ['', ''])[1]
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=ca3d978b"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=71974766"></script>
+<script src="/js/river-words.js?v=8a14e64a"></script>
+<script src="/js/offer.js?v=774989c4"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/river-runtime.js?v=a8172196"></script>
+</body>
+</html>
