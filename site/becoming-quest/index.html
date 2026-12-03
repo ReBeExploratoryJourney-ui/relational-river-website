@@ -90,10 +90,50 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 @media (max-width: 600px){.map{aspect-ratio:4/5}.map .desk{display:none}.map .mob{display:block}.stop{left:var(--mx);top:var(--my);font-size:14px}.xmark{left:80%;top:92%}}
 @media (prefers-reduced-motion: reduce){.postcard,.credit,.callout,.tcard{transform:none}}
 
+.tw{padding-bottom:150px}
 .hemi{margin:0 0 18px;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;color:#9FD3DC}
 .soon{text-align:center;padding:30px 22px}
 .soon .big{font-family:'Averia Serif Libre',Georgia,serif;font-size:30px;margin:6px 0 8px}
 .care{margin:0 0 22px;font-size:15px;line-height:1.55;color:#C9CCD6;font-style:italic}
+.lvl.pick{text-align:left;cursor:pointer;color:#EFE6D2;font-family:Jost,sans-serif;display:flex;flex-direction:column;gap:6px;min-height:44px}
+.lvl.pick[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.1);box-shadow:0 0 0 1px #E8C77A}
+.lvl .go{margin-top:6px;font-weight:600;color:#E8C77A;font-size:15px}
+.feathers{list-style:none;margin:6px 0 10px;padding:0;display:flex;flex-direction:column;gap:14px}
+.feather{padding:16px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(239,230,210,.22);background:rgba(255,255,255,.035)}
+.feather.got{border-color:rgba(232,199,122,.55);background:rgba(232,199,122,.07)}
+.fh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.fh .h3{margin:0;flex:1}
+.fi{width:16px;height:30px;flex:0 0 auto;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'%3E%3Cpath d='M20 98 C19 70 17 40 24 4 C10 20 7 48 15 80 Z' fill='%23C9CCD6' opacity='.5'/%3E%3C/svg%3E")}
+.feather.got .fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 100'%3E%3Cpath d='M20 98 C19 70 17 40 24 4 C10 20 7 48 15 80 Z' fill='%23E8C77A'/%3E%3C/svg%3E")}
+.fh .st{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9CCD6}
+.feather.got .st{color:#E8C77A}
+.field.one{min-height:44px}
+.done{margin:0;font-style:italic;color:#E9DFC9}
+.hint{margin:10px 0 0;color:#9FD3DC;font-style:italic}
+.hint a{color:#E8C77A}
+.link{background:none;border:none;padding:0 4px;color:#E8C77A;font:inherit;font-style:normal;text-decoration:underline;cursor:pointer;min-height:32px}
+.locked{margin:10px 0 0;padding:14px 16px;border:1px dashed rgba(239,230,210,.35);border-radius:14px;color:#C9CCD6;font-style:italic}
+.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 20px}
+.stylepick{text-align:left;min-height:44px;padding:12px 14px;border-radius:14px 12px 16px 12px;border:1.5px solid rgba(239,230,210,.35);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.stylepick b{font-family:'Averia Serif Libre',Georgia,serif;font-size:16px}
+.stylepick span{font-size:13px;line-height:1.4;color:#C9CCD6}
+.stylepick[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.1)}
+.cardslot{margin:8px auto 4px;max-width:440px;padding:22px 6px}
+.gift{margin-bottom:26px;padding:6px 0 18px;border-bottom:1px solid rgba(239,230,210,.18)}
+.stepper{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:none}
+.step{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.35;color:#9EA3B5;padding:10px 10px 12px;border-radius:12px;border:1px solid rgba(239,230,210,.15)}
+.step .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid currentColor;font-weight:600}
+.step.cur{color:#EFE6D2;border-color:#E8C77A;background:rgba(232,199,122,.08)}
+.step.done{color:#9FD3DC}
+.step.done .n{background:#9FD3DC;color:#13203A;border-color:#9FD3DC}
+.how li{margin-bottom:6px}
+.btn.big{font-size:17px;padding:14px 24px}
+.next{padding:14px 16px;border-radius:14px;background:rgba(159,211,220,.08);border:1px solid rgba(159,211,220,.35)}
+.map.veiled .stop,.map.veiled svg{filter:grayscale(.6) blur(1.5px);opacity:.55}
+.map.veiled .stop{pointer-events:none}
+.veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.veil span{background:rgba(20,22,58,.82);color:#EFE6D2;padding:10px 16px;border-radius:12px;font-size:15px}
+@media (max-width:600px){.stepper{grid-template-columns:repeat(2,1fr)}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -105,11 +145,20 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="tw">
 <a class="tlogo" href="/flow"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 36px; height: 36px; display: block">Relational River</a>
 
+<sc-if value="{{gotCard}}" hint-placeholder-val="{{ false }}">
+<section class="gift" aria-label="A becoming card sent to you">
+<p class="kick" style="margin-top: 18px">A becoming card has found its way to you</p>
+<p class="p" style="max-width: 560px">Someone on the Relational River (RR) finished a small quest, and made this card for you.</p>
+<div id="gift-card" class="cardslot"></div>
+<p class="small" style="text-align: center; margin-top: 16px">{{giftAfter}}</p>
+</section>
+</sc-if>
+
 <p class="kick" style="margin-top: 22px">A Solstice quest on the Relational River</p>
 <h1 class="h1">The Becoming Quest</h1>
 <p class="hemi">{{hemiLine}}</p>
-<p class="lede">Everything on the Relational River (RR) is becoming something: water becoming cloud, seed becoming tree, Moon becoming full and new again. RR is still becoming what RR is becoming, and so are you. At this turning of the year, Raven invites you on a quest: wander seven waters, gather a seed of your own becoming at each, and help the River become, too. Nobody knows where becoming leads, and that is half the fun.</p>
-<p class="care">Free, always, and no account needed. If you are carrying a lot right now, one question is enough, and so is none.</p>
+<p class="lede">Everything on the Relational River (RR) is becoming something: water becoming cloud, seed becoming tree, Moon becoming full and new again. RR is still becoming what RR is becoming, and so are you. At this turning of the year, Raven invites you on a quest. Nobody knows where becoming leads, and that is half the fun.</p>
+<p class="care">Free, always, and no account needed. If you are carrying a lot right now, one small step is enough, and so is none.</p>
 
 <sc-if value="{{notYet}}" hint-placeholder-val="{{ false }}">
 <div class="card soon">
@@ -122,73 +171,131 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<h2 class="h2" style="margin-top: 8px">Choose your quest</h2>
 <div class="levels">
-<div class="lvl"><b>A Ripple</b><span class="small">About fifteen minutes. One question from Raven, and a small becoming card to keep, or to send to someone.</span></div>
-<div class="lvl"><b>A Voyage</b><span class="small">From the Solstice to the next turning, at your own pace. A route map with seven waters, a seed from each, and a treasure of your own at the end.</span></div>
-</div>
-<div class="tabs" role="tablist" aria-label="Parts of the quest">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}">{{t.label}}</button></sc-for>
+<button type="button" class="lvl pick" aria-pressed="{{rippleOn}}" onClick="{{goRipple}}"><b>A Ripple</b><span class="small">A small quest of three feathers: one out there, one hidden on the River, one within. Then a becoming card worth sending. About fifteen minutes, or as long as you like.</span><span class="go">{{rippleGo}}</span></button>
+<button type="button" class="lvl pick" aria-pressed="{{voyageOn}}" onClick="{{goVoyage}}"><b>A Voyage</b><span class="small">A longer quest, at your own pace until the next turning of the year. A route map with seven waters, a seed from each, and a treasure of your own at the end.</span><span class="go">{{voyageGo}}</span></button>
 </div>
 
 <sc-if value="{{atRipple}}" hint-placeholder-val="{{ true }}">
-<div class="card">
-<div class="raven"><span class="who">Raven</span><p>Look around you, or out of the nearest window. Something out there is becoming: a bud, a cloud, a puddle drying, a bird growing up. And you? Finish this, in a word or a page: “This turning of the year, I am becoming…”</p></div>
-<sc-if value="{{rpEditing}}" hint-placeholder-val="{{ true }}">
-<label class="small" for="rp" style="display: block; margin-bottom: 6px">This turning of the year, I am becoming… (it stays on your device{{boatNote}})</label>
-<textarea id="rp" class="field" maxlength="1200" value="{{rpText}}" onChange="{{rpType}}" placeholder="…a little slower, like the creek in winter."></textarea>
-<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{rpMake}}">Make your becoming card</button><span class="small">{{rpNote}}</span></div>
+<div class="card" id="ripple">
+<p class="kick">A Ripple · {{rqCount}} of 3 feathers</p>
+<div class="raven"><span class="who">Raven</span><p>Three feathers are waiting for you: one out there, one hidden somewhere on the River, and one within. Gather them in any order. When all three are yours, I’ll help you make a becoming card.</p></div>
+<ol class="feathers">
+<li class="{{f1Cls}}">
+<div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather one · Out there</h3><span class="st">{{f1St}}</span></div>
+<sc-if value="{{f1Open}}" hint-placeholder-val="{{ true }}">
+<div class="raven"><span class="who">Raven</span><p>Step outside, or go to the nearest window, or close your eyes and remember a place you love. Find a Being who is becoming something: a bud, a cloud, a puddle drying, a bird growing up. Stay with them a little while.</p></div>
+<label class="small" for="rqWho" style="display: block; margin-bottom: 6px">Who did you find?</label>
+<input id="rqWho" class="field one" maxlength="120" value="{{rqWho}}" onChange="{{rqWhoType}}" placeholder="the old oak by the bus stop">
+<label class="small" for="rqWhat" style="display: block; margin: 10px 0 6px">What are they becoming?</label>
+<input id="rqWhat" class="field one" maxlength="300" value="{{rqWhat}}" onChange="{{rqWhatType}}" placeholder="bare, and quietly ready">
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{f1Keep}}">Gather this feather</button><span class="small" role="status">{{f1Note}}</span></div>
 </sc-if>
-<sc-if value="{{rpMade}}" hint-placeholder-val="{{ false }}">
-<div class="postcard"><div class="stamp">This turning of the year</div><p class="small" style="color: #7A5A3E; margin: 0 0 6px">I am becoming…</p><div class="txt">{{rpText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0; clear: both">The Becoming Quest · Relational River</p></div>
-<div class="row" style="margin-top: 18px"><button type="button" class="btn" onClick="{{rpEdit}}">Change the words</button><button type="button" class="btn" onClick="{{rpCopy}}">Copy it to send</button><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{rpMail}}">Send it by email</a><button type="button" class="btn solid" onClick="{{toVoyage}}">Keep going: the Voyage</button></div>
-<p class="small" role="status" style="margin-top: 8px">{{rpSent}}</p>
-<p class="thanks">Your card rests {{cardHome}}. Ready for more? The Voyage carries this question across seven waters.</p>
+<sc-if value="{{f1Done}}" hint-placeholder-val="{{ false }}"><p class="p done">You met {{rqWhoShow}}, becoming {{rqWhatShow}}. <button type="button" class="link" onClick="{{f1Edit}}">Change</button></p></sc-if>
+</li>
+<li class="{{f2Cls}}">
+<div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather two · On the River</h3><span class="st">{{f2St}}</span></div>
+<sc-if value="{{f2Open}}" hint-placeholder-val="{{ true }}">
+<div class="raven"><span class="who">Raven</span><p>A riddle: “I am never the same two nights running, yet I keep faith with every tide. Find my water on the River, and look closely. I left a feather there.”</p></div>
+<div class="row"><button type="button" class="btn" onClick="{{hint1}}">A hint, please</button><button type="button" class="btn" onClick="{{hint2}}">Show me the way</button></div>
+<sc-if value="{{showHint1}}" hint-placeholder-val="{{ false }}"><p class="p hint">Look up, toward whoever pulls the tides.</p></sc-if>
+<sc-if value="{{showHint2}}" hint-placeholder-val="{{ false }}"><p class="p hint">It’s Moon. <a href="/moon">Go to Moon’s page</a>, and look for something glinting at the edge of the page. Tap it when you find it.</p></sc-if>
+</sc-if>
+<sc-if value="{{f2Done}}" hint-placeholder-val="{{ false }}"><p class="p done">You found Raven’s feather on Moon’s page.</p></sc-if>
+</li>
+<li class="{{f3Cls}}">
+<div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather three · Within</h3><span class="st">{{f3St}}</span></div>
+<sc-if value="{{f3Open}}" hint-placeholder-val="{{ true }}">
+<div class="raven"><span class="who">Raven</span><p>And you? Finish this, in a word or a page.</p></div>
+<label class="small" for="rp" style="display: block; margin-bottom: 6px">This turning of the year, I am becoming…</label>
+<textarea id="rp" class="field" maxlength="1200" autocapitalize="none" value="{{rpText}}" onChange="{{rpType}}" placeholder="…a little slower, like the creek in winter"></textarea>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{f3Keep}}">Gather this feather</button><span class="small" role="status">{{f3Note}}</span></div>
+</sc-if>
+<sc-if value="{{f3Done}}" hint-placeholder-val="{{ false }}"><p class="p done">I am becoming… {{rpText}} <button type="button" class="link" onClick="{{f3Edit}}">Change</button></p></sc-if>
+</li>
+</ol>
+
+<sc-if value="{{cardLocked}}" hint-placeholder-val="{{ true }}"><p class="locked">Your becoming card appears here when all three feathers are gathered.</p></sc-if>
+<sc-if value="{{cardReady}}" hint-placeholder-val="{{ false }}">
+<div class="cardwrap">
+<h3 class="h2" style="margin-top: 10px">Your becoming card</h3>
+<p class="small" style="margin: 0 0 10px">Choose how your card looks. You can change it any time.</p>
+<div class="styles" role="group" aria-label="Choose your card"><sc-for list="{{styles}}" as="c" hint-placeholder-count="3"><button type="button" class="stylepick" aria-pressed="{{c.on}}" onClick="{{c.pick}}"><b>{{c.name}}</b><span>{{c.line}}</span></button></sc-for></div>
+<div id="rq-card" class="cardslot"></div>
+<h3 class="h3" style="margin-top: 22px">Send it to someone</h3>
+<p class="small" style="margin: 0 0 10px">Your words travel inside the link itself, and nothing is stored anywhere else.</p>
+<div class="row"><button type="button" class="btn solid" onClick="{{sendCard}}">Send this card</button><button type="button" class="btn" onClick="{{copyCard}}">Copy the link</button><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{mailCard}}">Send it by email</a></div>
+<p class="small" role="status" style="margin-top: 8px">{{cardNote}}</p>
+<p class="thanks">Your card rests {{cardHome}}. Ready for more? <button type="button" class="link" onClick="{{goVoyage}}">Set out on the Voyage</button>.</p>
+</div>
 </sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{atVoyage}}" hint-placeholder-val="{{ false }}">
-<div class="card">
-<div class="raven"><span class="who">Raven</span><p>{{voyRaven}}</p></div>
-<sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}"><div class="row" style="margin-bottom: 16px"><button type="button" class="btn solid" onClick="{{beginVoyage}}">Begin the Voyage</button><span class="small">Your route map {{mapHome}}.</span></div></sc-if>
-<div class="map" role="group" aria-label="Your route map for the Becoming Quest">
+<div class="card" id="voyage">
+<ol class="stepper" aria-label="Your Voyage, step by step"><sc-for list="{{steps}}" as="p" hint-placeholder-count="4"><li class="{{p.cls}}" aria-current="{{p.cur}}"><span class="n">{{p.n}}</span><span>{{p.label}}</span></li></sc-for></ol>
+
+<sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}">
+<div class="raven"><span class="who">Raven</span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
+<ul class="seeds how">
+<li><b>Visit seven waters on the River.</b> At each one, I’ll be waiting at the bottom of the page with a question about becoming.</li>
+<li><b>Gather a seed at each:</b> a line, something you noticed outside, a Being you met.</li>
+<li><b>When you have three seeds or more,</b> your treasure opens, and you weave it from your seeds.</li>
+<li><b>Take your time.</b> The Voyage runs until the next turning of the year. Your route map {{mapHome}}.</li>
+</ul>
+<div class="row" style="margin: 6px 0 18px"><button type="button" class="btn solid big" onClick="{{beginVoyage}}">Set out on the Voyage</button></div>
+</sc-if>
+
+<sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}">
+<h2 class="h2">Step 2 · Gather seeds at seven waters</h2>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><div class="next"><p class="p" style="margin: 0 0 10px">{{nextLine}}</p><div class="row"><a class="btn solid" href="{{nextHref}}" style="text-decoration: none; display: inline-flex; align-items: center">Go to {{nextName}}</a><span class="small">Look for Raven at the bottom of the page.</span></div></div></sc-if>
+<p class="small" style="margin: 10px 0">Or tap any water on your map to answer from here.</p>
+</sc-if>
+
+<div class="{{mapCls}}" role="group" aria-label="Your route map for the Becoming Quest">
 <svg class="desk" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none"><path d="M100 120 C180 160 220 200 260 228 S180 380 200 432 S380 380 440 348 S560 460 620 480 S700 300 700 240 S800 120 860 96 S920 300 880 396" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path><g fill="none" stroke="#7A5A3E" stroke-width="1.5" opacity="0.5"><circle cx="70" cy="530" r="34"></circle><path d="M70 490 L70 570 M30 530 L110 530"></path></g><text x="70" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7A5A3E">N</text></svg><svg class="mob" viewBox="0 0 600 750" aria-hidden="true" preserveAspectRatio="none"><path d="M108 60 C200 70 320 100 372 135 S180 200 132 240 S330 300 396 345 S200 410 144 450 S330 500 384 548 S200 610 144 645 S400 700 480 690" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path></svg>
-<sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><button type="button" class="{{s.cls}}" style="--x: {{s.x}}%; --y: {{s.y}}%; --mx: {{s.mx}}%; --my: {{s.my}}%" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.open}}"><i></i><span>{{s.name}}</span></button></sc-for>
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><button type="button" class="{{s.cls}}" style="--x: {{s.x}}%; --y: {{s.y}}%; --mx: {{s.mx}}%; --my: {{s.my}}%" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.open}}" tabindex="{{s.tab}}"><i></i><span>{{s.name}}</span></button></sc-for>
 <div class="xmark" aria-hidden="true">✕</div>
+<sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}"><div class="veil"><span>Your route map appears when you set out</span></div></sc-if>
 </div>
-<p class="small" style="margin: 10px 0 0">{{mapNote}}</p>
+<sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}"><p class="small" style="margin: 10px 0 0">{{mapNote}}</p></sc-if>
+
 <sc-if value="{{hasStop}}" hint-placeholder-val="{{ false }}">
 <div class="card stopcard">
 <p class="kick">The Becoming Quest · {{stopName}}</p>
 <div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
-<p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or step outside for a few minutes and find a Being nearby who is also becoming. Raven waits at {{stopName}} too.</p>
+<p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or step outside for a few minutes and find a Being nearby who is also becoming.</p>
 <label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from {{stopName}}</label>
 <textarea id="seed" class="field short" maxlength="600" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
 <div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{seedKeep}}">Gather this seed</button><a class="small" href="{{stopHref}}">Visit {{stopName}} on the River</a></div>
 </div>
 </sc-if>
-</div>
-<div class="card">
-<h2 class="h2">The treasure: what you are becoming</h2>
-<p class="p">{{weaveIntro}}</p>
-<sc-if value="{{hasSeeds}}" hint-placeholder-val="{{ false }}"><ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="2"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul></sc-if>
-<p class="small" style="margin: 0 0 8px">Choose a frame:</p>
+
+<sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}">
+<h2 class="h2" style="margin-top: 26px">Step 3 · Open your treasure</h2>
+<sc-if value="{{treasureLocked}}" hint-placeholder-val="{{ true }}"><p class="locked">{{lockLine}}</p></sc-if>
+<sc-if value="{{treasureOpen}}" hint-placeholder-val="{{ false }}">
+<p class="p">Your treasure is what you are becoming, woven from the seeds you gathered. You don’t need all seven.</p>
+<ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="3"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul>
+<p class="small" style="margin: 0 0 8px">Choose a way to weave it:</p>
 <div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
 <div class="raven"><span class="who">Raven</span><p>{{frameRaven}}</p></div>
 <label class="small" for="weave" style="display: block; margin-bottom: 6px">Your treasure (you write it; I only ask questions)</label>
 <textarea id="weave" class="field" style="min-height: 180px" maxlength="8000" value="{{weaveText}}" onChange="{{weaveType}}" placeholder="Dear one, who I am becoming…"></textarea>
-<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Find the treasure</button><span class="small">{{weaveNote}}</span></div>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Keep my treasure</button><span class="small">{{weaveNote}}</span></div>
 <sc-if value="{{woven}}" hint-placeholder-val="{{ false }}">
 <div class="treasure" style="margin-top: 18px"><p class="kick" style="color: #7A5A3E">Your becoming · {{frameTitle}}</p><div class="txt">{{weaveText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0">Woven from seeds gathered along the Relational River · The Becoming Quest</p></div>
 <p class="thanks">{{wovenHome}}</p>
+<h2 class="h2" style="margin-top: 26px">Step 4 · A gift for the River, if you like</h2>
 <div class="deeper">
-<p class="kick" style="margin-bottom: 4px">One last gift, if you like: the River’s becoming</p>
-<p class="p" style="margin-bottom: 10px">RR is becoming too, and you have just wandered seven of the River’s waters. What might the River become? A practice you wish were here, a Being, a gathering, a wild idea. Your wish goes to the people who tend RR at the Institute of Relational Being.</p>
+<p class="p" style="margin-bottom: 10px">RR is becoming too, and you have just wandered the River’s waters. What might the River become? A practice you wish were here, a Being, a gathering, a wild idea. Your wish goes to the people who tend RR at the Institute of Relational Being.</p>
 <sc-if value="{{wishOpen}}" hint-placeholder-val="{{ true }}">
 <label class="small" for="wish" style="display: block; margin-bottom: 6px">My wish for the River’s becoming</label>
 <textarea id="wish" class="field short" maxlength="2000" value="{{wishText}}" onChange="{{wishType}}" placeholder="I wish the River could become…"></textarea>
 <label class="small" for="wishName" style="display: block; margin: 10px 0 6px">Your name (optional)</label>
-<input id="wishName" class="field" style="min-height: 44px" maxlength="80" value="{{wishName}}" onChange="{{wishNameType}}" autocomplete="name">
+<input id="wishName" class="field one" maxlength="80" value="{{wishName}}" onChange="{{wishNameType}}" autocomplete="name">
 <p class="small" style="margin: 12px 0 6px">May IRB share your wish?</p>
 <div class="chips" role="group" aria-label="May IRB share your wish?"><sc-for list="{{shareOpts}}" as="o" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div>
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px" value="{{hp}}" onChange="{{hpType}}">
@@ -197,11 +304,13 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{wishSent}}" hint-placeholder-val="{{ false }}"><p class="p" role="status" style="font-style: italic">Your wish is flowing to the River. Thank you for helping RR become.</p></sc-if>
 </div>
 </sc-if>
+</sc-if>
+</sc-if>
 </div>
 </sc-if>
 </sc-if>
 
-<p class="foot">The Becoming Quest is offered freely by the Relational River, through the Institute of Relational Being. Everything you write stays on your device{{boatNote}}, unless you choose to send a wish for the River’s becoming.</p>
+<p class="foot">The Becoming Quest is offered freely by the Relational River, through the Institute of Relational Being. Everything you write stays on your device{{boatNote}}, unless you choose to send a card or a wish.</p>
 </div>
 </div>
 </template>
@@ -210,21 +319,41 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var Q = window.RiverQuest, st = Q ? Q.state() : { seeds: {} };
-    var tab = /[#&]voyage\b/.test(location.hash) || (st.began && st.ripple) ? 'voyage' : 'ripple';
-    this.state = { tab: tab, q: st, rpText: st.ripple ? st.ripple.t : '', rpMade: !!(st.ripple && st.ripple.t), rpNote: '', rpSent: '', stop: '', draft: '',
-      frame: st.piece ? (st.piece.frame || 0) : 0, weaveText: st.piece ? st.piece.t : '', woven: !!(st.piece && st.piece.t), weaveNote: '', inviteNote: '',
+    var gift = Q ? Q.cardFromHash() : null;
+    var r = st.rq || {};
+    var tab = /[#&]voyage\b/.test(location.hash) || st.began ? 'voyage' : 'ripple';
+    if (/[#&]ripple\b/.test(location.hash)) { tab = 'ripple'; }
+    if (Q && Q.open() && tab === 'ripple' && !r.started) { st = Q.rqStart(); }
+    this.state = { tab: tab, q: st, gift: gift,
+      rqWho: r.who || '', rqWhat: r.what || '', f1Edit: false, f1Note: '', hint1: false, hint2: false,
+      rpText: st.ripple ? st.ripple.t : '', f3Edit: false, f3Note: '', cardNote: '',
+      stop: '', draft: '', frame: st.piece ? (st.piece.frame || 0) : 0, weaveText: st.piece ? st.piece.t : '', woven: !!(st.piece && st.piece.t), weaveNote: '', inviteNote: '',
       wishText: '', wishName: '', share: 'private', hp: '', wishNote: '', wishSent: !!st.wished, t0: Date.now() };
   }
-  fresh(extra) { var Q = window.RiverQuest; this.setState(Object.assign({ q: Q ? Q.state() : this.state.q }, extra || {})); }
+  componentDidMount() { var self = this; setTimeout(function () { self.draw(); }, 50); }
+  fresh(extra) { var Q = window.RiverQuest, self = this; this.setState(Object.assign({ q: Q ? Q.state() : this.state.q }, extra || {})); setTimeout(function () { self.draw(); }, 40); }
+  cardData() {
+    var s = this.state, q = s.q || {}, r = q.rq || {}, S = window.RiverSeason, south = false; try { south = !!(S && S.now().south); } catch (x) {}
+    return { t: q.ripple ? q.ripple.t : '', s: q.card ? q.card.s : 'moon', who: r.who || '', d: (q.ripple && q.ripple.at) || new Date().toISOString(), h: south ? 's' : 'n' };
+  }
+  draw() {
+    var Q = window.RiverQuest; if (!Q) { return; }
+    var g = document.getElementById('gift-card'); if (g && this.state.gift) { Q.drawCard(g, Object.assign({ hint: 'A letter, sealed by Raven, has come to you. Break the seal.' }, this.state.gift)); }
+    var c = document.getElementById('rq-card'); if (c) { Q.drawCard(c, this.cardData()); }
+  }
   renderVals() {
     var self = this, s = this.state, Q = window.RiverQuest, S = window.RiverSeason;
+    setTimeout(function () { self.draw(); }, 30);
     var STOPS = Q ? Q.stops : [];
     var open = !!(Q && Q.open());
     var south = false; try { south = !!(S && S.now().south); } catch (x) {}
     var hasBoat = false; try { var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); hasBoat = !!(bb && bb.v === 1); } catch (x) {}
-    var seeds = (s.q && s.q.seeds) || {}, has = function (k) { return !!(seeds[k] && seeds[k].t); };
+    var q = s.q || {}, r = q.rq || {}, seeds = q.seeds || {}, has = function (k) { return !!(seeds[k] && seeds[k].t); };
     var got = STOPS.filter(function (x) { return has(x.k); });
     var cur = STOPS.filter(function (x) { return x.k === s.stop; })[0];
+    var next = STOPS.filter(function (x) { return !has(x.k); })[0];
+    var f1 = !!(r.who), f2 = !!(r.found), f3 = !!(q.ripple && q.ripple.t), n = (f1 ? 1 : 0) + (f2 ? 1 : 0) + (f3 ? 1 : 0);
+    var began = !!q.began, woven = s.woven;
     var FRAMES = [
       { title: 'A letter to who you’re becoming', text: 'write to yourself, a season or a year from now', raven: 'Tell them what you noticed along the way, what you set down, and what you hope they are still curious about.' },
       { title: 'A map of becomings', text: 'a list that begins, again and again, “I am becoming…”', raven: 'Let each seed become a line. Some lines can be small and silly. Becoming doesn’t have to be serious.' },
@@ -232,41 +361,63 @@ class Component extends DCLogic {
     ];
     var fr = FRAMES[s.frame] || FRAMES[0];
     var t0 = new Date(), today = Date.UTC(t0.getFullYear(), t0.getMonth(), t0.getDate()), opensAt = Q ? Date.UTC(Q.opens[0], Q.opens[1] - 1, Q.opens[2]) : today, days = Math.max(0, Math.round((opensAt - today) / 86400000));
-    var began = !!(s.q && s.q.began);
     var LINK = 'https://relationalriver.org/becoming-quest';
-    var cardText = 'This turning of the year, I am becoming… ' + (s.rpText || '') + '\n\nMade on the Becoming Quest, on the Relational River: ' + LINK;
-    var boatNote = hasBoat ? ', and in Your Boat' : '';
-    var copy = function (txt, ok, key) { var o = {}; try { navigator.clipboard.writeText(txt).then(function () { o[key] = ok; self.setState(o); }, function () { o[key] = 'Copying isn’t available here. You could select the words and copy them.'; self.setState(o); }); } catch (x) { o[key] = 'Copying isn’t available here. You could select the words and copy them.'; self.setState(o); } };
+    var cd = this.cardData(), cardUrl = Q && f3 ? Q.cardLink(cd) : LINK;
+    var note = function (k, v) { var o = {}; o[k] = v; self.setState(o); };
+    var copy = function (txt, ok, key) { try { navigator.clipboard.writeText(txt).then(function () { note(key, ok); }, function () { note(key, 'Copying isn’t available here. The link is: ' + txt); }); } catch (x) { note(key, 'Copying isn’t available here. The link is: ' + txt); } };
+    var STYLES = [['moon', 'Tide and Moon', 'Night sky, Moon as she was on the day you made it, and a quiet tide'], ['herb', 'Specimen of becoming', 'A pressed fern unfurling, with a field label for your becoming'], ['seal', 'Raven’s sealed letter', 'An envelope with Raven’s wax seal, to be broken open']];
+    var stepCls = function (i) { var done = [began, began && got.length >= 3, woven, s.wishSent][i], curI = !began ? 0 : (got.length < 3 ? 1 : (!woven ? 2 : 3)); return { cls: 'step' + (done ? ' done' : '') + (i === curI ? ' cur' : ''), cur: i === curI ? 'step' : 'false' }; };
     return {
+      gotCard: !!s.gift, giftAfter: open ? 'You can make one of your own: the Becoming Quest is below, and it’s free.' : 'The Becoming Quest opens at the Solstice, on 21 December. You’re warmly invited.',
       hemiLine: south ? 'Here in the south, the Solstice brings the longest day of the year.' : 'Here in the north, the Solstice brings the longest night of the year.',
       notYet: !open, isOpen: open,
-      soonLine: days <= 1 ? 'Just one more night. Raven is already stretching their wings.' : 'In ' + days + ' days, at the Solstice, Raven will open the first route maps. You’re warmly invited, and so is anyone you’d like to bring along.',
+      soonLine: days <= 1 ? 'Just one more night. Raven is already stretching their wings.' : 'In ' + days + ' days, at the Solstice, Raven will open the quest. You’re warmly invited, and so is anyone you’d like to bring along.',
       copyInvite: function () { copy(LINK, 'Link copied, ready to share.', 'inviteNote'); }, inviteNote: s.inviteNote,
-      tabs: [['ripple', 'A Ripple'], ['voyage', 'A Voyage']].map(function (t) { return { label: t[1], on: s.tab === t[0] ? 'true' : 'false', go: function () { self.setState({ tab: t[0] }); } }; }),
-      atRipple: s.tab === 'ripple', atVoyage: s.tab === 'voyage', boatNote: boatNote,
-      rpText: s.rpText, rpEditing: !s.rpMade, rpMade: s.rpMade, rpNote: s.rpNote, rpSent: s.rpSent,
-      rpType: function (e) { self.state.rpText = e && e.target ? e.target.value : ''; },
-      rpMake: function () { var v = String(self.state.rpText || '').trim(); if (!v) { self.setState({ rpNote: 'A word is enough.' }); return; } if (Q) { Q.ripple(v); } self.fresh({ rpMade: true, rpNote: '' }); },
-      rpEdit: function () { self.setState({ rpMade: false }); },
-      rpCopy: function () { copy(cardText, 'Copied, ready to send.', 'rpSent'); },
-      rpMail: 'mailto:?subject=' + encodeURIComponent('What I am becoming') + '&body=' + encodeURIComponent(cardText),
-      cardHome: hasBoat ? 'in Your Boat' : 'on this device',
-      toVoyage: function () { self.setState({ tab: 'voyage' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} },
-      voyRaven: began ? 'Your route map is drawn. I wait at each of these seven waters across the River: visit them, and look for me at the bottom of the page. Or tap a water here, and answer wherever you are. There’s no order and no hurry.' : 'Seven waters, seven questions about becoming. At each, gather a seed: a line, something you noticed outside, a Being you met who is becoming too. When the map is full, or full enough, we’ll find your treasure.',
-      notBegun: !began, mapHome: hasBoat ? 'will be kept in Your Boat' : 'will be kept on this device. Build Your Boat to carry it between devices',
+      rippleOn: s.tab === 'ripple' ? 'true' : 'false', voyageOn: s.tab === 'voyage' ? 'true' : 'false',
+      rippleGo: n === 3 ? 'Three feathers gathered ✓' : n ? n + ' of 3 feathers · continue' : 'Begin the Ripple',
+      voyageGo: began ? got.length + ' of 7 seeds · continue' : 'Set out on the Voyage',
+      goRipple: function () { if (Q && !(self.state.q.rq || {}).started) { Q.rqStart(); } self.fresh({ tab: 'ripple' }); setTimeout(function () { var el = document.getElementById('ripple'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 80); },
+      goVoyage: function () { self.fresh({ tab: 'voyage' }); setTimeout(function () { var el = document.getElementById('voyage'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 80); },
+      atRipple: s.tab === 'ripple', atVoyage: s.tab === 'voyage', boatNote: hasBoat ? ', and in Your Boat' : '',
+      rqCount: n,
+      f1Cls: 'feather' + (f1 ? ' got' : ''), f1St: f1 ? 'gathered' : 'waiting', f1Open: !f1 || s.f1Edit, f1Done: f1 && !s.f1Edit, f1Note: s.f1Note,
+      rqWho: s.rqWho, rqWhat: s.rqWhat, rqWhoShow: r.who || '', rqWhatShow: r.what || 'something new',
+      rqWhoType: function (e) { self.state.rqWho = e && e.target ? e.target.value : ''; },
+      rqWhatType: function (e) { self.state.rqWhat = e && e.target ? e.target.value : ''; },
+      f1Keep: function () { if (!String(self.state.rqWho || '').trim()) { self.setState({ f1Note: 'Name the Being you found, in any words.' }); return; } if (Q) { Q.rqBeing(self.state.rqWho, self.state.rqWhat); } self.fresh({ f1Edit: false, f1Note: '' }); },
+      f1Edit: function () { self.setState({ f1Edit: true }); },
+      f2Cls: 'feather' + (f2 ? ' got' : ''), f2St: f2 ? 'gathered' : 'hidden somewhere', f2Open: !f2, f2Done: f2,
+      showHint1: s.hint1, showHint2: s.hint2,
+      hint1: function () { self.setState({ hint1: true }); }, hint2: function () { self.setState({ hint1: true, hint2: true }); },
+      f3Cls: 'feather' + (f3 ? ' got' : ''), f3St: f3 ? 'gathered' : 'waiting', f3Open: !f3 || s.f3Edit, f3Done: f3 && !s.f3Edit, f3Note: s.f3Note,
+      rpText: s.rpText, rpType: function (e) { self.state.rpText = e && e.target ? e.target.value : ''; },
+      f3Keep: function () { var v = String(self.state.rpText || '').trim(); if (!v) { self.setState({ f3Note: 'A word is enough.' }); return; } if (Q) { Q.ripple(v); } self.fresh({ f3Edit: false, f3Note: '', rpText: v }); },
+      f3Edit: function () { self.setState({ f3Edit: true }); },
+      cardLocked: n < 3, cardReady: n === 3,
+      styles: STYLES.map(function (c) { return { name: c[1], line: c[2], on: cd.s === c[0] ? 'true' : 'false', pick: function () { if (Q) { Q.cardStyle(c[0]); } self.fresh({}); } }; }),
+      sendCard: function () { var t = 'A becoming card for you, from the Relational River'; if (navigator.share) { try { navigator.share({ title: t, url: cardUrl }).then(function () { note('cardNote', 'Sent. May it find them well.'); }, function (err) { if (!err || err.name !== 'AbortError') { copy(cardUrl, 'The share menu couldn’t open here, so the link is copied instead.', 'cardNote'); } }); return; } catch (x) {} } copy(cardUrl, 'Link copied. Paste it into a message to send your card.', 'cardNote'); },
+      copyCard: function () { copy(cardUrl, 'Link copied, ready to send.', 'cardNote'); },
+      mailCard: 'mailto:?subject=' + encodeURIComponent('A becoming card for you') + '&body=' + encodeURIComponent('I made you something on the Relational River: a becoming card. Open it here:\n\n' + cardUrl),
+      cardNote: s.cardNote, cardHome: hasBoat ? 'in Your Boat' : 'on this device',
+      steps: ['Set out', 'Gather seeds (' + got.length + ' of 7)', 'Open your treasure', 'A gift for the River'].map(function (l, i) { var c = stepCls(i); return { n: i + 1, label: l, cls: c.cls, cur: c.cur }; }),
+      notBegun: !began, begunV: began, mapHome: hasBoat ? 'is kept in Your Boat' : 'is kept on this device (build Your Boat to carry it between devices)',
       beginVoyage: function () { if (Q) { Q.begin(); } self.fresh({}); },
-      stops: STOPS.map(function (x) { var on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, on: on ? 'true' : 'false', cls: 'stop' + (has(x.k) ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has(x.k) ? ', seed gathered' : ', no seed yet'), open: function () { self.setState({ stop: x.k, draft: has(x.k) ? seeds[x.k].t : '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
-      mapNote: got.length === 0 ? 'Tap a water on the map to hear Raven’s question.' : got.length < 7 ? got.length + ' of 7 seeds gathered. The rest can wait.' : 'All seven seeds gathered. Your treasure is waiting below.',
-      hasStop: !!cur, stopName: cur ? cur.name : '', stopAsk: cur ? cur.ask : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
+      mapCls: 'map' + (began ? '' : ' veiled'),
+      hasNext: !!next, nextName: next ? next.name : '', nextHref: next ? next.path : '#',
+      nextLine: next ? (got.length ? 'Your next water: ' + next.name + '. Any order works, though.' : 'Your first water: ' + next.name + '. Raven is waiting there with a question about becoming.') : '',
+      stops: STOPS.map(function (x) { var on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, tab: began ? '0' : '-1', on: on ? 'true' : 'false', cls: 'stop' + (has(x.k) ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has(x.k) ? ', seed gathered' : ', no seed yet'), open: function () { if (!began) { return; } self.setState({ stop: x.k, draft: has(x.k) ? seeds[x.k].t : '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
+      mapNote: got.length === 0 ? 'No seeds yet. Visit a water, or tap one here.' : got.length < 7 ? got.length + ' of 7 seeds gathered.' : 'All seven seeds gathered.',
+      hasStop: !!cur && began, stopName: cur ? cur.name : '', stopAsk: cur ? cur.ask : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
       seedType: function (e) { self.state.draft = e && e.target ? e.target.value : ''; },
       seedKeep: function () { if (Q) { Q.seed(self.state.stop, self.state.draft); } self.fresh({ stop: '' }); },
-      weaveIntro: got.length ? 'Here are the seeds you’ve gathered. You don’t need all seven: weave with whatever you have.' : 'Gather a few seeds on the map first, or simply begin. You can weave with whatever you have.',
-      hasSeeds: got.length > 0, seedList: got.map(function (x) { return { name: x.name, text: seeds[x.k].t }; }),
+      treasureLocked: got.length < 3, treasureOpen: got.length >= 3,
+      lockLine: 'Your treasure opens when you’ve gathered three seeds. ' + (3 - got.length) + (3 - got.length === 1 ? ' more to go.' : ' more to go.'),
+      seedList: got.map(function (x) { return { name: x.name, text: seeds[x.k].t }; }),
       frames: FRAMES.map(function (f, i) { return { title: f.title, text: f.text, on: i === s.frame ? 'true' : 'false', pick: function () { self.setState({ frame: i }); } }; }),
       frameRaven: fr.raven, frameTitle: fr.title,
-      weaveText: s.weaveText, woven: s.woven, weaveNote: s.weaveNote,
+      weaveText: s.weaveText, woven: woven, weaveNote: s.weaveNote,
       weaveType: function (e) { self.state.weaveText = e && e.target ? e.target.value : ''; },
-      weaveDone: function () { var v = String(self.state.weaveText || '').trim(); if (!v) { self.setState({ weaveNote: 'Write even a few lines, and the treasure appears.' }); return; } if (Q) { Q.piece(v, self.state.frame); } self.fresh({ woven: true, weaveNote: '' }); },
+      weaveDone: function () { var v = String(self.state.weaveText || '').trim(); if (!v) { self.setState({ weaveNote: 'Write even a few lines.' }); return; } if (Q) { Q.piece(v, self.state.frame); } self.fresh({ woven: true, weaveNote: '' }); },
       wovenHome: hasBoat ? 'Your treasure rests in Your Boat as a keepsake.' : 'Your treasure rests on this device as a keepsake.',
       wishOpen: !s.wishSent, wishSent: s.wishSent, wishText: s.wishText, wishName: s.wishName, wishNote: s.wishNote, hp: s.hp,
       wishType: function (e) { self.state.wishText = e && e.target ? e.target.value : ''; },
@@ -277,7 +428,7 @@ class Component extends DCLogic {
         var v = String(self.state.wishText || '').trim(); if (!v) { self.setState({ wishNote: 'A few words are enough.' }); return; }
         self.setState({ wishNote: 'Sending…' });
         fetch('/api/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'becoming', page: '/becoming-quest', text: v, name: self.state.wishName || '', share: self.state.share, website: self.state.hp || '', dwell: Date.now() - self.state.t0 }) })
-          .then(function (r) { if (!r.ok) { throw new Error('status'); } if (Q) { Q.wished(); } self.setState({ wishSent: true, wishNote: '' }); })
+          .then(function (res) { if (!res.ok) { throw new Error('status'); } if (Q) { Q.wished(); } self.setState({ wishSent: true, wishNote: '' }); })
           .catch(function () { self.setState({ wishNote: 'The wish couldn’t travel just now. Please try again in a little while.' }); });
       }
     };
@@ -287,7 +438,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=4f311f12"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=73f2ae2e"></script>
+<script src="/js/quest.js?v=a595461d"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=173803f0"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
