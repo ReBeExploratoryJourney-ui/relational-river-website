@@ -26,6 +26,8 @@ Joe asked for the Canyon to be the main feature of Issue 3.
 
 - New in the River (added 3 Dec): the Center for Humans & Nature (https://humansandnature.org), in the Ocean: a publisher, forum and place near Chicago, on the ancestral homelands of the Council of Three Fires (Potawatomi, Ojibwa and Ottawa), whose Humans & Nature Press publishes books such as Robin Wall Kimmerer's Invitation to Listen (in English with Potawatomi translation). Also in RR's Tributaries: A Stone Made of Circle: An Island Waybook, by Hannah Close (a friend and colleague of IRB), from Humans & Nature Press, open for preorder (https://humansandnature.org/shop/a-stone-made-of-circle-an-island-waybook/). IRB has no direct relationship with the Center yet: call them a wellspring, never a partner. Don't give a release date (sources differ).
 
+- New in the River (added 3 Dec): Care Motika (https://www.caremotika.com), a friend of IRB from Schumacher College, is now a Woo in Wooville, and her online series Acupoint Poetics: The Body Is a Mirror (five Sundays from 10 January 2027, 17:00 to 19:00 CET) is in Springs. She is a licensed acupuncturist, herbalist and sound healer in Slovenia; describe her work in her own framing and make no health claims.
+
 ## Issue 4 (Tuesday 15 December 2026): announce the Becoming Quest
 
 Joe asked for the Becoming Quest, RR's first seasonal quest, to be shared widely before the Solstice. Give it its own section, right after the greeting, with the heading "A quest for the Solstice: the Becoming Quest". Use this text (lightly adapt to fit the issue, keep the meaning). Never mention any hidden places on the River.

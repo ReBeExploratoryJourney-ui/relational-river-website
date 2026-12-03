@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "springs": [
   {
    "id": "dtw-winter-2026",
@@ -115,6 +115,25 @@
    "cost": "paid",
    "costNote": "From A$5, so places go to those who mean to come; you can pay a little more to cover someone else’s ticket. No refunds.",
    "found": "Shared by Joe, a friend and colleague of Simon"
+  },
+  {
+   "id": "care-motika-acupoint-poetics-2027",
+   "host": "Care Motika, acupuncturist, herbalist and sound healer",
+   "hostHref": "https://www.caremotika.com",
+   "title": "Acupoint Poetics: The Body Is a Mirror",
+   "kind": "Online series of five classes",
+   "fmt": "online",
+   "when": "Five Sundays from 10 January 2027 (10 and 24 January, 7 and 21 February, 7 March), 17:00 to 19:00 Central European Time: 16:00 in the UK and Ireland, 8:00 to 10:00am Pacific",
+   "where": "Online",
+   "lang": "English",
+   "text": "Five online classes with Care Motika, a licensed acupuncturist, herbalist and sound healer and a teacher of Acutonics, exploring the poetics of acupuncture points and the body as a mirror. Care brings sound, ecology and many years of land and elemental healing, alongside her mentor, the Slovenian artist Marko Pogačnik, into her teaching. She is a friend of IRB from Schumacher College.",
+   "closes": "2027-01-10",
+   "href": "https://www.caremotika.com",
+   "cta": "Learn more on Care’s site",
+   "theme": "land",
+   "cost": "open",
+   "costNote": "Write to Care at motika.care@gmail.com to ask about the cost and to join",
+   "found": "Shared by Joe, from Care Motika"
   },
   {
    "id": "bwl-hope-2027",
