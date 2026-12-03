@@ -53,6 +53,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .stop span{background:rgba(245,238,225,.85);padding:2px 6px;border-radius:6px}
 .xmark{position:absolute;left:88%;top:66%;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;color:#B5562E;font-size:42px;line-height:1;pointer-events:none;text-shadow:0 1px 0 #F5EEE1}
 .stopcard{margin-top:16px}
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 16px;border-radius:14px 18px 12px 16px;background:#F5EEE1;color:#2F2B28 !important;text-decoration:none;line-height:1.45;font-size:14px;transform:rotate(-.4deg)}
+.tcard:nth-child(even){transform:rotate(.4deg)}
+.tcard b{font-family:'Averia Serif Libre',Georgia,serif;font-size:17px}
+.tcard:hover{background:#FFF8EA}
+.flowsteps{margin:0 0 6px;padding-left:22px;line-height:1.6}
 .deeper{margin-top:20px;padding:18px 20px;border-radius:16px 12px 18px 14px;border:1px solid rgba(232,199,122,.5);background:rgba(232,199,122,.08)}
 .thanks{margin:10px 0 0;font-size:14px;line-height:1.5;color:#C9CCD6}
 .thanks a{color:#E8C77A}
@@ -80,7 +86,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .foot{margin-top:36px;font-size:14px;line-height:1.55;color:#C9CCD6}
 .map .mob{display:none}
 @media (max-width: 600px){.map{aspect-ratio:4/5}.map .desk{display:none}.map .mob{display:block}.stop{left:var(--mx);top:var(--my);font-size:14px}.xmark{left:80%;top:92%}}
-@media (prefers-reduced-motion: reduce){.postcard,.credit,.callout{transform:none}}
+@media (prefers-reduced-motion: reduce){.postcard,.credit,.callout,.tcard{transform:none}}
 </style>
 </helmet>
 <div class="troot">
@@ -93,6 +99,31 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <h1 class="h1">Route maps through to a future we’d be proud to leave behind</h1>
 <p class="lede">Thrutopia asks for the stories we are missing: not utopias a leap away, not dystopias, but route maps from a recognisable present toward a future we’d be proud to leave to the coming generations. This preview imagines RR as a place to wander toward such stories: a little at a time, often away from the screen, alone or with a crew, with Raven asking questions along the way.</p>
 
+<div class="card newto">
+<p class="kick">New to the Relational River?</p>
+<h2 class="h2">A little about the River first</h2>
+<p class="p">The Relational River (RR) is a free, open-source map of waters, offered through the Institute of Relational Being, for remembering that we belong to the living world. Each water holds something different: Springs for gatherings and offerings, Lakes for circles and retreats, Groundwater for the deep currents of our times, the Ocean for projects all over the world, and Moon for tides and turning points. People wander slowly, often away from the screen, among the trees, rivers, birds and people they share their days with. No account is needed, and nothing costs money.</p>
+<p class="p" style="margin-bottom: 8px">A few things make RR feel like a journey rather than a website:</p>
+<ul class="seeds">
+<li><b>Your Boat:</b> an optional little vessel that carries what you gather along the way: practices, Beings, keepsakes. It’s remembered on your own device, and travels with you between devices if you sign in.</li>
+<li><b>Raven:</b> a guide who asks more than answers, and who welcomes “I don’t know”.</li>
+<li><b>The seasons:</b> RR turns with the solstices, equinoxes and cross-quarter days, in both hemispheres.</li>
+<li><b>The Harbour:</b> where people who choose to open their Boats can find one another and meet.</li>
+<li><b>Hidden places:</b> Wyrdos Bay and Wooville, found through curiosity. RR already holds playful quests: scrolls, gathered fragments and a riddle in the mist.</li>
+<li><b>Springs:</b> RR’s weekly Substack note, where each season’s anthology could be shared.</li>
+</ul>
+<h3 class="h3" style="margin-top: 18px">A short tour (each opens in a new tab)</h3>
+<div class="tour"><a class="tcard" href="Welcome.dc.html" target="_blank" rel="noopener"><b>The whole River</b><span>The map of waters, from Source to Ocean. Tap any water to see what it holds.</span></a><a class="tcard" href="Boat.dc.html" target="_blank" rel="noopener"><b>Your Boat</b><span>An optional vessel that carries what you gather. The quest’s route map would live here.</span></a><a class="tcard" href="Ocean.dc.html" target="_blank" rel="noopener"><b>Accidental Gods in the Ocean</b><span>In the Deep time and future generations school, beside the Deep Time Walk.</span></a><a class="tcard" href="Groundwater.dc.html" target="_blank" rel="noopener"><b>Reclaiming progress</b><span>Your episode with Alex Randall, woven into Groundwater as a thread.</span></a><a class="tcard" href="Harbour.dc.html" target="_blank" rel="noopener"><b>The Harbour, and the ferry to Wooville</b><span>Where Boats moor to meet, and crews could form. You’re among the Woos across the water.</span></a><a class="tcard" href="/flow?raven=find" target="_blank" rel="noopener"><b>Ask Raven</b><span>Raven helps people find a water that suits how they’re feeling today.</span></a></div>
+<h3 class="h3" style="margin-top: 22px">Where a Thrutopian quest would live</h3>
+<ol class="flowsteps">
+<li>At a seasonal turning, Raven invites people on the River map to begin.</li>
+<li>A route map appears in Your Boat, with seven waters marked on it.</li>
+<li>Wandering those waters, people find Raven’s questions and gather seeds, often from time spent outside.</li>
+<li>Crews can gather at the Harbour, and write together.</li>
+<li>The finished pieces can be offered to the Flowing Through anthology, shared in Springs and, if you wish, onward to Thrutopia’s own anthology.</li>
+</ol>
+<p class="small" style="margin: 6px 0 0">Below is a sketch of the quest itself, with each part ready to try.</p>
+</div>
 <div class="credit">
 <h2 class="h3" style="margin-bottom: 4px">Whose work this grows from</h2>
 <p class="p" style="margin: 0; font-size: 15px">The idea of Thrutopia came from Rupert Read, and has been carried into story and craft by <a href="https://mandascott.co.uk/">Manda Scott</a>, who leads the <a href="https://thrutopia.life/">Thrutopia Writing Masterclass</a> and hosts <a href="https://accidentalgods.life/">Accidental Gods</a>. In every level of this quest:</p>
@@ -201,7 +232,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{atAnthology}}" hint-placeholder-val="{{ false }}">
 <div class="card">
 <div class="raven"><span class="who">Raven</span><p>At each turning of the year, the River could gather what was offered, with care, and set it out for anyone to read.</p></div>
-<div class="cover"><span class="s">An anthology of route maps</span><span class="t">Through</span><span class="s">Winter Solstice 2026 · gathered on the Relational River</span><span class="small" style="margin-top: 16px">in honour of Thrutopia</span></div>
+<div class="cover"><span class="s">An anthology of route maps</span><span class="t">Flowing Through</span><span class="s">Winter Solstice 2026 · gathered on the Relational River</span><span class="small" style="margin-top: 16px">in honour of Thrutopia</span></div>
 <h2 class="h2">How the anthology might work</h2>
 <ul class="seeds">
 <li>Gathered at the solstices and equinoxes (or twice a year, at the solstices), and published on the River and in RR’s Substack, Springs.</li>
