@@ -17,18 +17,25 @@
   var OPENS = [2026, 12, 21]; // local date on which this round opens
   var STOPS = [
     { k: 'source', name: 'Source', path: '/source', x: 10, y: 20, mx: 18, my: 8,
+      deep: 'Think of a source in your life that you had to return to, or protect, before something new could flow. What is asking for that kind of tending now?',
       ask: 'Every river begins as a trickle. What small beginning is stirring in you this season?' },
     { k: 'springs', name: 'Springs', path: '/springs', x: 26, y: 38, mx: 62, my: 18,
+      deep: 'Springs carry rain that fell long ago. Which old teachings, from people, places or ancestors, are surfacing in how you live now, and what are you doing with them?',
       ask: 'Springs rise from rain that fell long ago. What has been seeping into you lately, that might be ready to surface?' },
     { k: 'groundwater', name: 'Groundwater', path: '/groundwater', x: 20, y: 72, mx: 22, my: 32,
+      deep: 'Beneath everything we do, unseen relationships hold us up. Which relationship, with people or with the rest of the living world, is quietly carrying you right now, and how are you tending it in return?',
       ask: 'Beneath our feet, roots and fungi weave together unseen. What quiet connection is helping you become?' },
     { k: 'lakes', name: 'Lakes', path: '/lakes', x: 44, y: 58, mx: 66, my: 46,
+      deep: 'A lake holds many waters at once. Where are you holding a difference, a tension or a grief together with others, and what is it teaching you about belonging?',
       ask: 'A still lake holds the whole sky. Who helps you become more fully yourself, and whose becoming are you helping?' },
     { k: 'ocean', name: 'Ocean', path: '/ocean', x: 62, y: 80, mx: 24, my: 60,
+      deep: 'A river becomes the sea without losing a single drop. Where are you learning to belong to something larger, without disappearing into it or taking it over?',
       ask: 'A river becomes the sea without losing a single drop. What larger becoming are you part of?' },
     { k: 'well', name: 'The Well', path: '/well', x: 70, y: 40, mx: 64, my: 73,
+      deep: 'What are you still carrying from an old story of how the world works? What would it take to set it down, and who would you want beside you when you do?',
       ask: 'Trees let their leaves go to make room for what comes next. What might you set down, to make room for what you are becoming?' },
     { k: 'moon', name: 'Moon', path: '/moon', x: 86, y: 16, mx: 24, my: 86,
+      deep: 'Moon keeps time with the tides. Which rhythms of your life feel out of step with the living world around you, and what is one way you are coming back into time?',
       ask: 'Moon is always becoming: waxing, waning, new again. Where are you in your own cycle right now?' }
   ];
 
@@ -50,6 +57,8 @@
     var pz = later(a.piece, b.piece); if (pz) { out.piece = pz; }
     var rq = later(a.rq, b.rq); if (rq) { out.rq = rq; }
     var cd = later(a.card, b.card); if (cd) { out.card = cd; }
+    var cp = later(a.compass, b.compass); if (cp) { out.compass = cp; }
+    var dp = later(a.depth, b.depth); if (dp) { out.depth = dp; }
     return out;
   }
   function state() {
@@ -111,11 +120,12 @@
   function ask(k) {
     var st = STOPS.filter(function (x) { return x.k === k; })[0]; if (!st) { return; }
     addCss(); close(); lastFocus = document.activeElement;
-    var s = state(), had = s.seeds[k] && s.seeds[k].t ? s.seeds[k].t : '';
+    var s = state(), had = s.seeds[k] && s.seeds[k].t ? s.seeds[k].t : '', dv = depth(), qtext = dv === 'deep' ? st.deep : st.ask;
     var n = Object.keys(s.seeds).filter(function (q) { return s.seeds[q] && s.seeds[q].t; }).length;
     note = document.createElement('div'); note.className = 'tq-note'; note.setAttribute('role', 'dialog'); note.setAttribute('aria-modal', 'false'); note.setAttribute('aria-label', 'Raven’s question at ' + st.name);
     note.innerHTML = '<p class="k">The Becoming Quest · ' + esc(st.name) + '</p>' +
-      '<p class="s" style="margin:0">Raven, perched nearby:</p><p class="q">' + esc(st.ask) + '</p>' +
+      '<p class="s" style="margin:0">Raven, perched nearby:</p><p class="q">' + esc(qtext) + '</p>' +
+      '<p class="s" style="margin:-4px 0 10px"><button type="button" data-tq="depth" style="min-height:36px;padding:4px 12px;font-weight:500;font-size:14px">' + (dv === 'deep' ? 'A gentler question, please' : 'A deeper question, please') + '</button></p>' +
       '<p class="s">If you can, step outside for a few minutes first, and find a Being nearby who is also becoming: a bud, a cloud, a creek, a sky. A line is plenty. It stays on your device' + (get(BKEY) ? ', and in Your Boat' : '') + '.</p>' +
       '<label for="tq-seed" class="s" style="display:block;margin-bottom:4px">Your seed from ' + esc(st.name) + '</label>' +
       '<textarea id="tq-seed" maxlength="600" placeholder="A line, a noticing, a Being you met…">' + esc(had) + '</textarea>' +
@@ -124,6 +134,7 @@
     document.body.appendChild(note); document.addEventListener('keydown', onKey);
     var ta = note.querySelector('textarea'); setTimeout(function () { try { ta.focus(); } catch (e) {} }, 30);
     note.querySelector('[data-tq="close"]').addEventListener('click', close);
+    note.querySelector('[data-tq="depth"]').addEventListener('click', function () { var keep = ta.value; setDepth(depth() === 'deep' ? 'gentle' : 'deep'); ask(k); var t2 = note && note.querySelector('textarea'); if (t2 && keep) { t2.value = keep; } });
     note.querySelector('[data-tq="keep"]').addEventListener('click', function () {
       var s2 = seed(k, ta.value), m = Object.keys(s2.seeds).filter(function (q) { return s2.seeds[q] && s2.seeds[q].t; }).length;
       var said = note.querySelector('.tq-said');
@@ -154,6 +165,10 @@
   function rqBeing(who, what) { return rqSet({ who: String(who || '').trim().slice(0, 120), what: String(what || '').trim().slice(0, 300), started: obj(state().rq).started || stamp() }); }
   function rqStart() { if (!obj(state().rq).started) { return rqSet({ started: stamp() }); } return state(); }
   function rqFound() { return rqSet({ found: stamp(), started: obj(state().rq).started || stamp() }); }
+  function compass(c) { var s = state(); s.compass = Object.assign({}, obj(c), { at: stamp() }); save(s); return s; }
+  // 'gentle' or 'deep': chosen from the compass, and changeable at any water.
+  function depth() { var s = state(); if (s.depth && s.depth.v) { return s.depth.v; } return obj(s.compass).depth === 'living' ? 'deep' : 'gentle'; }
+  function setDepth(v) { var s = state(); s.depth = { v: v === 'deep' ? 'deep' : 'gentle', at: stamp() }; save(s); return s; }
   function cardStyle(st) { var s = state(); s.card = { s: st, at: stamp() }; save(s); return s; }
 
   // ---- Moon, as she is on a given day ----
@@ -306,5 +321,5 @@
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(featherHunt, 1200); }); } else { setTimeout(featherHunt, 1200); }
 
-  window.RiverQuest = { open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, drawCard: drawCard, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
+  window.RiverQuest = { open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, compass: compass, depth: depth, setDepth: setDepth, drawCard: drawCard, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
 })();

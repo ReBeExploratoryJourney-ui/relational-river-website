@@ -120,6 +120,9 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .stylepick[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.1)}
 .cardslot{margin:8px auto 4px;max-width:440px;padding:22px 6px}
 .gift{margin-bottom:26px;padding:6px 0 18px;border-bottom:1px solid rgba(239,230,210,.18)}
+.compass .cq{margin:0 0 12px}.compass .cql{margin:0 0 6px;color:#EFE6D2}
+.soonlvl{opacity:.85;border-style:dashed;display:flex;flex-direction:column;gap:6px}
+.soonlvl a{color:#E8C77A}
 .stepper{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:none}
 .step{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.35;color:#9EA3B5;padding:10px 10px 12px;border-radius:12px;border:1px solid rgba(239,230,210,.15)}
 .step .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid currentColor;font-weight:600}
@@ -171,10 +174,24 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="card compass" id="compass">
+<p class="kick">Raven’s compass · optional</p>
+<sc-if value="{{cpAsking}}" hint-placeholder-val="{{ true }}">
+<div class="raven"><span class="who">Raven</span><p>Before you choose, a few questions, so I can suggest a way in that suits you. There are no right answers, and you can skip this.</p></div>
+<sc-for list="{{cpQs}}" as="cq" hint-placeholder-count="5"><div class="cq"><p class="small cql">{{cq.q}}</p><div class="chips" role="group" aria-label="{{cq.q}}"><sc-for list="{{cq.opts}}" as="co" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{co.on}}" onClick="{{co.pick}}">{{co.label}}</button></sc-for></div></div></sc-for>
+<div class="row"><button type="button" class="btn solid" onClick="{{cpDone}}">Show me a way in</button><button type="button" class="link" onClick="{{cpSkip}}">Skip this</button><span class="small" role="status">{{cpNote}}</span></div>
+</sc-if>
+<sc-if value="{{cpShown}}" hint-placeholder-val="{{ false }}">
+<div class="raven"><span class="who">Raven</span><p>{{cpSays}}</p></div>
+<ul class="seeds"><sc-for list="{{cpLines}}" as="cl" hint-placeholder-count="2"><li>{{cl.t}}</li></sc-for></ul>
+<div class="row"><button type="button" class="btn solid" onClick="{{cpGo}}">{{cpGoLabel}}</button><button type="button" class="link" onClick="{{cpAgain}}">Ask me again</button></div>
+</sc-if>
+</div>
 <h2 class="h2" style="margin-top: 8px">Choose your quest</h2>
 <div class="levels">
 <button type="button" class="lvl pick" aria-pressed="{{rippleOn}}" onClick="{{goRipple}}"><b>A Ripple</b><span class="small">A small quest of three feathers: one out there, one hidden on the River, one within. Then a becoming card worth sending. About fifteen minutes, or as long as you like.</span><span class="go">{{rippleGo}}</span></button>
 <button type="button" class="lvl pick" aria-pressed="{{voyageOn}}" onClick="{{goVoyage}}"><b>A Voyage</b><span class="small">A longer quest, at your own pace until the next turning of the year. A route map with seven waters, a seed from each, and a treasure of your own at the end.</span><span class="go">{{voyageGo}}</span></button>
+<div class="lvl soonlvl"><b>A Pilgrimage</b><span class="small">For a crew of two to six, along a real water near you. Each person carries different tasks, and some parts of the quest only work together. Inspired by <a href="https://www.formedway.org">Friends of the River Medway</a> and their pilgrimage from source to sea.</span><span class="go">Opens at the Spring Equinox, 20 March</span></div>
 </div>
 
 <sc-if value="{{atRipple}}" hint-placeholder-val="{{ true }}">
@@ -266,6 +283,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="card stopcard">
 <p class="kick">The Becoming Quest · {{stopName}}</p>
 <div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
+<p style="margin: -4px 0 10px"><button type="button" class="link" onClick="{{flipDepth}}">{{depthLabel}}</button></p>
 <p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or step outside for a few minutes and find a Being nearby who is also becoming.</p>
 <label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from {{stopName}}</label>
 <textarea id="seed" class="field short" maxlength="600" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
@@ -310,6 +328,22 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 </sc-if>
 
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div class="card shape" id="shape">
+<p class="kick">An exploratory journey</p>
+<h2 class="h2">We are making these quests up together</h2>
+<p class="p">The Becoming Quest is an experiment, and so is every quest on the River. If something could be better, if a question didn’t land, or if you’re dreaming of a different quest altogether, please share it. Shaping the quests is part of the quest.</p>
+<sc-if value="{{ideaOpen}}" hint-placeholder-val="{{ true }}">
+<label class="small" for="idea" style="display: block; margin-bottom: 6px">Your idea, change or quest</label>
+<textarea id="idea" class="field short" maxlength="3000" value="{{ideaText}}" onChange="{{ideaType}}" placeholder="What if there were a quest where…"></textarea>
+<label class="small" for="ideaName" style="display: block; margin: 10px 0 6px">Your name (optional)</label>
+<input id="ideaName" class="field one" maxlength="80" value="{{ideaName}}" onChange="{{ideaNameType}}" autocomplete="name">
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{ideaSend}}">Send it to the River</button><span class="small" role="status">{{ideaNote}}</span></div>
+</sc-if>
+<sc-if value="{{ideaSent}}" hint-placeholder-val="{{ false }}"><p class="p" role="status" style="font-style: italic">Thank you. Your idea is flowing to the people who tend RR, and it may well shape a quest to come.</p></sc-if>
+</div>
+</sc-if>
+
 <p class="foot">The Becoming Quest is offered freely by the Relational River, through the Institute of Relational Being. Everything you write stays on your device{{boatNote}}, unless you choose to send a card or a wish.</p>
 </div>
 </div>
@@ -328,7 +362,8 @@ class Component extends DCLogic {
       rqWho: r.who || '', rqWhat: r.what || '', f1Edit: false, f1Note: '', hint1: false, hint2: false,
       rpText: st.ripple ? st.ripple.t : '', f3Edit: false, f3Note: '', cardNote: '',
       stop: '', draft: '', frame: st.piece ? (st.piece.frame || 0) : 0, weaveText: st.piece ? st.piece.t : '', woven: !!(st.piece && st.piece.t), weaveNote: '', inviteNote: '',
-      wishText: '', wishName: '', share: 'private', hp: '', wishNote: '', wishSent: !!st.wished, t0: Date.now() };
+      wishText: '', wishName: '', share: 'private', hp: '', wishNote: '', wishSent: !!st.wished, t0: Date.now(),
+      cp: Object.assign({}, st.compass || {}), cpOpen: !st.compass, cpNote: '', ideaText: '', ideaName: '', ideaNote: '', ideaSent: false };
   }
   componentDidMount() { var self = this; setTimeout(function () { self.draw(); }, 50); }
   fresh(extra) { var Q = window.RiverQuest, self = this; this.setState(Object.assign({ q: Q ? Q.state() : this.state.q }, extra || {})); setTimeout(function () { self.draw(); }, 40); }
@@ -359,6 +394,27 @@ class Component extends DCLogic {
       { title: 'A map of becomings', text: 'a list that begins, again and again, “I am becoming…”', raven: 'Let each seed become a line. Some lines can be small and silly. Becoming doesn’t have to be serious.' },
       { title: 'Becoming with a Being', text: 'you and one Being you met along the way, becoming together', raven: 'Choose one Being from your Voyage: a tree, a creek, a crow, a cloud. How are the two of you changing each other?' }
     ];
+    var CPQ = [
+      ['time', 'How much time and energy do you have this season?', [['little', 'A little'], ['some', 'Some'], ['lots', 'Plenty']]],
+      ['with', 'Would you quest on your own, or with others?', [['alone', 'On my own'], ['few', 'With one or two others'], ['crew', 'With a small crew']]],
+      ['depth', 'How familiar do relational and regenerative ways of living feel to you?', [['new', 'New to me'], ['growing', 'Growing'], ['living', 'I live and work with them']]],
+      ['water', 'Is there a water you can reach?', [['river', 'A river or creek'], ['lake', 'A lake or the sea'], ['window', 'A puddle, a tap or a window is what I have']]],
+      ['longing', 'What are you longing for right now?', [['calm', 'Calm'], ['understanding', 'Understanding'], ['company', 'Company'], ['action', 'To do something']]]
+    ];
+    var cpv = (q.compass && q.compass.time) ? q.compass : s.cp, dv = Q ? Q.depth() : 'gentle';
+    var rec = (function (c) {
+      var tab = c.time === 'little' ? 'ripple' : c.time === 'lots' ? 'voyage' : (c.depth === 'new' ? 'ripple' : 'voyage'), lines = [];
+      var says = tab === 'ripple' ? 'I’d suggest beginning with a Ripple: three feathers, and a card at the end. If it stirs something, the Voyage will be waiting.' : 'I’d suggest the Voyage: seven waters, at your own pace, until the next turning of the year. A Ripple is there too, whenever you want something small.';
+      if (c.depth === 'new') { lines.push('I’ll offer gentler questions along the way. You can always ask me for deeper ones.'); }
+      if (c.depth === 'living') { lines.push('I’ll offer deeper questions at each water, for someone already living this way. You can always ask me for gentler ones.'); }
+      if (c.with === 'few' || c.with === 'crew') { lines.push('The Pilgrimage, a quest made for crews, opens at the Spring Equinox. Until then, you could invite your friends to make the Voyage alongside you, and share your seeds when you meet.'); }
+      if (c.water === 'window') { lines.push('Every part of these quests can be done from where you are: a window, a tap, the memory of a river.'); }
+      if (c.longing === 'calm') { lines.push('Go slowly. If you can, begin outside, with a Being who is changing gently.'); }
+      if (c.longing === 'understanding') { lines.push('The River’s waters hold many stories that help these times make sense. Linger where you find them.'); }
+      if (c.longing === 'company') { lines.push('Bring someone along: a becoming card is a lovely way to invite them.'); }
+      if (c.longing === 'action') { lines.push('At the end of the Voyage, you can send a wish for what the River might become, and it will reach the people who tend RR.'); }
+      return { tab: tab, says: says, lines: lines };
+    })(cpv || {});
     var fr = FRAMES[s.frame] || FRAMES[0];
     var t0 = new Date(), today = Date.UTC(t0.getFullYear(), t0.getMonth(), t0.getDate()), opensAt = Q ? Date.UTC(Q.opens[0], Q.opens[1] - 1, Q.opens[2]) : today, days = Math.max(0, Math.round((opensAt - today) / 86400000));
     var LINK = 'https://relationalriver.org/becoming-quest';
@@ -368,6 +424,26 @@ class Component extends DCLogic {
     var STYLES = [['moon', 'Tide and Moon', 'Night sky, Moon as she was on the day you made it, and a quiet tide'], ['herb', 'Specimen of becoming', 'A pressed fern unfurling, with a field label for your becoming'], ['seal', 'Raven’s sealed letter', 'An envelope with Raven’s wax seal, to be broken open']];
     var stepCls = function (i) { var done = [began, began && got.length >= 3, woven, s.wishSent][i], curI = !began ? 0 : (got.length < 3 ? 1 : (!woven ? 2 : 3)); return { cls: 'step' + (done ? ' done' : '') + (i === curI ? ' cur' : ''), cur: i === curI ? 'step' : 'false' }; };
     return {
+
+      cpAsking: s.cpOpen, cpShown: !s.cpOpen && !!(q.compass && q.compass.time), cpNote: s.cpNote,
+      cpQs: CPQ.map(function (cq) { return { q: cq[1], opts: cq[2].map(function (o) { return { label: o[1], on: s.cp[cq[0]] === o[0] ? 'true' : 'false', pick: function () { var c = Object.assign({}, self.state.cp); c[cq[0]] = o[0]; self.setState({ cp: c }); } }; }) }; }),
+      cpDone: function () { var c = self.state.cp; if (!c.time) { self.setState({ cpNote: 'Answer the first question, at least, and I can suggest a way in.' }); return; } if (Q) { Q.compass(c); Q.setDepth(c.depth === 'living' ? 'deep' : 'gentle'); } self.fresh({ cpOpen: false, cpNote: '' }); },
+      cpSkip: function () { self.setState({ cpOpen: false }); },
+      cpAgain: function () { self.setState({ cpOpen: true }); },
+      cpSays: rec.says, cpLines: rec.lines.map(function (t) { return { t: t }; }), cpGoLabel: rec.tab === 'voyage' ? 'Go to the Voyage' : 'Begin with the Ripple',
+      cpGo: function () { if (rec.tab === 'voyage') { self.fresh({ tab: 'voyage' }); } else { if (Q && !(self.state.q.rq || {}).started) { Q.rqStart(); } self.fresh({ tab: 'ripple' }); } setTimeout(function () { var el = document.getElementById(rec.tab); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 80); },
+      depthLabel: dv === 'deep' ? 'A gentler question, please' : 'A deeper question, please',
+      flipDepth: function () { if (Q) { Q.setDepth(dv === 'deep' ? 'gentle' : 'deep'); } self.fresh({}); },
+      ideaOpen: !s.ideaSent, ideaSent: s.ideaSent, ideaText: s.ideaText, ideaName: s.ideaName, ideaNote: s.ideaNote,
+      ideaType: function (e) { self.state.ideaText = e && e.target ? e.target.value : ''; },
+      ideaNameType: function (e) { self.state.ideaName = e && e.target ? e.target.value : ''; },
+      ideaSend: function () {
+        var v = String(self.state.ideaText || '').trim(); if (!v) { self.setState({ ideaNote: 'A few words are enough.' }); return; }
+        self.setState({ ideaNote: 'Sending…' });
+        fetch('/api/suggest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'quest', page: '/becoming-quest', text: v, name: self.state.ideaName || '', share: 'private', website: self.state.hp || '', dwell: Date.now() - self.state.t0 }) })
+          .then(function (res) { if (!res.ok) { throw new Error('status'); } self.setState({ ideaSent: true, ideaNote: '' }); })
+          .catch(function () { self.setState({ ideaNote: 'Your idea couldn’t travel just now. Please try again in a little while.' }); });
+      },
       gotCard: !!s.gift, giftAfter: open ? 'You can make one of your own: the Becoming Quest is below, and it’s free.' : 'The Becoming Quest opens at the Solstice, on 21 December. You’re warmly invited.',
       hemiLine: south ? 'Here in the south, the Solstice brings the longest day of the year.' : 'Here in the north, the Solstice brings the longest night of the year.',
       notYet: !open, isOpen: open,
@@ -407,7 +483,7 @@ class Component extends DCLogic {
       nextLine: next ? (got.length ? 'Your next water: ' + next.name + '. Any order works, though.' : 'Your first water: ' + next.name + '. Raven is waiting there with a question about becoming.') : '',
       stops: STOPS.map(function (x) { var on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, tab: began ? '0' : '-1', on: on ? 'true' : 'false', cls: 'stop' + (has(x.k) ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has(x.k) ? ', seed gathered' : ', no seed yet'), open: function () { if (!began) { return; } self.setState({ stop: x.k, draft: has(x.k) ? seeds[x.k].t : '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
       mapNote: got.length === 0 ? 'No seeds yet. Visit a water, or tap one here.' : got.length < 7 ? got.length + ' of 7 seeds gathered.' : 'All seven seeds gathered.',
-      hasStop: !!cur && began, stopName: cur ? cur.name : '', stopAsk: cur ? cur.ask : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
+      hasStop: !!cur && began, stopName: cur ? cur.name : '', stopAsk: cur ? (dv === 'deep' ? cur.deep : cur.ask) : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
       seedType: function (e) { self.state.draft = e && e.target ? e.target.value : ''; },
       seedKeep: function () { if (Q) { Q.seed(self.state.stop, self.state.draft); } self.fresh({ stop: '' }); },
       treasureLocked: got.length < 3, treasureOpen: got.length >= 3,
@@ -438,7 +514,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=4f311f12"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=a595461d"></script>
+<script src="/js/quest.js?v=785d47ca"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=173803f0"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
