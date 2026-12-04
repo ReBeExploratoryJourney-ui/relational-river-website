@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "CoFundEco Fundshare Eight: gather and share funds, solstice to solstice",
+  "description": "CoFundEco shares funds for regenerative work in a solstice-to-solstice rhythm, and its eighth fundshare round is now open. Existing and newly formed Nodes can take part when a stewardship group of at least three community members commits to help gather funds for the Fundshare Eight pool, to take part in the CoFundEco community through the year, and to share an open offer to resource regenerative work. The form has more details, and the community welcomes questions. Intentions to take part are due by 21 December 2026, for the round that runs from this winter solstice to the next; Online, with nodes in many places; Free to take part; each node helps gather funds for the shared pool. Offered by CoFundEco: Co-creating Funding Ecosystems for Regeneration. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://docs.google.com/forms/d/e/1FAIpQLSeZLFx9KBjIg_9Pk3-yaYVvDNbqNj3pVl4Q-GUGskCorcT1Dg/viewform",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "an open invitation to form or join a funding node",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://docs.google.com/forms/d/e/1FAIpQLSeZLFx9KBjIg_9Pk3-yaYVvDNbqNj3pVl4Q-GUGskCorcT1Dg/viewform"
+  },
+  "expires_at": 1797897599
+}

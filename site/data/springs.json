@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "springs": [
   {
    "id": "dtw-winter-2026",
@@ -50,7 +50,7 @@
    "when": "Friday 4 December 2026, 10:00 to 11:30am Pacific: 18:00 in the UK and Ireland",
    "where": "Online, on Zoom",
    "lang": "English",
-   "text": "A monthly gathering for people regenerating their lives, communities, bioregions, businesses and futures. The first hour is one-to-one conversations in breakout rooms, so you meet a handful of fellow travellers; the second is open conversation. Ben Roberts and the CoFundEco community, who have met since 2023 to co-create funding ecosystems for regeneration, will share what they learned at their 2026 CoFund-e-Fest, and the experiments that may grow from it. Joe from IRB, which has collaborated with Regeneration Pollination before, hopes to be there.",
+   "text": "A monthly gathering for people regenerating their lives, communities, bioregions, businesses and futures. The first hour is one-to-one conversations in breakout rooms, so you meet a handful of fellow travellers; the second is open conversation. Ben Roberts and the CoFundEco community, who have met since 2023 to co-create funding ecosystems for regeneration, are partnering with Regeneration Pollination this month to share invitations to embody the resourcing ecosystems we wish to see: Fundshare Eight, CoFund-e-Fest, and their inquiry into a commons-based way of gathering and allocating investment capital. Joe from IRB, which has collaborated with Regeneration Pollination before, hopes to be there.",
    "closes": "2026-12-04",
    "href": "https://www.regenerationpollination.earth/event-details-registration/rp-with-cofundeco-for-1st-friday-december-2026",
    "cta": "Learn more and register",
@@ -58,6 +58,44 @@
    "cost": "free",
    "costNote": "Free, on Zoom",
    "found": "Shared by Joe, from Regeneration Pollination"
+  },
+  {
+   "id": "cofundeco-fundshare-8",
+   "host": "CoFundEco: Co-creating Funding Ecosystems for Regeneration",
+   "hostHref": "https://www.r3-0.org/project_tag/community/",
+   "title": "CoFundEco Fundshare Eight: gather and share funds, solstice to solstice",
+   "kind": "An open invitation to form or join a funding node",
+   "fmt": "online",
+   "when": "Intentions to take part are due by 21 December 2026, for the round that runs from this winter solstice to the next",
+   "where": "Online, with nodes in many places",
+   "lang": "English",
+   "text": "CoFundEco shares funds for regenerative work in a solstice-to-solstice rhythm, and its eighth fundshare round is now open. Existing and newly formed Nodes can take part when a stewardship group of at least three community members commits to help gather funds for the Fundshare Eight pool, to take part in the CoFundEco community through the year, and to share an open offer to resource regenerative work. The form has more details, and the community welcomes questions.",
+   "closes": "2026-12-21",
+   "href": "https://docs.google.com/forms/d/e/1FAIpQLSeZLFx9KBjIg_9Pk3-yaYVvDNbqNj3pVl4Q-GUGskCorcT1Dg/viewform",
+   "cta": "Share your intention to take part",
+   "theme": "money",
+   "cost": "free",
+   "costNote": "Free to take part; each node helps gather funds for the shared pool",
+   "found": "Shared by Joe, from the CoFundEco Waggle Dance"
+  },
+  {
+   "id": "cofundeco-nodes-conversation-2026-12",
+   "host": "CoFundEco, hosted by Mar, Kate and Ramey",
+   "hostHref": "https://www.r3-0.org/project_tag/community/",
+   "title": "Sharing money with care: a conversation among CoFundEco node members",
+   "kind": "Online conversation",
+   "fmt": "online",
+   "when": "Thursday 10 December 2026; see the CoFundEco calendar for your local time",
+   "where": "Online",
+   "lang": "English",
+   "text": "An honest conversation about sharing and allocating resources together. Which structures help us share decision making? Can we name our needs when our privilege makes it look as if we have none? What do we assume about allocating resources, and how might we move through discomfort around money while caring for our relationships? Open to anyone curious about CoFundEco’s nodes, or about money and relationship.",
+   "closes": "2026-12-10",
+   "href": "https://teamup.com/event/show/id/NDRqJB1TdZYtvgZB4wibLAfdMoMerR",
+   "cta": "See the time and sign up",
+   "theme": "money",
+   "cost": "free",
+   "costNote": "Free",
+   "found": "Shared by Joe, from the CoFundEco Waggle Dance"
   },
   {
    "id": "rp-transition-2027-01",
