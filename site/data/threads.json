@@ -1099,6 +1099,55 @@
    ]
   },
   {
+   "id": "funding-like-water",
+   "kind": "documented",
+   "title": "Funding that flows like water, through relationships",
+   "waters": [
+    "groundwater",
+    "ocean",
+    "confluences"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "money",
+    "bio"
+   ],
+   "text": "What if gathering and sharing money for regenerative work could itself be regenerative, for everyone involved? CoFundEco, a community stewarded by Ben Roberts, grew from the group that wrote r3.0’s Blueprint on Funding Governance for Systemic Transformation, and now puts its ideas into practice. In 2026, r3.0’s Confluencing Fund, which shares funds with bioregional groups, took part as a funding ecosystem node in CoFundEco’s seventh Fund Share, with support from Kinship Earth.",
+   "how": "Documented by r3.0: its project page lists CoFundEco as an Advocation Partner continuing the Blueprint 8 work, and the notes of its July 2026 Bioregional Confluencing Community Call describe the Confluencing Fund joining CoFundEco’s Fund Share 7.",
+   "orgs": [
+    [
+     "CoFundEco",
+     "https://www.r3-0.org/project_tag/community/",
+     "Online, worldwide"
+    ],
+    [
+     "r3.0",
+     "https://www.r3-0.org/wp-content/uploads/2022/09/r3.0-Blueprint-8-Funding-Governance-for-Systemic-Transformation.pdf",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "r3.0 Advocation Partners: Co-creating Funding Ecosystems for Regeneration",
+     "https://www.r3-0.org/project_tag/community/"
+    ],
+    [
+     "r3.0 Bioregional Confluencing Community Call, July 2026 (PDF)",
+     "https://www.r3-0.org/wp-content/uploads/2026/07/r3.0-Bioregional-Confluencing-Community-Call-7-22-2026-Spotlight-Upper-New-Bioregion.pdf"
+    ],
+    [
+     "r3.0 Blueprint 8: Funding Governance for Systemic Transformation (PDF)",
+     "https://www.r3-0.org/wp-content/uploads/2022/09/r3.0-Blueprint-8-Funding-Governance-for-Systemic-Transformation.pdf"
+    ],
+    [
+     "Ben Roberts on the CoFundEco community (Medium)",
+     "https://medium.com/@ben_roberts/kudos-for-your-commitment-to-shifting-the-funding-paradigm-for-networks-brendon-and-fito-bec58dd3ea08"
+    ]
+   ]
+  },
+  {
    "id": "reclaiming-progress",
    "kind": "documented",
    "title": "Reclaiming progress: counting what growth leaves out",

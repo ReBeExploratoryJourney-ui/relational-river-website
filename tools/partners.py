@@ -425,6 +425,17 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "CoFundEco: Co-creating Funding Ecosystems for Regeneration",
+  "place": "Online, with funding ecosystems in bioregions around the world",
+  "text": "A co-creation community learning how money for regenerative work can be gathered and shared in ways that regenerate everyone involved, rather than extract from them. It grew from the working group that wrote r3.0’s 2022 Blueprint on Funding Governance for Systemic Transformation, and now supports existing and emerging funding ecosystems, where networks and bioregions gather and flow funds through relationships, with rounds of Fund Shares among funding ecosystem nodes.",
+  "theme": "Regenerative funding",
+  "k": "money",
+  "href": "https://www.r3-0.org/project_tag/community/",
+  "links": [["Explore the CoFundEco map", "https://kumu.io/bp8"], ["Read r3.0 Blueprint 8: Funding Governance for Systemic Transformation", "https://www.r3-0.org/wp-content/uploads/2022/09/r3.0-Blueprint-8-Funding-Governance-for-Systemic-Transformation.pdf"]],
+  "founder": "Stewarded by Ben Roberts, of the Conversation Collaborative, with the CoFundEco community; a member of the r3.0 Advocation Partner Program",
+  "shaped": False
+ },
+ {
   "name": "Hawkwood Centre for Future Thinking",
   "place": "Near Stroud, in the Gloucestershire countryside of the Cotswolds, England",
   "text": "An arts and educational charity on a sustainably run estate, bringing thinkers, changemakers, systems practitioners and artists together to imagine and shape better futures. Courses in ecology and regenerative futures, leadership, creativity and wellbeing, artist residencies, and a twelve-month Fellowship for people whose work could help transform our world. Stroud Community Agriculture tends an organic farm in its grounds.",
