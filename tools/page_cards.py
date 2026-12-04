@@ -100,6 +100,7 @@ CARDS = {
     'tributaries': ('Tributaries', 'Films, talks and readings that help these times make sense.'),
     'capital-journey': ('The Capital journey', 'A journey about money as part of the living world.'),
     'wooville': ('Wooville', 'Take the ferry to a small town of mystical and magical offerings.'),
+    'swimming-hole': ('The Swimming Hole', 'Swim at your own depth with the polycrisis and the metacrisis.'),
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
     'streams': ('Streams', 'Small practices for ordinary days, like sitting with a tree or listening to water.'),
     'lakes': ('Lakes', 'Circles, fellowships and retreats where people slow down together.'),

@@ -1,11 +1,10 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
     "https://relationalriver.org/murmurations/spring-dtw-winter-2026.json",
-    "https://relationalriver.org/murmurations/spring-la-heat-plan-workshop-2026.json",
     "https://relationalriver.org/murmurations/spring-rp-cofundeco-2026-12.json",
     "https://relationalriver.org/murmurations/spring-rp-transition-2027-01.json",
     "https://relationalriver.org/murmurations/spring-ncsa-home-electrification-2026.json",
@@ -19,10 +18,8 @@
     "https://relationalriver.org/murmurations/spring-trp-vancouver.json",
     "https://relationalriver.org/murmurations/spring-trp-americas.json",
     "https://relationalriver.org/murmurations/spring-biofi-deepdive-2026-12.json",
-    "https://relationalriver.org/murmurations/spring-essense-stewardship-2026-12.json",
     "https://relationalriver.org/murmurations/spring-essense-imagination-2026-12.json",
     "https://relationalriver.org/murmurations/spring-xerces-invertebrates-2026-12.json",
-    "https://relationalriver.org/murmurations/spring-otherwise-grieving-together-2026-12.json",
     "https://relationalriver.org/murmurations/spring-kincentric-governance-2026-12.json",
     "https://relationalriver.org/murmurations/spring-7gl-lodge-2026-12.json",
     "https://relationalriver.org/murmurations/spring-pham-2027-tokyo.json",

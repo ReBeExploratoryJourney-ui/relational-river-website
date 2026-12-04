@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relational River · the Swimming Hole</title>
+<meta name="description" content="The Swimming Hole: swim at your own depth with the polycrisis and the metacrisis, from the edge to the oldest stones, with Indigenous voices, a place to float, and a far bank of possibility.">
+<meta property="og:title" content="Relational River · the Swimming Hole">
+<meta property="og:description" content="The Swimming Hole: swim at your own depth with the polycrisis and the metacrisis, from the edge to the oldest stones, with Indigenous voices, a place to float, and a far bank of possibility.">
+<meta property="og:image" content="https://relationalriver.org/og/page-swimming-hole.png?v=2">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/assets/621b5e5167095299f6f29e7b96675bac.png);mask-image:url(/assets/621b5e5167095299f6f29e7b96675bac.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/assets/9949bcc23a8bf2593838a70af72f248c.png);mask-image:url(/assets/9949bcc23a8bf2593838a70af72f248c.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#F5EEE1;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tornbtn{-webkit-mask-image:url(/assets/232fefe1f5d15d4abbe5b6dde9a575e8.png);mask-image:url(/assets/232fefe1f5d15d4abbe5b6dde9a575e8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:transparent;border:none;padding:10px 12px;min-height:52px;cursor:pointer;border-radius:16px 20px 14px 22px}
+.step:hover{background:#EDE4D3}
+.step.on{background:#F2D3BC;font-weight:600}
+.num{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;width:30px;height:30px;border-radius:48% 52% 46% 54%;border:2px solid #9A5B32;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.field{font-family:Jost,sans-serif;font-size:17px;line-height:1.45;padding:12px 14px;box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #8C8178;border-radius:14px 18px 12px 16px;background:#FFFDF8;color:#2F2B28}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
+.holeart{border-radius:22px 30px 18px 26px}
+@media (max-width: 700px){h1{font-size:40px!important}}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="/flow" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="/flow"><b>The River</b><span>the whole River at a glance</span></a><a href="/source"><b>The source</b><span>a minute of gentle questions</span></a><a href="/ways-in"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="/"><b>The arrival</b><span>watch the Beings gather</span></a><a href="/river-words"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="/streams"><b>Streams</b><span>small practices for ordinary days</span></a><a href="/tributaries"><b>Tributaries</b><span>films, talks and readings</span></a><a href="/ways-of-seeing"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="/riparian"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="/delta"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="/eddies"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="/moon"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="/capital-journey"><b>Capital journey</b><span>money as part of the living world</span></a><a href="/canyon"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a><a href="/swimming-hole"><b>The Swimming Hole</b><span>swim with the polycrisis and metacrisis</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="/springs"><b>Springs</b><span>offerings to join soon</span></a><a href="/lakes"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="/islands"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="/local-currents"><b>Local currents</b><span>groups and circles near you</span></a><a href="/ocean"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="/confluences"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="/harbour"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="/wooville"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="/hylo"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="/well"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="/channels"><b>Channels</b><span>ways to act, from small to large</span></a><a href="/waterfall"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="/estuary"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="/canal"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="/groundwater"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="/boat" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 36px">
+<a href="/flow" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -20px">Back to the whole River</a>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Swimming Hole · polycrisis and metacrisis</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 56px; letter-spacing: -0.03em; line-height: 1">Swim with the polycrisis and the metacrisis</h1>
+<p style="margin: 0; font-size: 19px; max-width: 780px; line-height: 1.55">Two words have been helping many people make sense of these times: <b>polycrisis</b>, the way so many crises have become tangled together, and <b>metacrisis</b>, the crisis within and between them all. This page explains each one simply, with links to the people behind them, and invites you to feel your way into them at your own depth.</p>
+<p style="margin: 0; font-size: 17px; max-width: 780px; line-height: 1.55">Most rivers have a swimming hole somewhere: a deep, still pool where the current slows and the stones warm in the sun. Some people wade in up to their knees. Some dive to the bottom. Some lie back and float. Here you go in at the edge and swim down, one depth at a time, to the oldest stones, then float, and climb out on the far bank.</p>
+<p style="margin: 0; font-size: 16px; max-width: 780px; line-height: 1.55; font-style: italic; color: #C9CCD6">Go at your own pace, and come up for air whenever you need to. Some depths are heavy, and the Eddies are always close. Nobody knows exactly where these waters lead: we swim with curiosity, together.</p>
+</div>
+
+<svg class="holeart" viewBox="0 0 1000 320" role="img" aria-label="A drawing of a swimming hole in a river: a deep green pool held by warm boulders, with a sycamore leaning over the water and a rope swing hanging from one branch. Sunlight glints on ripples, and the water darkens toward the middle, where it is deepest." style="width: 100%; height: auto; display: block">
+<defs>
+<radialGradient id="pool" cx="0.5" cy="0.55" r="0.55"><stop offset="0" stop-color="#0E3A4A"/><stop offset="0.45" stop-color="#1D5E6B"/><stop offset="0.8" stop-color="#3C8A86"/><stop offset="1" stop-color="#7FB8A8"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D3BC"/><stop offset="1" stop-color="#E9E4D0"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="1000" height="320" fill="url(#sky)"/>
+<path d="M0 120 C 120 96 220 110 320 98 C 430 86 540 104 640 92 C 760 80 880 100 1000 90 L1000 180 L0 180 Z" fill="#9DB48A"/>
+<path d="M0 150 C 160 132 300 146 460 136 C 620 126 800 142 1000 132 L1000 200 L0 200 Z" fill="#7FA36B"/>
+<path d="M60 40 C 40 70 30 90 46 130 L 70 150 L 90 120 C 110 80 96 52 60 40 Z" fill="#5E8A50" opacity="0.8"/>
+<g transform="translate(760 0)"><path d="M70 220 C 66 170 58 130 40 92 C 30 72 34 56 46 44" fill="none" stroke="#C9C1B4" stroke-width="16" stroke-linecap="round"/><path d="M48 92 C 90 70 150 66 200 74" fill="none" stroke="#C9C1B4" stroke-width="9" stroke-linecap="round"/><ellipse cx="44" cy="40" rx="78" ry="40" fill="#6E9659"/><ellipse cx="150" cy="60" rx="70" ry="30" fill="#7FA36B"/><ellipse cx="0" cy="70" rx="50" ry="26" fill="#5E8A50"/><line x1="170" y1="76" x2="160" y2="196" stroke="#8C5A3C" stroke-width="2"/><rect x="146" y="194" width="28" height="6" rx="2" fill="#8C5A3C"/></g>
+<ellipse cx="480" cy="236" rx="400" ry="82" fill="url(#pool)"/>
+<g fill="none" stroke="#DCEFF1" stroke-linecap="round" opacity="0.8"><path d="M300 214 C 330 208 360 208 390 214" stroke-width="2"/><path d="M560 200 C 600 194 640 196 670 204" stroke-width="2"/><path d="M420 262 C 460 256 500 256 540 262" stroke-width="1.5" opacity="0.6"/><ellipse cx="480" cy="238" rx="60" ry="12" stroke-width="1.2" opacity="0.5"/><ellipse cx="480" cy="238" rx="110" ry="22" stroke-width="1" opacity="0.35"/></g>
+<g fill="#F5EEE1"><circle cx="352" cy="206" r="2.2"/><circle cx="612" cy="196" r="2"/><circle cx="508" cy="252" r="1.6"/><circle cx="246" cy="236" r="1.6"/></g>
+<path d="M40 320 C 50 268 96 238 150 236 C 196 234 220 262 230 300 L 236 320 Z" fill="#C48A5C"/>
+<path d="M150 236 C 196 234 220 262 230 300" fill="none" stroke="#2F2B28" stroke-opacity="0.2" stroke-width="1.5"/>
+<path d="M210 320 C 220 290 252 276 290 280 C 320 284 334 302 338 320 Z" fill="#D9A877"/>
+<path d="M700 320 C 708 282 744 262 790 262 C 840 262 876 284 890 320 Z" fill="#B9845E"/>
+<path d="M840 320 C 856 294 900 280 950 286 C 980 290 996 304 1000 320 Z" fill="#E6C394"/>
+<path d="M0 320 C 0 300 14 288 36 290 C 54 292 62 306 64 320 Z" fill="#9A6545"/>
+</svg>
+
+<blockquote class="torn tl" style="margin: 0; background: #DCE6D2; padding: 36px 44px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28">
+<p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1.25">“The times are urgent, let us slow down.”</p>
+<cite style="font-size: 15px; font-style: italic">Bayo Akomolafe, poet and philosopher</cite>
+</blockquote>
+
+<section id="depths" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<nav aria-label="Depths of the Swimming Hole" class="torn tall tl" style="flex: 1 1 300px; max-width: 360px; background: #FBF7EF; padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 12px 10px">Into the water</div>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="7"><button class="{{s.cls}}" aria-current="{{s.cur}}" onClick="{{s.pick}}"><span class="num" aria-hidden="true">{{s.n}}</span><span>{{s.name}}</span></button></sc-for>
+</nav>
+<article id="depth" aria-live="polite" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">{{water}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{title}}</h2>
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 660px">{{p.t}}</p></sc-for>
+<sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; font-style: italic; border-left: 3px solid #9FD3DC; padding-left: 12px; max-width: 640px">{{care}} <a href="/eddies">Rest in the Eddies</a></p></sc-if>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; font-style: italic">
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
+</ul>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start" onClick="{{next}}">{{nextLabel}}</button></sc-if>
+</article>
+</section>
+
+<sc-if value="{{hasOffers}}" hint-placeholder-val="{{ true }}">
+<section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Swimming further at this depth</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; align-items: start">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3"><article class="{{o.cls}}" style="background: {{o.bg}}; padding: 30px 26px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{o.kind}}</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 19px">{{o.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">{{o.text}}</p><a href="{{o.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{o.cta}}</a></article></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+<section id="carry" class="torn tl" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px">What will you carry out of the water?</h2>
+<label for="carryIn" style="font-size: 17px; line-height: 1.5">A word, a question, a feeling, or something you would love to be possible by 2039.</label>
+<input id="carryIn" class="field" type="text" maxlength="80" autocomplete="off" value="{{carryDraft}}" onChange="{{typeCarry}}" placeholder="For example: slow down, and notice who else is in the room">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button class="go tornbtn" onClick="{{keepCarry}}">Keep it in your Boat</button>
+<a href="/waterfall" class="lnk">Or let it tumble into the Waterfall, to see what it might feed</a>
+</div>
+<sc-if value="{{carryNote}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 16px; font-style: italic">{{carryNote}} <sc-if value="{{needsBoat}}" hint-placeholder-val="{{ false }}"><button class="linkbtn" onClick="{{buildBoat}}">Build your Boat to keep it</button></sc-if><sc-if value="{{inBoat}}" hint-placeholder-val="{{ false }}"><a href="/boat#gathered">See it in your Boat</a></sc-if></p></sc-if>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">What you carry stays on this device, inside your Boat, unless you have chosen to keep your Boat with an IRB account. You can change or remove it there at any time.</p>
+</section>
+</sc-if>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
+<div class="torn tl" style="background: #CFE1E4; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Swim further, with others</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">2039, from Perspectiva</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">A new initiative led by Jonathan Rowson and a wide founding faculty, helping people deepen their relationship with time and orient to the decade ahead. It is beginning slowly, with four-week Fathoms on what is happening beneath events, videos starting with <i>Living in the Metacrisis</i>, and an entry course on the metacrisis, <i>Time to Realise</i>.</p>
+<a href="https://twenty30nine.substack.com" class="lnk">Follow 2039 on Substack</a>
+<a href="https://www.youtube.com/@Twenty30Nine" class="lnk">Watch on the 2039 channel</a>
+<a href="https://perspecteeva.substack.com/p/introducing-2039" class="lnk">Read Introducing 2039</a>
+</div>
+<div class="torn tr" style="background: #E6E2F2; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Not alone in the water</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Swim with a friend, a class or a circle</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">These depths are good to explore together. Take one depth at a time, read it aloud, and share what the questions bring up. Then find others who meet regularly to make sense of these times.</p>
+<a href="/lakes" class="lnk">Find a circle in the Lakes</a>
+<a href="/islands" class="lnk">Visit the Islands of coherence</a>
+</div>
+<div class="torn tl" style="background: #F2D3BC; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">If this stirs something</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Heavy water, gentle care</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Thinking about crises can bring up fear, grief, anger or numbness. All of it belongs. And if life is already asking a great deal of you, just getting through the day is enough. These waters will still be here another time.</p>
+<a href="/eddies" class="lnk">Pause in the Eddies</a>
+<a href="/streams" class="lnk">Try a small practice in the Streams</a>
+</div>
+</section>
+
+<section class="torn tr" style="background: #FBF7EF; padding: 32px 40px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">How RR swims here</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; max-width: 860px">RR links each idea to the people who offered it, in their own words wherever possible, and honours Indigenous thinkers whose peoples have lived through the ending of worlds before. Their published work is shared here; teachings that are not theirs to give away, RR does not tell. The metacrisis and polycrisis are still being understood, and the people who name them do not all agree. RR offers these waters as a place to explore, with humility, in service of life, love, kindness and care for all.</p>
+</section>
+
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to everyone whose work this pool points to, including Edgar Morin, Anne Brigitte Kern, Adam Tooze, the Cascade Institute, Jonathan Rowson and Perspectiva, Daniel Schmachtenberger, Zak Stein, Kyle Powys Whyte, Tyson Yunkaporta, Vanessa Machado de Oliveira and Bayo Akomolafe.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var start = 0;
+    try { var h = (location.hash || '').replace('#', ''); var m = /^depth-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(6, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    this.draft = '';
+    this.state = { i: start, note: '', needsBoat: false, inBoat: false };
+  }
+  boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
+  carryItem(v) { return { id: 'swimming-hole:carried', title: 'Carried out of the Swimming Hole: ' + v, kind: 'Swimming Hole · what you carried out', by: 'Carried by you, from the Swimming Hole', href: '/swimming-hole#depth-7' }; }
+  go(k) {
+    this.setState({ i: k, note: '', needsBoat: false });
+    try { history.replaceState(null, '', '#depth-' + (k + 1)); } catch (x) {}
+    setTimeout(function () { var el = document.getElementById('depth'); if (el && el.scrollIntoView) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } }, 60);
+  }
+  renderVals() {
+    var self = this, s = this.state, i = s.i;
+    // [where, name in the list, title, paragraphs, care note or '', prompts, offers]
+    var S = [
+      ['The edge', 'Toes in', 'Toes in, at the edge', [
+        'Before swimming, it helps to notice how you are arriving. Some people come to these words curious, some tired, some frightened, some fired up. All of it is welcome at the water’s edge.',
+        'The word crisis comes from the Greek krisis: a turning point, like the moment in an illness when things turn toward recovery, or not. A crisis is also a time of deciding. The two words in this pool, polycrisis and metacrisis, are ways of making sense of a time when so many things seem to be turning at once.'
+      ], 'If the news already feels like too much, it is fine to sit on a warm stone and simply watch the water today.', ['How are you arriving at the water today?', 'When you hear the word crisis, what do you notice in your body?', 'Who would you like beside you at the edge of the water?'], []],
+      ['Wading in', 'Polycrisis', 'Polycrisis: many crises, one water', [
+        'The word polycrisis was first offered in 1999 by the complexity thinkers Edgar Morin and Anne Brigitte Kern, in their book Homeland Earth. They saw that the deepest problem of the time was not any single crisis, but the way so many crises had become woven together.',
+        'The word returned in 2022, as the effects of the pandemic, war in Ukraine, climate change and rising prices fed into one another. The historian Adam Tooze helped bring it into wide use, and researchers at the Cascade Institute, working with colleagues at the Potsdam Institute and elsewhere, offered a careful definition: a global polycrisis happens when crises in several global systems become causally entangled, in ways that seriously harm people’s prospects.',
+        'Picture several streams pouring into one pool. Soon you cannot tell which water came from where, and a surge in one stirs up all the others.'
+      ], '', ['Which crises do you notice touching one another where you live?', 'When one thing goes wrong in your life, what else tends to wobble?', 'Where do you see care spreading from one place to another, as well as harm?'], [
+        ['Research · Cascade Institute', 'The Polycrisis program', 'How today’s global crises are linked, how they amplify one another, and how this turbulent period could still be steered toward greater well-being.', 'https://cascadeinstitute.org/polycrisis/', 'Visit the Cascade Institute'],
+        ['Paper · Global Sustainability', 'Global polycrisis: the causal mechanisms of crisis entanglement', 'Michael Lawrence, Thomas Homer-Dixon, Johan Rockström and colleagues (2024), free to read.', 'https://doi.org/10.1017/sus.2024.1', 'Read the paper']
+      ]],
+      ['Under the surface', 'Hidden currents', 'Currents under the surface', [
+        'Under a calm surface, a swimming hole can hold strong currents. Polycrisis researchers describe something similar: slow stresses build for years, such as soils wearing thin, debts rising or trust fraying, until a fast trigger, such as a drought or a war, tips one system into crisis, and that crisis spills into others.',
+        'Swimmers learn that when a current pulls you out, fighting straight against it wears you out. You float, catch your breath and swim across the current, toward the side. Something like this may be true here too: panic and exhaustion help no one, and noticing the shape of the water helps a great deal.',
+        'Jonathan Rowson of Perspectiva gently questions the word polycrisis. It describes the world’s systems going wrong as if from the outside, measured and mapped, and it can leave us feeling like despairing spectators. That is one reason to swim deeper.'
+      ], 'If you feel the pull of despair here, float for a while. Rest is part of swimming.', ['What slow stresses do you sense building in your life or your place?', 'What helps you float, rather than fight, when things pull at you?', 'Who notices the currents early where you live?'], [
+        ['Essay · Perspectiva', 'Prefixing the World', 'Jonathan Rowson on polycrisis, permacrisis and metacrisis, and why the prefix we choose matters.', 'https://perspecteeva.substack.com/p/prefixing-the-world', 'Read the essay']
+      ]],
+      ['The deep', 'Metacrisis', 'Metacrisis: the crisis within the crises', [
+        'Further down, the water is cooler and quieter. Here people use another word: metacrisis. Meta can mean within, between and beyond. The metacrisis is the crisis within and between all the others: a root that is somehow both one and many.',
+        'Perspectiva describes the metacrisis, in RR’s paraphrase, as arising from persistently misunderstanding, misvaluing and misusing reality, and from the spiritual and material exhaustion of modernity. Rather than only asking what is breaking, it asks how we see, what we value, and how we relate to one another and to the rest of life.',
+        'Others swim here too. Daniel Schmachtenberger and Zak Stein, of The Consilience Project, speak of a metacrisis arising from patterns that run beneath our many risks, such as rivalry, short-term incentives and ever more powerful technology. Their emphases differ from Perspectiva’s, and that is part of the richness of the pool.'
+      ], 'This depth can feel heavy. You can come up for air at any time.', ['Beneath the crises you notice, what do you sense is happening at the roots?', 'How does the way you see the world shape what you do each day?', 'What do you value that the world around you often does not?'], [
+        ['Video · 2039', 'Living in the Metacrisis', 'The first video from 2039, Perspectiva’s new initiative, with Jonathan Rowson.', 'https://www.youtube.com/watch?v=NNa6iw2s_FU', 'Watch the video'],
+        ['Podcast · The Great Simplification', 'Bend not Break, with Daniel Schmachtenberger', 'Nate Hagens talks with Daniel Schmachtenberger about sensemaking, uncertainty and purpose.', 'https://www.thegreatsimplification.com/episode/31-daniel-schmachtenberger', 'Listen to the episode']
+      ]],
+      ['The oldest stones', 'Older waters', 'Older waters: Indigenous ways of knowing', [
+        'At the bottom of the pool lie stones far older than any of these words. For many Indigenous peoples, the ending of a world is not new. Colonisation, dispossession and the destruction of lands and waters have already ended worlds, and peoples have survived, resisted and continued.',
+        'The Potawatomi philosopher Kyle Powys Whyte cautions that the language of crisis has often been used to justify harm, by treating the present as unprecedented and too urgent for care. He describes, in some Indigenous traditions, a different way of knowing that centres kinship and the moral bonds that let people respond well together. He calls it an epistemology of coordination.',
+        'Tyson Yunkaporta, an Aboriginal scholar of the Apalech Clan, looks at global systems through Indigenous patterns of thinking in his book Sand Talk. And Vanessa Machado de Oliveira, whose family heritage is German and Indigenous, invites us to hospice modernity: to accompany a dying way of life with care and honesty, while making room for what is being born.'
+      ], '', ['What older ways of knowing are close to you, in your family, your place or your culture?', 'Consider who lived on these lands before it became this nation or state, and whether they still live here now.', 'How might kinship change the way you meet hard times?'], [
+        ['Chapter · Kyle Powys Whyte', 'Against Crisis Epistemology', 'From the Handbook of Critical Indigenous Studies (2021), edited by Aileen Moreton-Robinson, Linda Tuhiwai Smith, Chris Andersen and Steve Larkin.', 'https://papers.ssrn.com/abstract=3891125', 'Read the chapter'],
+        ['Book · Tyson Yunkaporta', 'Sand Talk', 'How Indigenous thinking can help with global crises, from echidnas to evolution and cosmology to cooking.', 'https://www.textpublishing.com.au/books/sand-talk', 'See the book'],
+        ['Book · Vanessa Machado de Oliveira', 'Hospicing Modernity', 'Facing humanity’s wrongs, and what that means for activism, with the Gesturing Towards Decolonial Futures collective.', 'https://decolonialfutures.net/hospicingmodernity/', 'Learn about the book']
+      ]],
+      ['Floating', 'Float and rest', 'Floating: slowing down in urgent times', [
+        'Lie back, and the water holds you. When Bayo Akomolafe invites us to slow down in urgent times, he does not mean doing nothing. He means deepening awareness: noticing the others in the room, the roots of things, and the paths hiding in what seems obvious.',
+        'Many who swim in these waters sense that the metacrisis is, at heart, a crisis of relationship: a feeling of separation from one another and from the rest of nature. If so, relationship is also where repair can begin. This is at the heart of the Relational River: Nature Collaboration, nature collaborating with nature, with people as part of the living world among all the Beings around us.',
+        'You do not have to understand all of this to belong here. Floating is a way of knowing too.'
+      ], '', ['Where in your body do you feel held right now?', 'Which Being near you, a tree, a bird, a stone, could you slow down with this week?', 'Which relationship in your life would you love to tend more deeply?'], [
+        ['Essay · Bayo Akomolafe', 'The Times are Urgent: Let’s Slow Down', 'Bayo Akomolafe’s open letter on a different kind of urgency, rooted in the intimacy of our relationships.', 'https://www.bayoakomolafe.net/post/the-times-are-urgent-lets-slow-down', 'Read on his site'],
+        ['On the River · the Riparian', 'The Kinship Current', 'A guided journey into kinship with one Being near you, from attention to reverence, care and voice.', '/riparian', 'Visit the Riparian']
+      ]],
+      ['The far bank', 'Climbing out', 'Climbing out, toward what is possible', [
+        'Swimmers climb out somewhere a little new, downstream of where they went in, and the world looks different with wet hair. Perspectiva draws a distinction that may help here: probability is what the trends suggest will happen; possibility is what human agency, imagination and the unseen can still bring about.',
+        'Their new initiative, 2039, invites people to deepen their relationship with time and look to the decade ahead: far enough away to feel different from today, close enough to be an ordinary day in someone’s life. They hope to help people become “agents of the great unfolding rather than spectators of the great unravelling.”',
+        'RR swims alongside with gratitude, as one stream among many. Nobody knows exactly where this water leads. We feel our way, with curiosity, together.'
+      ], '', ['What would you love to be possible where you live by 2039?', 'What will you carry out of the water today?', 'Who will you swim with next?'], [
+        ['Initiative · Perspectiva', '2039', 'Fathoms, courses, videos and a co-created practice of middlesight, for finding your bearings in the medium term.', 'https://twenty30nine.substack.com', 'Follow 2039'],
+        ['On the River · Ways of seeing', 'Three horizons', 'A short lesson on the three horizons, a way of holding today, the transition and the hoped-for future all at once.', '/ways-of-seeing', 'Visit Ways of seeing'],
+        ['On the River · the Canyon', 'Names for this time', 'Walk downstream past the names people have offered for this time, toward the Symbiocene.', '/canyon', 'Walk down the Canyon']
+      ]]
+    ];
+    var bgs = ['#CFE1E4', '#F2D3BC', '#DCE6D2', '#E6E2F2'];
+    var cur = S[i], last = S.length - 1;
+    return {
+      steps: S.map(function (st, k) { var on = k === i; return { n: String(k + 1), name: st[1], cls: on ? 'step on' : 'step', cur: on ? 'step' : 'false', pick: function () { self.go(k); } }; }),
+      water: 'Depth ' + (i + 1) + ' of ' + S.length + ' · ' + cur[0], title: cur[2],
+      paras: cur[3].map(function (t) { return { t: t }; }),
+      hasCare: !!cur[4], care: cur[4],
+      prompts: cur[5].map(function (t) { return { t: t }; }),
+      hasNext: i < last, nextLabel: i < last ? 'Swim on: ' + S[i + 1][1] : '', next: function () { self.go(Math.min(last, i + 1)); },
+      hasOffers: cur[6].length > 0,
+      offers: cur[6].map(function (o, k) { return { kind: o[0], title: o[1], text: o[2], href: o[3], cta: o[4], bg: bgs[k % bgs.length], cls: 'torn ' + (k % 2 ? 'tr' : 'tl') }; }),
+      isLast: i === last,
+      carryDraft: this.draft,
+      typeCarry: function (e) { self.draft = e && e.target ? String(e.target.value || '').slice(0, 80) : ''; },
+      carryNote: s.note, needsBoat: s.needsBoat, inBoat: s.inBoat,
+      keepCarry: function () {
+        var el = document.getElementById('carryIn'); var v = String((el && el.value) || self.draft || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        if (!v) { self.setState({ note: 'Write something first, then keep it.', needsBoat: false, inBoat: false }); return; }
+        self.draft = v;
+        var b = self.boatRead();
+        if (b) {
+          b.gathered = Array.isArray(b.gathered) ? b.gathered : [];
+          var it = self.carryItem(v); it.at = new Date().toISOString();
+          b.gathered = b.gathered.filter(function (g) { return g && g.id !== it.id; }); b.gathered.push(it); b.dirty = true;
+          try { localStorage.setItem('rr.boat.v1', JSON.stringify(b)); } catch (x) {}
+          if (window.RiverBoat) { window.RiverBoat.touched(); }
+          self.setState({ note: 'Kept in your Boat: “' + v + '”.', needsBoat: false, inBoat: true });
+        } else {
+          self.setState({ note: 'Worth carrying: “' + v + '”.', needsBoat: true, inBoat: false });
+        }
+      },
+      buildBoat: function () { var v = self.draft; try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: 'gathered', item: self.carryItem(v) })); } catch (x) {} window.location.href = '/boat'; }
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=4f311f12"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=4037661d"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=5d5f3365"></script>
+<script src="/js/river-words.js?v=30210af5"></script>
+<script src="/js/offer.js?v=774989c4"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/river-runtime.js?v=a8172196"></script>
+</body>
+</html>

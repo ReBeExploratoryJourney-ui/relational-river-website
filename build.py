@@ -32,6 +32,7 @@ PAGES = {
     'Tributary': ('tributaries.html', '/tributaries', 'Films, talks and readings that help the moment make sense.'),
     'CapitalJourney': ('capital-journey.html', '/capital-journey', 'A journey about money as part of the living world.'),
     'Canyon': ('canyon.html', '/canyon', 'The Canyon: walk downstream through the names offered for this time, from the Holocene and the Anthropocene to the Symbiocene, with Indigenous voices first.'),
+    'SwimmingHole': ('swimming-hole.html', '/swimming-hole', 'The Swimming Hole: swim at your own depth with the polycrisis and the metacrisis, from the edge to the oldest stones, with Indigenous voices, a place to float, and a far bank of possibility.'),
     'Wooville': ('wooville.html', '/wooville', 'Wooville: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.'),
     'Streams': ('streams.html', '/streams', 'Small practices for ordinary days: Sit Spots, listening to water, making pictures with Beings.'),
     'Lakes': ('lakes.html', '/lakes', 'Circles, fellowships and retreats where we slow down together.'),

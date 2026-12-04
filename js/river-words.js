@@ -49,6 +49,9 @@
     ['canal', 'The Canal', 'waters', 'Guided paths toward deeper learning and offerings, climbed one step at a time, only when you are ready.', ['the Canal']],
     ['the-well', 'The Well', 'waters', 'Where you can offer what you can give, such as time or skills, and ask for what you need.', ['the Well']],
     ['wooville', 'Wooville', 'waters', 'A small town across the water, reached by ferry from the Harbour, where mystical and magical offerings live. “Woo” is said there with reverence and play, never as a put-down.', ['Wooville']],
+    ['polycrisis', 'Polycrisis', 'time', 'When crises in many systems, such as climate, food, money and health, become tangled together and make each other worse. A word first offered by Edgar Morin and Anne Brigitte Kern in 1999.', ['polycrisis', 'Polycrisis']],
+    ['metacrisis', 'Metacrisis', 'time', 'The crisis within and between all the other crises: roots in how we see, value and relate to reality, one another and the rest of life.', ['metacrisis', 'Metacrisis', 'meta-crisis']],
+    ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
     ['canyon', 'The Canyon', 'waters', 'A walk through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']]
   ];
   var GROUPS = [['everyday', 'Everyday River words'], ['place', 'Place'], ['people', 'People and gathering'], ['ideas', 'Ideas'], ['time', 'Names for this time'], ['waters', 'The waters of the River']];
