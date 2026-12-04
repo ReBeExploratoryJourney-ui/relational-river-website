@@ -28,6 +28,8 @@ Joe asked for the Canyon to be the main feature of Issue 3.
 
 - New in the River (added 3 Dec): Care Motika (https://www.caremotika.com), a friend of IRB from Schumacher College, is now a Woo in Wooville, and her online series Acupoint Poetics: The Body Is a Mirror (five Sundays from 10 January 2027, 17:00 to 19:00 CET) is in Springs. She is a licensed acupuncturist, herbalist and sound healer in Slovenia; describe her work in her own framing and make no health claims.
 
+- New in the River (added 4 Dec): Jeremy Lent and Ecocivilization. The Deep Transformation Network (https://deeptransformation.network) is in the Ocean; his book Ecocivilization: Making a World that Works for All (Melville House, 2026) is in the Tributaries; and the thread "Ecocivilization: what a world built on interconnection could look like" links his Accidental Gods conversation with Manda Scott. Joe's language note: always say "nature collaboration", never "nature connection" (nature connecting with nature).
+
 ## Issue 4 (Tuesday 15 December 2026): announce the Becoming Quest
 
 Joe asked for the Becoming Quest, RR's first seasonal quest, to be shared widely before the Solstice. Give it its own section, right after the greeting, with the heading "A quest for the Solstice: the Becoming Quest". Use this text (lightly adapt to fit the issue, keep the meaning). Never mention any hidden places on the River.
