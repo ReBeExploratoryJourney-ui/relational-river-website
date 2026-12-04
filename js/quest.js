@@ -57,6 +57,7 @@
     var pz = later(a.piece, b.piece); if (pz) { out.piece = pz; }
     var rq = later(a.rq, b.rq); if (rq) { out.rq = rq; }
     var cd = later(a.card, b.card); if (cd) { out.card = cd; }
+    var gp = later(a.group, b.group); if (gp) { out.group = gp; }
     var cp = later(a.compass, b.compass); if (cp) { out.compass = cp; }
     var dp = later(a.depth, b.depth); if (dp) { out.depth = dp; }
     return out;
@@ -120,7 +121,7 @@
   function ask(k) {
     var st = STOPS.filter(function (x) { return x.k === k; })[0]; if (!st) { return; }
     addCss(); close(); lastFocus = document.activeElement;
-    var s = state(), had = s.seeds[k] && s.seeds[k].t ? s.seeds[k].t : '', dv = depth(), qtext = dv === 'deep' ? st.deep : st.ask;
+    var s = state(), had = s.seeds[k] && s.seeds[k].t ? s.seeds[k].t : '', dv = depth(), qtext = askFor(st);
     var n = Object.keys(s.seeds).filter(function (q) { return s.seeds[q] && s.seeds[q].t; }).length;
     note = document.createElement('div'); note.className = 'tq-note'; note.setAttribute('role', 'dialog'); note.setAttribute('aria-modal', 'false'); note.setAttribute('aria-label', 'Raven’s question at ' + st.name);
     note.innerHTML = '<p class="k">The Becoming Quest · ' + esc(st.name) + '</p>' +
@@ -154,8 +155,8 @@
   }
   function wake() {
     if (!open() || !begun()) { return; }
-    var p = here(), st = STOPS.filter(function (x) { return x.path === p; })[0];
-    if (st) { pill(st.k); }
+    var p = here(), st = STOPS.filter(function (x) { return x.path === p; })[0], g = group();
+    if (st && (!g || !g.w || g.w.indexOf(st.k) >= 0)) { pill(st.k); }
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(wake, 900); }); } else { setTimeout(wake, 900); }
 
@@ -321,5 +322,61 @@
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { setTimeout(featherHunt, 1200); }); } else { setTimeout(featherHunt, 1200); }
 
-  window.RiverQuest = { open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, compass: compass, depth: depth, setDepth: setDepth, drawCard: drawCard, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
+  // ---- Question sets for groups: each context has a gentle and a deeper question at every water ----
+  var CONTEXTS = {
+    classroom: { name: 'Classroom', who: 'students aged 11 to 18', q: {
+      source: ['Every river starts small. What is one small thing you’ve started this term, or want to?', 'Think of something you care about that began as a tiny idea. How did it grow, and who helped it?'],
+      springs: ['Look around your school grounds. Where is something new coming up, a plant, a puddle, an idea?', 'What have you learned recently that keeps bubbling up in your thoughts? Why do you think it stuck?'],
+      groundwater: ['Under the ground, roots and fungi share food. Who quietly helps you, without you always noticing?', 'What hidden things keep your school or town going? Who or what would we miss if they stopped?'],
+      lakes: ['A still lake reflects the sky. Who helps you feel like yourself?', 'When people in your class disagree, what helps everyone still belong?'],
+      ocean: ['Every river joins the sea. What bigger group or place do you feel part of?', 'How might something you do today ripple out to people and Beings you will never meet?'],
+      well: ['Trees drop their leaves to rest. What could you let go of this week to feel lighter?', 'What is a habit or worry you’re ready to put down? Who could help you?'],
+      moon: ['Moon changes shape every night. How have you changed since last year?', 'Moon follows a rhythm. What rhythm in your life feels good, and what would you change?']
+    } },
+    campus: { name: 'University or college', who: 'students and staff in higher education', q: {
+      source: ['What first drew you to what you study? What is still stirring in that beginning?', 'Trace your discipline back to its sources. What assumptions about people and the rest of nature flow from there?'],
+      springs: ['Where on or near campus is something of a kinder future already surfacing?', 'Which older or marginalised knowledges are resurfacing in your field, and how is your field receiving them?'],
+      groundwater: ['Which unseen relationships hold up your learning: people, places, Beings?', 'What would your field look like if it measured success by the health of relationships rather than output?'],
+      lakes: ['Who helps you think more clearly, and whose thinking are you helping?', 'Where does your learning community hold disagreement well, and where does it break down?'],
+      ocean: ['What larger becoming is your study part of?', 'How might your work feed a regenerative culture beyond the university, rather than only within it?'],
+      well: ['What could you set down to make room for real curiosity this term?', 'Which habits of your discipline might need composting for something more relational to grow?'],
+      moon: ['What rhythm of study and rest feels true to you?', 'How might your work keep time with the seasons and with the communities it serves?']
+    } },
+    team: { name: 'Workplace team', who: 'colleagues in a business or organisation', q: {
+      source: ['What first drew you to this work? What is still alive in that beginning?', 'What is the source of value in your organisation, and what does it draw on that it doesn’t yet thank?'],
+      springs: ['Where in your work is something of a kinder way of working already bubbling up?', 'Which quiet practices in your team deserve to surface and spread?'],
+      groundwater: ['Which colleagues, places or Beings quietly hold your work up?', 'Which relationships, in your team, your supply chain or your place, carry more than their share? How could you tend them?'],
+      lakes: ['When does your team feel most like itself?', 'Where are you holding a real tension as a team, and what could it teach you about belonging?'],
+      ocean: ['What larger becoming is your work part of?', 'How could your organisation belong to its place and the wider living world, without taking it over?'],
+      well: ['What could you set down to make room for what matters most?', 'Which old story about growth or success is your organisation ready to compost?'],
+      moon: ['What rhythm of work and rest would help you flourish?', 'How might your organisation keep time with the living world, its seasons, cycles and limits?']
+    } },
+    faith: { name: 'Faith community or retreat', who: 'a congregation, sangha, circle or retreat group', q: {
+      source: ['Where does your sense of the sacred first begin to flow?', 'Which roots of your tradition speak most of belonging to the living world? Which have been neglected?'],
+      springs: ['Where is grace, or wonder, surfacing in your life this season?', 'Which old teachings are rising again in your community, and how are you receiving them?'],
+      groundwater: ['Who quietly sustains your spiritual life, among people and the rest of creation?', 'What unseen relationships hold your community together? How do you honour them?'],
+      lakes: ['Who helps you become more fully yourself?', 'Where is your community holding difference or grief together, and what is it teaching you?'],
+      ocean: ['What larger mystery do you feel part of?', 'How might your community belong to its place and its watershed as part of its practice?'],
+      well: ['What might you lay down, to make room for what is being born?', 'What would your tradition invite you to release, so that something more alive can grow?'],
+      moon: ['Where are you in your own season of the soul?', 'How might your community’s rhythms of prayer, practice or gathering keep time with the turning Earth?']
+    } },
+    council: { name: 'Council or community', who: 'councillors, officers and residents', q: {
+      source: ['Where does your local river or water begin? Have you ever visited it?', 'What are the sources your community depends on, water, food, care, and who looks after them?'],
+      springs: ['Where in your place is something hopeful already springing up?', 'Which community efforts deserve more support, recognition or room to grow?'],
+      groundwater: ['Which quiet relationships keep your place well?', 'What would change if your decisions counted the health of rivers, soils and neighbours as real outcomes?'],
+      lakes: ['Who gathers in your place, and who is missing from the circle?', 'Where are people in your place holding real disagreement, and what helps them still belong together?'],
+      ocean: ['How does your place flow into larger places, downstream and beyond?', 'What responsibilities does your community carry to the places downstream, and to the generations to come?'],
+      well: ['What could your community set down, to make room for what’s needed now?', 'Which old ways of deciding might need to change for the living world to have a voice?'],
+      moon: ['What rhythms of your place, tides, seasons, festivals, do people still keep?', 'How might your community’s calendar of decisions keep time with the life of its land and waters?']
+    } }
+  };
+  function contextAsk(ctx, k, deep) { var c = CONTEXTS[ctx]; if (!c || !c.q[k]) { return null; } return c.q[k][deep ? 1 : 0]; }
+  // ---- Group quests: the group's details travel inside the link, so nothing is stored on a server ----
+  function groupFromHash() { var m = /[#&]group=([A-Za-z0-9_-]+)/.exec(location.hash); if (!m) { return null; } var o = b64d(m[1]); if (!o || !o.n) { return null; } var keys = STOPS.map(function (x) { return x.k; }); return { n: String(o.n).slice(0, 80), c: CONTEXTS[o.c] ? o.c : '', w: (Array.isArray(o.w) ? o.w : keys).filter(function (k) { return keys.indexOf(k) >= 0; }), f: String(o.f || '').slice(0, 80), o: String(o.o || '').slice(0, 40), e: String(o.e || '').slice(0, 40), p: String(o.p || '').slice(0, 120), d: o.d === 'deep' ? 'deep' : 'gentle', note: String(o.note || '').slice(0, 400) }; }
+  function groupLink(g) { return 'https://relationalriver.org/becoming-quest#group=' + b64e(g); }
+  function setGroup(g) { var s = state(); s.group = Object.assign({}, g, { at: stamp() }); if (!(s.depth && s.depth.v)) { s.depth = { v: g.d === 'deep' ? 'deep' : 'gentle', at: stamp() }; } save(s); return s; }
+  function group() { return obj(state().group).n ? state().group : null; }
+  function askFor(st) { var g = group(), deep = depth() === 'deep', cq = g && g.c ? contextAsk(g.c, st.k, deep) : null; return cq || (deep ? st.deep : st.ask); }
+
+  window.RiverQuest = { open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, compass: compass, depth: depth, setDepth: setDepth, drawCard: drawCard, contexts: CONTEXTS, contextAsk: contextAsk, groupFromHash: groupFromHash, groupLink: groupLink, setGroup: setGroup, group: group, askFor: askFor, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
 })();

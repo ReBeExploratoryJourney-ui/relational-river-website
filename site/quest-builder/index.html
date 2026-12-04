@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quest builder · Relational River</title>
+<meta name="description" content="Set up a curated Becoming Quest for a group.">
+<meta property="og:title" content="Quest builder · Relational River">
+<meta property="og:description" content="Set up a curated Becoming Quest for a group.">
+<meta property="og:image" content="https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+.troot{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#2A2560 0%,#15183F 45%,#0B1428 100%);font-family:Jost,sans-serif;color:#EFE6D2}
+.troot a{color:#EFE6D2}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.tw{max-width:920px;margin:0 auto;padding:18px 22px 64px;box-sizing:border-box}
+.tlogo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:20px}
+.banner{margin:14px 0 26px;padding:14px 18px;border:1px dashed rgba(232,199,122,.6);border-radius:14px 18px 12px 16px;font-size:15px;line-height:1.55;color:#E9DFC9;background:rgba(232,199,122,.06)}
+.kick{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.h1{margin:0 0 12px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1.1}
+.lede{margin:0 0 18px;font-size:18px;line-height:1.6;max-width:720px}
+.h2{margin:0 0 10px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:26px;line-height:1.2}
+.h3{margin:0 0 6px;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:19px}
+.p{margin:0 0 12px;font-size:16px;line-height:1.6}
+.small{font-size:14px;line-height:1.5;color:#C9CCD6}
+.credit{margin:0 0 28px;padding:18px 20px;background:#F5EEE1;color:#2F2B28;border-radius:16px 12px 18px 14px;transform:rotate(-.3deg)}
+.credit a{color:#2F2B28;font-weight:600}
+.credit ul{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.tab{min-height:44px;padding:8px 16px;border-radius:22px 18px 20px 16px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;font-weight:500;cursor:pointer}
+.tab[aria-selected="true"]{background:#E8C77A;color:#1B1A33;border-color:#E8C77A}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(239,230,210,.18);border-radius:18px 14px 20px 16px;padding:22px 22px;margin:0 0 20px}
+.raven{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
+.raven .who{flex:0 0 auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3DC;padding-top:4px}
+.raven p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.btn.solid{background:#EFE6D2;color:#1B1A33}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.field{width:100%;box-sizing:border-box;min-height:120px;padding:12px 14px;border-radius:12px;border:1px solid rgba(239,230,210,.4);background:rgba(11,20,40,.6);color:#EFE6D2;font-family:Jost,sans-serif;font-size:16px;line-height:1.55}
+.field.short{min-height:70px}
+.postcard{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:6px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(-1deg);max-width:620px}
+.postcard .stamp{float:right;width:64px;height:76px;border:2px dashed #7A5A3E;border-radius:4px;margin:0 0 8px 12px;display:flex;align-items:center;justify-content:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7A5A3E;text-align:center}
+.postcard .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.6;white-space:pre-wrap}
+.map{position:relative;width:100%;aspect-ratio:5/3;border-radius:10px;overflow:hidden;background:#EBDDBE url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;box-shadow:inset 0 0 60px rgba(90,60,30,.45),0 10px 30px rgba(0,0,0,.35)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;left:var(--x);top:var(--y);transform:translate(-19px,-50%);white-space:nowrap;min-width:44px;min-height:44px;padding:4px 10px 4px 6px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;gap:6px;color:#3A2E24;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:15px}
+.stop i{display:block;width:26px;height:26px;border-radius:48% 52% 46% 54%;border:2px solid #7A5A3E;background:#F5EEE1;box-sizing:border-box;flex:0 0 auto}
+.stop.got i{background:#6E8F5A;border-color:#3F5A31;box-shadow:0 0 0 3px rgba(110,143,90,.25)}
+.stop.on i{outline:3px solid #B5562E;outline-offset:2px}
+.stop span{background:rgba(245,238,225,.85);padding:2px 6px;border-radius:6px}
+.xmark{position:absolute;left:88%;top:66%;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;color:#B5562E;font-size:42px;line-height:1;pointer-events:none;text-shadow:0 1px 0 #F5EEE1}
+.stopcard{margin-top:16px}
+.tour{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tcard{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:14px 16px;border-radius:14px 18px 12px 16px;background:#F5EEE1;color:#2F2B28 !important;text-decoration:none;line-height:1.45;font-size:14px;transform:rotate(-.4deg)}
+.tcard:nth-child(even){transform:rotate(.4deg)}
+.tcard b{font-family:'Averia Serif Libre',Georgia,serif;font-size:17px}
+.tcard:hover{background:#FFF8EA}
+.flowsteps{margin:0 0 6px;padding-left:22px;line-height:1.6}
+.deeper{margin-top:20px;padding:18px 20px;border-radius:16px 12px 18px 14px;border:1px solid rgba(232,199,122,.5);background:rgba(232,199,122,.08)}
+.thanks{margin:10px 0 0;font-size:14px;line-height:1.5;color:#C9CCD6}
+.thanks a{color:#E8C77A}
+.seeds{margin:0 0 14px;padding-left:20px;line-height:1.6}
+.frames{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.frame{text-align:left;min-height:44px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(239,230,210,.35);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;line-height:1.45;cursor:pointer}
+.frame[aria-pressed="true"]{border-color:#E8C77A;background:rgba(232,199,122,.12)}
+.treasure{background:#F5EEE1 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#2F2B28;border-radius:10px 14px 8px 12px;padding:24px 26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.treasure .txt{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.65;white-space:pre-wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{min-height:44px;padding:8px 14px;border-radius:20px 16px 18px 14px;border:1.5px solid rgba(239,230,210,.45);background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#9FD3DC;color:#13203A;border-color:#9FD3DC}
+.callout{background:#EFE3C6 url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#3A2E24;border-radius:8px;padding:22px 24px;max-width:600px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:rotate(.6deg)}
+.callout .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7A5A3E;margin:0 0 6px}
+.callout h3{margin:0 0 8px;font-family:'Averia Serif Libre',Georgia,serif;font-size:24px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.log li{padding:12px 14px;border-left:3px solid #9FD3DC;background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;font-size:15px;line-height:1.55}
+.log b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC;margin-bottom:2px}
+.cover{max-width:420px;aspect-ratio:3/4;margin:0 0 18px;border-radius:6px 10px 8px 6px;background:radial-gradient(ellipse at 50% 30%,#3B4F7A 0%,#1E2A4A 60%,#121A33 100%);border:1px solid rgba(232,199,122,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px;box-sizing:border-box;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.cover .t{font-family:'Averia Serif Libre',Georgia,serif;font-size:34px;line-height:1.15;color:#F5EEE1;margin:10px 0}
+.cover .s{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8C77A}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:0 0 26px}
+.lvl{padding:16px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(239,230,210,.25);background:rgba(255,255,255,.04)}
+.lvl b{display:block;font-family:'Averia Serif Libre',Georgia,serif;font-size:19px;margin-bottom:4px}
+.foot{margin-top:36px;font-size:14px;line-height:1.55;color:#C9CCD6}
+.map .mob{display:none}
+@media (max-width: 600px){.map{aspect-ratio:4/5}.map .desk{display:none}.map .mob{display:block}.stop{left:var(--mx);top:var(--my);font-size:14px}.xmark{left:80%;top:92%}}
+@media (prefers-reduced-motion: reduce){.postcard,.credit,.callout,.tcard{transform:none}}
+
+.tw{padding-bottom:150px}
+.f{margin:0 0 16px}.f label,.f .lab{display:block;margin:0 0 6px;font-size:15px;color:#EFE6D2;font-weight:500}
+.field.one{min-height:44px}
+.waters{display:flex;flex-wrap:wrap;gap:8px}
+.out{word-break:break-all;padding:12px 14px;border-radius:12px;background:rgba(11,20,40,.7);border:1px solid rgba(239,230,210,.3);font-size:14px}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div class="troot"><div class="tw">
+<a class="tlogo" href="/flow"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 36px; height: 36px; display: block">Relational River</a>
+<p class="kick" style="margin-top: 22px">For IRB · not linked from the River</p>
+<h1 class="h1">Quest builder</h1>
+<p class="lede">Set up a curated Becoming Quest for a group, then share its link. The group’s details travel inside the link itself: nothing is stored on a server, and nothing is collected about the people who take part.</p>
+
+<div class="card">
+<div class="f"><label for="gn">Group name</label><input id="gn" class="field one" maxlength="80" value="{{n}}" onChange="{{tN}}" placeholder="Year 9 at Hillside School"></div>
+<div class="f"><p class="lab">What kind of group?</p><div class="chips" role="group" aria-label="What kind of group?"><sc-for list="{{ctxs}}" as="c" hint-placeholder-count="6"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div><p class="small" style="margin: 6px 0 0">{{ctxWho}}</p></div>
+<div class="f"><p class="lab">Waters on their route</p><div class="waters" role="group" aria-label="Waters on their route"><sc-for list="{{ws}}" as="w" hint-placeholder-count="7"><button type="button" class="chip" aria-pressed="{{w.on}}" onClick="{{w.pick}}">{{w.label}}</button></sc-for></div><p class="small" style="margin: 6px 0 0">{{wNote}}</p></div>
+<div class="f"><p class="lab">Questions to begin with</p><div class="chips" role="group" aria-label="Questions to begin with"><sc-for list="{{ds}}" as="d" hint-placeholder-count="2"><button type="button" class="chip" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></div><p class="small" style="margin: 6px 0 0">Everyone can still switch between gentle and deeper questions at any water.</p></div>
+<div class="f"><label for="gf">Held by</label><input id="gf" class="field one" maxlength="80" value="{{f}}" onChange="{{tF}}"></div>
+<div class="f"><label for="go">Opening (date and how)</label><input id="go" class="field one" maxlength="40" value="{{o}}" onChange="{{tO}}" placeholder="12 January, online"></div>
+<div class="f"><label for="ge">Closing circle (date)</label><input id="ge" class="field one" maxlength="40" value="{{e}}" onChange="{{tE}}" placeholder="9 February"></div>
+<div class="f"><label for="gp">Closing circle (where)</label><input id="gp" class="field one" maxlength="120" value="{{p}}" onChange="{{tP}}" placeholder="beside the creek behind the library"></div>
+<div class="f"><label for="gnote">A note for the group (optional)</label><textarea id="gnote" class="field short" maxlength="400" value="{{note}}" onChange="{{tNote}}" placeholder="Welcome, everyone. Go gently, and bring what you find to our closing circle."></textarea></div>
+<div class="row"><button type="button" class="btn solid" onClick="{{make}}">Make the quest link</button><span class="small" role="status">{{msg}}</span></div>
+</div>
+
+<sc-if value="{{hasLink}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<h2 class="h2">The quest link for {{nShow}}</h2>
+<p class="out">{{link}}</p>
+<div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{copy}}">Copy the link</button><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{mail}}">Email it</a><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{preview}}" target="_blank" rel="noopener">See it as a participant</a><a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="{{guide}}" target="_blank" rel="noopener">Facilitator guide</a></div>
+<p class="small" role="status" style="margin-top: 8px">{{copied}}</p>
+<p class="small">Before the Solstice the quest itself is still closed, so “See it as a participant” opens the preview. From 21 December, the link opens the quest for everyone.</p>
+</div>
+</sc-if>
+</div></div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var keys = window.RiverQuest ? window.RiverQuest.stops.map(function (x) { return x.k; }) : [];
+    this.state = { n: '', c: 'team', w: keys, d: 'gentle', f: 'Joe Culhane, Institute of Relational Being', o: '', e: '', p: '', note: '', link: '', msg: '', copied: '' };
+  }
+  renderVals() {
+    var self = this, s = this.state, Q = window.RiverQuest;
+    var C = Q ? Q.contexts : {}, ST = Q ? Q.stops : [];
+    var CT = [['classroom'], ['campus'], ['team'], ['faith'], ['council'], ['', 'Anyone (general)']];
+    var t = function (k) { return function (e) { self.state[k] = e && e.target ? e.target.value : ''; }; };
+    var g = { n: s.n, c: s.c, w: s.w, f: s.f, o: s.o, e: s.e, p: s.p, d: s.d, note: s.note };
+    var guideUrl = '/quest-guide#ctx=' + (s.c || 'general');
+    return {
+      n: s.n, f: s.f, o: s.o, e: s.e, p: s.p, note: s.note, msg: s.msg, copied: s.copied,
+      tN: t('n'), tF: t('f'), tO: t('o'), tE: t('e'), tP: t('p'), tNote: t('note'),
+      ctxs: CT.map(function (c) { var k = c[0]; return { label: c[1] || (C[k] ? C[k].name : k), on: s.c === k ? 'true' : 'false', pick: function () { self.setState({ c: k }); } }; }),
+      ctxWho: s.c && C[s.c] ? 'Questions written for ' + C[s.c].who + '.' : 'The quest’s own questions, for anyone.',
+      ws: ST.map(function (x) { var on = s.w.indexOf(x.k) >= 0; return { label: x.name, on: on ? 'true' : 'false', pick: function () { var w = self.state.w.slice(); var i = w.indexOf(x.k); if (i >= 0) { if (w.length > 1) { w.splice(i, 1); } } else { w.push(x.k); } w = ST.map(function (y) { return y.k; }).filter(function (k) { return w.indexOf(k) >= 0; }); self.setState({ w: w }); } }; }),
+      wNote: s.w.length + ' of 7 waters. Three to seven suits most groups; the treasure opens after ' + Math.min(3, s.w.length) + ' seeds.',
+      ds: [['gentle', 'Gentle'], ['deep', 'Deeper']].map(function (d) { return { label: d[1], on: s.d === d[0] ? 'true' : 'false', pick: function () { self.setState({ d: d[0] }); } }; }),
+      make: function () { var st = self.state; if (!String(st.n || '').trim()) { self.setState({ msg: 'Give the group a name first.' }); return; } var gg = { n: st.n.trim(), c: st.c, w: st.w, f: st.f, o: st.o, e: st.e, p: st.p, d: st.d, note: st.note }; self.setState({ link: Q ? Q.groupLink(gg) : '', msg: '', copied: '' }); },
+      hasLink: !!s.link, link: s.link, nShow: s.n,
+      copy: function () { try { navigator.clipboard.writeText(self.state.link).then(function () { self.setState({ copied: 'Copied, ready to share.' }); }, function () { self.setState({ copied: 'Copying isn’t available here: select the link above.' }); }); } catch (x) { self.setState({ copied: 'Copying isn’t available here: select the link above.' }); } },
+      mail: 'mailto:?subject=' + encodeURIComponent('Your Becoming Quest on the Relational River') + '&body=' + encodeURIComponent('Here is our quest on the Relational River' + (s.n ? ' for ' + s.n : '') + '. Open it on your phone or computer, and go gently:\n\n' + s.link + (s.e ? '\n\nOur closing circle: ' + s.e + (s.p ? ', ' + s.p : '') + '.' : '')),
+      preview: s.link ? s.link.replace('https://relationalriver.org/becoming-quest#', '/becoming-quest?quest=preview#') : '#',
+      guide: guideUrl
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=4f311f12"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=4037661d"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=173803f0"></script>
+<script src="/js/river-words.js?v=8a14e64a"></script>
+<script src="/js/offer.js?v=774989c4"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/river-runtime.js?v=a8172196"></script>
+</body>
+</html>

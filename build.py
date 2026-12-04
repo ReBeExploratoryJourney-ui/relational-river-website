@@ -54,6 +54,8 @@ PAGES = {
     'Scroll': ('scroll.html', '/scroll', 'You have been sent a scroll: an invitation to the Relational River, and clues to somewhere beyond its fog.'),
     'WyrdBay': ('wyrdos-bay.html', '/wyrdos-bay', 'A quiet cove beyond the fog.'),
     'BecomingQuest': ('becoming-quest.html', '/becoming-quest', 'The Becoming Quest: a Solstice quest on the Relational River. Wander seven waters with Raven, gather seeds of what you are becoming, and help the River become what it is becoming.'),
+    'QuestBuilder': ('quest-builder.html', '/quest-builder', 'Set up a curated Becoming Quest for a group.'),
+    'QuestGuide': ('quest-guide.html', '/quest-guide', 'A facilitator guide for curated quests on the Relational River.'),
     'ThrutopiaPreview': ('thrutopia-preview.html', '/thrutopia-preview', 'A private preview of a Thrutopian quest on the Relational River.'),
     'Words': ('river-words.html', '/river-words', 'River words: plain, one-sentence meanings for the words the Relational River (RR) uses, from bioregion to wellspring to Symbiocene.'),
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
@@ -179,6 +181,8 @@ HEADERS = '''/murmurations/*
 /scroll/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /thrutopia-preview/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/quest-builder/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /assets/eco-cosmic-*
   Access-Control-Allow-Origin: *

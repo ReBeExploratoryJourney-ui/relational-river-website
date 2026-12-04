@@ -9,5 +9,7 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /thrutopia-preview/*
   X-Robots-Tag: noindex, nofollow, noarchive
+/quest-builder/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 /assets/eco-cosmic-*
   Access-Control-Allow-Origin: *

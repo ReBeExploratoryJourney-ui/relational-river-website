@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Acupoint Poetics: The Body Is a Mirror",
+  "description": "Five online classes with Care Motika, a licensed acupuncturist, herbalist and sound healer and a teacher of Acutonics, exploring the poetics of acupuncture points and the body as a mirror. Care brings sound, ecology and many years of land and elemental healing, alongside her mentor, the Slovenian artist Marko Pogačnik, into her teaching. She is a friend of IRB from Schumacher College. Five Sundays from 10 January 2027 (10 and 24 January, 7 and 21 February, 7 March), 17:00 to 19:00 Central European Time: 16:00 in the UK and Ireland, 8:00 to 10:00am Pacific; Online; Write to Care at motika.care@gmail.com to ask about the cost and to join. Offered by Care Motika, acupuncturist, herbalist and sound healer. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.caremotika.com",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online series of five classes",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.caremotika.com"
+  },
+  "expires_at": 1799625599
+}

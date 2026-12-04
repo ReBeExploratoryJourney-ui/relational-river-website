@@ -123,6 +123,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .compass .cq{margin:0 0 12px}.compass .cql{margin:0 0 6px;color:#EFE6D2}
 .soonlvl{opacity:.85;border-style:dashed;display:flex;flex-direction:column;gap:6px}
 .soonlvl a{color:#E8C77A}
+.groupband{margin:18px 0 6px;padding:16px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(159,211,220,.5);background:rgba(159,211,220,.08)}
+.gname{margin:0 0 4px;font-family:'Averia Serif Libre',Georgia,serif;font-size:24px;font-weight:700}
 .stepper{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;counter-reset:none}
 .step{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.35;color:#9EA3B5;padding:10px 10px 12px;border-radius:12px;border:1px solid rgba(239,230,210,.15)}
 .step .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid currentColor;font-weight:600}
@@ -157,6 +159,15 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </section>
 </sc-if>
 
+<sc-if value="{{hasGroup}}" hint-placeholder-val="{{ false }}">
+<div class="groupband" role="note">
+<p class="kick" style="margin: 0 0 4px">A quest curated for</p>
+<p class="gname">{{gName}}</p>
+<p class="small" style="margin: 0">{{gLine}}</p>
+<sc-if value="{{gHasNote}}" hint-placeholder-val="{{ false }}"><p class="p" style="margin: 8px 0 0; font-style: italic">{{gNote}}</p></sc-if>
+<p class="small" style="margin: 8px 0 0"><button type="button" class="link" onClick="{{leaveGroup}}">Quest on my own instead</button></p>
+</div>
+</sc-if>
 <p class="kick" style="margin-top: 22px">A Solstice quest on the Relational River</p>
 <h1 class="h1">The Becoming Quest</h1>
 <p class="hemi">{{hemiLine}}</p>
@@ -190,7 +201,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <h2 class="h2" style="margin-top: 8px">Choose your quest</h2>
 <div class="levels">
 <button type="button" class="lvl pick" aria-pressed="{{rippleOn}}" onClick="{{goRipple}}"><b>A Ripple</b><span class="small">A small quest of three feathers: one out there, one hidden on the River, one within. Then a becoming card worth sending. About fifteen minutes, or as long as you like.</span><span class="go">{{rippleGo}}</span></button>
-<button type="button" class="lvl pick" aria-pressed="{{voyageOn}}" onClick="{{goVoyage}}"><b>A Voyage</b><span class="small">A longer quest, at your own pace until the next turning of the year. A route map with seven waters, a seed from each, and a treasure of your own at the end.</span><span class="go">{{voyageGo}}</span></button>
+<button type="button" class="lvl pick" aria-pressed="{{voyageOn}}" onClick="{{goVoyage}}"><b>A Voyage</b><span class="small">A longer quest, at your own pace until the next turning of the year. A route map of the River’s waters, a seed from each, and a treasure of your own at the end.</span><span class="go">{{voyageGo}}</span></button>
 <div class="lvl soonlvl"><b>A Pilgrimage</b><span class="small">For a crew of two to six, along a real water near you. Each person carries different tasks, and some parts of the quest only work together. Inspired by <a href="https://www.formedway.org">Friends of the River Medway</a> and their pilgrimage from source to sea.</span><span class="go">Opens at the Spring Equinox, 20 March</span></div>
 </div>
 
@@ -257,7 +268,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}">
 <div class="raven"><span class="who">Raven</span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
 <ul class="seeds how">
-<li><b>Visit seven waters on the River.</b> At each one, I’ll be waiting at the bottom of the page with a question about becoming.</li>
+<li><b>Visit {{nwWord}} waters on the River.</b> At each one, I’ll be waiting at the bottom of the page with a question about becoming.</li>
 <li><b>Gather a seed at each:</b> a line, something you noticed outside, a Being you met.</li>
 <li><b>When you have three seeds or more,</b> your treasure opens, and you weave it from your seeds.</li>
 <li><b>Take your time.</b> The Voyage runs until the next turning of the year. Your route map {{mapHome}}.</li>
@@ -266,7 +277,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 
 <sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}">
-<h2 class="h2">Step 2 · Gather seeds at seven waters</h2>
+<h2 class="h2">Step 2 · Gather seeds at {{nwWord}} waters</h2>
 <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><div class="next"><p class="p" style="margin: 0 0 10px">{{nextLine}}</p><div class="row"><a class="btn solid" href="{{nextHref}}" style="text-decoration: none; display: inline-flex; align-items: center">Go to {{nextName}}</a><span class="small">Look for Raven at the bottom of the page.</span></div></div></sc-if>
 <p class="small" style="margin: 10px 0">Or tap any water on your map to answer from here.</p>
 </sc-if>
@@ -295,7 +306,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <h2 class="h2" style="margin-top: 26px">Step 3 · Open your treasure</h2>
 <sc-if value="{{treasureLocked}}" hint-placeholder-val="{{ true }}"><p class="locked">{{lockLine}}</p></sc-if>
 <sc-if value="{{treasureOpen}}" hint-placeholder-val="{{ false }}">
-<p class="p">Your treasure is what you are becoming, woven from the seeds you gathered. You don’t need all seven.</p>
+<p class="p">Your treasure is what you are becoming, woven from the seeds you gathered. You don’t need every one.</p>
 <ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="3"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul>
 <p class="small" style="margin: 0 0 8px">Choose a way to weave it:</p>
 <div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
@@ -354,6 +365,7 @@ class Component extends DCLogic {
     super(props);
     var Q = window.RiverQuest, st = Q ? Q.state() : { seeds: {} };
     var gift = Q ? Q.cardFromHash() : null;
+    var gh = Q ? Q.groupFromHash() : null; if (gh && Q) { st = Q.setGroup(gh); }
     var r = st.rq || {};
     var tab = /[#&]voyage\b/.test(location.hash) || st.began ? 'voyage' : 'ripple';
     if (/[#&]ripple\b/.test(location.hash)) { tab = 'ripple'; }
@@ -379,7 +391,9 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, s = this.state, Q = window.RiverQuest, S = window.RiverSeason;
     setTimeout(function () { self.draw(); }, 30);
-    var STOPS = Q ? Q.stops : [];
+    var G = (s.q && s.q.group && s.q.group.n) ? s.q.group : null;
+    var STOPS = Q ? Q.stops.filter(function (x) { return !G || !G.w || !G.w.length || G.w.indexOf(x.k) >= 0; }) : [];
+    var NW = STOPS.length;
     var open = !!(Q && Q.open());
     var south = false; try { south = !!(S && S.now().south); } catch (x) {}
     var hasBoat = false; try { var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); hasBoat = !!(bb && bb.v === 1); } catch (x) {}
@@ -422,7 +436,7 @@ class Component extends DCLogic {
     var note = function (k, v) { var o = {}; o[k] = v; self.setState(o); };
     var copy = function (txt, ok, key) { try { navigator.clipboard.writeText(txt).then(function () { note(key, ok); }, function () { note(key, 'Copying isn’t available here. The link is: ' + txt); }); } catch (x) { note(key, 'Copying isn’t available here. The link is: ' + txt); } };
     var STYLES = [['moon', 'Tide and Moon', 'Night sky, Moon as she was on the day you made it, and a quiet tide'], ['herb', 'Specimen of becoming', 'A pressed fern unfurling, with a field label for your becoming'], ['seal', 'Raven’s sealed letter', 'An envelope with Raven’s wax seal, to be broken open']];
-    var stepCls = function (i) { var done = [began, began && got.length >= 3, woven, s.wishSent][i], curI = !began ? 0 : (got.length < 3 ? 1 : (!woven ? 2 : 3)); return { cls: 'step' + (done ? ' done' : '') + (i === curI ? ' cur' : ''), cur: i === curI ? 'step' : 'false' }; };
+    var stepCls = function (i) { var need = Math.min(3, NW), done = [began, began && got.length >= need, woven, s.wishSent][i], curI = !began ? 0 : (got.length < need ? 1 : (!woven ? 2 : 3)); return { cls: 'step' + (done ? ' done' : '') + (i === curI ? ' cur' : ''), cur: i === curI ? 'step' : 'false' }; };
     return {
 
       cpAsking: s.cpOpen, cpShown: !s.cpOpen && !!(q.compass && q.compass.time), cpNote: s.cpNote,
@@ -444,6 +458,11 @@ class Component extends DCLogic {
           .then(function (res) { if (!res.ok) { throw new Error('status'); } self.setState({ ideaSent: true, ideaNote: '' }); })
           .catch(function () { self.setState({ ideaNote: 'Your idea couldn’t travel just now. Please try again in a little while.' }); });
       },
+
+      nwWord: ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'][NW] || String(NW),
+      hasGroup: !!G, gName: G ? G.n : '', gHasNote: !!(G && G.note), gNote: G ? G.note : '',
+      gLine: G ? [G.f ? 'With ' + G.f : '', NW + ' waters on your route', G.o ? 'Opening: ' + G.o : '', G.e ? 'Closing circle: ' + G.e + (G.p ? ', ' + G.p : '') : ''].filter(Boolean).join(' · ') : '',
+      leaveGroup: function () { var Qx = window.RiverQuest; if (Qx) { var st2 = Qx.state(); delete st2.group; try { localStorage.setItem('rr.quest.v1', JSON.stringify(st2)); var bb = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); if (bb && bb.quest) { delete bb.quest.group; bb.dirty = true; localStorage.setItem('rr.boat.v1', JSON.stringify(bb)); } } catch (x) {} } try { history.replaceState(null, '', location.pathname); } catch (x) {} self.fresh({}); },
       gotCard: !!s.gift, giftAfter: open ? 'You can make one of your own: the Becoming Quest is below, and it’s free.' : 'The Becoming Quest opens at the Solstice, on 21 December. You’re warmly invited.',
       hemiLine: south ? 'Here in the south, the Solstice brings the longest day of the year.' : 'Here in the north, the Solstice brings the longest night of the year.',
       notYet: !open, isOpen: open,
@@ -451,7 +470,7 @@ class Component extends DCLogic {
       copyInvite: function () { copy(LINK, 'Link copied, ready to share.', 'inviteNote'); }, inviteNote: s.inviteNote,
       rippleOn: s.tab === 'ripple' ? 'true' : 'false', voyageOn: s.tab === 'voyage' ? 'true' : 'false',
       rippleGo: n === 3 ? 'Three feathers gathered ✓' : n ? n + ' of 3 feathers · continue' : 'Begin the Ripple',
-      voyageGo: began ? got.length + ' of 7 seeds · continue' : 'Set out on the Voyage',
+      voyageGo: began ? got.length + ' of ' + NW + ' seeds · continue' : 'Set out on the Voyage',
       goRipple: function () { if (Q && !(self.state.q.rq || {}).started) { Q.rqStart(); } self.fresh({ tab: 'ripple' }); setTimeout(function () { var el = document.getElementById('ripple'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 80); },
       goVoyage: function () { self.fresh({ tab: 'voyage' }); setTimeout(function () { var el = document.getElementById('voyage'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 80); },
       atRipple: s.tab === 'ripple', atVoyage: s.tab === 'voyage', boatNote: hasBoat ? ', and in Your Boat' : '',
@@ -475,19 +494,19 @@ class Component extends DCLogic {
       copyCard: function () { copy(cardUrl, 'Link copied, ready to send.', 'cardNote'); },
       mailCard: 'mailto:?subject=' + encodeURIComponent('A becoming card for you') + '&body=' + encodeURIComponent('I made you something on the Relational River: a becoming card. Open it here:\n\n' + cardUrl),
       cardNote: s.cardNote, cardHome: hasBoat ? 'in Your Boat' : 'on this device',
-      steps: ['Set out', 'Gather seeds (' + got.length + ' of 7)', 'Open your treasure', 'A gift for the River'].map(function (l, i) { var c = stepCls(i); return { n: i + 1, label: l, cls: c.cls, cur: c.cur }; }),
+      steps: ['Set out', 'Gather seeds (' + got.length + ' of ' + NW + ')', 'Open your treasure', 'A gift for the River'].map(function (l, i) { var c = stepCls(i); return { n: i + 1, label: l, cls: c.cls, cur: c.cur }; }),
       notBegun: !began, begunV: began, mapHome: hasBoat ? 'is kept in Your Boat' : 'is kept on this device (build Your Boat to carry it between devices)',
       beginVoyage: function () { if (Q) { Q.begin(); } self.fresh({}); },
       mapCls: 'map' + (began ? '' : ' veiled'),
       hasNext: !!next, nextName: next ? next.name : '', nextHref: next ? next.path : '#',
       nextLine: next ? (got.length ? 'Your next water: ' + next.name + '. Any order works, though.' : 'Your first water: ' + next.name + '. Raven is waiting there with a question about becoming.') : '',
       stops: STOPS.map(function (x) { var on = x.k === s.stop; return { name: x.name, x: x.x, y: x.y, mx: x.mx, my: x.my, tab: began ? '0' : '-1', on: on ? 'true' : 'false', cls: 'stop' + (has(x.k) ? ' got' : '') + (on ? ' on' : ''), aria: x.name + (has(x.k) ? ', seed gathered' : ', no seed yet'), open: function () { if (!began) { return; } self.setState({ stop: x.k, draft: has(x.k) ? seeds[x.k].t : '' }); setTimeout(function () { var el = document.getElementById('seed'); if (el) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (y) {} } }, 60); } }; }),
-      mapNote: got.length === 0 ? 'No seeds yet. Visit a water, or tap one here.' : got.length < 7 ? got.length + ' of 7 seeds gathered.' : 'All seven seeds gathered.',
-      hasStop: !!cur && began, stopName: cur ? cur.name : '', stopAsk: cur ? (dv === 'deep' ? cur.deep : cur.ask) : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
+      mapNote: got.length === 0 ? 'No seeds yet. Visit a water, or tap one here.' : got.length < NW ? got.length + ' of ' + NW + ' seeds gathered.' : 'Every seed on your route is gathered.',
+      hasStop: !!cur && began, stopName: cur ? cur.name : '', stopAsk: cur ? (Q ? Q.askFor(cur) : cur.ask) : '', stopHref: cur ? cur.path : '#', stopSeed: s.draft,
       seedType: function (e) { self.state.draft = e && e.target ? e.target.value : ''; },
       seedKeep: function () { if (Q) { Q.seed(self.state.stop, self.state.draft); } self.fresh({ stop: '' }); },
-      treasureLocked: got.length < 3, treasureOpen: got.length >= 3,
-      lockLine: 'Your treasure opens when you’ve gathered three seeds. ' + (3 - got.length) + (3 - got.length === 1 ? ' more to go.' : ' more to go.'),
+      treasureLocked: got.length < Math.min(3, NW), treasureOpen: got.length >= Math.min(3, NW),
+      lockLine: 'Your treasure opens when you’ve gathered ' + Math.min(3, NW) + ' seeds. ' + (Math.min(3, NW) - got.length) + ' more to go.',
       seedList: got.map(function (x) { return { name: x.name, text: seeds[x.k].t }; }),
       frames: FRAMES.map(function (f, i) { return { title: f.title, text: f.text, on: i === s.frame ? 'true' : 'false', pick: function () { self.setState({ frame: i }); } }; }),
       frameRaven: fr.raven, frameTitle: fr.title,
@@ -514,7 +533,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=4f311f12"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=785d47ca"></script>
+<script src="/js/quest.js?v=4037661d"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=173803f0"></script>
 <script src="/js/river-words.js?v=8a14e64a"></script>
