@@ -88,5 +88,10 @@ The River's words are part of how it helps people remember they belong to the li
 - **Land, gently.** Rather than "whose land are you on", invite people to wonder who lived on these
   lands before they became this nation or state, and whether they still live here now. Indigenous
   sources first, credited by name.
+- **Lead and follow, together.** Honour and respect Indigenous-led work and voices, collaborate and
+  coordinate wherever possible, and ask first wherever Indigenous knowledge is involved. Serve
+  courageously, sometimes leading and sometimes following, with mutual respect, conviviality,
+  vulnerability and humility: humanity needs to work together as a species. Avoid framings like
+  "voices for nature" that place nature outside the relationship.
 - Never use the phrase "Earth is every human's first home".
 - Warm, unhurried, plain English. No hype.
