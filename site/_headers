@@ -9,6 +9,8 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /thrutopia-preview/*
   X-Robots-Tag: noindex, nofollow, noarchive
+/relational-tech-lab/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 /quest-builder/*
   X-Robots-Tag: noindex, nofollow, noarchive
 /assets/eco-cosmic-*
