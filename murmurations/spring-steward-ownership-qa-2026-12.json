@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Steward Ownership Q&A",
+  "description": "Steward ownership keeps a company’s purpose safe as it grows: control stays with people connected to the mission, and profit serves the purpose rather than being drawn out for owners. Bring your questions about how it works in practice. This session is in German; Purpose US shares English-language guides at purpose-us.com. Thursday 17 December 2026, 14:00 CET: 13:00 in the UK and Ireland, 5am Pacific; Online, through LinkedIn Events; Free. Offered by Shared through Partners for a New Economy. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.linkedin.com/events/7533798093528694785/",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "online question-and-answer session",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.linkedin.com/events/7533798093528694785/"
+  },
+  "expires_at": 1797551999
+}

@@ -444,6 +444,36 @@ PARTNERS = [
   "href": "https://www.hawkwoodcollege.co.uk/",
   "founder": "Led by Chief Executive Alicia Carey",
   "shaped": False
+ },
+ {
+  "name": "Partners for a New Economy (P4NE)",
+  "place": "Hosted by the Swiss Philanthropy Foundation, working internationally",
+  "text": "A collaborative fund supporting people and organisations who are redesigning economies so that all people and the rest of nature can flourish together. Their monthly Roundup gathers new thinking, events and opportunities from across the new economy field, and they co-host the free New Economy Leaders Academy.",
+  "theme": "Systems and new economies",
+  "k": "money",
+  "href": "https://p4ne.org/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "SOIF Futures Ecologies",
+  "place": "From the School of International Futures, online and worldwide",
+  "text": "An open repository of Indigenous and overlooked ways of sensing and shaping futures, gathered by the School of International Futures. A place to learn how many cultures hold long time, kinship and the generations still to come. Credit each practice to its keepers, and ask before carrying any teaching further.",
+  "theme": "Systems and new economies",
+  "k": "see",
+  "href": "https://futuresecologies.soif.network/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "Yoak’s Field Guide to systemic business",
+  "place": "Online",
+  "text": "A field guide for anyone asking how a purpose-led organisation can stay true to its purpose as it grows, through the design of its governance, ownership and capital.",
+  "theme": "Economies that work with life",
+  "k": "money",
+  "href": "https://systemicbusiness.design/",
+  "founder": "",
+  "shaped": False
  }
 ]
 

@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Corporate Governance Beyond the Human",
+  "description": "Companies are beginning to bring the rest of nature into the boardroom, from Faith in Nature’s Nature Guardian to boards that welcome future generations. Leena Al Olaimy, who co-founded Diversity on Board to grow human and more-than-human diversity in governance, leads a session on what this looks like in practice: a way of remembering that every decision is made within a shared, living context. Monday 14 December 2026, 17:00 CET: 16:00 in the UK and Ireland, 8am Pacific; Online; See the registration page. Offered by Leena Al Olaimy and Diversity on Board. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.eventbrite.co.uk/e/corporate-governance-beyond-the-human-learning-session-registration-2004690101057",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "online learning session",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.eventbrite.co.uk/e/corporate-governance-beyond-the-human-learning-session-registration-2004690101057"
+  },
+  "expires_at": 1797292799
+}

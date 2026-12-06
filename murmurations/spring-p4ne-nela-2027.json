@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "New Economy Leaders Academy 2027",
+  "description": "A free, intergenerational programme for senior and emerging people working toward economies in service of all life, whether through campaigns and movement building, research, policy, storytelling, or bringing new economic ideas to life in communities. Over nine months, a cohort from many countries builds skills, capacities and friendships across generations, sectors and divides. Applications close Sunday 10 January 2027; the programme begins in March 2027. An information webinar runs on Tuesday 8 December, 14:00 CET (13:00 in the UK and Ireland, 5am Pacific); Online; Free to take part. Offered by Partners for a New Economy, Common Purpose and The Human Edge. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://p4ne.org/new-economy-leaders-academy/",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "a nine-month online leadership programme",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://p4ne.org/new-economy-leaders-academy/"
+  },
+  "expires_at": 1799625599
+}

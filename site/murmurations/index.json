@@ -1,6 +1,6 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
@@ -37,6 +37,10 @@
     "https://relationalriver.org/murmurations/spring-hw-futures-literacy-2027.json",
     "https://relationalriver.org/murmurations/spring-hw-human-leader-2027.json",
     "https://relationalriver.org/murmurations/spring-hw-beautiful-economies-2027.json",
-    "https://relationalriver.org/murmurations/spring-hw-forest-bathing-dawn-2027.json"
+    "https://relationalriver.org/murmurations/spring-hw-forest-bathing-dawn-2027.json",
+    "https://relationalriver.org/murmurations/spring-p4ne-nela-2027.json",
+    "https://relationalriver.org/murmurations/spring-deal-deep-design-2026-12.json",
+    "https://relationalriver.org/murmurations/spring-governance-beyond-human-2026-12.json",
+    "https://relationalriver.org/murmurations/spring-steward-ownership-qa-2026-12.json"
   ]
 }
