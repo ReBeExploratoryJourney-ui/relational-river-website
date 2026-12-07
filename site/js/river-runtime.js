@@ -179,6 +179,8 @@
     var vals = component.renderVals() || {};
     var out = [];
     for (var c = template.firstChild; c; c = c.nextSibling) { build(c, [vals], out); }
+    // Name links: the first mention of each person or organisation links to their work (js/name-links.js)
+    if (window.RiverNames && window.RiverNames.mark) { try { window.RiverNames.mark(out); } catch (e) {} }
     // River words: a gentle dotted underline on the first use of each of the River's own words (js/river-words.js)
     if (window.RiverWords && window.RiverWords.mark) { try { window.RiverWords.mark(out); } catch (e) {} }
     patchKids(mount, out);
