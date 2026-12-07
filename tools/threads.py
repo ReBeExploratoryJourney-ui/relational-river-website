@@ -654,6 +654,23 @@ THREADS = [
             ['Hawkwood: the Fellowship', 'https://www.hawkwoodcollege.co.uk/?p=38960'],
         ],
     },
+    {
+        'id': 'softening-the-descent', 'kind': 'documented',
+        'title': 'Softening the descent, together: from hard truths to local resilience',
+        'waters': ['ocean', 'eddies', 'groundwater'], 'regions': ['world'], 'themes': ['see', 'land', 'grief'],
+        'text': 'In a December 2026 Guardian interview, the philosopher Rupert Read, who founded the Climate Majority Project, said he now sees the collapse of this civilisation as close to certain, and asked how we might soften the descent rather than pretend it away. His answer is local and shared: landscapes tended to hold floods and droughts, more food grown and stored close to home, energy saved together, public spaces restored. In his own Norfolk village he helped start a five-mile network for local sourcing and sharing, and around a hundred neighbours planted a community orchard. He calls the path between utopia and dystopia Thrutopia, an idea the novelist Manda Scott has carried into story through the Thrutopia Writing Masterclass and Accidental Gods. He also speaks honestly of the toll that facing all this has taken on him. If these words weigh heavily, the Eddies hold gentler waters, and you never need to carry this alone.',
+        'how': 'Documented in the Guardian’s profile of Rupert Read (1 December 2026), Rupert’s own Substack, and the Climate Majority Project’s and Thrutopia’s pages.',
+        'orgs': [
+            ['Climate Majority Project', 'https://climatemajorityproject.com/learn-and-join/', 'UK, linking local groups'],
+            ['Thrutopia', 'https://thrutopia.life/', 'Online'],
+            ['Accidental Gods', 'https://accidentalgods.life/our-podcast/', 'Online'],
+        ],
+        'sources': [
+            ['The Guardian: ‘This civilisation is going to collapse’ (1 December 2026)', 'https://www.theguardian.com/lifeandstyle/2026/dec/01/civilisation-is-going-to-collapse-philosopher-rethinking-fight-against-climate-catastrophe'],
+            ['Rupert’s Reads: My lunch with The Guardian', 'https://rupertsreads.substack.com/p/my-lunch-with-the-guardian'],
+            ['Climate Majority Project: about', 'https://www.climatemajorityproject.com/about'],
+        ],
+    },
 ]
 
 

@@ -474,6 +474,16 @@ PARTNERS = [
   "href": "https://systemicbusiness.design/",
   "founder": "",
   "shaped": False
+ },
+ {
+  "name": "Climate Majority Project",
+  "place": "Beginning in the UK, linking local groups",
+  "text": "Founded by the philosopher Rupert Read on a simple premise: most people care about the climate and want more action, but feel alone and unsure what to do. The project connects local resilience groups, faith and cultural communities and professional networks so they can learn from one another, and champions community-led adaptation: tending land against floods and droughts, growing food closer to home, and building agency and solidarity together.",
+  "theme": "Systems and new economies",
+  "k": "see",
+  "href": "https://climatemajorityproject.com/",
+  "founder": "Founded by Rupert Read",
+  "shaped": False
  }
 ]
 
