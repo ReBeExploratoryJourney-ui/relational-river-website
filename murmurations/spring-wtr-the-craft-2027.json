@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "The Craft: A Facilitator Development Series",
+  "description": "A four-part series for people who guide, or hope to guide, the Work That Reconnects, the circle of practices that moves through gratitude, honouring our pain for the world, seeing with new and ancient eyes, and going forth. Four facilitators in turn explore facilitation as an art, collective liberation in a group, grounded ritual, and sharing your work in a way that stays true to your values. You join as a member of the WTR Network, and the sliding scale lets those who can give more carry others. 10 January to 16 April 2027: four monthly modules, each with two recorded sessions and live labs at two times for different time zones; Online, with ongoing support on Hylo; Sliding scale from US$285 (a few supported places) to US$550 (which helps others attend). Offered by The Work That Reconnects Network. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://donorbox.org/events/979128",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "four-month online series for facilitators",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://donorbox.org/events/979128"
+  },
+  "expires_at": 1799625599
+}

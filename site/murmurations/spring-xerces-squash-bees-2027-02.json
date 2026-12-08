@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Squash Bees: Connecting People and Crops Across North America",
+  "description": "An hour-long online talk with bee biologist Sarah Kania about squash bees, small ground-nesting bees who rise at dawn to visit the flowers of squash, pumpkins and gourds, and who have travelled across North America alongside the people who grow them. A gentle way to meet some of the Beings who quietly feed us, and to learn how gardens and farms can make room for them. The talk will be recorded for anyone who cannot come live. Thursday 11 February 2027, 10 to 11am Pacific (1pm Eastern, 18:00 in the UK and Ireland); Online, on Zoom; No fee is listed; register through Zoom. Offered by The Xerces Society for Invertebrate Conservation. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://xerces.org/events/webinars",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online talk",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://xerces.org/events/webinars"
+  },
+  "expires_at": 1802390399
+}

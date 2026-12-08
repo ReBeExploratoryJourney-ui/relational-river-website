@@ -524,6 +524,30 @@
    "href": "https://climatemajorityproject.com/",
    "founder": "Founded by Rupert Read",
    "shaped": false
+  },
+  {
+   "name": "Centre for Natural Intelligence (Centre4NI)",
+   "place": "Belgium, with day courses and retreats in Flanders and the Austrian Alps",
+   "text": "Centre4NI looks to the living world as a teacher, offering, in their words, “a whole new lens to look at innovation, sustainability, design and organization”. Biologist Leen Gorissen, whose work spans biomimicry and regenerative design, and learning and leadership specialist Robby Oblonsek guide organisations and teams through workshops, nature immersions, learning journeys and retreats, among them day courses on regeneration and two-day retreats on regenerative economics and leadership. Their mission is to leave it better than they found it, and they invest part of what they earn in regenerating the rest of nature.",
+   "theme": "Ways of seeing",
+   "k": "see",
+   "href": "https://www.centre4ni.com/",
+   "links": [
+    [
+     "Who they are",
+     "https://www.centre4ni.com/who"
+    ],
+    [
+     "Courses and retreats",
+     "https://www.centre4ni.com/evenementen"
+    ],
+    [
+     "What they offer",
+     "https://www.centre4ni.com/services"
+    ]
+   ],
+   "founder": "Guided by Leen Gorissen and Robby Oblonsek",
+   "shaped": false
   }
  ]
 }

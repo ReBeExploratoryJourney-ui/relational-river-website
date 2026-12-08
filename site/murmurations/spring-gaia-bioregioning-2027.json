@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Bioregioning in Practice 2027",
+  "description": "A ten-week online course in bioregioning: caring for a place as the land and waters shape it, rather than as borders draw it, with its rivers, soils, other animals and people. Practitioners share what they are learning about regenerative economies, governance, art and culture, and learning with the land itself. Registration has not opened yet; you can leave your email on the page to hear when it does. Tuesdays from 23 March 2027, 6pm UK time (10am Pacific), for ten weeks; sessions are recorded; Online, with live Spanish translation; £300, £350 or £400, as suits you. Some scholarships for people in the Global South (apply by 15 March). Offered by Gaia Education, with practitioners of the Bioregional Learning Alliance. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.gaiaeducation.org/bioregioning-in-practice",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "ten-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.gaiaeducation.org/bioregioning-in-practice"
+  },
+  "expires_at": 1805846399
+}

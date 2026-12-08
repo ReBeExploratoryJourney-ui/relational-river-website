@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Cultivating Regenerative Livelihoods 2027",
+  "description": "A twelve-week online course for anyone wondering how to make a living in a way that gives back to people and place. Together you rediscover your gifts and purpose, rethink work and money, meet cooperative ways of earning and sharing, and tend your own livelihood like a garden. Each two-week module has readings to explore, one live gathering and space to share with fellow learners. Begins Saturday 23 January 2027, in six two-week modules; Online, with one live session in each module; £300, or £240 early bird until 31 December (or three payments of £80). Some full and partial scholarships. Offered by Gaia Education. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.gaiaeducation.org/purchase/257425",
+  "tags": [
+    "relational river spring",
+    "regenerative economics",
+    "finance",
+    "twelve-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.gaiaeducation.org/purchase/257425"
+  },
+  "expires_at": 1800748799
+}
