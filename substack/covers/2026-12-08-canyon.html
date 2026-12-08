@@ -1,0 +1,152 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>The Canyon · Issue 3 image</title>
+<style>
+@font-face{font-family:'Averia Serif Libre';font-weight:400;font-style:normal;src:url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Averia Serif Libre';font-weight:400;font-style:italic;src:url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Averia Serif Libre';font-weight:700;font-style:normal;src:url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:400;src:url(../../fonts/jost-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:500;src:url(../../fonts/jost-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-weight:600;src:url(../../fonts/jost-latin-600-normal.woff2) format('woff2')}
+:root{--paper:#F5EEE1;--ink:#2A2233;--ink-soft:#6A5A62;--gold:#E9C46A}
+html,body{margin:0;background:#1B1A45}
+#art{position:relative;width:1456px;height:900px;overflow:hidden;font-family:'Jost',sans-serif}
+svg{position:absolute;inset:0}
+.head{position:absolute;left:52px;top:40px;color:var(--paper)}
+.kicker{font:600 14px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.title{font:700 60px/1 'Averia Serif Libre',serif;margin:8px 0 8px}
+.sub{font:italic 20px 'Averia Serif Libre',serif;opacity:.92;max-width:520px;line-height:1.35}
+.badge{position:absolute;right:40px;top:40px;display:flex;align-items:center;gap:12px;color:var(--paper);text-align:right}
+.badge img{width:60px;height:60px}
+.badge span{font:italic 15px/1.3 'Averia Serif Libre';opacity:.92}
+.badge b{display:block;font:600 12px 'Jost';letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+.tag{position:absolute;background:var(--paper);color:var(--ink);padding:7px 12px 8px;box-shadow:0 4px 10px rgba(30,10,20,.35);white-space:nowrap}
+.tag .n{font-family:'Averia Serif Libre',serif;font-weight:700}
+.tag .g{font-family:'Averia Serif Libre',serif;font-style:italic;color:var(--ink-soft)}
+.tag .b{font:600 10px 'Jost';letter-spacing:.16em;text-transform:uppercase;color:#9A6447;display:block;margin-bottom:1px}
+.sym{position:absolute;left:728px;top:268px;transform:translateX(-50%);text-align:center;color:#2A2233}
+.sym .n{font:700 30px 'Averia Serif Libre',serif;color:#2B4A33}
+.sym .g{font:italic 16px 'Averia Serif Libre',serif;color:#4A3A3A}
+.ask{position:absolute;right:46px;bottom:30px;color:var(--paper);font:italic 22px 'Averia Serif Libre',serif;text-align:right;text-shadow:0 2px 8px rgba(20,10,20,.6)}
+.ask b{display:block;font:600 13px 'Jost';letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold);margin-top:6px}
+</style></head><body>
+<div id="art">
+<svg width="1456" height="900" viewBox="0 0 1456 900">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1B1A45"/><stop offset=".45" stop-color="#3B3466"/><stop offset=".75" stop-color="#B9768A"/><stop offset="1" stop-color="#F6C99A"/>
+  </linearGradient>
+  <radialGradient id="sun" cx=".5" cy="1" r=".55">
+    <stop offset="0" stop-color="#FFE6B8" stop-opacity="1"/><stop offset=".35" stop-color="#F6C99A" stop-opacity=".7"/><stop offset="1" stop-color="#F6C99A" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="haze" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#F6C99A" stop-opacity="0"/><stop offset=".55" stop-color="#F6C99A" stop-opacity=".12"/><stop offset="1" stop-color="#F6C99A" stop-opacity=".62"/>
+  </linearGradient>
+  <linearGradient id="water" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#2E7F93"/><stop offset=".7" stop-color="#5FB2C2"/><stop offset="1" stop-color="#FBE3C0"/>
+  </linearGradient>
+  <linearGradient id="floor" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#4A3036"/><stop offset="1" stop-color="#C9906A"/>
+  </linearGradient>
+</defs>
+<rect width="1456" height="380" fill="url(#sky)"/>
+<rect x="328" y="40" width="800" height="340" fill="url(#sun)"/>
+<g id="stars"></g>
+<!-- New Moon, travelling beside the Sun -->
+<circle cx="812" cy="250" r="15" fill="#5A4A6A" stroke="#FFF1D6" stroke-opacity=".7" stroke-width="1.3"/>
+<!-- green hills where the canyon opens -->
+<path d="M560 352 C 620 322 680 330 728 318 C 780 306 840 326 900 350 L900 380 L560 380 Z" fill="#7FA36A"/>
+<path d="M600 362 C 660 344 720 352 770 340 C 820 332 860 346 880 360 L880 380 L600 380 Z" fill="#5E8A55"/>
+<rect x="0" y="360" width="1456" height="540" fill="url(#floor)"/>
+<g id="walls"></g>
+<path id="river" fill="url(#water)"/>
+<g id="flow"></g>
+</svg>
+<div class="head">
+  <div class="kicker">New in the River · Issue #3</div>
+  <div class="title">The Canyon</div>
+  <div class="sub">Walk downstream through the names offered for this time, to where the canyon opens.</div>
+</div>
+<div class="badge"><span><b>relationalriver.org/canyon</b>from the Institute of Relational Being</span><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"></div>
+<div class="sym"><div class="n">Symbiocene</div><div class="g">where the canyon opens</div></div>
+<div id="tags"></div>
+<div class="ask">…and what would you call this time?<b>Name it yourself</b></div>
+</div>
+<script>
+let seed=3081226; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const H=362, B=900, VX=728;            // horizon, bottom, vanishing x
+const sOf=y=>(B-y)/(B-H);               // 0 at the viewer, 1 at the horizon
+const cx=s=>VX+Math.sin(s*Math.PI*3.2+.4)*230*Math.pow(1-s,1.25);
+const rw=s=>6+300*Math.pow(1-s,1.5);    // river width
+const floorHalf=s=>40+430*Math.pow(1-s,1.15);
+// river
+let L=[],R=[];
+for(let i=0;i<=200;i++){const y=B-(B-H)*i/200*0.995, s=sOf(y); L.push([cx(s)-rw(s)/2,y]); R.push([cx(s)+rw(s)/2,y]);}
+document.getElementById('river').setAttribute('d','M'+L.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' L'+R.reverse().map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z');
+const flow=document.getElementById('flow');
+for(let k=0;k<40;k++){const s0=rnd()*.85, ln=.03+rnd()*.04, o=(rnd()-.5)*.7; let d='';
+  for(let j=0;j<=6;j++){const s=s0+ln*j/6, y=B-(B-H)*s; d+=(j?' L':'M')+(cx(s)+o*rw(s)).toFixed(1)+' '+y.toFixed(1);}
+  el('path',{d,fill:'none',stroke:'#E3F4F2','stroke-opacity':(.25+rnd()*.4).toFixed(2),'stroke-width':(Math.max(.6,2.4*(1-s0))).toFixed(1),'stroke-linecap':'round'},flow);}
+// walls: inner edge follows the floor, top edge is a ragged rim rising toward the viewer
+const walls=document.getElementById('walls'), defs=document.querySelector('defs');
+const rock=['#5E3232','#7A3E36','#8C4A3A','#B0643F','#C98A52','#9A5A40','#6E3A34'];
+[-1,1].forEach((side,si)=>{
+  const inner=[], rim=[];
+  for(let i=0;i<=80;i++){const y=B-(B-H)*i/80, s=sOf(y); inner.push([VX+side*floorHalf(s)+ (side<0?Math.min(0,cx(s)-rw(s)/2-VX+floorHalf(s)-30):Math.max(0,cx(s)+rw(s)/2-VX-floorHalf(s)+30)),y]);}
+  const edgeX = side<0?0:1456;
+  for(let i=0;i<=40;i++){const u=i/40; const x=VX+side*(46+(Math.abs(edgeX-VX)-46)*u); const y=H-8-u*(side<0?150:170)+(rnd()-.5)*14*u; rim.push([x,y]);}
+  const pts=inner.concat([[inner[inner.length-1][0],H-6]]).concat(rim.slice().reverse().reverse()).concat([[edgeX,rim[rim.length-1][1]],[edgeX,B]]);
+  const d='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z';
+  const cp=el('clipPath',{id:'w'+si},defs); el('path',{d},cp);
+  el('path',{d,fill:'#4A2A2E'},walls);
+  const g=el('g',{'clip-path':`url(#w${si})`},walls);
+  // strata: bands that thin toward the horizon
+  let y=B+20, k=0;
+  while(y>H-200){const s=Math.max(0,Math.min(1,sOf(y))); const th=10+44*Math.pow(1-s,1.4)+rnd()*8;
+    let d2=''; for(let i=0;i<=30;i++){const x=edgeX+(VX-edgeX)*i/30; const yy=y+(side<0?-1:-1)*(i/30)*((y-H)*.55)+Math.sin(i*.7+k)*2; d2+=(i?' L':'M')+x.toFixed(1)+' '+yy.toFixed(1);}
+    el('path',{d:d2,fill:'none',stroke:rock[(k+si*3)%rock.length],'stroke-width':th.toFixed(1),'stroke-opacity':'.95'},g);
+    y-=th*0.92; k++;}
+  el('path',{d,fill:'url(#haze)'},walls);
+  // first light along the rim
+  el('path',{d:'M'+rim.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),fill:'none',stroke:'#FFE1B0','stroke-opacity':'.7','stroke-width':'2.5'},walls);
+});
+// stars in the high sky
+const st=document.getElementById('stars');
+for(let i=0;i<90;i++){const x=rnd()*1456,y=rnd()*190; el('circle',{cx:x.toFixed(0),cy:y.toFixed(0),r:(.6+rnd()*1.3).toFixed(1),fill:'#F5EEE1','fill-opacity':(.25+rnd()*.6).toFixed(2)},st);}
+// bends: from the viewer (the rim of time) downstream toward the opening
+const bends=[
+ ['First bend','Holocene','the long, steady warmth'],
+ ['Second bend','Anthropocene','an age of humans?'],
+ ['Third bend','Which humans, and since when?','Zoe Todd and Heather Davis'],
+ ['Fourth bend','Capitalocene · Plantationocene','names that point to systems'],
+ ['Fifth bend','Plasticene · Wasteocene','what we leave in the layers'],
+ ['Sixth bend','Pyrocene','an age of fire'],
+ ['Seventh bend','Eremocene','the Age of Loneliness'],
+ ['Eighth bend','Chthulucene','staying with the trouble'],
+ ['The fork','Ecozoic or Technozoic','Thomas Berry'],
+];
+const box=document.getElementById('tags'), fl=document.getElementById('flow');
+const S=[.04,.16,.27,.38,.48,.57,.65,.73,.81];
+// two columns, one on each wall; y spaced evenly, nearer bends lower and larger
+const leftY=[838,712,592,486,398], rightY=[776,652,540,446];
+let li=0, ri=0;
+bends.forEach((b,i)=>{
+  const s=S[i], ry=B-(B-H)*s, scale=1-s*.38, left=(i%2===0);
+  const t=document.createElement('div'); t.className='tag';
+  t.innerHTML=`<span class="b" style="font-size:${(10*scale+1).toFixed(1)}px">${b[0]}</span><span class="n" style="font-size:${(22*scale).toFixed(1)}px">${b[1]}</span><br><span class="g" style="font-size:${(14.5*scale).toFixed(1)}px">${b[2]}</span>`;
+  box.appendChild(t);
+  const w=t.offsetWidth, h=t.offsetHeight;
+  const k = left ? li++ : ri++;
+  const y = left ? leftY[k] : rightY[k];
+  const x = left ? 56 + k*58 : 1456-56-w - k*58;
+  t.style.left=x+'px'; t.style.top=(y-h/2)+'px';
+  t.style.transform=`rotate(${((rnd()-.5)*4).toFixed(1)}deg)`;
+  const rx = left ? cx(s)-rw(s)/2 : cx(s)+rw(s)/2;
+  const ax = left ? x+w : x;
+  el('path',{d:`M${ax} ${y} L${rx} ${ry}`,stroke:'#F5EEE1','stroke-opacity':'.8','stroke-width':(1.7*scale).toFixed(1),'stroke-dasharray':'3 5',fill:'none'},fl);
+  el('circle',{cx:rx.toFixed(1),cy:ry.toFixed(1),r:(4.5*scale).toFixed(1),fill:'#F5EEE1'},fl);
+});
+</script>
+</body></html>
