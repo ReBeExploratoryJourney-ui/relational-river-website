@@ -486,6 +486,17 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Madelaine Ley",
+  "place": "Online, sharing her work around the world",
+  "text": "A philosopher of technology, spiritual ecologist and contemplative artist who brings, in her words, “care, spiritual groundedness, and creativity” to AI and robot ethics. After years teaching engineering ethics and researching with roboticists at TU Delft, and more than a decade of training in spiritual care, her research has questioned the story that we must adopt every new technology. Her 12 Gestures: Ethics for Bewildering Times is a contemplative online journey in twelve parts, from Earthlings to Tech as Earthly Kin, and the Earthlings Gesture is free to try. She also writes and podcasts on STIRRINGS, and she and Joe from IRB are exploring a co-created 12 Gestures and IRB workshop.",
+  "theme": "Ways of seeing",
+  "k": "see",
+  "href": "https://www.madelaineley.com/",
+  "links": [["12 Gestures", "https://www.madelaineley.com/12-gestures-info"], ["AI and robot ethics", "https://wayseeing.ca"], ["STIRRINGS, her writing and podcast", "https://madelaineley.substack.com"]],
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Centre for Natural Intelligence (Centre4NI)",
   "place": "Belgium, with day courses and retreats in Flanders and the Austrian Alps",
   "text": "Centre4NI looks to the living world as a teacher, offering, in their words, “a whole new lens to look at innovation, sustainability, design and organization”. Biologist Leen Gorissen, whose work spans biomimicry and regenerative design, and learning and leadership specialist Robby Oblonsek guide organisations and teams through workshops, nature immersions, learning journeys and retreats, among them day courses on regeneration and two-day retreats on regenerative economics and leadership. Their mission is to leave it better than they found it, and they invest part of what they earn in regenerating the rest of nature.",
