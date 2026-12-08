@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "12 Gestures: Ethics for Bewildering Times",
+  "description": "Twelve Gestures, each about an hour, for meeting the ethical questions of this time with spaciousness rather than hurry: from Little Heart and Earthlings to Tech as Earthly Kin, Creative Loitering and Hope, Unhinged. Each one brings a short teaching, a poetic text, original artwork by Niels Devisscher, music by Bruce Ley, a contemplative practice and sources to explore. Madelaine brings years of teaching engineering ethics and a decade of training in spiritual care, and she and Joe from IRB are exploring a 12 Gestures and IRB workshop, co-created together. Opening in December 2026 (Joe hears from Madelaine that it opens on Thursday 10 December); a year of access, at your own pace; Online, anytime, anywhere; CA$250 (about US$175) for a year of access; the Earthlings Gesture is free to try, with no sign-up. Offered by Madelaine Ley, philosopher of technology, spiritual ecologist and contemplative artist. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.madelaineley.com/12-gestures-info",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online journey in twelve parts, at your own pace",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.madelaineley.com/12-gestures-info"
+  },
+  "expires_at": 1798761599
+}
