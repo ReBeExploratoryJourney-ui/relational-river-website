@@ -1,0 +1,304 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Springs cover · Issue 3</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+</style>
+<style>
+  :root{
+    --sky-top:#1B1A45; --sky-mid:#1F2E5A; --dawn:#E9A87C; --dawn-soft:#F3C9A0;
+    --wall-a:#5A3B3A; --wall-b:#7A4E40; --wall-c:#9A6447; --wall-d:#4A3036;
+    --hill:#3F6B4E; --hill-near:#2F5540;
+    --river:#3C8FA3; --river-light:#7EC3CF; --foam:#CFEDEF;
+    --paper:#F5EEE1; --paper-edge:#E4D6BE; --ink:#2A2233; --ink-soft:#5B4E5E;
+    --gold:#E9C46A; --free:#2F6B4F; --paid:#7A4E40;
+  }
+  html,body{margin:0;background:var(--sky-top)}
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif}
+  svg.scene{position:absolute;inset:0}
+  .head{position:absolute;right:178px;top:44px;text-align:right;color:var(--paper)}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .title{font:700 46px/1.05 'Averia Serif Libre',serif;margin:8px 0 6px}
+  .sub{font:italic 400 19px 'Averia Serif Libre',serif;opacity:.9}
+  .moonlabel{position:absolute;right:52px;top:150px;width:120px;text-align:center;color:var(--paper);font:500 13px/1.3 'Jost';letter-spacing:.06em;opacity:.85}
+  .badge{position:absolute;left:34px;bottom:26px;display:flex;align-items:center;gap:12px;color:var(--paper)}
+  .badge img{width:62px;height:62px}
+  .badge span{font:italic 15px 'Averia Serif Libre';opacity:.92}
+  .badge b{display:block;font:600 12px 'Jost';letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+  .tag{position:absolute;width:206px;padding:11px 14px 12px 16px;background:var(--paper);color:var(--ink);
+       box-shadow:0 5px 12px rgba(5,10,30,.38);box-sizing:border-box}
+  .tag .d{font:700 12px 'Jost';letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  .tag .n{font:700 15.5px/1.18 'Averia Serif Libre',serif;margin:3px 0 4px}
+  .tag .h{font:400 12px/1.25 'Jost';color:var(--ink-soft)}
+  .tag .c{display:inline-block;margin-top:6px;font:600 11px 'Jost';letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:9px 7px 10px 6px;color:var(--paper)}
+  .tag .c.free{background:var(--free)} .tag .c.paid{background:var(--paid)} .tag .c.open{background:#4C5D7A}
+  .tag::before{content:"";position:absolute;right:12px;top:10px;width:7px;height:7px;border-radius:50% 45% 55% 48%;background:var(--sky-mid);opacity:.55}
+</style></head>
+<body>
+<div id="cover">
+<svg class="scene" width="1456" height="816" viewBox="0 0 1456 816">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="var(--sky-top)"/><stop offset=".55" stop-color="var(--sky-mid)"/><stop offset=".85" stop-color="#7A5A78"/><stop offset="1" stop-color="var(--dawn)"/>
+    </linearGradient>
+    <radialGradient id="dawnglow" cx="1" cy="1" r=".75">
+      <stop offset="0" stop-color="var(--dawn-soft)" stop-opacity=".95"/><stop offset=".45" stop-color="var(--dawn)" stop-opacity=".45"/><stop offset="1" stop-color="var(--dawn)" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset=".55" stop-color="#F5EEE1" stop-opacity=".18"/><stop offset="1" stop-color="#F5EEE1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="riv" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2E7F93"/><stop offset=".7" stop-color="var(--river)"/><stop offset="1" stop-color="#8FCBD3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1456" height="816" fill="url(#sky)"/>
+  <rect width="1456" height="816" fill="url(#dawnglow)"/>
+  <g id="stars"></g>
+
+  <!-- New Moon: a dark disc with the faintest rim, travelling beside the Sun -->
+  <circle cx="1352" cy="96" r="70" fill="url(#halo)"/>
+  <circle cx="1352" cy="96" r="38" fill="#141836" stroke="#F5EEE1" stroke-opacity=".55" stroke-width="1.6"/>
+  <path d="M1336 66 A38 38 0 0 0 1336 126" fill="none" stroke="#F5EEE1" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- far green hills at first light, where the canyon opens -->
+  <path d="M1010 610 C 1110 575 1230 590 1320 570 C 1380 558 1420 565 1456 560 L1456 816 L1010 816 Z" fill="var(--hill)" opacity=".9"/>
+
+  <!-- canyon walls in layers, upper-right and lower-left of the river -->
+  <g id="walls"></g>
+
+  <!-- the river: from the spring top-left to the open land bottom-right -->
+  <path id="river" fill="url(#riv)"/>
+  <g id="flow"></g>
+
+  <!-- the spring, bubbling up -->
+  <ellipse cx="96" cy="92" rx="58" ry="30" fill="#2E7F93"/>
+  <ellipse cx="96" cy="92" rx="40" ry="19" fill="none" stroke="var(--foam)" stroke-opacity=".7" stroke-width="2"/>
+  <ellipse cx="96" cy="92" rx="22" ry="10" fill="none" stroke="var(--foam)" stroke-opacity=".85" stroke-width="2"/>
+  <circle cx="96" cy="70" r="5" fill="var(--foam)" opacity=".9"/><circle cx="83" cy="56" r="3.5" fill="var(--foam)" opacity=".75"/><circle cx="108" cy="50" r="3" fill="var(--foam)" opacity=".65"/><circle cx="95" cy="38" r="2.2" fill="var(--foam)" opacity=".5"/>
+  <g id="reeds"></g>
+</svg>
+
+<div class="head">
+  <div class="kicker">Issue #3 · 8 December 2026</div>
+  <div class="title">Springs from the<br>Relational River</div>
+  <div class="sub">through the Canyon, under a new Moon</div>
+</div>
+<div class="moonlabel">New Moon<br>8–9 December</div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"><span><b>relationalriver.org/springs</b>from the Institute of Relational Being</span></div>
+<div id="tags"></div>
+</div>
+
+<script>
+// Seeded randomness, so the cover renders the same every time.
+let seed = 20261208; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+// River centre line: a cubic from the spring to the bottom-right corner.
+const P = [[96,104],[330,250],[620,300],[880,520],[1140,660],[1300,720],[1470,800]];
+function pt(t){ // Catmull-Rom through P
+  const n = P.length-1, s = Math.min(n-1e-6, t*n), i = Math.floor(s), u = s-i;
+  const p0=P[Math.max(0,i-1)], p1=P[i], p2=P[i+1], p3=P[Math.min(n,i+2)];
+  const f=(a,b,c,d)=>0.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u);
+  return [f(p0[0],p1[0],p2[0],p3[0]), f(p0[1],p1[1],p2[1],p3[1])];
+}
+function norm(t){ const a=pt(Math.max(0,t-.005)), b=pt(Math.min(1,t+.005)); const dx=b[0]-a[0], dy=b[1]-a[1], L=Math.hypot(dx,dy); return [-dy/L, dx/L]; }
+const width = t => 14 + 120*Math.pow(t,1.15);
+let up=[], down=[];
+for (let i=0;i<=120;i++){ const t=i/120, c=pt(t), n=norm(t), w=width(t)/2; up.push([c[0]+n[0]*w, c[1]+n[1]*w]); down.push([c[0]-n[0]*w, c[1]-n[1]*w]); }
+const d = 'M'+up.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')+' L'+down.reverse().map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')+' Z';
+document.getElementById('river').setAttribute('d', d);
+
+// Flow lines
+const flow = document.getElementById('flow');
+for (let k=0;k<26;k++){
+  const t0 = rnd()*.85+.05, len=.04+rnd()*.05, off=(rnd()-.5)*.7; let s='';
+  for (let j=0;j<=8;j++){ const t=t0+len*j/8, c=pt(t), n=norm(t), w=width(t)/2*off; s += (j?' L':'M')+(c[0]+n[0]*w).toFixed(1)+' '+(c[1]+n[1]*w).toFixed(1); }
+  el('path',{d:s,fill:'none',stroke:'var(--foam)','stroke-opacity':(.25+rnd()*.35).toFixed(2),'stroke-width':(1.2+rnd()*1.6).toFixed(1),'stroke-linecap':'round','stroke-dasharray':(10+rnd()*30|0)+' '+(8+rnd()*20|0)},flow);
+}
+
+// Canyon: the land below the river is layered rock to the frame's edge; above the river a wall
+// rises to a rim, both opening out into green land where the river leaves the canyon (t > .7).
+const walls = document.getElementById('walls');
+const bank = (t, side, extra) => { const c=pt(t), n=norm(t), r=width(t)/2+extra; return [c[0]+n[0]*r*side, c[1]+n[1]*r*side]; };
+const poly = pts => 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+' Z';
+const T = n => Array.from({length:n+1},(_,i)=>i/n);
+const defs = document.querySelector('defs');
+// lower land
+const lower = T(120).map(t=>bank(t,1,2)).concat([[1456,816],[0,816],[0,140]]);
+const cpL = el('clipPath',{id:'cpL'},defs); el('path',{d:poly(lower)},cpL);
+el('path',{d:poly(lower),fill:'var(--wall-d)'},walls);
+const gL = el('g',{'clip-path':'url(#cpL)'},walls);
+const strata = ['var(--wall-a)','var(--wall-b)','var(--wall-c)','var(--wall-b)','var(--wall-a)','var(--wall-d)'];
+const centre = (dy, t0, t1) => { let s=''; T(90).forEach((u,i)=>{ const c=pt(t0+(t1-t0)*u); s+=(i?' L':'M')+(c[0]-dy*.35).toFixed(1)+' '+(c[1]+dy).toFixed(1); }); return s; };
+for (let k=1;k<=22;k++){
+  el('path',{d:centre(k*32+rnd()*6, 0, 1),fill:'none',stroke:strata[k%strata.length],'stroke-width':(24+rnd()*10).toFixed(0),'stroke-opacity':'.92','stroke-linejoin':'round'},gL);
+}
+// upper wall, rim height shrinking to nothing where the canyon opens
+const rim = t => t<.72 ? (150 - 40*t) * Math.min(1,(.72-t)/.22) : 0;
+const upperRim = T(80).map(t=>bank(t*.74, -1, 2+rim(t*.74)+Math.sin(t*40)*5));
+const upper = T(80).map(t=>bank(t*.74,-1,0)).concat(upperRim.reverse());
+const cpU = el('clipPath',{id:'cpU'},defs); el('path',{d:poly(upper)},cpU);
+el('path',{d:poly(upper),fill:'var(--wall-d)'},walls);
+const gU = el('g',{'clip-path':'url(#cpU)'},walls);
+for (let k=1;k<=7;k++){
+  el('path',{d:centre(-(k*24+rnd()*4), 0, .76),fill:'none',stroke:strata[(k+2)%strata.length],'stroke-width':(18+rnd()*8).toFixed(0),'stroke-opacity':'.92'},gU);
+}
+// first light catching the rim
+el('path',{d:'M'+T(60).map(t=>bank(t*.74,-1,2+rim(t*.74)+Math.sin(t*.74/.74*40)*5)).map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),fill:'none',stroke:'var(--dawn-soft)','stroke-opacity':'.45','stroke-width':'2.2'},walls);
+// green land where the canyon opens, laid over the lower rock near the end
+el('path',{d:'M700 816 C 760 760 850 720 960 700 C 1060 684 1150 700 1240 690 L1456 680 L1456 816 Z',fill:'var(--hill-near)'},walls);
+// Stars, kept away from the dawn corner
+const stars = document.getElementById('stars');
+for (let i=0;i<120;i++){ const x=rnd()*1456, y=rnd()*560; if (x+y>1500) continue; el('circle',{cx:x.toFixed(0),cy:y.toFixed(0),r:(.6+rnd()*1.4).toFixed(1),fill:'#F5EEE1','fill-opacity':(.25+rnd()*.6).toFixed(2)},stars); }
+
+// Reeds and small trees on the green land
+const reeds = document.getElementById('reeds');
+for (let i=0;i<14;i++){ const x=930+rnd()*500, y=650+rnd()*40+ (x-930)*0.02; el('path',{d:`M${x} ${y} q -3 -16 2 -26 M${x+4} ${y} q 2 -14 7 -20`,stroke:'#A9C98A','stroke-width':'1.8',fill:'none','stroke-linecap':'round',opacity:'.8'},reeds); }
+[[1010,626,11],[1190,612,13],[1395,598,12]].forEach(([x,y,r])=>{ el('rect',{x:x-1.5,y:y,width:3,height:12,fill:'#2B3A2E'},reeds); el('circle',{cx:x,cy:y-2,r:r,fill:'#6C9B62'},reeds); });
+
+// Springs as torn-paper tags, in date order, alternating banks along the river
+const springs = [
+  ['8 Dec','Hand, Mind, Material live chat','Schumacher College','Free','free'],
+  ['10 Dec','Sharing money with care','CoFundEco','Free','free'],
+  ['10 Dec','Deep Design peer learning','Doughnut Economics Action Lab','See page','open'],
+  ['11 Dec','The Regenerative Practitioner, Lisbon','Regenesis Institute','Paid · scholarships','paid'],
+  ['13 Dec','Electrify with Incentives and Savings','Neighborhood Council Sustainability Alliance','Free','free'],
+  ['14 Dec','Corporate Governance Beyond the Human','Repatterning Collective','Free','free'],
+  ['10 Jan','The Craft','Work That Reconnects Network','Sliding scale','paid'],
+  ['23 Jan','Cultivating Regenerative Livelihoods','Gaia Education','Paid · scholarships','paid'],
+  ['11 Feb','Squash Bees','Xerces Society','Free','free'],
+  ['23 Mar','Bioregioning in Practice','Gaia Education','Paid · scholarships','paid'],
+];
+// hand-placed spots (left, top) so tags sit on the canyon rims, clear of the title and badge
+const spots = [[150,170],[420,128],[248,350],[640,200],[500,452],[860,330],[740,600],[1120,470],[1010,700],[1236,282]];
+function torn(){ // a ragged polygon for clip-path
+  const pts=[]; const N=14;
+  for(let i=0;i<=N;i++) pts.push(`${(i/N*100).toFixed(1)}% ${(rnd()*3.2).toFixed(1)}%`);
+  for(let i=0;i<=6;i++) pts.push(`${(100-rnd()*1.6).toFixed(1)}% ${(i/6*100).toFixed(1)}%`);
+  for(let i=N;i>=0;i--) pts.push(`${(i/N*100).toFixed(1)}% ${(100-rnd()*3.6).toFixed(1)}%`);
+  for(let i=6;i>=0;i--) pts.push(`${(rnd()*1.4).toFixed(1)}% ${(i/6*100).toFixed(1)}%`);
+  return `polygon(${pts.join(',')})`;
+}
+const box = document.getElementById('tags');
+springs.forEach((s,i)=>{
+  const t=document.createElement('div'); t.className='tag';
+  t.style.left=spots[i][0]+'px'; t.style.top=spots[i][1]+'px';
+  t.style.transform=`rotate(${((rnd()-.5)*6).toFixed(1)}deg)`;
+  t.style.clipPath=torn();
+  t.innerHTML=`<div class="d">${s[0]}</div><div class="n">${s[1]}</div><div class="h">${s[2]}</div><span class="c ${s[4]}">${s[3]}</span>`;
+  box.appendChild(t);
+});
+</script>
+</body></html>

@@ -10,7 +10,34 @@ This follows Joe's published Issue 2 (https://onrelationalbeing.substack.com/p/s
 
 - **Title:** `Springs from the Relational River ~ Issue #N`
 - **Subtitle:** two warm, conversational sentences with water imagery about the goodness bubbling up this week, inviting people to see more at the Springs on the Relational River, ending with a playful wink `;)`.
-- **Header image** right under the date: a spring bubbling up in the top left, its river flowing down to the bottom right, with this week's springs as torn-paper tags in date order (date, name, host, cost). Only IRB's own badge as a logo.
+- **Header image** right under the date: a spring bubbling up in the top left, its river flowing down to the bottom right, with this week's springs as torn-paper tags in date order (date, name, host, cost). Only IRB's own badge as a logo. See "The weekly cover" below.
+
+## The weekly cover
+
+Joe wants every cover to feel like part of one family, yet different enough each week to have its own feel and never be mistaken for last week's. Each cover is a small HTML page saved as `substack/covers/YYYY-MM-DD.html` and rendered to `substack/covers/YYYY-MM-DD.png` (1456 × 816, at 2× scale) with `node substack/covers/render.js <absolute path to html> <absolute path to png> 2`. Start from the most recent cover and change it; don't copy it unchanged.
+
+**Keep the same every week (the family likeness):**
+- A spring bubbling up in the top left, and the river flowing from it to the bottom right.
+- This week's springs as cream torn-paper tags in date order (date, name, host, a cost chip), slightly tilted, sitting along the river.
+- RR's palette (night indigo, river teal, cream paper, gold kicker, earthy browns and greens) and fonts (Averia Serif Libre for titles, Jost for small text).
+- The title "Springs from the Relational River", the kicker "Issue #N · date", and a short italic line naming the week's theme.
+- IRB's badge (bottom left) with relationalriver.org/springs, and no other logos.
+- **Moon, always, in the phase they are in that week**, and named when it's a new or full Moon, or an eclipse (for example "New Moon, 8–9 December"). Check the phase on a moon-phase site such as moongiant.com. Weave a new or full Moon into the note too: the greeting, the practice or the closing.
+
+**Change every week (so each cover has its own feel):**
+- The landscape the river runs through, drawn from the week's theme or the lead item: a canyon, a forest, a delta, a city with street trees, mountains, a coastline, wetland, desert after rain.
+- The time of day and sky: dusk, deep night, first light, a stormy sky, mist. Let the season show in the north or the south.
+- The river's path (sweeping S-curves, braids, waterfalls, a wide delta) and how the tags are arranged along it.
+- One small feature Being from that week's note, such as squash bees, a raven, a fungus, a whale or a tree.
+- Accent colours within the palette: a dawn peach one week, a moss green or a storm violet another.
+
+Before finishing, look at this week's cover next to last week's. If they could be mistaken for each other, change the landscape or the sky until they can't.
+
+| Date | Issue | Landscape and sky | Moon | Feature |
+| --- | --- | --- | --- | --- |
+| 2026-12-08 | 3 | Layered canyon walls opening onto green hills, a starry pre-dawn sky with peach first light | New Moon (dark disc, faint rim) | The Canyon |
+
+(This small log helps the next cover differ; it lives here for Claude, not in the Substack note.)
 
 **Welcoming readers from outside this world.** Many readers are new to these ideas (Joe's own mom read Issue 2 and found some of it over her head). So, in every issue:
 
