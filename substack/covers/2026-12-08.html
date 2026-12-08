@@ -270,10 +270,9 @@ for (let i=0;i<14;i++){ const x=930+rnd()*500, y=650+rnd()*40+ (x-930)*0.02; el(
 
 // Springs as torn-paper tags, in date order, alternating banks along the river
 const springs = [
-  ['8 Dec','Hand, Mind, Material live chat','Schumacher College','Free','free'],
+  ['Opens Dec','12 Gestures: Ethics for Bewildering Times','Madelaine Ley','Paid · 1 free','paid'],
   ['10 Dec','Sharing money with care','CoFundEco','Free','free'],
   ['10 Dec','Deep Design peer learning','Doughnut Economics Action Lab','See page','open'],
-  ['Opens Dec','12 Gestures: Ethics for Bewildering Times','Madelaine Ley','Paid · 1 free','paid'],
   ['11 Dec','The Regenerative Practitioner, Lisbon','Regenesis Institute','Paid · scholarships','paid'],
   ['13 Dec','Electrify with Incentives and Savings','Neighborhood Council Sustainability Alliance','Free','free'],
   ['14 Dec','Corporate Governance Beyond the Human','Repatterning Collective','Free','free'],
@@ -283,7 +282,7 @@ const springs = [
   ['23 Mar','Bioregioning in Practice','Gaia Education','Paid · scholarships','paid'],
 ];
 // hand-placed spots (left, top) so tags sit on the canyon rims, clear of the title and badge
-const spots = [[150,170],[420,128],[248,350],[30,520],[640,200],[500,452],[860,330],[740,600],[1120,470],[1010,700],[1236,282]];
+const spots = [[150,170],[420,128],[248,350],[640,200],[500,452],[860,330],[740,600],[1120,470],[1010,700],[1236,282]];
 function torn(){ // a ragged polygon for clip-path
   const pts=[]; const N=14;
   for(let i=0;i<=N;i++) pts.push(`${(i/N*100).toFixed(1)}% ${(rnd()*3.2).toFixed(1)}%`);
