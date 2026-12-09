@@ -224,6 +224,15 @@
     wyrdReport: function (ownerId, reason) {
       return call('/rest/v1/wyrd_reports', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { owner_id: ownerId, reason: String(reason || '').slice(0, 500) || null } });
     },
+    // ---- Moments from ReBe: kept here only when the collaborator tapped "Keep in Your Boat" in ReBe ----
+    // Words and dates only (no photos, no precise places), visible only to their owner.
+    rebeMoments: function () {
+      return token().then(function (s) { return call('/rest/v1/rebe_moments?select=id,kind,title,note,being_slug,place,happened_at&order=happened_at.desc&limit=200', { token: s.access_token }); })
+        .then(function (rows) { return rows || []; });
+    },
+    rebeLetGo: function (id) {
+      return token().then(function (s) { return call('/rest/v1/rebe_moments?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: s.access_token }); });
+    },
     signOut: function () {
       var s = load(SKEY);
       store(SKEY, null);
