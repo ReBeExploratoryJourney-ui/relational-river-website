@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Enlifenment, an otherWisdom Circle with Samantha Sweetwater",
+  "description": "The opening circle of otherWise’s new-Moon cycle on the Sacred and the True, with Samantha Sweetwater, a Gaian philosopher and author of True Human. Together you explore what it might mean to live as a whole human, in body, heart, mind and soul, and to come home from separation into interbeing with the rest of life. Come to listen, wonder and speak with others facing hard times. Tuesday 15 December 2026, 11am to 1pm Eastern (8 to 10am Pacific, 16:00 in the UK and Ireland); Online; Free, offered in the spirit of the gift. Offered by otherWise, with Samantha Sweetwater. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://otherwise.one/enlifenment-with-samantha-sweetwater/",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "online circle",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://otherwise.one/enlifenment-with-samantha-sweetwater/"
+  },
+  "expires_at": 1797379199
+}

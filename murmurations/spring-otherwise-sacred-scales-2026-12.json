@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Sacred Scales, a year-closing otherWisdom Circle",
+  "description": "A circle to close the calendar year, asking where the sacred lives across nested scales: in our bodies, in living systems, in Earth and in the wider cosmos. You are invited to honour the year’s hard conversations and honest witness, and to gather without needing to arrive at a conclusion. Wednesday 30 December 2026, 5 to 7pm Eastern (2 to 4pm Pacific; 22:00 in the UK and Ireland); Online; Free, offered in the spirit of the gift. Offered by otherWise, with Samantha Sweetwater. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://otherwise.one/sacred-scales-with-samantha-sweetwater/",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "online circle",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://otherwise.one/sacred-scales-with-samantha-sweetwater/"
+  },
+  "expires_at": 1798675199
+}

@@ -317,10 +317,11 @@ PARTNERS = [
  {
   "name": "otherWise",
   "place": "Rooted near Joe's Pond in Danville, Vermont, on unceded Abenaki land, with a cosmolocal community far beyond",
-  "text": "A cosmolocal learning community of wisdom-seekers and reVillagers, for people living through endings who want to reach for what still matters without doing it alone. Small place-rooted gatherings and slow virtual inquiry: otherWisdom Circles that follow the new Moon, goodGrief, otherGardens, reVillaging, edgeWork, and Feeding Complexity, a self-paced journey through food systems.",
+  "text": "A cosmolocal learning community of wisdom-seekers and reVillagers, for people living through endings who want to reach for what still matters without doing it alone. Small place-rooted gatherings and slow virtual inquiry: otherWisdom Circles that follow the new Moon, goodGrief, otherGardens, reVillaging, edgeWork, and Feeding Complexity, a self-paced journey through food systems. This winter its circles follow a new-Moon cycle on the Sacred and the True, with Samantha Sweetwater, and its reVillaging essays, Rehearsing Our Return to an Earth-Bound World of Many Worlds, invite slow reading.",
   "theme": "Grief and care",
   "k": "grief",
   "href": "https://otherwise.one/",
+  "links": [["Upcoming circles and gatherings", "https://otherwise.one/schedule/"], ["otherWisdom Circles", "https://otherwise.one/project/otherwisdom-circles/"], ["Rehearsing Our Return, the reVillaging essays", "https://otherwise.one/revillaging-blog-1/"]],
   "founder": "Founded by Nicole Civita, and run as a worker self-directed nonprofit",
   "shaped": False
  },

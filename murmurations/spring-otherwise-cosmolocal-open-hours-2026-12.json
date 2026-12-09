@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Cosmolocal Open Hours: closing the year together",
+  "description": "otherWise’s monthly gathering for its far-flung community, rooted in care, joy and interdependence. This year-end hour brings grounding and envisioning meditations, reflections on the year, intentions for the next, and practical ways to support one another, online and off. Come as you are, even if it has been a while. Wednesday 16 December 2026, 12 to 1pm Eastern (9 to 10am Pacific, 17:00 in the UK and Ireland), earlier than usual for friends in Europe; Online, on BigBlueButton; Free, offered in the spirit of the gift. Offered by otherWise reVillaging, with Moni, its cosmolocal community organizer. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://otherwise.one/cosmolocal-open-hours/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online community gathering",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://otherwise.one/cosmolocal-open-hours/"
+  },
+  "expires_at": 1797465599
+}
