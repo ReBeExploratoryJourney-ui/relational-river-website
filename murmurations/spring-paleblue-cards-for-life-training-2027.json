@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Cards for Life: live facilitator training",
+  "description": "A seven-week course for coaches, educators, facilitators and designers who would like to guide others with Cards for Life, a deck of 72 cards for living systems thinking that shifts attention from objects to relationships: between self and world, and between people and the rest of nature. Tom Mansfield, a friend and colleague of Joe from IRB, leads the live sessions. The course includes the deck and its guide, a digital deck, a printable workbook, weekly excerpts from his book Thinking like Gaia, and monthly calls with the practitioner community. Seven Fridays, 22 January to 5 March 2027, 11am to 1pm UK time (3 to 5am Pacific; recordings are shared); Online, on Zoom; £390, including the deck; orders outside the UK may owe import duties. Offered by Pale Blue, with Tom Mansfield, who created Cards for Life. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://paleblueperspective.com/cards-for-life",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "seven-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://paleblueperspective.com/cards-for-life"
+  },
+  "expires_at": 1800662399
+}
