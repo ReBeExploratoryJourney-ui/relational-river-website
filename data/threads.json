@@ -1248,6 +1248,56 @@
    ]
   },
   {
+   "id": "fellowship-to-mycelium",
+   "kind": "documented",
+   "title": "When a fellowship becomes a mycelium",
+   "waters": [
+    "groundwater",
+    "ocean",
+    "eddies"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "see",
+    "grief"
+   ],
+   "text": "After five years and around 300 Fellows, the Bio-Leadership Project chose to close its core Fellowship, deciding a year ahead and writing openly about it in a series called A Story of Endings. Rather than ending, the work is spreading like a mycelium: Fellows now hold their own gatherings, regional programmes and tending calls, guided by a handbook from Christina Williams; Jamie Pike leads BiCo, a new cooperative home for nature-centred enterprises; and founder Andres Roberts has opened LIFE SYSTEM STUDIO. An ending made by choice, and handed on with care.",
+   "how": "Documented: the Bio-Leadership Project describes this transition in its own words, in The Evolution of Bio-Leadership (20 October 2026).",
+   "orgs": [
+    [
+     "The Bio-Leadership Project",
+     "https://bio-leadership.org/",
+     "Worldwide"
+    ],
+    [
+     "LIFE SYSTEM STUDIO",
+     "https://www.lifesystemstudio.com/",
+     "Online, worldwide"
+    ],
+    [
+     "Pale Blue",
+     "https://paleblueperspective.com/",
+     "London, Europe and online"
+    ]
+   ],
+   "sources": [
+    [
+     "The Evolution of Bio-Leadership (20 October 2026)",
+     "https://bioleadership.substack.com/p/the-evolution-of-bio-leadership"
+    ],
+    [
+     "A Story of Endings, a series from the Bio-Leadership Project",
+     "https://bioleadership.substack.com/s/a-story-of-endings"
+    ],
+    [
+     "Mycelium News, March 2026: seasonal updates from the Fellows",
+     "https://bioleadership.substack.com/p/mycelium-news-march-2026"
+    ]
+   ]
+  },
+  {
    "id": "underground-advocates",
    "kind": "documented",
    "title": "Underground advocates: fungi, science and law",

@@ -761,6 +761,26 @@
    "found": "Shared by Joe, a friend and colleague of Tom"
   },
   {
+   "id": "lss-practice-circle-2027-01",
+   "host": "LIFE SYSTEM STUDIO, with Andres Roberts",
+   "hostHref": "https://www.lifesystemstudio.com/",
+   "title": "Practice Circle for life-centred leaders",
+   "kind": "Three-month leadership circle",
+   "fmt": "online",
+   "when": "Circle 1 begins Friday 8 January 2027: seven 2.5-hour Friday sessions over about three months, plus five one-to-one sessions; registration closes three weeks before the start. A second circle begins 9 September 2027",
+   "where": "Online, with group sessions, one-to-ones and an online resilience retreat (see the page for details)",
+   "lang": "English",
+   "text": "A three-month circle for people leading life-centred projects, from Andres Roberts, who founded the Bio-Leadership Project. Foundational learning, group sessions on the live challenges participants bring, and one-to-one support are woven together, designed, in the studio’s words, to fit into busy lives and projects. It includes a place on a resilience retreat and a year in the studio’s CLUB.",
+   "closes": "2026-12-18",
+   "href": "https://www.lifesystemstudio.com/circles",
+   "cta": "Learn more and apply",
+   "theme": "work",
+   "cost": "paid",
+   "costNote": "Sliding scale: £1,750 access rate for lower-income projects or wider geographic access, £2,750 standard, £3,500 for larger organisations",
+   "found": "Noticed by RR, from LIFE SYSTEM STUDIO",
+   "noticed": true
+  },
+  {
    "id": "xerces-squash-bees-2027-02",
    "host": "The Xerces Society for Invertebrate Conservation",
    "hostHref": "https://xerces.org/",
