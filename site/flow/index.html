@@ -480,6 +480,8 @@ class Component extends DCLogic {
       { at: 'Streams', node: 'Streams', text: 'Next come the streams: small things to try on any day, like sitting with a tree, listening to rain, or thanking the Beings who helped make your meal.' },
       { at: 'The Riparian', node: 'The Riparian', text: 'Along the banks runs the Riparian, the living edge, where a guided journey, the Kinship Current, helps you come to know one Being near you as kin.' },
       { at: 'Tributaries', node: 'Tributaries', text: 'The tributaries flow in from the sides, bringing films, talks and short lessons that help these times make sense. Each one is credited to the people who made it.' },
+      { at: 'The Canyon', node: 'The Canyon', text: 'Off to one side, the River has carved a canyon over a very long time. Its walls hold the names people are offering for this time, from the Holocene and the Anthropocene toward the Symbiocene, an age of living well together that many hope comes next.' },
+      { at: 'The Swimming Hole', node: 'The Swimming Hole', text: 'Below the canyon is the Swimming Hole, a deep, still pool. Here you can swim at your own depth with the polycrisis and the metacrisis, the tangle of crises in our time and what lies beneath them, from the shallow edge down to the oldest stones.' },
       { at: 'Eddies', node: 'Eddies', text: 'And when things feel heavy, the eddies are places to pause, for grief, gratitude and rest.' },
       { at: 'Lakes', node: 'Lakes', text: 'In the lakes, we slow down together, in circles and gatherings.' },
       { at: 'Islands of coherence', node: 'Islands of coherence', text: 'Out in the current are islands of coherence: groups that stay calm, kind and steady when the world feels shaky. When islands connect with each other, they can help everything around them change.' },
@@ -503,6 +505,8 @@ class Component extends DCLogic {
       ['Streams', 'These are the streams: small things to try on any day. Sit with a tree, listen to water, or watch the clouds for five minutes. Little practices, done often, slowly change how we see.'],
       ['The Riparian', 'This is the Riparian, the living edge where water meets land, what ecologists call an ecotone. The Kinship Current flows through it: six bends from attention to reverence, care and voice, with one Being near you as your kin. It opens into the Wetlands, where many lives meet.'],
       ['Tributaries', 'Tributaries flow in from the sides, bringing films, talks and short lessons that help these times make sense. Each one links to the people who made it.'],
+      ['The Canyon', 'This is the Canyon. Over a very long time a river carves a canyon, and the walls keep Earth’s memory in their layers. Walk downstream through the names offered for this time, from the Holocene and the Anthropocene toward the Symbiocene, and offer a name of your own.'],
+      ['The Swimming Hole', 'This is the Swimming Hole, a deep, still pool where you can swim with the polycrisis and the metacrisis at your own depth, from the shallow edge to the oldest stones. Come up for air whenever you need to.'],
       ['Eddies', 'Here the water swirls back. Eddies are places to pause for grief, gratitude and rest. They come round again at turning points, like a new season or a new Moon.'],
       ['Lakes', 'In the lakes, the water is still. This is where we slow down together, in circles, gatherings and retreats, with others who care.'],
       ['Islands of coherence', 'These are islands of coherence: households, groups and places that stay calm, kind and steady when the world feels shaky. When they connect, they can help a whole system find a better way.'],
@@ -516,7 +520,8 @@ class Component extends DCLogic {
       ['Ocean', 'Everything flows to the ocean. Here are projects all over the world caring for land, water and each other, ready to be met and supported.'],
       ['Groundwater', 'Underneath it all runs the groundwater: quiet connections forming between projects and places. RR notices them, so new friendships and collaborations can grow.'],
       ['The Well', 'This is the Well of Wonder, Wit, Wisdom and Wealth. Share what you can offer, ask for what you need, and help bring projects to life. Like stone soup, everyone brings a little.'],
-      ['Moon', 'Above it all, Moon moves the waters, and us too, inviting us to pause, notice and return. Every part of the River feeds the others, and now you are part of the flow.']
+      ['Moon', 'Above it all, Moon moves the waters, and us too, inviting us to pause, notice and return. Every part of the River feeds the others, and now you are part of the flow.'],
+      ['ship', 'Up in the corner, the Lighthouse beams onto a sailing vessel. Each week, alongside Springs from the Relational River, the vessel carries the name of a person or organisation RR is illuminating. Tap the ship to come aboard and meet them.'],
     ];
     var tour = T.map(function (t) { return { at: t[0] === 'Moon' ? 'moon' : t[0], node: t[0], text: t[1] }; });
     var end = { at: 'moon', text: 'That’s RR, for now. RR will keep changing, and so will you. Nobody wins here and nothing ends: the play just goes on, with room for everyone. Where would you like to begin?', final: true };
@@ -533,7 +538,7 @@ class Component extends DCLogic {
     if (!b || b.v !== 1) {
       return [{ at: 'moon', text: 'There is no Boat on this device yet, so there is nowhere to sail from. You can build your Boat at the Source, then come back and set sail.', voyageEnd: true, recs: [{ label: 'Build your Boat at the Source', href: '/source#boat' }] }];
     }
-    var order = (this.nodeNames && this.nodeNames.length) ? this.nodeNames : ['Source', 'Springs', 'Streams', 'The Riparian', 'Tributaries', 'Eddies', 'Lakes', 'Islands of coherence', 'Waterfall', 'Local currents', 'Channels', 'Estuary', 'The Delta', 'Confluences', 'The Harbour', 'Ocean', 'Groundwater', 'The Well', 'Moon'];
+    var order = (this.nodeNames && this.nodeNames.length) ? this.nodeNames : ['Source', 'Springs', 'Streams', 'The Riparian', 'Tributaries', 'The Canyon', 'The Swimming Hole', 'Eddies', 'Lakes', 'Islands of coherence', 'Waterfall', 'Local currents', 'Channels', 'Estuary', 'The Delta', 'Confluences', 'The Harbour', 'Ocean', 'Groundwater', 'The Well', 'Moon'];
     var days = {}, allDays = {};
     (Array.isArray(b.wake) ? b.wake : []).forEach(function (x) { if (x && x.w) { days[x.w] = (days[x.w] || 0) + 1; allDays[x.at] = 1; } });
     var visited = order.filter(function (k) { return days[k]; });
@@ -560,6 +565,8 @@ class Component extends DCLogic {
       'Streams': 'In the streams you met small practices, the kind that slowly change how we see.' + (tending.length ? ' You are tending ' + list(tending.slice(0, 3)) + (tending.length > 3 ? ' and more' : '') + '. How are they settling into your days?' : ' Is there one you would like to try this week?'),
       'The Riparian': 'Along the Riparian you walked the living edge, where water meets land.' + (b.kin && b.kin.being ? ' You are coming to know ' + b.kin.being + ' as kin.' : ' Who might become your kin companion?'),
       'Tributaries': 'You came to the tributaries to learn from others making sense of these times. What has stayed with you?',
+      'The Canyon': 'In the Canyon you walked among the names offered for this time. Which one feels most true to you?',
+      'The Swimming Hole': 'You swam a while in the Swimming Hole, at your own depth. Being with hard things gently is part of the journey too.',
       'Eddies': 'You paused in the eddies, for grief, gratitude or rest. Pausing is part of the journey too.',
       'Lakes': 'In the lakes you looked for ways to slow down together. Who might you gather with?',
       'Islands of coherence': 'You visited the islands of coherence, where steadiness is shared. Where, and with whom, do you feel steady?',
