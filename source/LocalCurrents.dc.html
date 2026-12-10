@@ -86,6 +86,80 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .srcs a{color:#2B4A5E}
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+/* ---- A map of your bioregion: the groups caring for a place are small lights along the waterways ---- */
+.scene{display:flex;flex-direction:column;gap:12px}
+.scene-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px 28px 20px 30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#152240}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.maptitle{position:absolute;left:3%;top:3.5%;max-width:46%;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:19px;line-height:1.3;color:#F5EEE1;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.light{position:absolute;display:inline-flex;align-items:center;gap:4px;transform:translate(-22px,-50%);text-decoration:none;color:#2F2B28;min-height:44px;max-width:230px}
+.light.left{flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-50%);text-align:right}
+.glow{position:relative;flex:0 0 44px;width:44px;height:44px;display:block}
+.glow::before{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,160,.85) 0%,rgba(232,199,122,.35) 45%,rgba(232,199,122,0) 72%);animation:breathe 4s ease-in-out infinite}
+.glow::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:48% 52% 46% 54%;background:#FFF3CF;box-shadow:0 0 10px 3px rgba(232,199,122,.9)}
+.light:nth-of-type(2n) .glow::before{animation-delay:-1.6s}.light:nth-of-type(3n) .glow::before{animation-delay:-2.7s}
+@keyframes breathe{0%,100%{transform:scale(.8);opacity:.75}50%{transform:scale(1.15);opacity:1}}
+.light.hylo .glow::before{background:radial-gradient(circle,rgba(230,226,242,.8) 0%,rgba(185,170,230,.35) 45%,rgba(185,170,230,0) 72%)}
+.light.hylo .glow::after{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:#E6E2F2;box-shadow:0 0 8px 2px rgba(200,185,240,.9)}
+.spot-l{display:flex;flex-direction:column;gap:1px;font-size:14px;font-weight:500;line-height:1.2;background:#FBF7EF;padding:6px 11px 7px;border-radius:14px 18px 12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:background .2s,transform .2s}
+.spot-l i{font-size:12px;font-weight:400;color:#5A524B}
+.light:hover .spot-l,.light:focus-visible .spot-l{background:#F5E3B0}
+.light:focus-visible{outline:none}
+.light:focus-visible .glow{outline:2px dashed #9FD3DC;outline-offset:-2px;border-radius:50%}
+.light.hylo .spot-l{position:absolute;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap;opacity:0;pointer-events:none;background:#E6E2F2}
+.light.hylo.left .spot-l{left:auto;right:44px}
+.light.hylo:hover .spot-l,.light.hylo:focus-visible .spot-l{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-size:14px;color:#C9CCD6}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#FFF3CF;box-shadow:0 0 8px 2px rgba(232,199,122,.9)}
+.legend b.hy{width:9px;height:9px;background:#E6E2F2;box-shadow:0 0 8px 2px rgba(200,185,240,.9)}
+.sflow{stroke-dasharray:10 16;animation:sflow 3.5s linear infinite}
+@keyframes sflow{to{stroke-dashoffset:-52}}
+.scene-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.scene-links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.scene-links a{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-color:#9FD3DC}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .flabel{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#C9CCD6;margin-right:4px}
+.chip.sm{font-size:14px;padding:8px 14px;min-height:44px}
+/* One stream open at a time (the scene shows when none is open) */
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.dark .roomnav,.dark>.roomfoot{border-color:rgba(237,237,237,.3)}
+.room{width:100%;max-width:900px;margin:0 auto;box-sizing:border-box;scroll-margin-top:12px}
+.room.wide{max-width:none}
+.rooms{display:flex;flex-direction:column;gap:24px}
+.rooms .room:not(:target):not(:has(:target)){display:none!important}
+.rooms .allhead:not(:target){display:none!important}
+.allhead{flex-direction:column;gap:12px;scroll-margin-top:12px}
+body:has(.rooms :target) .deckonly{display:none!important}
+.roomfloat{display:none}
+body:has(.rooms .room:target) .roomfloat,body:has(.rooms .room :target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+@media (max-width: 700px){body .roomfloat{display:none!important}}
+/* Everything at once: the list view */
+#all:target{display:flex}
+#all:target ~ .room{display:flex!important;max-width:none}
+#all:target ~ .room .roomnav,#all:target ~ .room>.roomfoot{display:none!important}
+.rooms:has(#all:target){display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.rooms:has(#all:target)>#all,.rooms:has(#all:target)>.room.wide{grid-column:1/-1}
+#all:target ~ .room.hyloroom{display:none!important}
+.room.hylocard{max-width:640px}
+@media (max-width: 980px){.spot-l{font-size:13px}.light{max-width:190px}.spot-l i{display:none}.maptitle{font-size:16px}}
+@media (max-width: 700px){
+.stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:10px;padding:178px 12px 14px;box-sizing:border-box}
+.stage>svg{height:170px;bottom:auto}
+.maptitle{max-width:80%;font-size:15px}
+.light,.light.left{position:static;transform:none;max-width:none;flex-direction:row;text-align:left;background:#FBF7EF;border-radius:14px 18px 12px 16px;padding:2px 10px 2px 2px;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+.glow{background:#2B3A5E;border-radius:46% 54% 50% 50%}
+.spot-l,.light.hylo .spot-l{position:static;transform:none;opacity:1;white-space:normal;background:none!important;box-shadow:none;padding:4px 0;font-size:15px}
+.spot-l i{display:block}
+.light:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.room{padding-left:22px!important;padding-right:22px!important}
+}
+@media (prefers-reduced-motion: reduce){.glow::before,.sflow{animation:none!important}.spot-l{transition:none}}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -110,6 +184,71 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 
 <div role="group" aria-label="Choose a bioregion" style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-for list="{{regions}}" as="r" hint-placeholder-count="3"><button class="{{r.cls}}" aria-pressed="{{r.on}}" onClick="{{r.pick}}">{{r.label}}</button></sc-for>
+</div>
+
+<section id="map" class="scene deckonly" aria-label="A map of this bioregion">
+<div class="scene-k">A map of this bioregion · tap a light to meet who is caring for this place</div>
+<div class="stage">
+<svg viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="none">
+<defs><linearGradient id="lland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E2F52"></stop><stop offset="0.5" stop-color="#1B3E4A"></stop><stop offset="1" stop-color="#1F4A44"></stop></linearGradient>
+<radialGradient id="lsea" cx="1" cy="1" r="0.6"><stop offset="0" stop-color="#2E7484"></stop><stop offset="1" stop-color="#174A5B"></stop></radialGradient>
+<pattern id="ldots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#DCE6D2" fill-opacity="0.08"></circle></pattern></defs>
+<rect width="1600" height="1000" fill="#152240"></rect>
+<path d="M1600 600 C 1480 660, 1440 760, 1380 820 S 1250 940, 1160 1000 L1600 1000 Z" fill="url(#lsea)"></path>
+<g fill="none" stroke="#9FD3DC" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"><path d="M1440 860 q24 -10 48 0 t48 0"></path><path d="M1330 950 q24 -10 48 0 t48 0"></path><path d="M1500 740 q20 -8 40 0 t40 0"></path></g>
+<path d="M120 160 C 260 60, 700 50, 1000 70 S 1480 120, 1530 330 C 1560 470, 1470 600, 1400 760 C 1330 900, 1150 960, 900 950 S 360 980, 200 900 S 30 600, 60 420 S 40 240, 120 160 Z" fill="url(#lland)"></path>
+<path d="M120 160 C 260 60, 700 50, 1000 70 S 1480 120, 1530 330 C 1560 470, 1470 600, 1400 760 C 1330 900, 1150 960, 900 950 S 360 980, 200 900 S 30 600, 60 420 S 40 240, 120 160 Z" fill="url(#ldots)" stroke="#F5EEE1" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="14 10"></path>
+<g fill="none" stroke="#C9B48A" stroke-opacity="0.55" stroke-width="3" stroke-linejoin="round"><path d="M200 190 l22 -34 l22 34"></path><path d="M236 196 l28 -44 l28 44"></path><path d="M420 150 l24 -38 l24 38"></path><path d="M458 158 l20 -30 l20 30"></path><path d="M660 140 l26 -40 l26 40"></path><path d="M1060 150 l24 -36 l24 36"></path><path d="M1100 160 l20 -30 l20 30"></path><path d="M1380 230 l24 -36 l24 36"></path></g>
+<g fill="#7E9A6B" fill-opacity="0.45"><circle cx="520" cy="560" r="14"></circle><circle cx="540" cy="576" r="10"></circle><circle cx="1180" cy="420" r="13"></circle><circle cx="1196" cy="436" r="9"></circle><circle cx="360" cy="760" r="12"></circle><circle cx="980" cy="860" r="12"></circle><circle cx="1000" cy="846" r="9"></circle></g>
+<path d="M260 520 C 300 480, 420 490, 430 540 C 440 590, 330 610, 290 590 C 250 570, 230 550, 260 520 Z" fill="#2B6A7A" stroke="#9FD3DC" stroke-opacity="0.6" stroke-width="2"></path>
+<path d="M80 420 C 220 430, 420 400, 630 440" stroke="#4F8C99" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"></path>
+<path d="M900 110 C 880 260, 820 420, 760 600" stroke="#4F8C99" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"></path>
+<path d="M1310 150 C 1230 330, 1130 520, 1060 690" stroke="#4F8C99" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"></path>
+<path d="M250 920 C 460 830, 700 760, 940 672" stroke="#4F8C99" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"></path>
+<path d="M1520 380 C 1430 520, 1350 650, 1290 770" stroke="#4F8C99" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.9"></path>
+<path d="M300 120 C 380 300, 560 330, 640 450 S 800 640, 1000 680 S 1350 780, 1560 900" stroke="#3D8494" stroke-width="20" fill="none" stroke-linecap="round"></path>
+<path d="M300 120 C 380 300, 560 330, 640 450 S 800 640, 1000 680 S 1350 780, 1560 900" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.75"></path>
+<g transform="translate(110 860)" stroke="#F5EEE1" stroke-opacity="0.6" fill="none" stroke-width="2.5"><circle r="34"></circle><path d="M0 -48 L8 -6 L0 0 L-8 -6 Z" fill="#E8C77A" fill-opacity="0.8"></path><path d="M0 48 L8 6 L0 0 L-8 6 Z"></path></g>
+<text x="110" y="932" text-anchor="middle" fill="#F5EEE1" fill-opacity="0.7" font-family="Jost, sans-serif" font-size="22">N</text>
+<text x="1580" y="985" text-anchor="end" fill="#F5EEE1" fill-opacity="0.6" font-family="Averia Serif Libre, Georgia, serif" font-style="italic" font-size="26">a sketch, not to scale</text>
+</svg>
+<div class="maptitle" aria-hidden="true">{{mapLabel}}</div>
+<sc-for list="{{lights}}" as="l" hint-placeholder-count="5"><a class="{{l.cls}}" href="#{{l.id}}" style="left: {{l.x}}%; top: {{l.y}}%"><span class="glow" aria-hidden="true"></span><span class="spot-l">{{l.name}}<i>{{l.kind}}</i></span></a></sc-for>
+<sc-for list="{{hlights}}" as="l" hint-placeholder-count="0"><a class="{{l.cls}}" href="#{{l.id}}" style="left: {{l.x}}%; top: {{l.y}}%"><span class="glow" aria-hidden="true"></span><span class="spot-l">{{l.name}}<i>On Hylo</i></span></a></sc-for>
+</div>
+<div class="legend"><span><b aria-hidden="true"></b>Caring for this place</span><sc-if value="{{hasHlights}}" hint-placeholder-val="{{ false }}"><span><b class="hy" aria-hidden="true"></b>Gathering nearby on Hylo</span></sc-if></div>
+<p class="scene-note" aria-live="polite">{{lightNote}}</p>
+<div class="scene-links"><a href="#all">See them all as a list</a><a href="Welcome.dc.html">Out onto the whole River</a></div>
+</section>
+
+<div class="rooms">
+<section id="all" class="allhead">
+<nav class="roomnav" aria-label="Local currents" style="border-color: rgba(237,237,237,.3)"><a href="#map">← Back to the map</a><span class="rn-here">Everyone at once</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Caring for {{placeName}}</h2>
+<p style="margin: 0; font-size: 16px; color: #C9CCD6">Choose a different bioregion above to see who is caring for that place.</p>
+</section>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<article id="{{g.id}}" class="torn {{g.tilt}} room" style="background: #FBF7EF; padding: 26px 30px; display: flex; flex-direction: column; gap: 6px">
+<nav class="roomnav" aria-label="Local currents"><a href="#map">← Back to the map</a><span class="rn-here">A light on the map</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{g.kind}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">{{g.name}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{{g.text}}</p>
+<sc-if value="{{g.idLink}}" hint-placeholder-val="{{ false }}"><a href="https://onrelationalbeing.substack.com/p/relational-identity-ecological-intersectionality" style="font-size: 14px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">What is Relational ID? Read the exploration on IRB’s Substack</a></sc-if>
+<div style="font-size: 14px; font-style: italic">{{g.notes}}</div>
+<sc-if value="{{g.hylo}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; background: #DCE6D2; padding: 4px 10px; border-radius: 10px 14px 10px 12px">Meets on Hylo</div></sc-if>
+<a href="{{g.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{g.cta}}</a>
+<nav class="roomfoot" aria-label="More lights"><a href="#{{g.prevId}}">‹ {{g.prevName}}</a><a href="#map">The whole map</a><a href="#{{g.nextId}}">{{g.nextName}} ›</a></nav>
+</article>
+</sc-for>
+<sc-for list="{{hrooms}}" as="hg" hint-placeholder-count="0">
+<article id="{{hg.id}}" class="torn {{hg.tilt}} hylocard room hyloroom">
+<nav class="roomnav" aria-label="Local currents"><a href="#map">← Back to the map</a><span class="rn-here">Gathering on Hylo</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<div class="hylohead"><sc-if value="{{hg.hasAvatar}}" hint-placeholder-val="{{ false }}"><img class="hyloav" src="{{hg.avatar}}" alt="" loading="lazy"></sc-if><sc-if value="{{hg.noAvatar}}" hint-placeholder-val="{{ true }}"><span class="hyloav hyloini" aria-hidden="true">{{hg.initial}}</span></sc-if><div><h2 class="hyloname">{{hg.name}}</h2><div class="hylowhere">{{hg.where}}</div></div></div>
+<sc-if value="{{hg.hasAbout}}" hint-placeholder-val="{{ false }}"><p class="hyloabout">{{hg.about}}</p></sc-if>
+<div class="hylofoot"><span class="hylomem">{{hg.members}}</span><a href="{{hg.url}}" target="_blank" rel="noopener" class="hylolink" aria-label="{{hg.label}}"><img src="/assets/hylo-merkaba.svg" alt="" style="width: 22px; height: 25px">Visit on Hylo</a></div>
+<nav class="roomfoot" aria-label="More lights"><a href="#{{hg.prevId}}">‹ {{hg.prevName}}</a><a href="#map">The whole map</a><a href="#{{hg.nextId}}">{{hg.nextName}} ›</a></nav>
+</article>
+</sc-for>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
@@ -143,20 +282,6 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 14px; line-height: 1.5">{{beingsNote}}</p>
 <a href="https://www.inaturalist.org/" style="font-weight: 600; font-size: 15px; min-height: 44px; display: inline-flex; align-items: center">Meet more Beings near you on iNaturalist</a>
 </figure>
-
-<section aria-live="polite" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
-<article class="torn {{g.tilt}}" style="background: #FBF7EF; padding: 26px 30px; display: flex; flex-direction: column; gap: 6px">
-<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{g.kind}}</div>
-<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">{{g.name}}</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.5">{{g.text}}</p>
-<sc-if value="{{g.idLink}}" hint-placeholder-val="{{ false }}"><a href="https://onrelationalbeing.substack.com/p/relational-identity-ecological-intersectionality" style="font-size: 14px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">What is Relational ID? Read the exploration on IRB’s Substack</a></sc-if>
-<div style="font-size: 14px; font-style: italic">{{g.notes}}</div>
-<sc-if value="{{g.hylo}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; background: #DCE6D2; padding: 4px 10px; border-radius: 10px 14px 10px 12px">Meets on Hylo</div></sc-if>
-<a href="{{g.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{g.cta}}</a>
-</article>
-</sc-for>
-</section>
 </div>
 
 <section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
@@ -279,6 +404,13 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { r: 'la', n: 0, schoolOpen: {}, threads: null, ep: '', epLabel: '', epLoc: '', found: [], finding: false, findNote: '', hylo: {}, events: null }; this.cache = {}; this.hyloLoading = {}; this.loading = {}; this.labels = null; }
   componentDidMount() {
     var self = this;
+    // A link to one group's light (for example #g-treepeople) opens that light, choosing their bioregion first.
+    var h = window.location.hash;
+    if (h && /^#[a-z0-9-]+$/.test(h)) {
+      var id = h.slice(1), R = this.regionData();
+      for (var rk in R) { if (R[rk][2].some(function (g) { return self.slug(g.name) === id; })) { if (rk !== this.state.r) { this.setState({ r: rk }); } break; } }
+      setTimeout(function () { var el = document.getElementById(id); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace('#' + id); } catch (e) {} el.scrollIntoView(); } }, 80);
+    }
     try { fetch('/data/beings.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) { self.saved = d; self.labels = d.labels || {}; self.setState({ n: self.state.n + 1 }); } }).catch(function () {}); } catch (e) {}
     try { fetch('/api/hylo/events').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { self.setState({ events: d && d.events ? d.events : [] }); }).catch(function () { self.setState({ events: [] }); }); } catch (e) {}
     try { fetch('/data/threads.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.threads) { self.setState({ threads: d }); } }).catch(function () {}); } catch (e) {}
@@ -321,9 +453,8 @@ class Component extends DCLogic {
       done(out);
     }).catch(function () { done([]); });
   }
-  renderVals() {
-    var self = this, r = this.state.r;
-    var R = {
+  regionData() {
+    return {
       la: ['Santa Monica Mountains and the LA basin', 'The Santa Monica Mountains and LA basin, with creeks running to the sea', [
         { kind: 'Indigenous-led land return', name: 'Tongva Taraxat Paxaavxa Conservancy', text: 'A Tongva-led land trust caring for land in Tovaangar, the Tongva homeland that includes the LA basin. Learn about their work in their own words.', notes: 'From their own website', href: 'https://www.tongva.land/purpose', cta: 'Visit the Conservancy', tilt: 'tl' },
         { kind: 'Trees and water', name: 'TreePeople', text: 'Based in Coldwater Canyon Park in the Santa Monica Mountains, TreePeople plants and cares for trees and helps LA slow, sink and keep its rainwater. Volunteer days are open to all.', notes: 'In person · volunteer events', href: 'https://www.treepeople.org/home', cta: 'Visit TreePeople', tilt: 'tr' },
@@ -340,6 +471,11 @@ class Component extends DCLogic {
         { kind: 'Grief and care', name: 'Good Grief Network', text: 'Peer-support programmes online and in communities worldwide.', notes: 'Online and in person', href: 'https://www.goodgriefnetwork.org/', cta: 'Visit Good Grief Network', tilt: 'tl' },
         { kind: 'Transition', name: 'Transition Network map', text: 'A world map of local groups working on food, energy, repair and community.', notes: 'Groups list themselves', href: 'https://maps.transitionnetwork.org/', cta: 'Open their map', tilt: 'tr' }]]
     };
+  }
+  slug(name, pre) { return (pre || 'g-') + String(name || '').toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  renderVals() {
+    var self = this, r = this.state.r;
+    var R = this.regionData();
     var keys = [['la', 'Santa Monica Mountains'], ['clare', 'County Clare and Lough Derg'], ['else', 'Somewhere else']];
     var cur = R[r];
     var Q = { la: 'lat=34.12&lng=-118.39&radius=14', clare: 'lat=52.93&lng=-8.47&radius=25' };
@@ -374,6 +510,15 @@ class Component extends DCLogic {
     var RS = window.RiverSchools;
     var thSchools = RS ? RS.view(self, 't:' + r + ':', threadCards, thMine, { min: 8, name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } }) : null;
     var hgSchools = RS ? RS.view(self, 'h:' + r + ':', hgCards, hlist, { name: function (g) { return g.name; }, text: function (g) { return g.about || ''; }, one: ' group', many: ' groups' }) : null;
+    // The map: each group is a small light along the waterways. Places on the sketch are chosen in turn, never from real locations.
+    var SLOTS = [[26.0, 26.7, 0], [54.9, 22.5, 0], [31.3, 82.4, 0], [76.1, 34.7, 1], [74.4, 72.9, 1], [13.8, 42.1, 0], [88.3, 55.1, 1], [46.1, 56.6, 0]];
+    var HSLOTS = [[33.5, 43.0, 0], [49.9, 48.4, 0], [70.3, 54.3, 1], [48.9, 72.8, 0], [83.0, 69.7, 1], [39.3, 39.6, 0], [57.7, 66.1, 0], [89.7, 83.2, 1]];
+    var groupsV = cur[2].map(function (g) { var c = {}; for (var k in g) { c[k] = g[k]; } c.idLink = /Relational ID/.test(g.name + ' ' + g.text); c.id = self.slug(g.name); return c; });
+    groupsV.forEach(function (c, i) { var p = groupsV[(i + groupsV.length - 1) % groupsV.length], n = groupsV[(i + 1) % groupsV.length]; c.prevId = p.id; c.prevName = p.name; c.nextId = n.id; c.nextName = n.name; });
+    var lights = groupsV.map(function (c, i) { var sl = SLOTS[i % SLOTS.length]; return { id: c.id, name: c.name, kind: c.kind, x: sl[0], y: sl[1], cls: 'light' + (sl[2] ? ' left' : '') }; });
+    var hrooms = hgCards.slice(0, HSLOTS.length).map(function (c) { var o = {}; for (var k in c) { o[k] = c[k]; } o.id = self.slug(c.name, 'hylo-'); return o; });
+    hrooms.forEach(function (c, i) { var p = hrooms[(i + hrooms.length - 1) % hrooms.length], n = hrooms[(i + 1) % hrooms.length]; c.prevId = p.id; c.prevName = p.name; c.nextId = n.id; c.nextName = n.name; });
+    var hlights = hrooms.map(function (c, i) { var sl = HSLOTS[i]; return { id: c.id, name: c.name, x: sl[0], y: sl[1], cls: 'light hylo' + (sl[2] ? ' left' : '') }; });
     return {
       hyloIntro: pt ? 'Public groups on Hylo with a home within about 60 km of ' + hereName + '. Each links to the group’s own page, where you can read their welcome and ask to join.' : 'Choose a place above to see public groups gathering on Hylo in that watershed.',
       hyloMap: pt ? 'https://www.hylo.com/public/map?center=' + pt[0].toFixed(2) + ',' + pt[1].toFixed(2) + '&zoom=8' : 'https://www.hylo.com/public/map?zoom=2', hasHyloMap: !!(pt && hres && hres.groups && hres.groups.length), hyloPlace: hereName,
@@ -399,7 +544,8 @@ class Component extends DCLogic {
           var res = (d && d.results) || [];
           self.setState({ finding: false, found: res, findNote: res.length ? 'Choose one of these places:' : 'No places found by that name. Try a nearby town or region.' });
         }).catch(function () { self.setState({ finding: false, findNote: 'Searching isn’t working just now. Please try again soon.' }); });
-      }, groups: cur[2].map(function (g) { var c = {}; for (var k in g) { c[k] = g[k]; } c.idLink = /Relational ID/.test(g.name + ' ' + g.text); return c; })
+      }, groups: groupsV, lights: lights, hlights: hlights, hrooms: hrooms, hasHlights: hlights.length > 0,
+      lightNote: lights.length + (lights.length === 1 ? ' light' : ' lights') + ' along the waterways of ' + (r === 'else' ? 'anywhere in the world' : (r === 'la' ? 'the ' : '') + cur[0]) + (hlights.length ? ', and ' + hlights.length + ' gathering nearby on Hylo' : '') + '. The map is a sketch of the watershed, not a real map: no light marks a precise place.'
     };
   }
 }

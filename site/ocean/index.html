@@ -68,6 +68,93 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .aboard:hover{background:rgba(251,247,239,0.9)}
 .aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
+/* ---- The sea chart: a picture first, one island open at a time ---- */
+.compassrow{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
+.compass{position:relative;width:560px;max-width:100%;height:270px;flex:0 0 auto}
+.compass svg{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%)}
+.cpt{position:absolute;font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:#EFE4CC;border:1.5px solid #6B5640;padding:8px 14px;min-height:44px;cursor:pointer;border-radius:16px 20px 14px 22px;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap;transition:background .2s}
+.cpt:hover{background:#F7EFDD}
+.cpt.on{background:#9FD3DC;font-weight:600;border-color:#2F2B28;box-shadow:0 0 0 2px #F5EEE1,0 4px 12px rgba(0,0,0,.3)}
+.cpt.d0{left:50%;top:0;transform:translateX(-50%)}
+.cpt.d1{left:72%;top:16%}
+.cpt.d2{right:0;top:50%;transform:translateY(-50%)}
+.cpt.d3{left:72%;bottom:16%}
+.cpt.d4{left:50%;bottom:0;transform:translateX(-50%)}
+.cpt.d5{right:72%;bottom:16%}
+.cpt.d6{left:0;top:50%;transform:translateY(-50%)}
+.cpt.d7{right:72%;top:16%}
+.cpt.dx{position:static}
+.compass-note{flex:1 1 260px;margin:0;font-size:16px;line-height:1.55;color:#E6E2F2;max-width:420px}
+.chart{display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.chart-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.chart-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:10px 16px 8px 14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);background-color:#E6D7B5;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply;color:#3B2F22}
+.chart-stage svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cur{fill:none;stroke:#2F6E7C;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:3 12;opacity:.75;animation:flow 9s linear infinite}
+.cur.doc{stroke:#7A4E2E;stroke-dasharray:14 10}
+@keyframes flow{to{stroke-dashoffset:-150}}
+.arch{display:contents}
+.arch-l{position:absolute;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:17px;color:#4A3A28;white-space:nowrap;letter-spacing:.06em;pointer-events:none;text-shadow:0 0 6px #EFE4CC,0 0 3px #EFE4CC;margin:0;font-weight:400}
+.arch-l span{font-family:Jost,sans-serif;font-style:normal;font-size:12px;letter-spacing:.08em;margin-left:6px;opacity:.8}
+.arch.far .arch-l{opacity:.35}
+.isle{position:absolute;transform:translate(-50%,-50%);width:var(--sz);height:var(--sz);min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#2F2B28;z-index:2}
+.isle:hover,.isle:focus-visible{z-index:6;color:#2F2B28}
+.isle-b{width:100%;height:100%;background:var(--c);border:2px solid #5A4632;border-radius:58% 42% 63% 37% / 45% 60% 40% 55%;box-shadow:0 0 0 5px rgba(90,70,50,.12),0 0 0 9px rgba(47,110,124,.10);transition:transform .25s;display:flex;align-items:center;justify-content:center;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:15px;color:#3B2F22}
+.isle:nth-child(3n) .isle-b{border-radius:40% 60% 45% 55% / 62% 38% 58% 42%}
+.isle:nth-child(3n+1) .isle-b{border-radius:66% 34% 52% 48% / 40% 55% 45% 60%}
+.isle:hover .isle-b,.isle:focus-visible .isle-b{transform:scale(1.12) rotate(-4deg)}
+.isle.aboarded .isle-b{box-shadow:0 0 0 4px #E8C77A,0 0 0 9px rgba(47,110,124,.10)}
+.isle.harbour .isle-b{background:#F5EEE1;border-style:dashed;border-radius:50% 50% 46% 54%}
+.isle-tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:max-content;max-width:250px;background:#FBF7EF;color:#2F2B28;padding:9px 13px;border-radius:12px 16px 10px 14px;box-shadow:0 8px 22px rgba(0,0,0,.35);font-size:14px;line-height:1.3;display:none;flex-direction:column;gap:2px;pointer-events:none;text-align:left}
+.isle.below .isle-tip{bottom:auto;top:calc(100% + 10px)}
+.isle.atl .isle-tip{left:0;transform:none}
+.isle.atr .isle-tip{left:auto;right:0;transform:none}
+.isle:hover .isle-tip,.isle:focus-visible .isle-tip{display:flex}
+.isle-t{font-weight:600}
+.isle-d{font-size:13px;font-style:italic}
+.chart-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6;max-width:840px;line-height:1.5}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:#C9CCD6}
+.chart-legend svg{vertical-align:middle;margin-right:6px}
+.listtog{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#EDEDED;background:transparent;border:1.5px solid #9FD3DC;border-radius:10px 14px 10px 12px;padding:8px 16px;min-height:44px;cursor:pointer}
+.listtog:hover{background:rgba(159,211,220,.15)}
+.chartbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.iopen{max-width:800px;width:100%;box-sizing:border-box;align-self:center;scroll-margin-top:12px}
+.iopen h2:focus{outline:none}
+.icur{display:flex;flex-direction:column;gap:12px;margin-top:8px;padding-top:12px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.icur-h{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:19px}
+.icur .thcard{padding:22px 24px;background:rgba(255,255,255,.45);border-radius:14px 18px 12px 16px}
+.org.isleln{background:#CFE1E4}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 18px;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.roomfoot .rf-r{display:flex;justify-content:flex-end;text-align:right}
+.roomfoot .rf-mid{font-weight:600}
+#threads,#hylo{scroll-margin-top:12px}
+@media (prefers-reduced-motion: reduce){.cur{animation:none}}
+@media (max-width: 700px){
+.compass{width:100%;height:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:96px}
+.compass svg{top:0;width:86px;height:86px;transform:translateX(-50%)}
+.cpt,.cpt.d0,.cpt.d1,.cpt.d2,.cpt.d3,.cpt.d4,.cpt.d5,.cpt.d6,.cpt.d7{position:static;transform:none;white-space:normal}
+.chart-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:14px;padding:168px 12px 16px;box-sizing:border-box}
+.chart-stage svg.art{height:160px;bottom:auto}
+.chart-stage .cur{display:none}
+.iopen{padding:30px 22px!important}
+.iopen h2{font-size:24px!important}
+.arch{display:flex;flex-direction:column;gap:8px}
+.arch.far{display:none}
+.arch-l{position:static!important;transform:none;font-size:19px;white-space:normal;text-shadow:none}
+.isle{position:static!important;transform:none;width:auto;height:auto;justify-content:flex-start;gap:12px;background:#FBF7EF;border-radius:14px 18px 12px 16px;padding:8px 12px 8px 10px;box-shadow:0 3px 10px rgba(60,40,20,.2)}
+.isle-b{flex:0 0 34px;width:34px;height:34px;box-shadow:none}
+.isle:hover .isle-b,.isle:focus-visible .isle-b{transform:none}
+.isle-tip,.isle:hover .isle-tip,.isle:focus-visible .isle-tip{display:flex;position:static;transform:none;box-shadow:none;background:transparent;padding:0;max-width:none;width:auto}
+.isle.below .isle-tip,.isle.atl .isle-tip,.isle.atr .isle-tip{position:static;transform:none}
+.roomfoot{grid-template-columns:1fr}
+.roomfoot .rf-r{justify-content:flex-start;text-align:left}
+.roomfoot .rf-mid{order:3}
+.rn-river{margin-left:0}
+}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -96,15 +183,70 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 17px; max-width: 740px; line-height: 1.5; font-style: italic">These are the Relational River’s (RR’s) wellsprings: organisations whose work inspires and nourishes RR. Unless a card says so, there is no formal partnership.</p>
 </div>
 
-<div role="group" aria-label="Filter by theme" style="display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{themes}}" as="t" hint-placeholder-count="5"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+<div class="compassrow">
+<div class="compass" role="group" aria-label="Compass: choose a theme" data-rw-off data-nl-off>
+<svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="92" fill="#EFE4CC" fill-opacity="0.12" stroke="#E8C77A" stroke-opacity="0.6" stroke-width="2"></circle><circle r="70" fill="none" stroke="#E8C77A" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="3 5"></circle><g fill="#E8C77A" fill-opacity="0.85"><path d="M0 -88 L12 -12 L0 0 Z"></path><path d="M88 0 L12 12 L0 0 Z"></path><path d="M0 88 L-12 12 L0 0 Z"></path><path d="M-88 0 L-12 -12 L0 0 Z"></path></g><g fill="#F5EEE1" fill-opacity="0.7"><path d="M0 -88 L-12 -12 L0 0 Z"></path><path d="M88 0 L12 -12 L0 0 Z"></path><path d="M0 88 L12 12 L0 0 Z"></path><path d="M-88 0 L-12 12 L0 0 Z"></path></g><g fill="#9FD3DC" fill-opacity="0.7"><path d="M52 -52 L8 -4 L4 -8 Z"></path><path d="M52 52 L4 8 L8 4 Z"></path><path d="M-52 52 L-8 4 L-4 8 Z"></path><path d="M-52 -52 L-4 -8 L-8 -4 Z"></path></g><circle r="6" fill="#231C4D" stroke="#E8C77A" stroke-width="2"></circle></svg>
+<sc-for list="{{themes}}" as="t" hint-placeholder-count="8"><button class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<p class="compass-note">Each point of the compass is a theme. Choose one to see only that archipelago on the chart, its currents and its cards; choose “All waters” to see the whole Ocean again.</p>
 </div>
 <div class="torn tr" style="background: #E6E2F2; padding: 26px 34px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; color: #2F2B28">
 <p style="margin: 0; font-size: 16px; max-width: 700px"><b>Is your organisation here, or should it be?</b> RR would love you to shape your own entry, so it describes your work in your words. Entries you have shaped are marked “Shaped with them”.</p>
 <button type="button" class="go tornbtn" style="background: #FBF7EF" data-offer="entry">Shape your entry</button>
 </div>
 
-<div class="schools" aria-live="polite">
+<div class="chartbar"><span aria-live="polite" style="font-size: 15px; color: #C9CCD6">{{countLine}}</span><button type="button" class="listtog" aria-pressed="{{listOn}}" onClick="{{toggleList}}">{{listLabel}}</button></div>
+<section id="chart" class="chart" aria-label="A sea chart of the wellsprings">
+<sc-if value="{{sceneOn}}" hint-placeholder-val="{{ true }}">
+<div class="chart-k">A sea chart of RR’s wellsprings · choose an island</div>
+<div class="chart-stage" data-rw-off data-nl-off>
+<svg class="art" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<rect width="1600" height="1000" fill="#D9C79E" fill-opacity="0.25"></rect>
+<g stroke="#5A4632" stroke-opacity="0.13" stroke-width="1.5"><line x1="1440" y1="150" x2="0" y2="150"></line><line x1="1440" y1="150" x2="1440" y2="1000"></line><line x1="1440" y1="150" x2="0" y2="1000"></line><line x1="1440" y1="150" x2="0" y2="560"></line><line x1="1440" y1="150" x2="700" y2="1000"></line><line x1="1440" y1="150" x2="1100" y2="0"></line><line x1="1440" y1="150" x2="1600" y2="0"></line><line x1="1440" y1="150" x2="1600" y2="420"></line><line x1="160" y1="880" x2="1600" y2="880"></line><line x1="160" y1="880" x2="160" y2="0"></line><line x1="160" y1="880" x2="1600" y2="100"></line><line x1="160" y1="880" x2="900" y2="0"></line><line x1="160" y1="880" x2="1600" y2="520"></line><line x1="160" y1="880" x2="520" y2="0"></line></g>
+<g fill="none" stroke="#2F6E7C" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"><path d="M80 120 q14 -10 28 0 t28 0"></path><path d="M980 70 q14 -10 28 0 t28 0"></path><path d="M760 940 q14 -10 28 0 t28 0"></path><path d="M1300 950 q14 -10 28 0 t28 0"></path><path d="M1560 700 q-14 -10 -28 0 t-28 0"></path><path d="M420 960 q14 -10 28 0 t28 0"></path><path d="M60 560 q14 -10 28 0 t28 0"></path><path d="M900 600 q14 -10 28 0 t28 0"></path></g>
+<sc-for list="{{shoals}}" as="s" hint-placeholder-count="7"><ellipse cx="{{s.x}}" cy="{{s.y}}" rx="{{s.rx}}" ry="{{s.ry}}" fill="#BFD6CF" fill-opacity="{{s.op}}" stroke="#2F6E7C" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="2 7"></ellipse></sc-for>
+<sc-for list="{{currents}}" as="c" hint-placeholder-count="6"><path d="{{c.d}}" class="{{c.cls}}"></path></sc-for>
+<g transform="translate(1440 150)" stroke="#5A4632" stroke-width="2"><circle r="74" fill="none" stroke-opacity="0.5"></circle><circle r="58" fill="none" stroke-opacity="0.35" stroke-dasharray="2 5"></circle><path d="M0 -80 L11 -11 L0 0 Z" fill="#5A4632" fill-opacity="0.75"></path><path d="M0 -80 L-11 -11 L0 0 Z" fill="#EFE4CC"></path><path d="M80 0 L11 11 L0 0 Z" fill="#5A4632" fill-opacity="0.75"></path><path d="M80 0 L11 -11 L0 0 Z" fill="#EFE4CC"></path><path d="M0 80 L-11 11 L0 0 Z" fill="#5A4632" fill-opacity="0.75"></path><path d="M0 80 L11 11 L0 0 Z" fill="#EFE4CC"></path><path d="M-80 0 L-11 -11 L0 0 Z" fill="#5A4632" fill-opacity="0.75"></path><path d="M-80 0 L-11 11 L0 0 Z" fill="#EFE4CC"></path><text y="-88" text-anchor="middle" font-family="'Averia Serif Libre', Georgia, serif" font-size="22" fill="#5A4632" stroke="none">N</text></g>
+<g transform="translate(1250 905)" fill="none" stroke="#5A4632" stroke-opacity="0.6" stroke-width="3" stroke-linecap="round"><path d="M0 0 C 20 -10, 40 -10, 60 0 C 80 10, 100 10, 120 0"></path><path d="M54 -6 C 50 -40, 30 -56, 10 -62 C 30 -46, 40 -30, 44 -8"></path><path d="M66 -6 C 70 -40, 90 -56, 110 -62 C 90 -46, 80 -30, 76 -8"></path></g>
+<g font-family="'Averia Serif Libre', Georgia, serif" fill="#4A3A28" text-anchor="start"><text x="56" y="940" font-size="30" font-style="italic">The Ocean</text><text x="56" y="970" font-size="18" font-style="italic" fill-opacity="0.8">a chart of wellsprings and the currents between them</text></g>
+<rect x="14" y="14" width="1572" height="972" fill="none" stroke="#5A4632" stroke-opacity="0.55" stroke-width="3"></rect>
+<rect x="26" y="26" width="1548" height="948" fill="none" stroke="#5A4632" stroke-opacity="0.35" stroke-width="10" stroke-dasharray="40 40"></rect>
+</svg>
+<sc-for list="{{archs}}" as="r" hint-placeholder-count="7"><div class="{{r.cls}}" role="group" aria-label="{{r.aria}}"><p class="arch-l" style="left: {{r.lx}}%; top: {{r.ly}}%">{{r.label}}<span>{{r.count}}</span></p><sc-for list="{{r.isles}}" as="i" hint-placeholder-count="4"><a href="#{{i.anchor}}" class="{{i.cls}}" style="left: {{i.x}}%; top: {{i.y}}%; --sz: {{i.sz}}px; --c: {{i.c}}" aria-label="{{i.aria}}" data-isle="{{i.anchor}}"><span class="isle-b" aria-hidden="true">{{i.mark}}</span><span class="isle-tip" aria-hidden="true"><span class="isle-t">{{i.name}}</span><span class="isle-d">{{i.place}}</span></span></a></sc-for></div></sc-for>
+<sc-if value="{{harbourOn}}" hint-placeholder-val="{{ true }}"><div class="arch" role="group" aria-label="Harbour"><p class="arch-l" style="left: 50%; top: 9%">A harbour<span>Hylo</span></p><a href="#hylo" class="isle harbour" style="left: 50%; top: 15.5%; --sz: 48px; --c: #F5EEE1" aria-label="Networks gathering on Hylo: where the conversation lives"><span class="isle-b" aria-hidden="true">⚓</span><span class="isle-tip" aria-hidden="true"><span class="isle-t">Networks gathering on Hylo</span><span class="isle-d">Where the conversation lives</span></span></a></div></sc-if>
+</div>
+<div class="chart-legend" aria-hidden="true"><span><svg width="48" height="16"><rect width="48" height="16" rx="5" fill="#E6D7B5"></rect><path d="M5 8 L43 8" stroke="#2F6E7C" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"></path></svg>a current RR has noticed between wellsprings</span><span><svg width="48" height="16"><rect width="48" height="16" rx="5" fill="#E6D7B5"></rect><path d="M5 8 L43 8" stroke="#7A4E2E" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round"></path></svg>a documented connection</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 C 13 2, 15 6, 14 10 C 13 14, 5 15, 2 11 C 0 7, 3 1, 8 1 Z" fill="#E8C77A" stroke="#F5EEE1" stroke-width="1.5"></path></svg>gold rim: aboard your Boat</span></div>
+<p class="chart-note">Each island is a wellspring, gathered into archipelagos by theme. Currents flow between wellsprings whose work is already connected, from the threads below. Choose an island to open its card. From any card, “Back to the chart” returns you here, and “The River” takes you out onto the whole River.</p>
+</sc-if>
+<sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+<article id="{{o.anchor}}" class="{{o.cls}}" style="background: #FBF7EF; padding: 34px 36px; display: flex; flex-direction: column; gap: 8px">
+<nav class="roomnav" aria-label="The chart"><a href="#chart" class="rn-back">← Back to the chart</a><span class="rn-here">{{o.pos}}</span><a href="/flow" class="rn-river">The River</a></nav>
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{o.place}}</div>
+<h2 tabindex="-1" data-open-title="1" style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 28px">{{o.name}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">{{o.text}}</p>
+<sc-if value="{{o.hasFounder}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 15px; font-style: italic; line-height: 1.45">{{o.founder}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="tag">{{o.theme}}</span><sc-if value="{{o.shaped}}" hint-placeholder-val="{{ false }}"><span class="tag">Shaped with them</span></sc-if></div>
+<a href="{{o.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Visit their site</a><sc-for list="{{o.links}}" as="l" hint-placeholder-count="0"><a href="{{l.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{l.label}}</a></sc-for><sc-if value="{{o.hasAlso}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{o.also}} <a href="{{o.alsoHref}}" style="font-style: normal; font-weight: 600">{{o.alsoCta}}</a></p></sc-if>
+<sc-if value="{{o.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{o.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{o.aboardOn}}" onClick="{{o.aboard}}">{{o.aboardLabel}}</button>
+<sc-if value="{{o.hasCur}}" hint-placeholder-val="{{ false }}"><div class="icur">
+<h3 class="icur-h">Currents through this island</h3>
+<sc-for list="{{o.cur}}" as="th" hint-placeholder-count="1">
+<article class="thcard">
+<div class="thk">{{th.kindLabel}}</div>
+<h4 class="thh" style="font-size: 19px">{{th.title}}</h4>
+<p class="thp">{{th.text}}</p>
+<div class="orgs"><sc-for list="{{th.orgs}}" as="g" hint-placeholder-count="2"><a href="{{g.url}}" class="{{g.cls}}">{{g.name}}<span>{{g.where}}</span></a></sc-for></div>
+<p class="thp how">{{th.how}}</p>
+<details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
+</article>
+</sc-for>
+<a href="#threads" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">See every thread across the Ocean</a>
+</div></sc-if>
+<nav class="roomfoot" aria-label="Islands"><span class="rf-l"><sc-if value="{{o.hasPrev}}" hint-placeholder-val="{{ true }}"><a href="#{{o.prevAnchor}}">‹ {{o.prevName}}</a></sc-if></span><a href="#chart" class="rf-mid">The chart</a><span class="rf-r"><sc-if value="{{o.hasNext}}" hint-placeholder-val="{{ true }}"><a href="#{{o.nextAnchor}}">{{o.nextName}} ›</a></sc-if></span></nav>
+</article>
+</sc-if>
+</section>
+<sc-if value="{{listMode}}" hint-placeholder-val="{{ false }}"><div class="schools" aria-live="polite">
 <sc-if value="{{showBar}}" hint-placeholder-val="{{ true }}"><div class="schools-bar"><p>{{schoolNote}}</p><button type="button" class="chip" aria-pressed="{{flatOn}}" onClick="{{toggleFlat}}">{{flatLabel}}</button></div></sc-if>
 <sc-if value="{{inSchools}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{schools}}" as="sc" hint-placeholder-count="4">
@@ -139,10 +281,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </article>
 </sc-for>
 </div></sc-if>
-</div>
+</div></sc-if>
 <p style="margin: -12px 0 0; font-size: 14px; font-style: italic; color: #C9CCD6">These are real projects, described from their own public pages and linked to them. RR does its best to share them from a place of mutual care, reciprocity and flourishing. If you are part of one, or represent a community whose knowledge one draws on, and would like an entry changed or removed, <button type="button" data-offer="entry" style="font: inherit; color: inherit; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer">just let RR know</button>.</p>
 
-<section style="display: flex; flex-direction: column; gap: 16px">
+<section id="hylo" style="display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Networks gathering on Hylo</div>
 <h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Where the conversation lives</h2>
@@ -154,7 +296,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 </section>
 
-<section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
+<section id="threads" aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Threads across the ocean</div>
 <h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">How the work is already connected</h2>
@@ -240,10 +382,42 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { t: 'all', threads: null, partners: null, flat: false, schoolOpen: {} }; }
+  constructor(props) {
+    super(props); this.state = { t: 'all', threads: null, partners: null, flat: false, schoolOpen: {}, open: null, list: false };
+    var h = (location.hash || '').replace(/^#/, '');
+    if (/^isle-[a-z0-9-]+$/.test(h)) { this.state.open = h; }
+  }
+  after(fn) { setTimeout(fn, 30); }
+  still() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  bringIntoView(anchor, focus) {
+    var el = document.getElementById(anchor); if (!el) { return; }
+    el.scrollIntoView({ behavior: this.still() ? 'auto' : 'smooth', block: 'start' });
+    if (focus) { var hd = el.querySelector('[data-open-title]'); if (hd) { try { hd.focus({ preventScroll: true }); } catch (x) { hd.focus(); } } }
+  }
+  // One island open at a time, kept in the address (#isle-<name>), so the browser's Back button returns to the chart.
+  fromHash() {
+    var self = this, h = (location.hash || '').replace(/^#/, ''), was = this.state.open;
+    if (/^isle-[a-z0-9-]+$/.test(h)) {
+      this.setState({ open: h, list: false });
+      this.after(function () { self.bringIntoView(h, true); });
+    } else if (h === 'chart' || h === '') {
+      this.setState({ open: null });
+      if (was) { this.after(function () { var a = document.querySelector('.isle[data-isle="' + was + '"]'); if (a) { try { a.focus({ preventScroll: true }); } catch (x) { a.focus(); } a.scrollIntoView({ block: 'nearest' }); } }); }
+    } else if (this.state.open) {
+      // #threads, #hylo and other places on the page: close the open card so the place can be reached
+      this.setState({ open: null });
+      this.after(function () { var el = document.getElementById(h); if (el) { el.scrollIntoView({ block: 'start' }); } });
+    }
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); }
   componentDidMount() {
     var self = this;
     try { fetch('/data/partners.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.partners) { self.setState({ partners: d }); } }).catch(function () {}); } catch (e) {}
+    this.onHash = function () { self.fromHash(); };
+    window.addEventListener('hashchange', this.onHash);
+    this.onKey = function (e) { if (e.key === 'Escape' && self.state.open) { location.hash = 'chart'; } };
+    document.addEventListener('keydown', this.onKey);
+    if (this.state.open) { this.after(function () { self.bringIntoView(self.state.open, true); }); }
     try { fetch('/data/threads.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.threads) { self.setState({ threads: d }); } }).catch(function () {}); } catch (e) {}
   }
   renderVals() {
@@ -266,14 +440,102 @@ class Component extends DCLogic {
     var rawShown = P.filter(function (p) { return t === 'all' || p.k === t; });
     var schools = flatAsked ? null : schoolsOf('p:', shown, rawShown, { prior: function (p) { return [p.k]; }, text: function (p) { return p.text + ' ' + p.place; } });
     var thSchools = flatAsked ? null : schoolsOf('t:', threadCards, thMine, { name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } });
+    // ---- The sea chart ----
+    // Every wellspring is an island; islands gather into archipelagos by theme. Positions use every
+    // wellspring, so islands stay put when a compass point is chosen; other archipelagos fade away.
+    var slug = function (n) { return n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60); };
+    var TCOL = { land: '#B5C99A', bio: '#D3C08A', water: '#A9D0D6', grief: '#CFC4E2', justice: '#E0B394', money: '#E8CC86', see: '#C6BDE0' };
+    var HOME = { see: [600, 480], money: [1120, 330], land: [1170, 720], justice: [270, 740], bio: [270, 270], water: [840, 840], grief: [1450, 560] };
+    var spare = [[900, 200], [420, 900], [1450, 870], [700, 140]];
+    var groups = [];
+    T.slice(1).forEach(function (x) { var m = P.filter(function (p) { return p.k === x[0]; }); if (m.length) { groups.push({ k: x[0], label: x[1], members: m }); } });
+    P.forEach(function (p) { if (!T.some(function (x) { return x[0] === p.k; })) { var g = groups.filter(function (q) { return q.k === p.k; })[0]; if (!g) { g = { k: p.k, label: p.theme || p.k, members: [] }; groups.push(g); } g.members.push(p); } });
+    var all = [];
+    groups.forEach(function (g, gi) {
+      var c = HOME[g.k] || spare[gi % spare.length], n = g.members.length, step = 54;
+      g.c = c; g.r = step * Math.sqrt(n + 0.5) + 30;
+      g.members.forEach(function (p, i) { var r = step * Math.sqrt(i + 0.6), a = i * 2.39996 + gi; all.push({ p: p, g: g, x: c[0] + r * Math.cos(a), y: c[1] + r * 0.8 * Math.sin(a), sz: 44 + ((p.name.length * 7) % 4) * 3 }); });
+    });
+    // Let crowded islands drift apart, so none overlap, and keep clear of the compass rose, the harbour and the edges.
+    var KEEP = [[1440, 150, 120], [800, 140, 70], [210, 930, 110]];
+    for (var it = 0; it < 90; it++) {
+      for (var a1 = 0; a1 < all.length; a1++) {
+        for (var b1 = a1 + 1; b1 < all.length; b1++) {
+          var A = all[a1], B = all[b1], dx = B.x - A.x, dy = B.y - A.y, dd = Math.sqrt(dx * dx + dy * dy) || 0.01, need = (A.sz + B.sz) * 0.7 + 22 + (A.g === B.g ? 0 : 30);
+          if (dd < need) { var push = (need - dd) / 2, ux = dx / dd, uy = dy / dd; A.x -= ux * push; A.y -= uy * push; B.x += ux * push; B.y += uy * push; }
+        }
+      }
+      all.forEach(function (q) {
+        KEEP.forEach(function (k) { var dx = q.x - k[0], dy = q.y - k[1], dd = Math.sqrt(dx * dx + dy * dy) || 0.01; if (dd < k[2]) { q.x = k[0] + dx / dd * k[2]; q.y = k[1] + dy / dd * k[2]; } });
+        q.x = Math.max(70, Math.min(1530, q.x)); q.y = Math.max(80, Math.min(920, q.y));
+      });
+    }
+    var isleOf = {}; all.forEach(function (q) { q.anchor = 'isle-' + slug(q.p.name); isleOf[q.p.name] = q; });
+    // Which island an organisation named in a thread is: by name (before any colon or bracket), or by website
+    var host = function (u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+    var stem = function (n) { return n.toLowerCase().split(/[:(]/)[0].replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim(); };
+    var findIsle = function (o) {
+      var sn = stem(o[0]), hh = host(o[1]);
+      for (var z = 0; z < all.length; z++) { var q = all[z], qs = stem(q.p.name); if (qs === sn || (sn.length > 6 && qs.indexOf(sn) === 0) || (qs.length > 6 && sn.indexOf(qs) === 0) || (hh && host(q.p.href) === hh && !/hylo\.com$|wikipedia/.test(hh))) { return q; } }
+      return null;
+    };
+    var shownSet = {}; all.forEach(function (q) { if (t === 'all' || q.p.k === t) { shownSet[q.anchor] = 1; } });
+    var currents = [];
+    var thIsles = thMine.map(function (x) {
+      var hits = []; x.orgs.forEach(function (o) { var q = findIsle(o); if (q && hits.indexOf(q) < 0) { hits.push(q); } });
+      var vis = hits.filter(function (q) { return shownSet[q.anchor]; });
+      if (vis.length >= 2) {
+        var d = '';
+        for (var z = 0; z < vis.length - 1; z++) { var A = vis[z], B = vis[z + 1], mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, ddx = B.x - A.x, ddy = B.y - A.y, bend = 0.22 * (z % 2 ? -1 : 1); d += 'M' + A.x.toFixed(0) + ' ' + A.y.toFixed(0) + ' Q' + (mx - ddy * bend).toFixed(0) + ' ' + (my + ddx * bend).toFixed(0) + ' ' + B.x.toFixed(0) + ' ' + B.y.toFixed(0) + ' '; }
+        currents.push({ d: d, cls: x.kind === 'documented' ? 'cur doc' : 'cur' });
+      }
+      return hits;
+    });
+    var flatIsles = all.filter(function (q) { return shownSet[q.anchor]; });
+    var archs = groups.map(function (g) {
+      var on = t === 'all' || g.k === t, mine = all.filter(function (q) { return q.g === g; });
+      var top = Math.min.apply(null, mine.map(function (q) { return q.y; })), cx = mine.reduce(function (s, q) { return s + q.x; }, 0) / mine.length;
+      return { cls: on ? 'arch' : 'arch far', label: g.label, count: g.members.length + (g.members.length === 1 ? ' island' : ' islands'), aria: g.label + ', ' + g.members.length + (g.members.length === 1 ? ' wellspring' : ' wellsprings'),
+        lx: Math.max(9, Math.min(91, cx / 16)).toFixed(2), ly: Math.max(4, (top - 52) / 10).toFixed(2),
+        isles: !on ? [] : mine.map(function (q) {
+          var x = q.x / 16, y = q.y / 10, ab = self.boatHas('gathered', 'project:' + q.p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60));
+          var initial = q.p.name.replace(/^(The|A)\s+/, '').charAt(0);
+          return { anchor: q.anchor, name: q.p.name, place: q.p.place, x: x.toFixed(2), y: y.toFixed(2), sz: q.sz, c: TCOL[q.p.k] || '#D9CBA8', mark: initial,
+            cls: 'isle' + (y < 24 ? ' below' : '') + (x < 20 ? ' atl' : (x > 80 ? ' atr' : '')) + (ab ? ' aboarded' : ''), aria: q.p.name + ', ' + g.label + (ab ? '. Aboard your Boat' : '') };
+        }),
+        shoal: { x: g.c[0], y: g.c[1], rx: Math.round(g.r * 1.15), ry: Math.round(g.r * 0.92), op: on ? 0.32 : 0.12 } };
+    });
+    // The one open island
+    var oi = -1; if (this.state.open) { for (var m = 0; m < flatIsles.length; m++) { if (flatIsles[m].anchor === this.state.open) { oi = m; break; } } }
+    var oc = null;
+    if (oi >= 0) {
+      var q0 = flatIsles[oi], p0 = q0.p, ab0 = self.aboardFor('gathered', { id: 'project:' + p0.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60), title: p0.name, kind: 'Project · Ocean', by: p0.place, href: p0.href });
+      var pv = oi > 0 ? flatIsles[oi - 1] : null, nx = oi < flatIsles.length - 1 ? flatIsles[oi + 1] : null;
+      var cur = []; thMine.forEach(function (x, xi) { if (thIsles[xi].indexOf(q0) >= 0) {
+        cur.push({ title: x.title, text: x.text, how: x.how, kindLabel: x.kind === 'documented' ? 'Documented connection' : 'Noticed by RR',
+          orgs: x.orgs.map(function (o) { var q = findIsle(o); return q && q !== q0 && shownSet[q.anchor] ? { name: o[0], url: '#' + q.anchor, where: 'an island on this chart', cls: 'org isleln' } : { name: o[0], url: o[1], where: o[2], cls: 'org' }; }),
+          sources: x.sources.map(function (s) { return { label: s[0], url: s[1] }; }) }); } });
+      oc = { anchor: q0.anchor, cls: 'torn iopen ' + (oi % 2 ? 'tr' : 'tl'), pos: q0.g.label + ' · island ' + (oi + 1) + ' of ' + flatIsles.length,
+        place: p0.place, name: p0.name, text: p0.text, founder: p0.founder || '', hasFounder: !!p0.founder, theme: p0.theme, shaped: !!p0.shaped, href: p0.href,
+        links: (p0.links || []).map(function (l) { return { label: l[0], href: l[1] }; }), hasAlso: !!p0.also, also: p0.also || '', alsoHref: p0.alsoHref || '', alsoCta: p0.alsoCta || '',
+        aboardOn: ab0.aboardOn, aboardHint: ab0.aboardHint, aboardLabel: ab0.aboardLabel, aboard: ab0.aboard,
+        cur: cur, hasCur: cur.length > 0,
+        hasPrev: !!pv, prevAnchor: pv ? pv.anchor : '', prevName: pv ? pv.p.name : '', hasNext: !!nx, nextAnchor: nx ? nx.anchor : '', nextName: nx ? nx.p.name : '' };
+    }
+    var listMode = !!this.state.list;
     return {
+      archs: archs, shoals: archs.map(function (r) { return r.shoal; }), currents: currents, harbourOn: t === 'all',
+      sceneOn: !listMode && !oc, hasOpen: !listMode && !!oc, o: oc || {}, listMode: listMode,
+      countLine: (t === 'all' ? P.length + ' wellsprings' : shown.length + ' of ' + P.length + ' wellsprings') + ' · ' + currents.length + (currents.length === 1 ? ' current' : ' currents') + ' between them on the chart',
+      listOn: listMode ? 'true' : 'false', listLabel: listMode ? 'Back to the sea chart' : 'See them all as a list',
+      toggleList: function () { var going = !self.state.list; if (going && self.state.open) { try { history.replaceState(null, '', location.pathname + location.search + '#chart'); } catch (e) {} } self.setState({ list: going, open: going ? null : self.state.open }); },
       schools: schools || [], inSchools: !!schools, flat: !schools, showBar: !!RS && shown.length > 6,
       schoolNote: schools ? 'Kindred projects swim together in small schools. Open a school to meet them.' : (flatAsked ? 'Every entry, all at once.' : ''),
       flatOn: flatAsked ? 'true' : 'false', flatLabel: flatAsked ? 'Swim in schools' : 'See every entry at once',
       toggleFlat: function () { self.setState({ flat: !self.state.flat }); },
       thSchools: thSchools || [], thInSchools: !!thSchools, thFlat: !thSchools,
       threadCards: threadCards, noThreads: thMine.length === 0,
-      themes: T.map(function (x) { var on = x[0] === t; return { label: x[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState({ t: x[0] }); } }; }),
+      themes: T.map(function (x, di) { var on = x[0] === t; return { label: di === 0 ? 'All waters' : x[1], on: on ? 'true' : 'false', cls: 'cpt ' + (di < 8 ? 'd' + di : 'dx') + (on ? ' on' : ''), pick: function () { self.setState({ t: x[0] }); } }; }),
       projects: shown
     };
   }

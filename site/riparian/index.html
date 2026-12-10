@@ -100,6 +100,55 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .swirl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .quietlink{font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:transparent;border:none;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8C8178;padding:10px 2px;min-height:44px;cursor:pointer}
 .quietlink:hover{text-decoration-color:#2F2B28}
+/* A walk along the riverbank: places on the bank open one at a time. */
+.bank{display:flex;flex-direction:column;gap:14px}
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:26px 34px 22px 30px;overflow:hidden;background:#174A5B;box-shadow:0 18px 50px rgba(0,0,0,.4)}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs{position:absolute;transform:translate(-50%,-50%);font-family:Jost,sans-serif;font-size:14px;font-weight:500;line-height:1.2;color:#2F2B28;background-color:#FBF7EF;padding:9px 16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;transition:transform .2s,background-color .2s;-webkit-mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);mask-image:url(/assets/16dc687d69c8a9da92896e785f4647a8.png);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/assets/0aab009eb547b7652846ddf7be52a067.jpg);background-size:520px;background-blend-mode:multiply}
+.hs:hover{color:#2F2B28;background-color:#E6E2F2;transform:translate(-50%,-50%) scale(1.05)}
+.hs:focus-visible{outline:none;color:#2F2B28;background-color:#E6E2F2;box-shadow:inset 0 0 0 3px #2B6470;text-decoration:underline;text-underline-offset:4px}
+.hs.place{background-color:#DCE6D2;font-style:italic}
+.hs.marsh{background-color:#CFE1E4;font-weight:600}
+.hs.bend.done{background-color:#DCE6D2}
+.hs.bend.here{background-color:#F5E3B0;font-weight:600}
+.bnum{flex:0 0 24px;width:24px;height:22px;border-radius:48% 52% 45% 55%;border:1.5px solid #2F2B28;display:inline-flex;align-items:center;justify-content:center;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:13px;box-sizing:border-box}
+.hs.bend.done .bnum{background:#4F7A3F;border-color:#4F7A3F;color:#FBF7EF}
+.bank-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.listlink{align-self:flex-start;font-size:15px;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-color:#9FD3DC}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.room.dark > .roomnav,.room.dark > .roomfoot{border-color:rgba(237,237,237,.3)}
+.bendwalk{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.bendwalk a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.marshpath{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.marshpath a.chip{background-color:#CFE1E4}
+.marshstrip{width:100%;height:auto;display:block;border-radius:20px 28px 18px 26px}
+.roomfloat{display:none}
+.rooms{display:flex;flex-direction:column;gap:40px}
+.rooms .room{scroll-margin-top:12px}
+.bendmark{display:block;height:0;scroll-margin-top:12px}
+/* One place at a time: the bank shows when no place is open. Without :has(), the page simply reads top to bottom. */
+.rooms .room:not(:target):not(:has(:target)){display:none!important}
+body:has(.rooms :target) .deckonly{display:none!important}
+body:has(#all:target) .rooms .room:not(#x){display:flex!important}
+body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#CFE1E4;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.alltitle{display:none}
+body:has(#all:target) .alltitle{display:block}
+@media (max-width: 700px){
+.stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:196px 10px 12px;box-sizing:border-box}
+.stage svg{height:184px;bottom:auto}
+.hs{position:static;transform:none;white-space:normal;justify-content:center;text-align:center;font-size:14px;padding:8px 10px}
+.hs:hover{transform:none}
+.hs.place,.hs.marsh{order:2}
+.hs.marsh{grid-column:1 / -1}
+.rn-river{margin-left:0}
+}
+@media (prefers-reduced-motion: reduce){.hs{transition:none}.hs:hover{transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion: reduce) and (max-width: 700px){.hs:hover{transform:none}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -122,7 +171,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
 <a href="/flow" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">Back to the whole River</a>
 
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: -24px; max-width: 840px">
+<div class="deckonly" style="display: flex; flex-direction: column; gap: 12px; margin-top: -24px; max-width: 840px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Riparian</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 50px; letter-spacing: -0.03em; line-height: 1.04">The living edge, where water meets land</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55">Along every river runs a green margin: willows and alders, sycamores and reeds, herons and frogs, dragonflies, otters, fungi, and people too, who have always gathered by the water. Ecologists call it the riparian zone, and it is an ecotone: a place where two living worlds, water and land, meet and blend. Ecotones are among the most alive places on Earth, because edges are where lives meet.</p>
@@ -132,7 +181,64 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </nav>
 </div>
 
-<section id="flow" class="torn tall tl" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<section id="bank" class="bank deckonly" aria-labelledby="bank-title" style="scroll-margin-top: 16px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #9FD3DC">A walk along the bank</div>
+<h2 id="bank-title" class="h2">The riverbank, at dusk</h2>
+<p class="bank-note" style="max-width: 820px">Follow the path along the water. Each stepping stone is a bend of the Kinship Current, and further along, the river spreads into the Wetlands. Choose a place and it opens on its own; “Back to the bank” brings you here again.</p>
+<div class="stage">
+<svg viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="rsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C4D"></stop><stop offset="0.16" stop-color="#0E2849"></stop><stop offset="0.3" stop-color="#174A5B"></stop><stop offset="1" stop-color="#174A5B"></stop></linearGradient>
+<linearGradient id="rland" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E4436"></stop><stop offset="1" stop-color="#2A5A44"></stop></linearGradient>
+<radialGradient id="rglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F5E3B0" stop-opacity="0.9"></stop><stop offset="0.45" stop-color="#E8C77A" stop-opacity="0.35"></stop><stop offset="1" stop-color="#E8C77A" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="rsage" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#DCE6D2" stop-opacity="0.8"></stop><stop offset="1" stop-color="#DCE6D2" stop-opacity="0"></stop></radialGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#rsky)"></rect>
+<g fill="#F5EEE1" opacity="0.8"><circle cx="120" cy="40" r="2.4"></circle><circle cx="380" cy="66" r="2"></circle><circle cx="700" cy="30" r="2.4"></circle><circle cx="980" cy="58" r="2"></circle><circle cx="1180" cy="26" r="2.2"></circle></g>
+<circle cx="1450" cy="64" r="70" fill="url(#rglow)" opacity="0.5"></circle><circle cx="1450" cy="64" r="26" fill="#F5EEE1" opacity="0.9"></circle>
+<path d="M0 150 C 180 110, 360 140, 540 116 C 760 90, 960 130, 1160 108 C 1340 92, 1480 120, 1600 112 L 1600 1000 L 0 1000 Z" fill="#183A33"></path>
+<path d="M0 190 C 260 170, 520 196, 800 180 C 1080 166, 1340 192, 1600 176 L 1600 1000 L 0 1000 Z" fill="url(#rland)"></path>
+<path d="M0 760 C 150 720, 380 736, 560 800 C 660 836, 640 1000, 600 1000 L 0 1000 Z" fill="#2F5A55"></path>
+<g fill="#3F7A7E" opacity="0.9"><ellipse cx="150" cy="850" rx="90" ry="26"></ellipse><ellipse cx="360" cy="900" rx="110" ry="24"></ellipse><ellipse cx="90" cy="955" rx="70" ry="18"></ellipse><ellipse cx="500" cy="960" rx="60" ry="16"></ellipse></g>
+<g fill="none" stroke="#9FD3DC" stroke-opacity="0.35" stroke-width="2.5" stroke-linecap="round"><path d="M110 850 q20 -6 40 0 t40 0"></path><path d="M320 900 q20 -6 40 0 t40 0"></path></g>
+<g stroke="#6E9A62" stroke-width="4" stroke-linecap="round" fill="none"><path d="M40 820 q6 -40 2 -70"></path><path d="M60 822 q-4 -36 6 -62"></path><path d="M250 860 q4 -46 -4 -80"></path><path d="M268 862 q6 -40 14 -66"></path><path d="M470 880 q2 -40 -6 -70"></path><path d="M490 884 q8 -34 16 -60"></path><path d="M560 930 q4 -40 -2 -66"></path><path d="M200 960 q2 -34 -4 -60"></path></g>
+<g fill="#8C6B4E"><ellipse cx="44" cy="748" rx="5" ry="14"></ellipse><ellipse cx="246" cy="778" rx="5" ry="14"></ellipse><ellipse cx="465" cy="808" rx="5" ry="14"></ellipse></g>
+<g transform="translate(130 -10)" stroke="#C9CCD6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M420 880 v-46 q0 -26 -18 -40 q-10 -8 -2 -16 l14 -4"></path><path d="M420 834 q16 -6 30 4"></path><path d="M412 880 l-8 30 M424 880 l6 30"></path></g>
+<path d="M-40 430 C 60 380, 120 330, 192 330 C 300 330, 330 570, 432 570 C 540 570, 570 330, 672 330 C 780 330, 810 570, 912 570 C 1020 570, 1050 330, 1152 330 C 1260 330, 1290 570, 1392 570 C 1480 570, 1540 470, 1640 420" fill="none" stroke="#C9B48A" stroke-width="124" stroke-linecap="round" opacity="0.35"></path>
+<path d="M-40 430 C 60 380, 120 330, 192 330 C 300 330, 330 570, 432 570 C 540 570, 570 330, 672 330 C 780 330, 810 570, 912 570 C 1020 570, 1050 330, 1152 330 C 1260 330, 1290 570, 1392 570 C 1480 570, 1540 470, 1640 420" fill="none" stroke="#1C5868" stroke-width="100" stroke-linecap="round"></path>
+<path d="M-40 430 C 60 380, 120 330, 192 330 C 300 330, 330 570, 432 570 C 540 570, 570 330, 672 330 C 780 330, 810 570, 912 570 C 1020 570, 1050 330, 1152 330 C 1260 330, 1290 570, 1392 570 C 1480 570, 1540 470, 1640 420" fill="none" stroke="#2B6E7E" stroke-width="52" stroke-linecap="round"></path>
+<path d="M-40 430 C 60 380, 120 330, 192 330 C 300 330, 330 570, 432 570 C 540 570, 570 330, 672 330 C 780 330, 810 570, 912 570 C 1020 570, 1050 330, 1152 330 C 1260 330, 1290 570, 1392 570 C 1480 570, 1540 470, 1640 420" fill="none" stroke="#9FD3DC" stroke-width="2.5" stroke-dasharray="4 18" stroke-linecap="round" class="drift" opacity="0.8"></path>
+<path d="M432 570 C 470 640, 520 700, 520 790" fill="none" stroke="#2B6E7E" stroke-width="26" stroke-linecap="round" opacity="0.8"></path>
+<path d="M192 240 C 300 240, 330 660, 432 660 C 540 660, 570 240, 672 240 C 780 240, 810 660, 912 660 C 1020 660, 1050 240, 1152 240 C 1260 240, 1290 660, 1392 660" fill="none" stroke="#F5EEE1" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.6"></path>
+<g fill="#B8B4C4" stroke="#2F2B28" stroke-width="2"><ellipse cx="300" cy="420" rx="12" ry="7"></ellipse><ellipse cx="560" cy="440" rx="12" ry="7"></ellipse><ellipse cx="790" cy="430" rx="12" ry="7"></ellipse><ellipse cx="1040" cy="440" rx="12" ry="7"></ellipse><ellipse cx="1280" cy="430" rx="12" ry="7"></ellipse></g>
+<sc-for list="{{bankGlows}}" as="g" hint-placeholder-count="6"><circle cx="{{g.x}}" cy="{{g.y}}" r="{{g.r}}" fill="{{g.fill}}" opacity="{{g.op}}"></circle></sc-for>
+<g><path d="M330 236 q-6 -70 10 -120" stroke="#5E4532" stroke-width="10" fill="none" stroke-linecap="round"></path><g stroke="#6E9A62" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.95"><path d="M340 118 q-40 30 -54 110"></path><path d="M340 118 q-14 40 -20 120"></path><path d="M340 118 q20 40 22 116"></path><path d="M340 118 q46 26 60 104"></path><path d="M338 130 q-60 30 -76 90"></path><path d="M342 130 q66 30 80 86"></path></g></g>
+<g><path d="M1290 236 v-90" stroke="#5E4532" stroke-width="12" stroke-linecap="round"></path><circle cx="1290" cy="140" r="44" fill="#3F7A55"></circle><circle cx="1262" cy="160" r="30" fill="#4E8C62"></circle><circle cx="1318" cy="158" r="28" fill="#5E9C6E"></circle></g>
+<g><path d="M790 780 v-70" stroke="#5E4532" stroke-width="12" stroke-linecap="round"></path><circle cx="790" cy="700" r="40" fill="#3F7A55"></circle><circle cx="764" cy="718" r="26" fill="#4E8C62"></circle></g>
+<g><path d="M1000 120 v-70" stroke="#5E4532" stroke-width="6" stroke-linecap="round"></path><path d="M1000 56 h70 l12 12 l-12 12 h-70 z" fill="#E8C77A" stroke="#5E4532" stroke-width="3"></path><path d="M998 88 h-62 l-12 12 l12 12 h62 z" fill="#DCE6D2" stroke="#5E4532" stroke-width="3"></path></g>
+<g fill="#8C8A9B" stroke="#2F2B28" stroke-width="3"><path d="M712 800 q-4 -54 10 -60 q14 4 12 60 z"></path><path d="M752 800 q-2 -70 14 -74 q14 6 10 74 z"></path><path d="M826 800 q-4 -62 12 -66 q14 4 10 66 z"></path><path d="M866 800 q-2 -48 12 -52 q12 4 10 52 z"></path></g>
+<path d="M1060 960 C 1140 900, 1200 880, 1260 840 S 1400 790, 1520 760" fill="none" stroke="#F5EEE1" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity="0.6"></path>
+<g><path d="M1520 760 v-60" stroke="#5E4532" stroke-width="4"></path><path d="M1520 700 l40 12 l-40 12 z" fill="#E8C77A"></path></g>
+<path d="M1060 920 q120 -50 240 0" fill="none" stroke="#8C6B4E" stroke-width="10" stroke-linecap="round"></path>
+</svg>
+<a class="hs place" href="#current" style="left: 24%; top: 10%">The Kinship Current</a>
+<a class="hs place" href="#flow" style="left: 62%; top: 10%">How change flows here</a>
+<sc-for list="{{bankBends}}" as="b" hint-placeholder-count="6"><a class="{{b.cls}}" href="#bend-{{b.n}}" style="left: {{b.left}}%; top: {{b.top}}%" aria-label="{{b.aria}}"><span class="bnum" aria-hidden="true">{{b.mark}}</span>{{b.name}}</a></sc-for>
+<a class="hs place" href="#flows-on" style="left: 89%; top: 38%">Where the Riparian flows</a>
+<a class="hs marsh" href="#wetlands" style="left: 19%; top: 86%">Wade into the Wetlands</a>
+<a class="hs place" href="#more-than-rights" style="left: 50%; top: 88%">More than rights: four Rs</a>
+<a class="hs place" href="#river-medway" style="left: 80%; top: 88%">From pilgrimage to policy</a>
+</div>
+<p class="bank-note">{{bankLine}}</p>
+<a href="#all" class="listlink">See it all as a list</a>
+</section>
+
+<div class="rooms">
+<span id="all" class="bendmark" aria-hidden="true"></span>
+<div class="alltitle"><a href="#bank" class="lnk">← Back to the bank</a><h2 class="h2" style="margin-top: 6px">Everything along the Riparian, as a list</h2></div>
+
+<section id="flow" class="torn tall tl room" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<nav class="roomnav" aria-label="The Riparian"><a href="#bank">← Back to the bank</a><span class="rn-here">By the signpost</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">How change flows here</div>
 <h2 class="h2">Attention, reverence, care, and then a voice</h2>
 <p class="p" style="font-size: 17px; max-width: 820px">Many people are working for the rights of rivers, forests and other Beings, and those laws matter. The Riparian begins a little further upstream, with relationship. When we pay attention to someone, we start to know them. When we know them, reverence can grow. Reverence moves us to care. And care, shared by many people over time, finds a voice: in our families and councils, and sometimes in law.</p>
@@ -144,9 +250,11 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </svg>
 <p class="flowtext">Attention <span aria-hidden="true">→</span> encounter <span aria-hidden="true">→</span> kinship <span aria-hidden="true">→</span> reverence <span aria-hidden="true">→</span> care <span aria-hidden="true">→</span> voice <span aria-hidden="true">→</span> <i>rights, held within relationship</i></p>
 <p class="p" style="font-size: 16px; font-style: italic; max-width: 820px">Rights grow best from relationship. A law can name what a community already loves, and hold the responsibility together, so it does not rest on one person. That is the frame RR is moving toward: the rights of rivers, and our responsibilities as part of them.</p>
+<nav class="roomfoot" aria-label="Along the bank"><a href="#flows-on">‹ Where the Riparian flows</a><a href="#bank">The bank</a><a href="#current">The Kinship Current ›</a></nav>
 </section>
 
-<section id="current" style="display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px">
+<section id="current" class="room dark" style="display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 16px">
+<nav class="roomnav" aria-label="The Riparian"><a href="#bank">← Back to the bank</a><span class="rn-here">Walking the Kinship Current</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 840px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Kinship Current</div>
 <h2 class="h2">A guided journey into kinship, in six bends</h2>
@@ -175,6 +283,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </div>
 </sc-if>
 
+<span id="bend-1" class="bendmark"></span><span id="bend-2" class="bendmark"></span><span id="bend-3" class="bendmark"></span><span id="bend-4" class="bendmark"></span><span id="bend-5" class="bendmark"></span><span id="bend-6" class="bendmark"></span>
 <article id="bend" class="torn tall tl" style="background: {{bg}}; padding: 40px 44px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28; scroll-margin-top: 16px">
 <div class="k">{{bendKicker}}</div>
 <h3 class="h2">{{bendTitle}}</h3>
@@ -213,17 +322,27 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <button class="go tornbtn" style="background: #CFE1E4" onClick="{{carryOn}}">{{carryLabel}}</button>
 <span class="minor">{{carryHint}}</span>
 </div>
+<nav class="bendwalk" aria-label="Along the Kinship Current">
+<sc-if value="{{hasPrevBend}}" hint-placeholder-val="{{ false }}"><button class="quietlink" onClick="{{prevBend}}">‹ {{prevBendLabel}}</button></sc-if>
+<a href="#bank">Back to the bank</a>
+<sc-if value="{{hasNextBend}}" hint-placeholder-val="{{ false }}"><button class="toggle" onClick="{{nextBend}}">Next bend: {{nextBendLabel}} ›</button></sc-if>
+<sc-if value="{{isLastBend}}" hint-placeholder-val="{{ false }}"><a href="#wetlands">On into the Wetlands ›</a></sc-if>
+</nav>
 </article>
+<nav class="roomfoot" aria-label="Along the bank"><a href="#flow">‹ How change flows here</a><a href="#bank">The bank</a><a href="#wetlands">The Wetlands ›</a></nav>
 </section>
 
-<section id="wetlands" style="display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 16px">
+<section id="wetlands" class="room dark" style="display: flex; flex-direction: column; gap: 22px; scroll-margin-top: 16px">
+<nav class="roomnav" aria-label="The Riparian"><a href="#bank">← Back to the bank</a><span class="rn-here">Wading into the marsh</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 860px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Wetlands</div>
 <h2 class="h2">Where many lives meet</h2>
 <p class="p" style="font-size: 18px; color: #EDEDED">Wetlands are where land and water mingle, another ecotone, neither quite one nor the other. They filter water, soften floods, store carbon and shelter more kinds of life than almost anywhere else. In the River, the Wetlands are where care that has grown in one person meets the care of many: guardians, councils, communities, and the laws that can hold responsibility together.</p>
 </div>
+<svg class="marshstrip" viewBox="0 0 1200 150" aria-hidden="true"><rect width="1200" height="150" fill="#1E4436"></rect><g fill="#3F7A7E"><ellipse cx="180" cy="104" rx="150" ry="24"></ellipse><ellipse cx="560" cy="118" rx="200" ry="22"></ellipse><ellipse cx="960" cy="100" rx="170" ry="26"></ellipse></g><g fill="none" stroke="#9FD3DC" stroke-opacity="0.4" stroke-width="2.5" stroke-linecap="round"><path d="M120 104 q25 -7 50 0 t50 0"></path><path d="M500 118 q25 -7 50 0 t50 0"></path><path d="M900 100 q25 -7 50 0 t50 0"></path></g><g stroke="#6E9A62" stroke-width="4" stroke-linecap="round" fill="none"><path d="M40 140 q6 -60 0 -100"></path><path d="M60 140 q-6 -50 8 -86"></path><path d="M340 140 q4 -56 -6 -92"></path><path d="M362 140 q8 -50 16 -80"></path><path d="M760 140 q2 -60 -6 -96"></path><path d="M782 140 q10 -50 18 -76"></path><path d="M1150 140 q4 -56 -4 -92"></path><path d="M1170 140 q8 -46 14 -72"></path></g><g fill="#8C6B4E"><ellipse cx="40" cy="44" rx="5" ry="13"></ellipse><ellipse cx="338" cy="52" rx="5" ry="13"></ellipse><ellipse cx="756" cy="48" rx="5" ry="13"></ellipse></g><g transform="translate(0 8)" stroke="#C9CCD6" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M620 112 v-46 q0 -26 -18 -40 q-10 -8 -2 -16 l14 -4"></path><path d="M620 66 q16 -6 30 4"></path><path d="M612 112 l-8 26 M624 112 l6 26"></path></g></svg>
+<nav class="marshpath" aria-label="Paths through the Wetlands"><span class="chiplabel" style="color: #9FD3DC">Paths through the marsh</span><a class="chip" href="#rights-in-relationship">Rights in relationship</a><a class="chip" href="#more-than-rights">Four Rs, by the standing stones</a><a class="chip" href="#river-medway">The River Medway</a><a class="chip" href="#te-awa-tupua">Te Awa Tupua</a><a class="chip" href="#council-of-all-beings">The Council of All Beings</a><a class="chip" href="#your-watershed">Your watershed</a><a class="chip" href="#deep-time">Deep time</a><a class="chip" href="#listening-further">Listening further</a></nav>
 
-<div class="torn tall tr" style="background: #F5EEE1; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div id="rights-in-relationship" class="torn tall tr" style="background: #F5EEE1; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28; scroll-margin-top: 12px">
 <div class="k">Rights, held within relationship</div>
 <h3 class="h2" style="font-size: 28px">The rights of rivers, and our responsibilities as part of them</h3>
 <p class="p" style="font-size: 17px; max-width: 840px">Around the world, rivers, forests and mountains are being recognised in law as more than property. Ecuador wrote the rights of Nature into its constitution in 2008. In Aotearoa New Zealand, the Whanganui River was recognised as a living whole in 2017. These laws have given communities real ways to protect the places they love.</p>
@@ -231,7 +350,67 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-size: 15px; font-style: italic; max-width: 840px">A question to carry: if you were not granting rights to your kin, but remembering your responsibilities to them, what would you do differently?</p>
 </div>
 
-<div id="more-than-rights" class="torn tall tr" style="background: #DCE6D2; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div id="river-medway" class="torn tall tl" style="background: #CFE1E4; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28; scroll-margin-top: 12px">
+<div class="k">England · the River Medway</div>
+<h3 class="h2" style="font-size: 28px">From pilgrimage to policy</h3>
+<p class="p" style="font-size: 17px; max-width: 840px">In July 2025, the Friends of the River Medway walked their river from source to sea: from springs in the High Weald of Sussex, through Kent, to the Thames estuary. Its purpose was relationship, not policy: along the way came citizen science and litter picking, shared meals of local food, art, and long conversations between campaigners and farmers.</p>
+<p class="p" style="font-size: 17px; max-width: 840px">At a gathering they called the Confluence, councillors from across the Medway’s catchment met for the first time, with no motions or papers, just time to listen and be with the river. Pilgrims and councillors made personal pledges to the river on Aylesford Bridge. In April 2026, Maidstone Borough Council adopted a Rights of Nature Framework, described as the first by a UK council, recognising the intrinsic right of rivers, woodlands, soils and wildlife to exist and flourish.</p>
+<p class="p" style="font-size: 16px; font-style: italic; max-width: 840px">Relationship first, and rights following as care written down: this is the flow RR hopes to support. The Friends of the River Medway weave three streams of work, the practical, the legal and the sacred, and they speak of the river as she.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="https://www.formedway.org" class="lnk" target="_blank" rel="noopener">Friends of the River Medway</a><a href="https://kit.riveractionuk.com/from-pilgrimage-to-policy-how-walking-the-river-medway-helped-catalyse-the-uks-first-rights-of-nature-framework/" class="lnk" target="_blank" rel="noopener">The story, told by Zofia Page</a><a href="https://climatechange.maidstone.gov.uk/home/maidstone-borough/nature-recovery/rights-of-nature/rivers" class="lnk" target="_blank" rel="noopener">Becoming a River Guardian on the Medway</a></div>
+</div>
+
+<div class="cards">
+<article id="te-awa-tupua" class="torn tl card" style="background: #F5EEE1; scroll-margin-top: 12px">
+<div class="k">Aotearoa New Zealand</div>
+<h3 class="h3">Te Awa Tupua, the Whanganui River</h3>
+<p class="p">For the iwi of the Whanganui River, the river is an ancestor, and the wellbeing of the river and the wellbeing of the people cannot be separated. After generations of the iwi seeking recognition, the Te Awa Tupua (Whanganui River Claims Settlement) Act 2017 recognised the river as an indivisible and living whole, from the mountains to the sea, including all of the river’s physical and metaphysical elements.</p>
+<p class="p">Te Pou Tupua, two people appointed together by the iwi and the Crown, act and speak on the river’s behalf: the human face and voice of the river.</p>
+<p class="p" style="font-size: 14px; font-style: italic">Told here briefly, with gratitude. Please learn from the iwi in their own words.</p>
+<a href="https://www.ngatangatatiaki.co.nz" class="lnk" target="_blank" rel="noopener">Ngā Tāngata Tiaki o Whanganui</a>
+<a href="https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html" class="lnk" target="_blank" rel="noopener">The Act itself</a>
+</article>
+<article id="council-of-all-beings" class="torn tr card" style="background: #E6E2F2; scroll-margin-top: 12px">
+<div class="k">A practice in community</div>
+<h3 class="h3">The Council of All Beings</h3>
+<p class="p">A gathering where people step aside from their human roles to listen for, and speak as, other Beings: a river, a mountain lion, a mycelial thread. Developed by Joanna Macy and John Seed as part of the Work That Reconnects, it has been held in many countries since the 1980s.</p>
+<a href="https://workthatreconnects.org/?p=19114" class="lnk" target="_blank" rel="noopener">The Council of All Beings, from the Work That Reconnects</a>
+</article>
+<article id="your-watershed" class="torn tl card" style="background: #DCE6D2; scroll-margin-top: 12px">
+<div class="k">Where you live</div>
+<h3 class="h3">Who already speaks for your watershed?</h3>
+<p class="p">Most rivers and creeks already have guardians: watershed councils, friends-of groups, Indigenous-led stewards, creek cleaners. Find the people caring for your kin’s watershed, and ask how you might help.</p>
+<a href="/local-currents" class="lnk">Find your local currents</a>
+<a href="/channels" class="lnk">Ways to act, from small to large</a>
+</article>
+<article id="deep-time" class="torn tr card" style="background: #F5E3B0; scroll-margin-top: 12px">
+<div class="k">Deep time</div>
+<h3 class="h3">Walk Earth’s story together</h3>
+<p class="p">A Deep Time Walk follows the 4.6 billion year story of Earth over 4.6 kilometres, so every step is a million years. It is a moving way to feel how recently humans arrived, and how long our kin have been here. Trained facilitators lead walks in many places around the world.</p>
+<a href="https://events.deeptimewalk.org/" class="lnk">Find a Deep Time Walk near you</a>
+<a href="https://www.deeptimewalk.org/" class="lnk">About the Deep Time Walk</a>
+<p class="minor" style="margin: 0">On the West Coast, or anywhere in the continental United States? You can also invite Joe, from the Institute of Relational Being, to lead a walk for your group.</p>
+<a href="mailto:instituteofrelationalbeing@gmail.com?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk" class="lnk">Invite Joe to lead a walk</a>
+</article>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div id="listening-further" style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 12px">
+<h3 class="h3" style="color: #EDEDED">Listening further</h3>
+<p class="p" style="font-size: 17px; color: #EDEDED">Robert Macfarlane’s 2026 Reith Lectures, <i>The Human Superiority Complex</i>, explore how we might step down from the ladder of life and back into its web.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/ways-of-seeing#web" class="lnk" style="color: #EDEDED">From the ladder to the web, in Ways of seeing</a><a href="https://mothlife.org" class="lnk" style="color: #EDEDED" target="_blank" rel="noopener">The MOTH (More Than Human) Life Collective</a></div>
+</div>
+<div class="torn tr card" style="flex: 1 1 320px; background: #E6E2F2">
+<div class="k">For your workplace or community</div>
+<h3 class="h3">Bring kin into the room</h3>
+<p class="p">Leave an empty chair for the river at your next meeting, and ask what the river would say. The Estuary has more ways to bring the living world into work, school and council life.</p>
+<a href="/estuary" class="lnk">Visit the Estuary</a>
+</div>
+</div>
+<nav class="roomfoot" aria-label="Along the bank"><a href="#current">‹ The Kinship Current</a><a href="#bank">The bank</a><a href="#more-than-rights">More than rights ›</a></nav>
+</section>
+
+<div id="more-than-rights" class="torn tall tr room" style="background: #DCE6D2; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<nav class="roomnav" aria-label="The Riparian"><a href="#bank">← Back to the bank</a><span class="rn-here">By the four standing stones</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">More than rights · from the MOTH Program at NYU Law</div>
 <h3 class="h2" style="font-size: 28px">Four Rs for a living law</h3>
 <p class="p" style="font-size: 17px; max-width: 840px">Writing from Sarayaku territory in the Ecuadorian Amazon, where he first met the idea of the rights of Nature fifteen years ago, the Earth rights lawyer César Rodríguez-Garavito suggests that rights are one word in a much larger language. Building on Robin Wall Kimmerer’s grammar of animacy, he imagines a legal grammar of animacy, and sets three more Rs alongside rights:</p>
@@ -244,67 +423,11 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-size: 17px; max-width: 840px">He credits José Gualinga, a leader of the Kichwa People of Sarayaku, with a reminder: changes in law follow deeper changes in how we see, and how we live with, the more-than-human world. Sarayaku’s own declaration, Kawsak Sacha, speaks of their territory as the Living Forest, a living and conscious Being.</p>
 <p class="p" style="font-size: 15px; font-style: italic; max-width: 840px">A question to carry: what have you received today from the lives around you, and what might you give back?</p>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/" class="lnk" target="_blank" rel="noopener">Kawsak Sacha, from the Kichwa People of Sarayaku</a><a href="https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/" class="lnk" target="_blank" rel="noopener">He Whakaputanga Moana, reported by Te Ao Māori News</a><a href="https://mothrights.org" class="lnk" target="_blank" rel="noopener">The MOTH Program, and its monthly Dispatch</a></div>
+<nav class="roomfoot" aria-label="Along the bank"><a href="#wetlands">‹ The Wetlands</a><a href="#bank">The bank</a><a href="#flows-on">Where the Riparian flows ›</a></nav>
 </div>
 
-<div id="river-medway" class="torn tall tl" style="background: #CFE1E4; padding: 38px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
-<div class="k">England · the River Medway</div>
-<h3 class="h2" style="font-size: 28px">From pilgrimage to policy</h3>
-<p class="p" style="font-size: 17px; max-width: 840px">In July 2025, the Friends of the River Medway walked their river from source to sea: from springs in the High Weald of Sussex, through Kent, to the Thames estuary. Its purpose was relationship, not policy: along the way came citizen science and litter picking, shared meals of local food, art, and long conversations between campaigners and farmers.</p>
-<p class="p" style="font-size: 17px; max-width: 840px">At a gathering they called the Confluence, councillors from across the Medway’s catchment met for the first time, with no motions or papers, just time to listen and be with the river. Pilgrims and councillors made personal pledges to the river on Aylesford Bridge. In April 2026, Maidstone Borough Council adopted a Rights of Nature Framework, described as the first by a UK council, recognising the intrinsic right of rivers, woodlands, soils and wildlife to exist and flourish.</p>
-<p class="p" style="font-size: 16px; font-style: italic; max-width: 840px">Relationship first, and rights following as care written down: this is the flow RR hopes to support. The Friends of the River Medway weave three streams of work, the practical, the legal and the sacred, and they speak of the river as she.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 22px"><a href="https://www.formedway.org" class="lnk" target="_blank" rel="noopener">Friends of the River Medway</a><a href="https://kit.riveractionuk.com/from-pilgrimage-to-policy-how-walking-the-river-medway-helped-catalyse-the-uks-first-rights-of-nature-framework/" class="lnk" target="_blank" rel="noopener">The story, told by Zofia Page</a><a href="https://climatechange.maidstone.gov.uk/home/maidstone-borough/nature-recovery/rights-of-nature/rivers" class="lnk" target="_blank" rel="noopener">Becoming a River Guardian on the Medway</a></div>
-</div>
-
-<div class="cards">
-<article class="torn tl card" style="background: #F5EEE1">
-<div class="k">Aotearoa New Zealand</div>
-<h3 class="h3">Te Awa Tupua, the Whanganui River</h3>
-<p class="p">For the iwi of the Whanganui River, the river is an ancestor, and the wellbeing of the river and the wellbeing of the people cannot be separated. After generations of the iwi seeking recognition, the Te Awa Tupua (Whanganui River Claims Settlement) Act 2017 recognised the river as an indivisible and living whole, from the mountains to the sea, including all of the river’s physical and metaphysical elements.</p>
-<p class="p">Te Pou Tupua, two people appointed together by the iwi and the Crown, act and speak on the river’s behalf: the human face and voice of the river.</p>
-<p class="p" style="font-size: 14px; font-style: italic">Told here briefly, with gratitude. Please learn from the iwi in their own words.</p>
-<a href="https://www.ngatangatatiaki.co.nz" class="lnk" target="_blank" rel="noopener">Ngā Tāngata Tiaki o Whanganui</a>
-<a href="https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html" class="lnk" target="_blank" rel="noopener">The Act itself</a>
-</article>
-<article class="torn tr card" style="background: #E6E2F2">
-<div class="k">A practice in community</div>
-<h3 class="h3">The Council of All Beings</h3>
-<p class="p">A gathering where people step aside from their human roles to listen for, and speak as, other Beings: a river, a mountain lion, a mycelial thread. Developed by Joanna Macy and John Seed as part of the Work That Reconnects, it has been held in many countries since the 1980s.</p>
-<a href="https://workthatreconnects.org/?p=19114" class="lnk" target="_blank" rel="noopener">The Council of All Beings, from the Work That Reconnects</a>
-</article>
-<article class="torn tl card" style="background: #DCE6D2">
-<div class="k">Where you live</div>
-<h3 class="h3">Who already speaks for your watershed?</h3>
-<p class="p">Most rivers and creeks already have guardians: watershed councils, friends-of groups, Indigenous-led stewards, creek cleaners. Find the people caring for your kin’s watershed, and ask how you might help.</p>
-<a href="/local-currents" class="lnk">Find your local currents</a>
-<a href="/channels" class="lnk">Ways to act, from small to large</a>
-</article>
-<article class="torn tr card" style="background: #F5E3B0">
-<div class="k">Deep time</div>
-<h3 class="h3">Walk Earth’s story together</h3>
-<p class="p">A Deep Time Walk follows the 4.6 billion year story of Earth over 4.6 kilometres, so every step is a million years. It is a moving way to feel how recently humans arrived, and how long our kin have been here. Trained facilitators lead walks in many places around the world.</p>
-<a href="https://events.deeptimewalk.org/" class="lnk">Find a Deep Time Walk near you</a>
-<a href="https://www.deeptimewalk.org/" class="lnk">About the Deep Time Walk</a>
-<p class="minor" style="margin: 0">On the West Coast, or anywhere in the continental United States? You can also invite Joe, from the Institute of Relational Being, to lead a walk for your group.</p>
-<a href="mailto:instituteofrelationalbeing@gmail.com?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk" class="lnk">Invite Joe to lead a walk</a>
-</article>
-</div>
-
-<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
-<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
-<h3 class="h3" style="color: #EDEDED">Listening further</h3>
-<p class="p" style="font-size: 17px; color: #EDEDED">Robert Macfarlane’s 2026 Reith Lectures, <i>The Human Superiority Complex</i>, explore how we might step down from the ladder of life and back into its web.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/ways-of-seeing#web" class="lnk" style="color: #EDEDED">From the ladder to the web, in Ways of seeing</a><a href="https://mothlife.org" class="lnk" style="color: #EDEDED" target="_blank" rel="noopener">The MOTH (More Than Human) Life Collective</a></div>
-</div>
-<div class="torn tr card" style="flex: 1 1 320px; background: #E6E2F2">
-<div class="k">For your workplace or community</div>
-<h3 class="h3">Bring kin into the room</h3>
-<p class="p">Leave an empty chair for the river at your next meeting, and ask what the river would say. The Estuary has more ways to bring the living world into work, school and council life.</p>
-<a href="/estuary" class="lnk">Visit the Estuary</a>
-</div>
-</div>
-</section>
-
-<section style="display: flex; flex-direction: column; gap: 18px">
+<section id="flows-on" class="room dark" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav" aria-label="The Riparian"><a href="#bank">← Back to the bank</a><span class="rn-here">Where the water runs on</span><a href="/flow" class="rn-river">The River</a></nav>
 <h2 class="h2">Where the Riparian flows</h2>
 <div class="cards">
 <article class="torn tl card" style="background: #DCE6D2"><div class="k">Streams</div><h3 class="h3">Small practices</h3><p class="p">Little ways to keep meeting your kin on ordinary days.</p><a href="/streams" class="lnk">Visit the streams</a></article>
@@ -312,7 +435,10 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <article class="torn tl card" style="background: #E6E2F2"><div class="k">Your Boat</div><h3 class="h3">Your constellation</h3><p class="p">Your kin companion shines among the Beings, places and people close to you.</p><a href="/boat#kinship" class="lnk">Open your Boat</a></article>
 <article class="torn tr card" style="background: #F5E3B0"><div class="k">Moon</div><h3 class="h3">Moon’s hours</h3><p class="p">Visit your kin by moonlight, and notice who is awake.</p><a href="/moon" class="lnk">Visit Moon</a></article>
 </div>
+<nav class="roomfoot" aria-label="Along the bank"><a href="#more-than-rights">‹ More than rights</a><a href="#bank">The bank</a><a href="#flow">How change flows here ›</a></nav>
 </section>
+</div>
+<a class="roomfloat" href="#bank" aria-label="Back to the riverbank">← The bank</a>
 </main>
 
 <footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Ideas here are credited to their makers; follow the links to learn from them directly.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
@@ -324,6 +450,18 @@ class Component extends DCLogic {
     super(props);
     var k = this.readKin();
     this.state = { depth: 'full', bend: this.firstOpen(k), kin: k, flash: '', noteDraft: '', kinDraft: k.being || '', hasBoat: !!this.boatGet() };
+  }
+  componentDidMount() {
+    var self = this;
+    // Stepping stones on the bank link to #bend-1 … #bend-6: open the Kinship Current at that bend.
+    var onHash = function () { var m = /^#bend-([1-6])$/.exec(window.location.hash || ''); if (m && +m[1] !== self.state.bend) { self.setState({ bend: +m[1], noteDraft: '', flash: '' }); } };
+    window.addEventListener('hashchange', onHash);
+    onHash();
+    // Deep links (riparian#current, #wetlands, #more-than-rights…): the places are drawn after load, so point the browser at them again once they exist.
+    if (window.location.hash && /^#[a-z][a-z0-9-]{1,60}$/.test(window.location.hash)) {
+      var h = window.location.hash.slice(1);
+      setTimeout(function () { var el = document.getElementById(h); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace('#' + h); } catch (e) {} el.scrollIntoView(); } }, 80);
+    }
   }
   // ---- Where the journey is kept: in the Boat when there is one, otherwise on this device ----
   boatGet() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
@@ -423,6 +561,7 @@ class Component extends DCLogic {
     var setBend = function (n) { self.setState({ bend: n, noteDraft: '', flash: '' }); self.jump('bend'); };
     var save = function (nk, flash) { var where = self.writeKin(nk); self.setState({ kin: nk, hasBoat: where === 'boat', flash: flash ? (where === 'none' ? 'Your browser did not let the River keep this. If you are browsing privately, it cannot be saved.' : flash.replace('{where}', where === 'boat' ? 'in your Boat' : 'on this device')) : '' }); };
     var copy = function () { return JSON.parse(JSON.stringify(k)); };
+    var Q = [[12, 24], [27, 66], [42, 24], [57, 66], [72, 24], [87, 66]];
     var P = [[95, 52], [255, 80], [405, 38], [560, 108], [720, 80], [880, 44]];
     var earlier = k.notes.filter(function (n) { return n.b === s.bend; }).slice().reverse();
     var visitsNow = k.visits.filter(function (v) { return v.r === r; }).length;
@@ -430,6 +569,12 @@ class Component extends DCLogic {
     return {
       privacyLine: s.hasBoat ? 'Your words and returns are kept in your Boat: on this device, and in your account if you have signed in. No one else sees them.' : 'Your words are kept only on this device. If you build your Boat, they will travel with you, and your kin companion will shine in its constellation.',
       bendDots: P.map(function (p, i) { var n = i + 1, on = n === s.bend; return { x: p[0], y: p[1], ty: p[1] + 8, n: n, halo: 36, haloOp: on ? 0.4 : 0, fill: doneNow[n] ? '#A9C79A' : on ? '#E8C77A' : doneEver[n] ? '#D8E6D0' : '#F5EEE1' }; }),
+      bankGlows: Q.map(function (q, i) { var n = i + 1, on = n === s.bend; return { x: q[0] * 16, y: q[1] * 10, r: on ? 110 : 80, fill: on ? 'url(#rglow)' : 'url(#rsage)', op: on ? 0.9 : doneNow[n] ? 0.7 : 0 }; }),
+      bankBends: B.map(function (b, i) { var on = b.n === s.bend && !allDone, dn = !!doneNow[b.n]; return { n: b.n, name: b.name, left: Q[i][0], top: Q[i][1], mark: dn ? '✓' : b.n, cls: 'hs bend' + (dn ? ' done' : '') + (on ? ' here' : ''), aria: 'Bend ' + b.n + ' of 6, ' + b.name + (dn ? ', travelled this time' : '') + (on ? ', where you are on the current' : '') }; }),
+      bankLine: allDone ? 'You have travelled all six bends this time. The stepping stones are waiting whenever you swirl back.' : (nDone ? nDone + ' of 6 bends travelled this time. The glowing stone is where you are on the current.' : 'The glowing stone is where the Kinship Current begins.') + (kinName ? ' Walking with ' + kinName + '.' : ''),
+      hasPrevBend: cur.n > 1, prevBendLabel: cur.n > 1 ? B[cur.n - 2].name : '', prevBend: function () { if (cur.n > 1) { setBend(cur.n - 1); } },
+      hasNextBend: cur.n < 6, nextBendLabel: cur.n < 6 ? B[cur.n].name : '', nextBend: function () { if (cur.n < 6) { setBend(cur.n + 1); } },
+      isLastBend: cur.n === 6,
       bendChips: B.map(function (b) { var on = b.n === s.bend; return { label: b.n + ' · ' + b.name + (doneNow[b.n] ? ' ✓' : ''), on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { setBend(b.n); } }; }),
       roundLine: roundName + ' · ' + nDone + ' of 6 bends travelled this time' + (kinName ? ' · with ' + kinName : ''),
       showDone: allDone, doneKicker: r === 1 ? 'The current, complete' : 'Round ' + r + ', complete', kinOrThem: kinName || 'your kin',
@@ -454,7 +599,7 @@ class Component extends DCLogic {
       hasEarlier: earlier.length > 0, earlierLabel: 'Your words from this bend' + (earlier.length > 1 ? ' (' + earlier.length + ')' : ''),
       earlier: earlier.map(function (n) { return { when: 'Round ' + n.r + ' · ' + self.when(n.at), q: n.q, text: n.text }; }),
       hasSwirl: cur.swirl.length > 0,
-      swirls: cur.swirl.map(function (w) { return { label: w[1], go: function () { if (typeof w[0] === 'number') { setBend(w[0]); } else if (w[0] === 'wetlands') { self.jump('wetlands'); } else { window.location.href = w[0] === 'eddies' ? '/eddies' : '/local-currents'; } } }; }),
+      swirls: cur.swirl.map(function (w) { return { label: w[1], go: function () { if (typeof w[0] === 'number') { setBend(w[0]); } else if (w[0] === 'wetlands') { window.location.hash = 'wetlands'; } else { window.location.href = w[0] === 'eddies' ? '/eddies' : '/local-currents'; } } }; }),
       carryLabel: doneNow[cur.n] ? (allDone ? 'Back to the end of the current' : 'Carry me on to the next bend') : cur.n === 6 && nDone === 5 ? 'I have done this, carry me to the end' : 'I have done this, carry me on',
       carryHint: cur.n === 1 && !kinName ? 'There is no hurry. Your place on the current is kept.' : 'There is no hurry. Your place on the current is kept, and you can swirl back to any bend.',
       carryOn: function () {

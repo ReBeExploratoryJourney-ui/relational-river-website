@@ -79,6 +79,64 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 }
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+/* Lenses held up to one small valley. Each lens opens its lesson, one at a time (pure CSS :target, as on Your Boat). */
+.lv-defs{position:absolute;width:0;height:0;overflow:hidden}
+.aerial{display:flex;flex-direction:column;gap:12px}
+.aerial-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.aerial-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.seeall{font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:#EDEDED;text-underline-offset:5px;text-decoration-color:#9FD3DC}
+.lensdeck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.lenscol{display:flex;flex-direction:column;gap:14px}
+.lensview{display:flex;flex-direction:column;gap:10px;margin:0}
+.lensview svg{width:100%;height:auto;display:block;border-radius:26px 34px 22px 38px / 30px 24px 36px 26px;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#0E2849}
+.lens{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px 10px 10px;box-sizing:border-box;text-decoration:none;color:#2F2B28;background:#F5EEE1;border-radius:20px 26px 18px 28px;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .25s,background .25s}
+.lens:nth-child(odd){transform:rotate(-0.8deg)}.lens:nth-child(even){transform:rotate(0.7deg)}
+.lens:hover,.lens:focus-visible{background:#E6E2F2;color:#2F2B28;transform:rotate(0deg) scale(1.03)}
+.lens .glass{position:relative;flex:none;width:40px;height:40px;box-sizing:border-box;border:4px solid #B8923F;border-radius:50% 46% 52% 48%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.75),rgba(159,211,220,.45) 55%,rgba(14,40,73,.25))}
+.lens .glass::after{content:"";position:absolute;width:5px;height:16px;background:#6B4A34;border-radius:3px;right:-7px;bottom:-13px;transform:rotate(-40deg)}
+.lens .lt{display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.lens b{font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:17px}
+.lens .lt span{font-size:13.5px;color:#4A443F}
+.ov{opacity:0;transition:opacity .7s ease}
+.lenscap p{margin:0;font-size:15px;font-style:italic;color:#E6E2F2;line-height:1.5;display:none}
+.lenscap .cap-none{display:block}
+.lensdeck:has(.lens:hover,.lens:focus-visible) .cap-none{display:none}
+.lensdeck:has(.ln-horizons:hover,.ln-horizons:focus-visible) .ov-horizons,.lensdeck:has(.ln-emergence:hover,.ln-emergence:focus-visible) .ov-emergence,.lensdeck:has(.ln-practice:hover,.ln-practice:focus-visible) .ov-practice,.lensdeck:has(.ln-web:hover,.ln-web:focus-visible) .ov-web,.lensdeck:has(.ln-land:hover,.ln-land:focus-visible) .ov-land,.lensdeck:has(.ln-infinite:hover,.ln-infinite:focus-visible) .ov-infinite{opacity:1}
+.lensdeck:has(.ln-horizons:hover,.ln-horizons:focus-visible) .cap-horizons,.lensdeck:has(.ln-emergence:hover,.ln-emergence:focus-visible) .cap-emergence,.lensdeck:has(.ln-practice:hover,.ln-practice:focus-visible) .cap-practice,.lensdeck:has(.ln-web:hover,.ln-web:focus-visible) .cap-web,.lensdeck:has(.ln-land:hover,.ln-land:focus-visible) .cap-land,.lensdeck:has(.ln-infinite:hover,.ln-infinite:focus-visible) .cap-infinite{display:block}
+@keyframes lvwalk{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-6px)}}
+.lv-walk{animation:lvwalk 7s ease-in-out infinite}
+@keyframes lvdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-8px,4px)}}
+.lv-drift{animation:lvdrift 9s ease-in-out infinite}
+.lenshead{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:0}
+.lenshead svg{flex:0 1 300px;width:100%;max-width:300px;height:auto;display:block;border-radius:20px 26px 18px 28px;background:#0E2849}
+.lenshead figcaption{flex:1 1 240px;font-size:15px;font-style:italic;line-height:1.5}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.roomnav.night,.roomfoot.night{border-color:rgba(237,237,237,.3)}
+.roomnav.night a,.roomfoot.night a{color:#EDEDED}
+.roomfloat{display:none}
+.rooms{display:flex;flex-direction:column;gap:40px}
+.rooms .room{scroll-margin-top:12px}
+.allhead{display:none}
+/* One lesson at a time; #all shows every lesson as a list. */
+.rooms:not(:target) .room:not(:target):not(:has(:target)){display:none!important}
+body:has(.rooms :target) .deckonly,body:has(.rooms:target) .deckonly{display:none!important}
+.rooms:target .allhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;border-bottom:1.5px dashed rgba(237,237,237,.3);padding-bottom:10px}
+body:has(.rooms :target) .roomfloat,body:has(.rooms:target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+@media (max-width: 860px){.lensdeck{grid-template-columns:1fr 1fr}.lenscol{display:contents}.lensview{grid-column:1/-1;order:-1}}
+@media (max-width: 700px){
+.lensdeck{gap:10px}
+.lens{flex-direction:column;align-items:center;text-align:center;padding:12px 8px;gap:8px;transform:none!important}
+.lens .lt span{display:none}
+.lens b{font-size:15px}
+.rn-river{margin-left:0}
+.lenshead svg{max-width:100%;flex-basis:100%}
+}
+@media (prefers-reduced-motion: reduce){.ov,.lens{transition:none}.lv-walk,.lv-drift{animation:none}}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -94,18 +152,124 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </header>
 
 <main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+<svg class="lv-defs" aria-hidden="true" focusable="false" width="0" height="0">
+<defs>
+<linearGradient id="lvsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C4D"></stop><stop offset="0.55" stop-color="#0E2849"></stop><stop offset="1" stop-color="#174A5B"></stop></linearGradient>
+<radialGradient id="lvglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6DD" stop-opacity="0.55"></stop><stop offset="1" stop-color="#FFF6DD" stop-opacity="0"></stop></radialGradient>
+</defs>
+<symbol id="lv-land" viewBox="0 0 800 400">
+<rect width="800" height="400" fill="url(#lvsky)"></rect>
+<g fill="#FFF3CF"><circle cx="60" cy="50" r="2"></circle><circle cx="150" cy="96" r="1.6"></circle><circle cx="260" cy="40" r="2.2"></circle><circle cx="470" cy="70" r="1.6"></circle><circle cx="540" cy="30" r="2"></circle><circle cx="760" cy="130" r="1.6"></circle><circle cx="350" cy="120" r="1.4"></circle></g>
+<circle cx="680" cy="72" r="56" fill="url(#lvglow)"></circle><circle cx="680" cy="72" r="18" fill="#F3EBDA"></circle>
+<path d="M0 232 C 120 192, 240 212, 360 204 C 480 194, 600 172, 800 206 L800 400 L0 400 Z" fill="#2B4A5E"></path>
+<path d="M0 262 C 120 232, 240 252, 340 284 L340 400 L0 400 Z" fill="#2E5A44"></path>
+<path d="M800 252 C 680 236, 560 256, 462 288 L462 400 L800 400 Z" fill="#3F6B4E"></path>
+<path d="M0 334 C 200 312, 600 312, 800 334 L800 400 L0 400 Z" fill="#355E48"></path>
+<path d="M394 214 C 382 250, 432 270, 412 300 C 392 330, 344 352, 332 400 L472 400 C 470 362, 452 336, 462 306 C 476 272, 422 250, 408 214 Z" fill="#9FD3DC" opacity="0.85"></path>
+<path d="M404 300 C 420 320, 398 340, 410 360" stroke="#EDEDED" stroke-opacity="0.5" stroke-width="2" fill="none"></path>
+<path d="M250 400 C 286 356, 330 326, 372 272" stroke="#C9B48A" stroke-width="3" stroke-dasharray="7 7" fill="none" opacity="0.7"></path>
+<rect x="164" y="226" width="12" height="54" rx="3" fill="#5A3A26"></rect>
+<circle cx="170" cy="212" r="38" fill="#3F7A55"></circle><circle cx="144" cy="228" r="26" fill="#4E8C62"></circle><circle cx="198" cy="226" r="28" fill="#5E9C6E"></circle>
+<g stroke="#2A2340" stroke-width="2.5" stroke-linejoin="round">
+<path d="M560 262 L560 240 L574 228 L588 240 L588 262 Z" fill="#C9B48A"></path>
+<path d="M596 258 L596 232 L614 216 L632 232 L632 258 Z" fill="#E6E2F2"></path>
+<path d="M640 256 L640 238 L654 226 L668 238 L668 256 Z" fill="#F2D3BC"></path>
+<path d="M676 252 L676 230 L692 216 L708 230 L708 252 Z" fill="#DCE6D2"></path>
+</g>
+<g fill="#FFE2A0"><rect x="570" y="246" width="8" height="8"></rect><rect x="608" y="240" width="10" height="9"></rect><rect x="650" y="242" width="8" height="8"></rect><rect x="688" y="236" width="9" height="9"></rect></g>
+</symbol>
+<symbol id="lv-horizons" viewBox="0 0 800 400">
+<path d="M20 116 C 200 116, 300 168, 420 258 S 680 330, 780 336" fill="none" stroke="#E8A97A" stroke-width="6" stroke-linecap="round"></path>
+<path d="M40 332 C 160 322, 240 168, 400 158 S 640 300, 770 332" fill="none" stroke="#B9A8E8" stroke-width="6" stroke-linecap="round"></path>
+<path d="M20 342 C 220 336, 340 320, 460 230 S 680 110, 780 98" fill="none" stroke="#B8E0A8" stroke-width="6" stroke-linecap="round"></path>
+<circle cx="120" cy="338" r="7" fill="#B8E0A8"></circle>
+<g font-family="Jost, sans-serif" font-size="22" font-weight="600"><text x="28" y="104" fill="#F4CDB0">H1</text><text x="384" y="146" fill="#D9CFF5">H2</text><text x="742" y="86" fill="#D6EFCB">H3</text></g>
+</symbol>
+<symbol id="lv-emergence" viewBox="0 0 800 400"><g fill="#E8C77A"><circle cx="167" cy="297" r="3.5"></circle><circle cx="158" cy="311" r="3.5"></circle><circle cx="177" cy="303" r="3.5"></circle><circle cx="161" cy="290" r="3.5"></circle><circle cx="286" cy="338" r="3.5"></circle><circle cx="307" cy="355" r="3.5"></circle><circle cx="300" cy="362" r="3.5"></circle><circle cx="285" cy="345" r="3.5"></circle><circle cx="445" cy="335" r="3.5"></circle><circle cx="435" cy="326" r="3.5"></circle><circle cx="423" cy="321" r="3.5"></circle><circle cx="428" cy="324" r="3.5"></circle><circle cx="543" cy="308" r="3.5"></circle><circle cx="558" cy="296" r="3.5"></circle><circle cx="554" cy="293" r="3.5"></circle><circle cx="561" cy="297" r="3.5"></circle><circle cx="685" cy="320" r="3.5"></circle><circle cx="683" cy="339" r="3.5"></circle><circle cx="686" cy="334" r="3.5"></circle><circle cx="677" cy="323" r="3.5"></circle></g><path d="M167 297 L158 311 M158 311 L177 303 M177 303 L161 290 M170 286 Q 270.0 180, 420 150 M286 338 L307 355 M307 355 L300 362 M300 362 L285 345 M300 336 Q 348.0 230, 420 150 M445 335 L435 326 M435 326 L423 321 M423 321 L428 324 M430 316 Q 426.0 210, 420 150 M543 308 L558 296 M558 296 L554 293 M554 293 L561 297 M560 286 Q 504.0 180, 420 150 M685 320 L683 339 M683 339 L686 334 M686 334 L677 323 M680 316 Q 576.0 210, 420 150" stroke="#E8C77A" stroke-opacity="0.45" stroke-width="1.6" fill="none" stroke-dasharray="3 5"></path><g class="lv-drift" fill="#FFF3CF"><circle cx="432" cy="110" r="2.0"></circle><circle cx="434" cy="112" r="2.6"></circle><circle cx="435" cy="115" r="3.2"></circle><circle cx="433" cy="117" r="2.0"></circle><circle cx="429" cy="120" r="2.6"></circle><circle cx="423" cy="122" r="3.2"></circle><circle cx="415" cy="123" r="2.0"></circle><circle cx="405" cy="123" r="2.6"></circle><circle cx="396" cy="122" r="3.2"></circle><circle cx="387" cy="118" r="2.0"></circle><circle cx="380" cy="114" r="2.6"></circle><circle cx="377" cy="108" r="3.2"></circle><circle cx="377" cy="102" r="2.0"></circle><circle cx="382" cy="96" r="2.6"></circle><circle cx="390" cy="90" r="3.2"></circle><circle cx="403" cy="86" r="2.0"></circle><circle cx="419" cy="83" r="2.6"></circle><circle cx="436" cy="83" r="3.2"></circle><circle cx="454" cy="85" r="2.0"></circle><circle cx="470" cy="90" r="2.6"></circle><circle cx="483" cy="97" r="3.2"></circle><circle cx="491" cy="106" r="2.0"></circle><circle cx="494" cy="116" r="2.6"></circle><circle cx="489" cy="126" r="3.2"></circle><circle cx="479" cy="136" r="2.0"></circle><circle cx="462" cy="144" r="2.6"></circle><circle cx="440" cy="149" r="3.2"></circle><circle cx="414" cy="151" r="2.0"></circle><circle cx="388" cy="150" r="2.6"></circle><circle cx="363" cy="145" r="3.2"></circle><circle cx="341" cy="137" r="2.0"></circle><circle cx="325" cy="125" r="2.6"></circle><circle cx="317" cy="112" r="3.2"></circle><circle cx="317" cy="98" r="2.0"></circle><circle cx="327" cy="84" r="2.6"></circle><circle cx="345" cy="71" r="3.2"></circle><circle cx="371" cy="62" r="2.0"></circle><circle cx="403" cy="56" r="2.6"></circle><circle cx="438" cy="54" r="3.2"></circle><circle cx="472" cy="58" r="2.0"></circle><circle cx="504" cy="66" r="2.6"></circle><circle cx="530" cy="79" r="3.2"></circle><circle cx="548" cy="95" r="2.0"></circle><circle cx="554" cy="113" r="2.6"></circle><circle cx="550" cy="131" r="3.2"></circle><circle cx="533" cy="148" r="2.0"></circle></g></symbol>
+<symbol id="lv-practice" viewBox="0 0 800 400">
+<g fill="#F5EEE1" stroke="#2A2340" stroke-width="2"><circle cx="232" cy="262" r="9"></circle><path d="M222 272 C 216 290, 218 300, 214 306 L250 306 C 248 296, 246 288, 240 272 Z"></path></g>
+<path d="M238 286 L262 280 L262 292 L238 298 Z M262 280 L284 286 L284 298 L262 292 Z" fill="#E6E2F2" stroke="#2A2340" stroke-width="2"></path>
+<path d="M240 248 C 220 220, 260 200, 250 176 C 240 150, 286 140, 284 116 C 282 92, 330 92, 326 66" stroke="#E6E2F2" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"></path>
+<g fill="none" stroke="#E8C77A" stroke-width="3" stroke-linecap="round"><path d="M318 52 c 0 -12, 16 -12, 16 0 c 0 8, -8 8, -8 16"></path><path d="M274 104 c 0 -9, 12 -9, 12 0 c 0 6, -6 6, -6 12"></path></g>
+<g fill="#E8C77A"><circle cx="326" cy="78" r="2.5"></circle><circle cx="280" cy="122" r="2"></circle></g>
+<path d="M300 300 L300 290 L294 290 L294 286 L314 286 L314 290 L308 290 L308 300 C 318 306, 318 318, 304 318 C 290 318, 290 306, 300 300 Z" fill="#9FD3DC" fill-opacity="0.6" stroke="#EDEDED" stroke-width="2"></path>
+<path d="M304 300 C 304 294, 300 290, 296 288 M304 300 C 306 294, 312 292, 314 292" stroke="#B8E0A8" stroke-width="2.5" fill="none"></path>
+<g fill="#B8E0A8" opacity="0.9"><circle cx="560" cy="226" r="3"></circle><circle cx="420" cy="232" r="3"></circle><circle cx="140" cy="186" r="3"></circle></g>
+</symbol>
+<symbol id="lv-web" viewBox="0 0 800 400">
+<g opacity="0.28" stroke="#EDEDED" stroke-width="4" stroke-dasharray="10 6"><line x1="40" y1="40" x2="40" y2="300"></line><line x1="84" y1="40" x2="84" y2="300"></line><path d="M40 80 L84 80 M40 130 L84 130 M40 180 L84 180 M40 230 L84 230 M40 280 L84 280"></path></g>
+<path d="M300 118 l-14 -8 M300 118 l14 -8" stroke="#F5EEE1" stroke-width="3.5" stroke-linecap="round"></path>
+<g stroke="#E8C77A" stroke-width="2" stroke-opacity="0.8" fill="none"><path d="M170 210 L300 120 L420 300 L170 210 Z M300 120 L520 60 L680 72 L620 244 L420 300 M520 60 L620 244 M300 120 L620 244 M170 210 L240 360 L420 300 L560 360 L620 244 M680 72 L760 200 L620 244"></path></g>
+<g fill="#E8C77A"><circle cx="170" cy="210" r="6"></circle><circle cx="300" cy="120" r="5"></circle><circle cx="420" cy="300" r="6"></circle><circle cx="520" cy="60" r="5"></circle><circle cx="680" cy="72" r="6"></circle><circle cx="620" cy="244" r="6"></circle><circle cx="240" cy="360" r="5"></circle><circle cx="560" cy="360" r="5"></circle><circle cx="760" cy="200" r="5"></circle></g>
+</symbol>
+<symbol id="lv-land-walkers" viewBox="0 0 800 400"><g transform="translate(268 378) scale(1.1)" fill="#F5EEE1" stroke="#2A2340" stroke-width="1.6"><circle cx="0" cy="-26" r="6"></circle><path d="M-6 -18 L6 -18 L8 0 L-8 0 Z"></path><path d="M-4 0 L-7 14 M4 0 L8 14" stroke="#F5EEE1" stroke-width="3" fill="none"></path><path d="M10 -16 L14 14" stroke="#C9B48A" stroke-width="2.5"></path></g><g transform="translate(300 346) scale(1.0)" fill="#F5EEE1" stroke="#2A2340" stroke-width="1.6"><circle cx="0" cy="-26" r="6"></circle><path d="M-6 -18 L6 -18 L8 0 L-8 0 Z"></path><path d="M-4 0 L-7 14 M4 0 L8 14" stroke="#F5EEE1" stroke-width="3" fill="none"></path><path d="M10 -16 L14 14" stroke="#C9B48A" stroke-width="2.5"></path></g><g transform="translate(330 318) scale(0.9)" fill="#F5EEE1" stroke="#2A2340" stroke-width="1.6"><circle cx="0" cy="-26" r="6"></circle><path d="M-6 -18 L6 -18 L8 0 L-8 0 Z"></path><path d="M-4 0 L-7 14 M4 0 L8 14" stroke="#F5EEE1" stroke-width="3" fill="none"></path><path d="M10 -16 L14 14" stroke="#C9B48A" stroke-width="2.5"></path></g><g transform="translate(598 340) scale(0.9)" fill="#F5EEE1" stroke="#2A2340" stroke-width="1.6"><circle cx="0" cy="-26" r="6"></circle><path d="M-6 -18 L6 -18 L8 0 L-8 0 Z"></path><path d="M-4 0 L-7 14 M4 0 L8 14" stroke="#F5EEE1" stroke-width="3" fill="none"></path><path d="M10 -16 L14 14" stroke="#C9B48A" stroke-width="2.5"></path></g></symbol>
+<symbol id="lv-land-sprouts" viewBox="0 0 800 400">
+<g stroke="#B8E0A8" stroke-width="3" stroke-linecap="round" fill="none"><path d="M120 360 l0 -14 m0 6 c -8 -6, -12 -2, -14 -6 m14 2 c 8 -6, 12 -2, 14 -6"></path><path d="M180 372 l0 -16 m0 8 c -8 -6, -12 -2, -14 -6 m14 2 c 8 -6, 12 -2, 14 -6"></path><path d="M520 360 l0 -14 m0 6 c -8 -6, -12 -2, -14 -6 m14 2 c 8 -6, 12 -2, 14 -6"></path><path d="M690 368 l0 -16 m0 8 c -8 -6, -12 -2, -14 -6 m14 2 c 8 -6, 12 -2, 14 -6"></path><path d="M760 352 l0 -12 m0 5 c -7 -5, -10 -2, -12 -5 m12 2 c 7 -5, 10 -2, 12 -5"></path></g>
+<g fill="#C9B48A" opacity="0.7"><ellipse cx="120" cy="362" rx="14" ry="4"></ellipse><ellipse cx="180" cy="374" rx="14" ry="4"></ellipse><ellipse cx="520" cy="362" rx="14" ry="4"></ellipse><ellipse cx="690" cy="370" rx="14" ry="4"></ellipse></g>
+</symbol>
+<symbol id="lv-infinite" viewBox="0 0 800 400">
+<path transform="translate(-150 -42)" d="M330 150 C 290 110, 230 110, 230 150 C 230 190, 290 190, 330 150 C 370 110, 430 110, 430 150 C 430 190, 370 190, 330 150 Z" fill="none" stroke="#E6E2F2" stroke-opacity="0.35" stroke-width="4"></path>
+<g fill="#E6E2F2" opacity="0.9"><path d="M520 96 C 516 76, 542 66, 556 78 C 566 60, 600 62, 604 84 C 622 82, 632 104, 614 112 L528 112 C 512 112, 510 98, 520 96 Z"></path><path d="M300 70 C 296 54, 318 46, 330 56 C 340 42, 366 46, 368 64 C 382 64, 388 80, 374 86 L306 86 C 294 86, 292 74, 300 70 Z"></path></g>
+<g stroke="#9FD3DC" stroke-width="2.5" stroke-linecap="round"><path d="M320 96 l-6 16 M340 100 l-6 16 M360 96 l-6 16 M330 124 l-6 16 M350 128 l-6 16 M376 150 l-6 16 M392 176 l-6 16"></path></g>
+<path d="M470 392 C 720 392, 780 200, 640 120" fill="none" stroke="#9FD3DC" stroke-width="3" stroke-dasharray="8 8"></path>
+<path d="M640 120 l18 0 m-18 0 l6 16" stroke="#9FD3DC" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<path d="M510 90 C 460 70, 420 70, 384 74" fill="none" stroke="#9FD3DC" stroke-width="3" stroke-dasharray="8 8"></path>
+<text x="700" y="384" font-family="Jost, sans-serif" font-size="16" fill="#BFE3EA" text-anchor="middle">to the ocean</text>
+<text x="400" y="206" font-family="Jost, sans-serif" font-size="14" fill="#BFE3EA" text-anchor="start">rain at the source</text>
+</symbol>
+</svg>
 <a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">Back to the whole River</a>
 
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: -24px; max-width: 820px">
+<div class="deckonly" style="display: flex; flex-direction: column; gap: 12px; margin-top: -24px; max-width: 820px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Ways of seeing</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 50px; letter-spacing: -0.03em; line-height: 1.04">Lenses for a living world</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55">Five short lessons, each a different lens on how change happens: how futures grow out of the present, how the new emerges when we slow down, how philosophy can become a daily practice, how we see our place in the web of life, and how we might play so that the play goes on. Each is offered by people and organisations who live this work; follow the links to learn from them directly.</p>
-<nav class="chips" aria-label="Lessons on this page" style="margin-top: 6px">
-<a class="chip" href="#horizons">Three horizons</a><a class="chip" href="#emergence">Emergence</a><a class="chip" href="#practice">Philosophy as practice</a><a class="chip" href="#web">From the ladder to the web</a><a class="chip" href="#land">Learning on the land</a><a class="chip" href="#infinite">Finite and infinite games</a>
-</nav>
 </div>
 
-<section id="horizons" class="torn tall tl" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 16px; color: #2F2B28">
+<section id="lenses" class="aerial deckonly" aria-label="Lenses to hold up to a small valley">
+<div class="aerial-k">One valley, many lenses · hold one up, then open its lesson</div>
+<div class="lensdeck">
+<nav class="lenscol" aria-label="Lessons on this page, first half">
+<a class="lens ln-horizons" href="#horizons"><span class="glass" aria-hidden="true"></span><span class="lt"><b>Three horizons</b><span>seeing the future in the present</span></span></a>
+<a class="lens ln-emergence" href="#emergence"><span class="glass" aria-hidden="true"></span><span class="lt"><b>Emergence</b><span>the times are urgent, let us slow down</span></span></a>
+<a class="lens ln-practice" href="#practice"><span class="glass" aria-hidden="true"></span><span class="lt"><b>Philosophy as practice</b><span>life as a lab</span></span></a>
+</nav>
+<figure class="lensview">
+<svg viewBox="0 0 800 400" aria-hidden="true" focusable="false">
+<use href="#lv-land" width="800" height="400"></use>
+<g class="ov ov-horizons"><use href="#lv-horizons" width="800" height="400"></use></g>
+<g class="ov ov-emergence"><use href="#lv-emergence" width="800" height="400"></use></g>
+<g class="ov ov-practice"><use href="#lv-practice" width="800" height="400"></use></g>
+<g class="ov ov-web"><use href="#lv-web" width="800" height="400"></use></g>
+<g class="ov ov-land"><use href="#lv-land-sprouts" width="800" height="400"></use><g class="lv-walk"><use href="#lv-land-walkers" width="800" height="400"></use></g></g>
+<g class="ov ov-infinite"><use href="#lv-infinite" width="800" height="400"></use></g>
+</svg>
+<figcaption class="lenscap" aria-hidden="true">
+<p class="cap-none">A small valley: a river, a tree, a town and the sky. Hover over or focus a lens to look through it, and the valley changes a little. Tap a lens to open its lesson.</p>
+<p class="cap-horizons">Through three horizons: three patterns across one valley, all alive right now. One falls, one rises and falls, one rises.</p>
+<p class="cap-emergence">Through emergence: small patterns on the ground join into a larger one that no single part could plan.</p>
+<p class="cap-practice">Through philosophy as practice: everyday life as a living laboratory, with questions rising from a seat under the tree.</p>
+<p class="cap-web">Through the web: not perched at the top of a ladder, but woven in among the river, the birds, the tree and the stars.</p>
+<p class="cap-land">Through learning on the land: people walking the land, and seedlings coming up where hands have been in the soil.</p>
+<p class="cap-infinite">Through finite and infinite games: water that reaches the ocean falls again as rain at the source.</p>
+</figcaption>
+</figure>
+<nav class="lenscol" aria-label="Lessons on this page, second half">
+<a class="lens ln-web" href="#web"><span class="glass" aria-hidden="true"></span><span class="lt"><b>From the ladder to the web</b><span>woven into life, not above it</span></span></a>
+<a class="lens ln-land" href="#land"><span class="glass" aria-hidden="true"></span><span class="lt"><b>Learning on the land</b><span>regeneration, learned with the forest</span></span></a>
+<a class="lens ln-infinite" href="#infinite"><span class="glass" aria-hidden="true"></span><span class="lt"><b>Finite and infinite games</b><span>playing so the play goes on</span></span></a>
+</nav>
+</div>
+<p class="aerial-note">Each lesson opens on its own. From any of them, “Back to the lenses” returns you here, and “The River” takes you out onto the whole River.</p>
+<a href="#all" class="seeall">See it all as a list</a>
+</section>
+
+<div class="rooms" id="all">
+<div class="allhead"><span class="rn-here">Every lesson, as a list</span><a href="#lenses" class="lnk" style="color: #EDEDED">← Back to the lenses</a></div>
+
+<section id="horizons" class="torn tall tl room" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 16px; color: #2F2B28">
+<nav class="roomnav" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens one</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-horizons" width="800" height="400"></use></svg><figcaption>Through this lens, three patterns cross the same valley, all alive right now: one falling, one rising and falling, one rising.</figcaption></figure>
 <div class="k">Lesson one</div>
 <h2 class="h2">Three horizons: seeing the future in the present</h2>
 <p class="p" style="font-size: 17px; max-width: 800px">Three Horizons is a simple way to think about transformation, developed by Bill Sharpe and colleagues at the International Futures Forum. It imagines three patterns, all alive right now, each rising or falling over time. Tap a horizon to explore it.</p>
@@ -140,9 +304,13 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div><div class="k">Wellspring: Third Horizon Earth</div><p class="p">A nonpartisan knowledge and practice platform, based in Geneva, that works with regenerative pioneers. It gathers peer-based intelligence and tools, connects the dots between people and projects, and advocates for the conditions regenerative change needs, locally and globally.</p></div>
 <div class="plinks"><a href="https://thirdhorizon.earth/" class="go tornbtn" style="background: #DCE6D2">Visit Third Horizon Earth</a><a href="https://www.h3uni.org" class="lnk">H3Uni: learning for the third horizon</a><a href="https://www.thinknpc.org/resource-hub/systems-practice-toolkit/the-three-horizons-framework/" class="lnk">A practical guide to Three Horizons</a></div>
 </div>
+<nav class="roomfoot" aria-label="Lenses"><a href="#infinite">‹ Finite and infinite games</a><a href="#lenses">All the lenses</a><a href="#emergence">Emergence ›</a></nav>
 </section>
 
-<section id="emergence" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<section id="emergence" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens two</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-emergence" width="800" height="400"></use></svg><figcaption style="color: #E6E2F2">Through this lens, small patterns on the ground join into a larger one in the sky that no single part could plan.</figcaption></figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Lesson two</div>
 <h2 class="h2">Emergence: the times are urgent, let us slow down</h2>
@@ -165,9 +333,13 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </ul>
 <a href="Eddies.dc.html" class="lnk">More slow practices in the eddies</a>
 </div>
+</div>
+<nav class="roomfoot night" aria-label="Lenses"><a href="#horizons">‹ Three horizons</a><a href="#lenses">All the lenses</a><a href="#practice">Philosophy as practice ›</a></nav>
 </section>
 
-<section id="practice" class="torn tl" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<section id="practice" class="torn tl room" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<nav class="roomnav" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens three</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-practice" width="800" height="400"></use></svg><figcaption>Through this lens, everyday life becomes a living laboratory: questions rise from a seat under the tree, and the valley itself takes part in the knowing.</figcaption></figure>
 <div class="k">Lesson three</div>
 <h2 class="h2">Philosophy as practice: life as a lab</h2>
 <p class="p" style="font-size: 17px; max-width: 820px">Philosophy does not have to stay in books. The Institute for Practical ekoPhilosophy, founded and led by Dr Jessica Böhme, treats philosophy as a practical response to the crises of our time. It treats everyday life as a living laboratory, values first-person experience as a way of knowing, and welcomes the more-than-human world as a participant in knowing, not just an object of study.</p>
@@ -178,9 +350,13 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <article class="torn tl card" style="background: #F5E3B0"><div class="k">PhilosophyGyms in Europe</div><h3 class="h3">Gyms across the EU</h3><p class="p">A European network of PhilosophyGyms.</p><a href="https://www.philosophygyms.eu" class="lnk">philosophygyms.eu</a></article>
 </div>
 <p class="p" style="font-size: 16px; font-style: italic">The Relational River (RR) is a kind of lab: a provotype (a provocative prototype), changing as we learn together.</p>
+<nav class="roomfoot" aria-label="Lenses"><a href="#emergence">‹ Emergence</a><a href="#lenses">All the lenses</a><a href="#web">From the ladder to the web ›</a></nav>
 </section>
 
-<section id="web" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<section id="web" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens four</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-web" width="800" height="400"></use></svg><figcaption style="color: #E6E2F2">Through this lens, the ladder fades, and threads appear between the river, a bird, the tree, the town, Moon and the stars.</figcaption></figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Lesson four</div>
 <h2 class="h2">From the ladder to the web</h2>
@@ -226,9 +402,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <p class="p" style="font-size: 15px; font-style: italic">Soon, ReBe, the Institute of Relational Being’s app, will offer a daily way into the web: meeting the Beings near you, and making pictures together with them rather than of them.</p>
 <a href="Streams.dc.html" class="lnk">More small practices in the streams</a>
 </div>
+</div>
+<nav class="roomfoot night" aria-label="Lenses"><a href="#practice">‹ Philosophy as practice</a><a href="#lenses">All the lenses</a><a href="#land">Learning on the land ›</a></nav>
 </section>
 
-<section id="land" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<section id="land" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens five</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-land-sprouts" width="800" height="400"></use><g class="lv-walk"><use href="#lv-land-walkers" width="800" height="400"></use></g></svg><figcaption style="color: #E6E2F2">Through this lens, people walk the land along the river, and seedlings come up where hands have been in the soil.</figcaption></figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Learning on the land</div>
 <h2 class="h2">Regeneration, learned with the forest</h2>
@@ -250,9 +431,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </ul>
 <a href="LocalCurrents.dc.html" class="lnk">Find local currents</a>
 </div>
+</div>
+<nav class="roomfoot night" aria-label="Lenses"><a href="#web">‹ From the ladder to the web</a><a href="#lenses">All the lenses</a><a href="#infinite">Finite and infinite games ›</a></nav>
 </section>
 
-<section id="infinite" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<section id="infinite" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="Ways of seeing"><a href="#lenses" class="rn-back">← Back to the lenses</a><span class="rn-here">Lens six</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<figure class="lenshead"><svg viewBox="0 0 800 400" aria-hidden="true" focusable="false"><use href="#lv-land" width="800" height="400"></use><use href="#lv-infinite" width="800" height="400"></use></svg><figcaption style="color: #E6E2F2">Through this lens, the river runs on to the ocean, rises as cloud and falls again as rain at the source: rounds, not finish lines.</figcaption></figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Lesson five</div>
 <h2 class="h2">Finite and infinite games: playing so the play goes on</h2>
@@ -276,9 +462,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 </ul>
 <button type="button" class="lnk" data-offer="idea" style="font: inherit; font-weight: 600; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; color: inherit; align-self: flex-start; min-height: 44px">Offer RR a new rule for the game</button>
 </div>
+</div>
+<nav class="roomfoot night" aria-label="Lenses"><a href="#land">‹ Learning on the land</a><a href="#lenses">All the lenses</a><a href="#horizons">Three horizons ›</a></nav>
 </section>
+</div>
 
-<section style="display: flex; flex-direction: column; gap: 18px">
+<section class="deckonly" style="display: flex; flex-direction: column; gap: 18px">
 <h2 class="h2">How these lenses flow through the River</h2>
 <div class="cards">
 <article class="torn tl card" style="background: #DCE6D2"><div class="k">Islands of coherence</div><h3 class="h3">Third-horizon seeds</h3><p class="p">Steady groups living tomorrow’s patterns today.</p><a href="Islands.dc.html" class="lnk">Visit the islands</a></article>
@@ -287,6 +476,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <article class="torn tr card" style="background: #F5E3B0"><div class="k">Tributaries</div><h3 class="h3">More to learn</h3><p class="p">Films, talks and readings that help this moment make sense.</p><a href="Tributary.dc.html" class="lnk">Explore tributaries</a></article>
 </div>
 </section>
+<a href="#lenses" class="roomfloat">← Back to the lenses</a>
 </main>
 
 <footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Ideas here are credited to their makers; follow the links to learn from them directly.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
@@ -295,6 +485,12 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3800}}'>
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { h: 3 }; }
+  // Open the lens named in the address (the page renders after load, so re-target the hash once it exists).
+  componentDidMount() {
+    var h = ''; try { h = (location.hash || '').replace(/^#/, ''); } catch (e) {}
+    if (!/^[a-z]+$/.test(h)) { return; }
+    setTimeout(function () { var el = document.getElementById(h); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace('#' + h); } catch (e) {} el.scrollIntoView(); } }, 80);
+  }
   renderVals() {
     var self = this, h = this.state.h;
     var H = {

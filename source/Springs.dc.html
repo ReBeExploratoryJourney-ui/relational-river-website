@@ -75,6 +75,78 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .aboard:hover{background:rgba(251,247,239,0.9)}
 .aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
+/* ---- The spring-fed pool: a picture first, one spring open at a time ---- */
+.stones{display:flex;flex-direction:column;gap:12px}
+.stones .chips{gap:8px 10px}
+.stones .chiplabel{color:#C9CCD6;min-width:70px}
+.stone{font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:#D9D2C3;border:none;padding:10px 18px;min-height:44px;cursor:pointer;border-radius:46% 54% 42% 58% / 58% 46% 54% 42%;box-shadow:inset 0 -4px 0 rgba(47,43,40,.18),0 4px 10px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.stone:nth-child(3n){border-radius:58% 42% 55% 45% / 45% 58% 42% 55%}
+.stone:nth-child(3n+1){border-radius:50% 50% 38% 62% / 62% 40% 60% 38%}
+.stone:hover{background:#E8E1D2;transform:translateY(-2px)}
+.stone.on{background:#9FD3DC;font-weight:600;box-shadow:inset 0 -4px 0 rgba(23,74,91,.35),0 0 0 2px #F5EEE1,0 4px 12px rgba(0,0,0,.3)}
+.pool{display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.pool-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.pool-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:30px 22px 34px 26px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.4);background:#13303A}
+.pool-stage svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pool-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6;max-width:820px;line-height:1.5}
+.spr{position:absolute;transform:translate(-50%,-50%);width:var(--sz);height:var(--sz);min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#2F2B28;z-index:2}
+.spr:hover,.spr:focus-visible{z-index:6;color:#2F2B28}
+.spr-b{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--c);border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;box-shadow:0 0 0 3px rgba(245,238,225,.35),0 6px 16px rgba(0,0,0,.35);transition:transform .25s;line-height:1}
+.spr:nth-child(2n) .spr-b{border-radius:45% 55% 48% 52% / 55% 45% 53% 47%}
+.spr-b::before,.spr-b::after{content:"";position:absolute;inset:-7px;border:2px solid rgba(159,211,220,.55);border-radius:inherit;animation:bub 3.6s ease-out infinite;animation-delay:calc(var(--k) * -0.37s);pointer-events:none}
+.spr-b::after{animation-delay:calc(var(--k) * -0.37s - 1.8s)}
+@keyframes bub{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.45);opacity:0}}
+.spr:hover .spr-b,.spr:focus-visible .spr-b{transform:scale(1.12)}
+.spr-n{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:calc(var(--sz) * .3)}
+.spr-u{font-size:10px;letter-spacing:.04em;margin-top:1px}
+.spr.aboarded .spr-b{box-shadow:0 0 0 3px #E8C77A,0 6px 16px rgba(0,0,0,.35)}
+.spr-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:240px;background:#FBF7EF;color:#2F2B28;padding:9px 13px;border-radius:12px 16px 10px 14px;box-shadow:0 8px 22px rgba(0,0,0,.4);font-size:14px;line-height:1.3;display:none;flex-direction:column;gap:2px;pointer-events:none;text-align:left}
+.spr.below .spr-tip{bottom:auto;top:calc(100% + 12px)}
+.spr.atl .spr-tip{left:0;transform:none}
+.spr.atr .spr-tip{left:auto;right:0;transform:none}
+.spr:hover .spr-tip,.spr:focus-visible .spr-tip{display:flex}
+.spr-t{font-weight:600}
+.spr-d{font-size:13px;font-style:italic}
+.pool-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:#C9CCD6}
+.pool-legend i{display:inline-block;width:14px;height:14px;border-radius:52% 48% 55% 45%;margin-right:6px;vertical-align:-2px}
+.listtog{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#EDEDED;background:transparent;border:1.5px solid #9FD3DC;border-radius:10px 14px 10px 12px;padding:8px 16px;min-height:44px;cursor:pointer}
+.listtog:hover{background:rgba(159,211,220,.15)}
+.poolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.sopen{max-width:780px;width:100%;box-sizing:border-box;align-self:center;scroll-margin-top:12px}
+.sopen:focus{outline:none}
+.sopen .h3{font-size:28px}
+.sopen .h3:focus{outline:none}
+.sopen .p{font-size:17px}
+.sopen .meta{display:flex;flex-wrap:wrap;gap:6px}
+.sopen .tag{font-size:13px;background:rgba(255,255,255,.5);border:1px solid #8C8178;border-radius:12px 14px 10px 16px;padding:4px 10px}
+.sopen .found{font-size:15px;font-style:italic}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot{display:grid;grid-template-columns:1fr auto 1fr;gap:6px 18px}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.roomfoot .rf-r{text-align:right;display:flex;justify-content:flex-end}
+.roomfoot .rf-mid{font-weight:600}
+@media (prefers-reduced-motion: reduce){.spr-b::before,.spr-b::after{animation:none;opacity:.5;transform:scale(1.15)}.spr-b::after{display:none}}
+@media (max-width: 700px){
+.pool-stage{aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;padding:168px 12px 14px;box-sizing:border-box}
+.pool-stage svg.art{height:160px;bottom:auto}
+.spr{position:static!important;transform:none;width:auto;height:auto;justify-content:flex-start;gap:12px;background:#FBF7EF;border-radius:14px 18px 12px 16px;padding:8px 12px 8px 8px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.spr-b{flex:0 0 52px;width:52px;height:52px;box-shadow:none}
+.spr-b::before,.spr-b::after{display:none}
+.spr-n{font-size:15px}
+.spr-n.tdy{font-size:13px}
+.spr:hover .spr-b,.spr:focus-visible .spr-b{transform:none}
+.spr-tip,.spr:hover .spr-tip,.spr:focus-visible .spr-tip{display:flex;position:static;transform:none;box-shadow:none;background:transparent;padding:0;max-width:none;width:auto}
+.spr.below .spr-tip,.spr.atl .spr-tip,.spr.atr .spr-tip{position:static;transform:none}
+.sopen .h3{font-size:24px}
+.roomfoot{grid-template-columns:1fr}
+.roomfoot .rf-r{justify-content:flex-start;text-align:left}
+.roomfoot .rf-mid{order:3}
+.rn-river{margin-left:0}
+}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -97,13 +169,69 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 19px; max-width: 760px; line-height: 1.55">Talks, walks, courses and gatherings you can join soon, online and in person, many of them free or pay what you can. Each one shows how long is left to sign up.</p>
 <p style="margin: 0; font-size: 17px; max-width: 760px; line-height: 1.55">A spring is where fresh water rises to the surface. These are offerings with a closing date: cohorts, courses and gatherings you can join if you move soon. Each one shows how long is left, and quietly slips away once its doors close. Some are shared by people, and some are <i>noticed by the Relational River (RR)</i>, gathered each week with help from AI (<a href="AI.dc.html" style="color: inherit">how RR uses AI</a>).</p>
 </div>
+<div class="stones" aria-label="Stepping stones: choose which springs to see">
 <div class="chips" role="group" aria-label="Format"><span class="chiplabel">Format</span>
 <sc-for list="{{fmtChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
 <div class="chips" role="group" aria-label="Cost"><span class="chiplabel">Cost</span>
 <sc-for list="{{costChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
+<div class="chips" role="group" aria-label="Theme"><span class="chiplabel">Theme</span>
+<sc-for list="{{themeChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+</div>
+<div class="poolbar"><span aria-live="polite" style="font-size: 15px; color: #C9CCD6">{{countLine}}</span><button type="button" class="listtog" aria-pressed="{{listOn}}" onClick="{{toggleList}}">{{listLabel}}</button></div>
 <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="p" style="color: #EDEDED; font-size: 17px">Nothing is bubbling up with those choices just now. New springs rise all the time, so do come back.</p></sc-if>
+<section id="pool" class="pool" aria-label="The spring-fed pool">
+<sc-if value="{{sceneOn}}" hint-placeholder-val="{{ true }}">
+<div class="pool-k">The spring-fed pool · choose a spring</div>
+<div class="pool-stage" data-rw-off data-nl-off>
+<svg class="art" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="pwater" cx="0.45" cy="0.42" r="0.65"><stop offset="0" stop-color="#3C8A96"></stop><stop offset="0.6" stop-color="#22606F"></stop><stop offset="1" stop-color="#174A5B"></stop></radialGradient>
+<linearGradient id="pland" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2647"></stop><stop offset="0.35" stop-color="#173A44"></stop><stop offset="1" stop-color="#1D3B33"></stop></linearGradient>
+<radialGradient id="pmoon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6DD" stop-opacity="0.55"></stop><stop offset="1" stop-color="#FFF6DD" stop-opacity="0"></stop></radialGradient>
+<path id="soonpath" d="M 905 410 C 1045 405, 1115 490, 1215 540 S 1440 640, 1600 668"></path>
+</defs>
+<rect width="1600" height="1000" fill="url(#pland)"></rect>
+<g fill="#FFF3CF" opacity="0.7"><circle cx="140" cy="70" r="3"></circle><circle cx="420" cy="40" r="2.5"></circle><circle cx="760" cy="90" r="3.5"></circle><circle cx="1040" cy="50" r="2.5"></circle><circle cx="1330" cy="110" r="3"></circle><circle cx="1500" cy="60" r="2"></circle><circle cx="260" cy="150" r="2"></circle></g>
+<circle cx="1360" cy="150" r="110" fill="url(#pmoon)"></circle><circle cx="1360" cy="150" r="34" fill="#F3EBDA" opacity="0.85"></circle>
+<g fill="#24493D" opacity="0.9"><path d="M0 880 C 160 840, 260 900, 420 880 C 560 860, 640 930, 820 910 L 820 1000 L 0 1000 Z"></path><path d="M1180 1000 C 1240 920, 1380 930, 1600 900 L 1600 1000 Z"></path></g>
+<path d="M 860 520 C 1010 515, 1070 610, 1180 660 S 1420 760, 1620 790" fill="none" stroke="#1E5867" stroke-width="96" stroke-linecap="round"></path>
+<path d="M 860 520 C 1010 515, 1070 610, 1180 660 S 1420 760, 1620 790" fill="none" stroke="#2B6F7D" stroke-width="58" stroke-linecap="round"></path>
+<path d="M 880 520 C 1010 515, 1070 610, 1180 660 S 1420 760, 1620 790" fill="none" stroke="#9FD3DC" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="14 18" class="eddy"></path>
+<path d="M 890 520 C 890 640, 760 728, 590 722 C 430 718, 310 650, 312 520 C 314 395, 430 318, 600 320 C 770 322, 890 400, 890 520 Z" fill="#1E5867" transform="translate(600 520) scale(1.08) translate(-600 -520)"></path>
+<path d="M 890 520 C 890 640, 760 728, 590 722 C 430 718, 310 650, 312 520 C 314 395, 430 318, 600 320 C 770 322, 890 400, 890 520 Z" fill="url(#pwater)"></path>
+<g fill="none" stroke="#9FD3DC" stroke-opacity="0.28" stroke-width="2.5"><ellipse cx="600" cy="520" rx="70" ry="44"></ellipse><ellipse cx="600" cy="520" rx="130" ry="86"></ellipse><ellipse cx="600" cy="520" rx="200" ry="134" stroke-opacity="0.16"></ellipse></g>
+<ellipse cx="690" cy="430" rx="60" ry="12" fill="#FFF6DD" opacity="0.22"></ellipse>
+<g fill="#6E6A5E" opacity="0.85"><ellipse cx="300" cy="610" rx="26" ry="16"></ellipse><ellipse cx="340" cy="660" rx="18" ry="11"></ellipse><ellipse cx="880" cy="640" rx="22" ry="13"></ellipse><ellipse cx="840" cy="380" rx="16" ry="10"></ellipse></g>
+<g stroke="#5E7F55" stroke-width="5" stroke-linecap="round" fill="none"><path d="M 330 380 q -6 -40 4 -70"></path><path d="M 342 384 q 4 -46 18 -64"></path><path d="M 318 388 q -14 -30 -10 -58"></path><path d="M 470 740 q -4 -36 6 -60"></path><path d="M 484 744 q 6 -40 18 -52"></path></g>
+<text font-family="'Averia Serif Libre', Georgia, serif" font-style="italic" font-size="30" fill="#E8C77A" opacity="0.9"><textPath href="#soonpath" startOffset="6%">Closing soonest, drifting downstream →</textPath></text>
+<text x="40" y="975" font-family="'Averia Serif Libre', Georgia, serif" font-style="italic" font-size="26" fill="#C9CCD6" opacity="0.8">← open longer, round the far, still side of the pool</text>
+</svg>
+<sc-for list="{{scene}}" as="b" hint-placeholder-count="12"><a href="#{{b.anchor}}" class="{{b.cls}}" style="left: {{b.x}}%; top: {{b.y}}%; --sz: {{b.sz}}px; --c: {{b.c}}; --k: {{b.k}}" aria-label="{{b.aria}}" data-spring="{{b.id}}"><span class="spr-b" aria-hidden="true"><span class="{{b.ncls}}">{{b.n}}</span><span class="spr-u">{{b.u}}</span></span><span class="spr-tip" aria-hidden="true"><span class="spr-t">{{b.title}}</span><span class="spr-d">{{b.left}}</span></span></a></sc-for>
+</div>
+<div class="pool-legend" aria-hidden="true"><sc-for list="{{legend}}" as="l" hint-placeholder-count="4"><span><i style="background: {{l.c}}"></i>{{l.label}}</span></sc-for><span>· the number is days left to join</span></div>
+<p class="pool-note">Each spring is an offering bubbling up around the pool. Those closing soonest have drifted toward the outflow and down the stream, the very soonest furthest along; the further round the pool you go, the longer a spring stays open. Choose one to open its card. From any card, “Back to the pool” returns you here, and “The River” takes you out onto the whole River.</p>
+</sc-if>
+<sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
+<article id="{{o.anchor}}" class="{{o.cls}}" style="background: {{o.bg}}">
+<nav class="roomnav" aria-label="The pool"><a href="#pool" class="rn-back">← Back to the pool</a><span class="rn-here">{{o.pos}}</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<div class="soon">{{o.left}}</div>
+<div class="k">{{o.kind}}</div>
+<h3 class="h3" tabindex="-1" data-open-title="1">{{o.title}}</h3>
+<div class="minor">With <a href="{{o.hostHref}}" style="color: inherit">{{o.host}}</a></div>
+<p class="p">{{o.text}}</p>
+<div class="minor">{{o.when}} · {{o.where}} · in {{o.lang}}</div>
+<div class="minor"><b>{{o.cost}}</b></div>
+<div class="meta"><span class="tag">{{o.fmtLabel}}</span><span class="tag">{{o.themeLabel}}</span></div>
+<sc-if value="{{o.found}}" hint-placeholder-val="{{ true }}"><p class="found" style="margin: 0">{{o.found}}</p></sc-if>
+<a href="{{o.href}}" class="lnk">{{o.cta}}</a>
+<sc-if value="{{o.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{o.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{o.aboardOn}}" onClick="{{o.aboard}}">{{o.aboardLabel}}</button>
+<nav class="roomfoot" aria-label="Springs"><span class="rf-l"><sc-if value="{{o.hasPrev}}" hint-placeholder-val="{{ true }}"><a href="#{{o.prevAnchor}}">‹ Closes sooner: {{o.prevTitle}}</a></sc-if></span><a href="#pool" class="rf-mid">The pool</a><span class="rf-r"><sc-if value="{{o.hasNext}}" hint-placeholder-val="{{ true }}"><a href="#{{o.nextAnchor}}">Open longer: {{o.nextTitle}} ›</a></sc-if></span></nav>
+</article>
+</sc-if>
+</section>
 <sc-if value="{{sInSchools}}" hint-placeholder-val="{{ true }}"><div class="schools">
 <sc-for list="{{sSchools}}" as="sc" hint-placeholder-count="3">
 <section class="{{sc.cls}}" style="--si: {{sc.si}}">
@@ -117,7 +245,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="minor">With <a href="{{s.hostHref}}" style="color: inherit">{{s.host}}</a></div>
 <p class="p">{{s.text}}</p>
 <div class="minor">{{s.when}} · {{s.where}} · in {{s.lang}}</div>
-<div class="minor"><b>{{s.cost}}</b><sc-if value="{{s.noticed}}" hint-placeholder-val="{{ false }}"> · Noticed by RR</sc-if></div>
+<div class="minor"><b>{{s.cost}}</b><sc-if value="{{s.found}}" hint-placeholder-val="{{ false }}"> · {{s.found}}</sc-if></div>
 <a href="{{s.href}}" class="lnk">{{s.cta}}</a>
 <sc-if value="{{s.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{s.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{s.aboardOn}}" onClick="{{s.aboard}}">{{s.aboardLabel}}</button>
 </article>
@@ -135,7 +263,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="minor">With <a href="{{s.hostHref}}" style="color: inherit">{{s.host}}</a></div>
 <p class="p">{{s.text}}</p>
 <div class="minor">{{s.when}} · {{s.where}} · in {{s.lang}}</div>
-<div class="minor"><b>{{s.cost}}</b><sc-if value="{{s.noticed}}" hint-placeholder-val="{{ false }}"> · Noticed by RR</sc-if></div>
+<div class="minor"><b>{{s.cost}}</b><sc-if value="{{s.found}}" hint-placeholder-val="{{ false }}"> · {{s.found}}</sc-if></div>
 <a href="{{s.href}}" class="lnk">{{s.cta}}</a>
 <sc-if value="{{s.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{s.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{s.aboardOn}}" onClick="{{s.aboard}}">{{s.aboardLabel}}</button>
 </article>
@@ -198,17 +326,45 @@ class Component extends DCLogic {
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
   constructor(props) {
-    super(props); this.state = { fmt: 'all', cost: 'all', schoolOpen: {} };
-    // A spring linked from beyond the River (?spring=<id>) opens its school, so it can be brought into view.
+    super(props); this.state = { fmt: 'all', cost: 'all', theme: 'all', schoolOpen: {}, open: null, list: false };
+    // A spring linked from beyond the River (?spring=<id>) opens its card, so it can be brought into view.
     var q = ''; try { q = new URLSearchParams(location.search).get('spring') || ''; } catch (e) {}
     this.hashId = /^[a-z0-9-]+$/.test(q) ? 'spring-' + q : (location.hash || '').replace(/^#/, '');
+    if (/^spring-[a-z0-9-]+$/.test(this.hashId)) { this.state.open = this.hashId.slice(7); }
   }
-  componentDidMount() { var self = this; try { fetch('/data/springs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.springs) { self.setState({ data: d.springs }); } self.showLinked(); }).catch(function () { self.showLinked(); }); } catch (e) {} }
+  componentDidMount() {
+    var self = this;
+    try { fetch('/data/springs.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.springs) { self.setState({ data: d.springs }); } self.showLinked(); }).catch(function () { self.showLinked(); }); } catch (e) {}
+    // One spring open at a time, kept in the address (#spring-<id>), so the browser's Back button returns to the pool.
+    this.onHash = function () { self.fromHash(); };
+    window.addEventListener('hashchange', this.onHash);
+    this.onKey = function (e) { if (e.key === 'Escape' && self.state.open && !self.state.list) { location.hash = 'pool'; } };
+    document.addEventListener('keydown', this.onKey);
+    if (location.hash && /^#spring-/.test(location.hash)) { this.after(function () { self.bringIntoView(self.hashId, true); }); }
+  }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); }
+  after(fn) { setTimeout(fn, 30); }
+  still() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  bringIntoView(anchor, focus) {
+    var el = document.getElementById(anchor); if (!el) { return; }
+    el.scrollIntoView({ behavior: this.still() ? 'auto' : 'smooth', block: 'start' });
+    if (focus) { var h = el.querySelector('[data-open-title]'); if (h) { try { h.focus({ preventScroll: true }); } catch (x) { h.focus(); } } }
+  }
+  fromHash() {
+    var self = this, h = (location.hash || '').replace(/^#/, ''), was = this.state.open;
+    if (/^spring-[a-z0-9-]+$/.test(h)) {
+      this.hashId = h; this.setState({ open: h.slice(7) });
+      this.after(function () { self.bringIntoView(h, !self.state.list); });
+    } else if (h === 'pool' || h === '') {
+      this.setState({ open: null });
+      if (was) { this.after(function () { var a = document.querySelector('.spr[data-spring="' + was + '"]'); if (a) { try { a.focus({ preventScroll: true }); } catch (x) { a.focus(); } a.scrollIntoView({ block: 'nearest' }); } }); }
+    }
+  }
   // Links shared beyond the River (Murmurations profiles) point to /springs?spring=<id>: bring that spring into view.
-  showLinked() { try { var id = new URLSearchParams(location.search).get('spring'); if (!id || !/^[a-z0-9-]+$/.test(id)) { return; } setTimeout(function () { var el = document.getElementById('spring-' + id); if (el) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); } }, 300); } catch (e) {} }
+  showLinked() { var self = this; try { var id = new URLSearchParams(location.search).get('spring'); if (!id || !/^[a-z0-9-]+$/.test(id)) { return; } setTimeout(function () { var el = document.getElementById('spring-' + id); if (el) { el.scrollIntoView({ behavior: self.still() ? 'auto' : 'smooth', block: 'center' }); } }, 300); } catch (e) {} }
   chipVals(opts, key) {
     var self = this, cur = this.state[key];
-    return opts.map(function (o) { var on = cur === o[0]; return { label: o[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { var s = {}; s[key] = o[0]; self.setState(s); } }; });
+    return opts.map(function (o) { var on = cur === o[0]; return { label: o[1], on: on ? 'true' : 'false', cls: on ? 'stone on' : 'stone', pick: function () { var s = {}; s[key] = o[0]; self.setState(s); } }; });
   }
   renderVals() {
     var self = this, st = this.state;
@@ -217,12 +373,12 @@ class Component extends DCLogic {
     var BG = ['#F5E3B0', '#CFE1E4', '#DCE6D2', '#E6E2F2', '#F2D3BC'];
     var open = S.map(function (s) { var p = s.closes.split('-'); var c = Date.UTC(+p[0], +p[1] - 1, +p[2]); return { s: s, c: c, days: Math.round((c - today) / 864e5) }; })
       .filter(function (o) { return o.days >= 0; }).sort(function (a, b) { return a.c - b.c; });
-    var list = open.filter(function (o) { return (st.fmt === 'all' || o.s.fmt === st.fmt || (st.fmt === 'hybrid' && o.s.fmt === 'person')) && (st.cost === 'all' || (st.cost === 'free' ? (o.s.cost === 'free' || o.s.cost === 'gift') : o.s.cost === 'paid')); });
+    var list = open.filter(function (o) { return (st.fmt === 'all' || o.s.fmt === st.fmt || (st.fmt === 'hybrid' && o.s.fmt === 'person')) && (st.cost === 'all' || (st.cost === 'free' ? (o.s.cost === 'free' || o.s.cost === 'gift') : o.s.cost === 'paid')) && (st.theme === 'all' || o.s.theme === st.theme); });
     var fmtDate = function (c) { try { return new Date(c).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); } catch (e) { return ''; } };
     var sCards = list.map(function (o, k) {
         var d = o.days, left = d === 0 ? 'Closes today' : (d === 1 ? 'Closes tomorrow' : (d <= 21 ? 'Closes in ' + d + ' days · ' + fmtDate(o.c) : 'Open until ' + fmtDate(o.c)));
         var ab = self.aboardFor('gathered', { id: 'spring:' + o.s.id, title: o.s.title, kind: 'Spring · ' + o.s.kind, by: o.s.host, href: o.s.href, closes: o.s.closes || '' });
-        return { anchor: 'spring-' + o.s.id, aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, left: left, kind: o.s.kind, title: o.s.title, host: o.s.host, hostHref: o.s.hostHref, text: o.s.text, when: o.s.when, where: o.s.where, lang: o.s.lang, cost: o.s.costNote || ({ free: 'Free', gift: 'By donation', paid: 'Paid' }[o.s.cost] || ''), noticed: !!o.s.noticed, href: o.s.href, cta: o.s.cta, bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') + (d <= 21 ? ' soonest' : '') };
+        return { anchor: 'spring-' + o.s.id, aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard, left: left, kind: o.s.kind, title: o.s.title, host: o.s.host, hostHref: o.s.hostHref, text: o.s.text, when: o.s.when, where: o.s.where, lang: o.s.lang, cost: o.s.costNote || ({ free: 'Free', gift: 'By donation', paid: 'Paid' }[o.s.cost] || ''), noticed: !!o.s.noticed, found: o.s.found || (o.s.noticed ? 'Noticed by RR' : ''), href: o.s.href, cta: o.s.cta, bg: BG[k % BG.length], cls: 'torn card ' + (k % 2 ? 'tr' : 'tl') + (d <= 21 ? ' soonest' : '') };
       });
     // Schools of fish (js/schools.js). Springs closing within a week swim together first, open;
     // the rest gather into kindred schools, each showing when its next spring closes.
@@ -249,12 +405,82 @@ class Component extends DCLogic {
       rest.forEach(function (sc, k) { sc.si = k; });
       sSchools = rest;
     }
+    // ---- The spring-fed pool ----
+    // Springs closing within a week drift down the outflow stream, the very soonest furthest downstream.
+    // The rest ring the pool: the further round from the outflow, the longer a spring stays open.
+    var TC = { land: '#DCE6D2', money: '#E8C77A', grief: '#E6E2F2', work: '#F2D3BC' };
+    var TL = { land: 'Land and the living world', money: 'Money and new economies', grief: 'Grief and care', work: 'Work and leadership' };
+    var FL = { online: 'Online', person: 'In person', hybrid: 'In person and online' };
+    var bez = function (p, u) { var a = 1 - u; return [a * a * a * p[0][0] + 3 * a * a * u * p[1][0] + 3 * a * u * u * p[2][0] + u * u * u * p[3][0], a * a * a * p[0][1] + 3 * a * a * u * p[1][1] + 3 * a * u * u * p[2][1] + u * u * u * p[3][1]]; };
+    var SEG = [[[890, 520], [1010, 515], [1070, 610], [1180, 660]], [[1180, 660], [1290, 710], [1420, 760], [1610, 790]]];
+    var onStream = function (v) { var s = v < 1 ? SEG[0] : SEG[1], u = v < 1 ? v : v - 1, p = bez(s, u), q = bez(s, Math.min(1, u + 0.01)), dx = q[0] - p[0], dy = q[1] - p[1], L = Math.sqrt(dx * dx + dy * dy) || 1; return [p[0], p[1], -dy / L, dx / L]; };
+    var soonN = Math.min(12, list.filter(function (o) { return o.days <= 7; }).length), restN = list.length - soonN;
+    var pos = [];
+    for (var i = 0; i < soonN; i++) {
+      // rank 0 (closing soonest) sits furthest downstream
+      var v = 1.82 - (soonN === 1 ? 0.6 : i * (1.62 / (soonN - 1))) - 0.0, sp = onStream(Math.max(0.12, v)), side = i % 2 ? 1 : -1;
+      pos.push([sp[0] + sp[2] * 78 * side, sp[1] + sp[3] * 78 * side]);
+    }
+    var rings = restN <= 12 ? [1.25] : (restN <= 28 ? [1.25, 1.6] : [1.22, 1.55, 1.88]), fs = rings.reduce(function (x, y) { return x + y; }, 0), slots = [];
+    var A0 = -25, SWEEP = 290; // degrees: start just above the outflow, sweep anticlockwise round the pool
+    var left = restN;
+    rings.forEach(function (f, r) {
+      var n = r === rings.length - 1 ? left : Math.round(restN * f / fs); left -= n;
+      for (var j = 0; j < n; j++) { var frac = n === 1 ? 0.5 : (j + (r % 2 ? 0.5 : 0.25)) / n, ang = (A0 - frac * SWEEP) * Math.PI / 180; slots.push({ frac: frac, x: 600 + 290 * f * Math.cos(ang), y: 520 + 200 * f * Math.sin(ang) }); }
+    });
+    slots.sort(function (a, b) { return a.frac - b.frac; });
+    slots.forEach(function (s) { pos.push([s.x, s.y]); });
+    // Let crowded springs drift apart a little, so no two overlap, keeping clear of the pool's middle and the edges.
+    var szOf = function (d) { return d <= 1 ? 66 : (d <= 7 ? 58 : (d <= 21 ? 52 : (d <= 60 ? 48 : 44))); };
+    var rad = list.map(function (o) { return szOf(o.days) * 0.75 + 12; }); // in picture units (about 1.38 units per pixel)
+    for (var it = 0; it < 80; it++) {
+      for (var a1 = 0; a1 < pos.length; a1++) {
+        for (var b1 = a1 + 1; b1 < pos.length; b1++) {
+          var dx = pos[b1][0] - pos[a1][0], dy = pos[b1][1] - pos[a1][1], dd = Math.sqrt(dx * dx + dy * dy) || 0.01, need = rad[a1] + rad[b1];
+          if (dd < need) { var push = (need - dd) / 2, ux = dx / dd, uy = dy / dd; pos[a1][0] -= ux * push; pos[a1][1] -= uy * push; pos[b1][0] += ux * push; pos[b1][1] += uy * push; }
+        }
+      }
+      pos.forEach(function (q, z) {
+        var ex = (q[0] - 600) / 290, ey = (q[1] - 520) / 200, e = Math.sqrt(ex * ex + ey * ey);
+        if (z >= soonN && e < 1.12) { var g = 1.12 / (e || 0.01); q[0] = 600 + (q[0] - 600) * g; q[1] = 520 + (q[1] - 520) * g; }
+        q[0] = Math.max(50, Math.min(1550, q[0])); q[1] = Math.max(60, Math.min(950, q[1]));
+      });
+    }
+    var scene = list.map(function (o, k) {
+      var d = o.days, xy = pos[k] || [600, 520], x = Math.max(3, Math.min(97, xy[0] / 16)), y = Math.max(5, Math.min(95, xy[1] / 10)), c = sCards[k];
+      var sz = szOf(d);
+      var aboarded = c.aboardOn === 'true';
+      return { id: o.s.id, anchor: c.anchor, x: x.toFixed(2), y: y.toFixed(2), sz: sz, c: TC[o.s.theme] || '#9FD3DC', k: k, title: o.s.title, left: c.left,
+        n: d === 0 ? 'today' : String(d), ncls: d === 0 ? 'spr-n tdy' : 'spr-n', u: d === 0 ? '' : (d === 1 ? 'day' : 'days'),
+        cls: 'spr' + (y < 24 ? ' below' : '') + (x < 22 ? ' atl' : (x > 78 ? ' atr' : '')) + (aboarded ? ' aboarded' : ''),
+        aria: o.s.title + '. ' + c.left + (aboarded ? '. Aboard your Boat' : '') };
+    });
+    var themesHere = ['land', 'money', 'grief', 'work'].filter(function (th) { return open.some(function (o) { return o.s.theme === th; }); });
+    open.forEach(function (o) { if (themesHere.indexOf(o.s.theme) < 0 && o.s.theme) { themesHere.push(o.s.theme); } });
+    // The one open spring, with the springs either side of it in closing order
+    var oi = -1; if (st.open) { for (var m = 0; m < list.length; m++) { if (list[m].s.id === st.open) { oi = m; break; } } }
+    var oc = null;
+    if (oi >= 0 && !st.list) {
+      var so = list[oi].s, cc = sCards[oi], pv = oi > 0 ? sCards[oi - 1] : null, nx = oi < list.length - 1 ? sCards[oi + 1] : null;
+      oc = { anchor: cc.anchor, cls: 'torn card sopen ' + (oi % 2 ? 'tr' : 'tl') + (list[oi].days <= 21 ? ' soonest' : ''), bg: cc.bg, pos: 'A spring · ' + (oi + 1) + ' of ' + list.length + ' by closing date',
+        left: cc.left, kind: cc.kind, title: cc.title, host: cc.host, hostHref: cc.hostHref, text: cc.text, when: cc.when, where: cc.where, lang: cc.lang, cost: cc.cost, found: cc.found, href: cc.href, cta: cc.cta,
+        fmtLabel: FL[so.fmt] || '', themeLabel: TL[so.theme] || so.theme || '',
+        aboardOn: cc.aboardOn, aboardHint: cc.aboardHint, aboardLabel: cc.aboardLabel, aboard: cc.aboard,
+        hasPrev: !!pv, prevAnchor: pv ? pv.anchor : '', prevTitle: pv ? pv.title : '', hasNext: !!nx, nextAnchor: nx ? nx.anchor : '', nextTitle: nx ? nx.title : '' };
+    }
+    var inList = !!st.list;
     return {
       fmtChips: this.chipVals([['all', 'All'], ['online', 'Online'], ['hybrid', 'In person and online']], 'fmt'),
       costChips: this.chipVals([['all', 'All'], ['free', 'Free or by donation'], ['paid', 'Paid']], 'cost'),
+      themeChips: this.chipVals([['all', 'All']].concat(themesHere.map(function (th) { return [th, TL[th] || th]; })), 'theme'),
+      legend: themesHere.map(function (th) { return { c: TC[th] || '#9FD3DC', label: TL[th] || th }; }),
+      countLine: list.length === open.length ? (list.length + (list.length === 1 ? ' spring' : ' springs') + ' bubbling up now') : (list.length + ' of ' + open.length + ' springs, with these stepping stones'),
+      listOn: inList ? 'true' : 'false', listLabel: inList ? 'Back to the pool picture' : 'See them all as a list',
+      toggleList: function () { var going = !self.state.list; self.setState({ list: going }); if (!going && self.state.open) { self.after(function () { self.bringIntoView('spring-' + self.state.open, true); }); } },
+      scene: scene, sceneOn: !inList && !oc && list.length > 0, hasOpen: !!oc, o: oc || {},
       none: list.length === 0,
       springs: sCards,
-      sSchools: sSchools || [], sInSchools: !!sSchools, sFlat: !sSchools
+      sSchools: inList && sSchools ? sSchools : [], sInSchools: inList && !!sSchools, sFlat: inList && !sSchools
     };
   }
 }

@@ -76,6 +76,53 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .aboard:hover{background:rgba(251,247,239,0.9)}
 .aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
+.aerial{display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+.aerial-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.aerial-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px 28px 20px 30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#2E4A3C}
+.aerial-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.aerial-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.aerial-note a{font-style:normal;font-weight:600;color:#EDEDED}
+.dchip{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:1px;max-width:300px;min-height:44px;box-sizing:border-box;padding:8px 16px;text-decoration:none;color:#2F2B28;background:#FBF7EF;border-radius:18px 22px 16px 24px;box-shadow:0 6px 16px rgba(0,0,0,.3);transition:transform .2s,background .2s}
+.dchip .dk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#4A443F}
+.dchip .dh{font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:15px;line-height:1.2}
+.dchip:hover,.dchip:focus-visible{background:#F5E3B0;color:#2F2B28;transform:translate(-50%,-50%) scale(1.04)}
+.dmouth,.dsea{position:absolute;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:17px;color:#F5EEE1;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.dsea{writing-mode:vertical-rl;letter-spacing:.2em}
+.dflow path{stroke-dasharray:14 22;animation:dflow 8s linear infinite}
+@keyframes dflow{to{stroke-dashoffset:-144}}
+.dwave{animation:dwave 7s ease-in-out infinite}
+@keyframes dwave{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25);flex:1 1 100%}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25);flex:1 1 100%}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.room:not(.torn) .roomnav,.room:not(.torn) .roomfoot{border-color:rgba(201,204,214,.35)}
+.room{scroll-margin-top:12px}
+.rooms{display:flex;flex-direction:column;gap:40px}
+.listbar{display:none}
+.roomfloat{display:none}
+/* One channel at a time: the river mouth shows when no channel is open; #all shows every channel as a list. */
+.rooms:not(:target) .room:not(:target):not(:has(:target)){display:none!important}
+.rooms:not(:target):not(:has(:target)){display:none}
+body:has(.rooms :target) .deckonly,body:has(.rooms:target) .deckonly{display:none!important}
+.rooms:target .roomnav,.rooms:target .roomfoot{display:none!important}
+.rooms:target .listbar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1.5px dashed rgba(201,204,214,.4)}
+.listbar b{font-family:'Averia Serif Libre',Georgia,serif;font-size:20px}
+.listbar a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+body:has(.rooms :target) .roomfloat,body:has(.rooms:target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+@media (max-width: 700px){
+.aerial-stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr;gap:8px;padding:180px 12px 14px;box-sizing:border-box}
+.aerial-stage svg{height:170px;bottom:auto}
+.dchip{position:static;transform:none;max-width:none}
+.dchip:hover,.dchip:focus-visible{transform:none}
+.dmouth{top:24px!important;left:16px!important;transform:none}
+.dsea{display:none}
+.rn-river{margin-left:0}
+body:has(.rooms :target) .roomfloat,body:has(.rooms:target) .roomfloat{font-size:14px;padding:8px 14px;max-width:46vw;left:12px;bottom:12px}
+}
+@media (prefers-reduced-motion: reduce){.dflow path,.dwave{animation:none!important}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -104,26 +151,37 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 19px; max-width: 720px; line-height: 1.55">A delta is where a river slows, spreads into many channels and meets the sea. Everything that happened upstream arrives here: the richest soil, and too often the heaviest burdens. Around the world, the people living downstream of pollution, extraction and neglect are very often people of colour, Indigenous Peoples, and those with the least money or power.</p>
 <p style="margin: 0; font-size: 19px; max-width: 720px; line-height: 1.55">The Delta is a place to honour them, to learn from them in their own words, to stand with them, and to tend what is yours to tend, from wherever you stand. Environmental, racial and social justice flow together here, because they have always been one water.</p>
 </div>
-<div style="flex: 0 1 380px"><svg viewBox="0 0 360 220" aria-hidden="true" style="width: 100%; max-width: 420px; height: auto">
-<path d="M0 60 C 70 64, 110 80, 150 104" fill="none" stroke="#9FD3DC" stroke-width="5" stroke-linecap="round" stroke-opacity="0.75"></path>
-<g fill="none" stroke="#9FD3DC" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65">
-<path d="M150 104 C 200 96, 260 70, 350 52"></path>
-<path d="M150 104 C 210 104, 270 98, 350 92"></path>
-<path d="M150 104 C 205 118, 262 134, 350 136"></path>
-<path d="M150 104 C 196 132, 240 168, 340 190"></path>
-<path d="M210 101 C 240 112, 280 116, 320 112" stroke-opacity="0.4"></path>
-<path d="M200 122 C 232 140, 270 154, 300 158" stroke-opacity="0.4"></path>
-</g>
-<g fill="#E8C77A" fill-opacity="0.75">
-<circle cx="236" cy="84" r="3"></circle><circle cx="262" cy="110" r="2.5"></circle><circle cx="248" cy="132" r="3"></circle><circle cx="286" cy="148" r="2.5"></circle><circle cx="300" cy="76" r="2"></circle><circle cx="312" cy="124" r="2.5"></circle><circle cx="226" cy="150" r="2"></circle>
-</g>
-<g fill="#7FA36B" fill-opacity="0.8">
-<path d="M270 100 q4 -10 8 0 z"></path><path d="M258 140 q4 -10 8 0 z"></path><path d="M300 104 q4 -10 8 0 z"></path><path d="M236 118 q4 -10 8 0 z"></path>
-</g>
-</svg></div>
 </div>
+<section id="delta-mouth" class="aerial deckonly" aria-labelledby="delta-mouth-h">
+<div class="aerial-k" id="delta-mouth-h">The Delta from above · follow a channel to the sea</div>
+<div class="aerial-stage">
+<svg viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="dsea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#174A5B"></stop><stop offset="1" stop-color="#0E2849"></stop></linearGradient>
+<linearGradient id="dland" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D5B47"></stop><stop offset="1" stop-color="#2E4A3C"></stop></linearGradient>
+<radialGradient id="dmoon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6DD" stop-opacity="0.8"></stop><stop offset="0.5" stop-color="#F3EBDA" stop-opacity="0.3"></stop><stop offset="1" stop-color="#F3EBDA" stop-opacity="0"></stop></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#dland)"></rect>
+<path d="M1380 0 C 1340 200, 1420 400, 1360 560 C 1310 720, 1400 860, 1370 1000 L1600 1000 L1600 0 Z" fill="url(#dsea)"></path>
+<g fill="none" stroke="#9FD3DC" stroke-opacity="0.25" stroke-width="3" stroke-linecap="round" class="dwave"><path d="M1440 140 q30 -12 60 0 t60 0"></path><path d="M1460 420 q30 -12 60 0 t60 0"></path><path d="M1430 700 q30 -12 60 0 t60 0"></path><path d="M1470 880 q30 -12 60 0 t60 0"></path></g>
+<circle cx="1500" cy="70" r="90" fill="url(#dmoon)"></circle><circle cx="1500" cy="70" r="26" fill="#F3EBDA" opacity="0.85"></circle>
+<path d="M0 360 C 120 380, 240 440, 380 500 C 240 560, 120 610, 0 640 Z" fill="#174A5B"></path>
+<path d="M0 470 C 140 476, 260 486, 380 500" fill="none" stroke="#9FD3DC" stroke-width="40" stroke-opacity="0.45" stroke-linecap="round"></path>
+<g fill="none" stroke="#174A5B" stroke-width="34" stroke-linecap="round"><path d="M380 500 C 620 500, 760 95, 1000 95 S 1400 101, 1600 95"></path><path d="M380 500 C 620 500, 760 205, 1000 205 S 1400 211, 1600 205"></path><path d="M380 500 C 620 500, 760 320, 1000 320 S 1400 326, 1600 320"></path><path d="M380 500 C 620 500, 760 438, 1000 438 S 1400 444, 1600 438"></path><path d="M380 500 C 620 500, 760 556, 1000 556 S 1400 562, 1600 556"></path><path d="M380 500 C 620 500, 760 672, 1000 672 S 1400 678, 1600 672"></path><path d="M380 500 C 620 500, 760 788, 1000 788 S 1400 794, 1600 788"></path><path d="M380 500 C 620 500, 760 900, 1000 900 S 1400 906, 1600 900"></path></g>
+<g fill="none" stroke="#9FD3DC" stroke-width="5" stroke-linecap="round" stroke-opacity="0.75" class="dflow"><path d="M380 500 C 620 500, 760 95, 1000 95 S 1400 101, 1600 95"></path><path d="M380 500 C 620 500, 760 205, 1000 205 S 1400 211, 1600 205"></path><path d="M380 500 C 620 500, 760 320, 1000 320 S 1400 326, 1600 320"></path><path d="M380 500 C 620 500, 760 438, 1000 438 S 1400 444, 1600 438"></path><path d="M380 500 C 620 500, 760 556, 1000 556 S 1400 562, 1600 556"></path><path d="M380 500 C 620 500, 760 672, 1000 672 S 1400 678, 1600 672"></path><path d="M380 500 C 620 500, 760 788, 1000 788 S 1400 794, 1600 788"></path><path d="M380 500 C 620 500, 760 900, 1000 900 S 1400 906, 1600 900"></path></g>
+<g fill="#E8C77A" fill-opacity="0.7"><circle cx="620" cy="380" r="5"></circle><circle cx="700" cy="460" r="4"></circle><circle cx="660" cy="560" r="5"></circle><circle cx="760" cy="640" r="4"></circle><circle cx="820" cy="300" r="4"></circle><circle cx="860" cy="740" r="5"></circle><circle cx="560" cy="620" r="3.5"></circle><circle cx="900" cy="500" r="4"></circle></g>
+<g fill="#7FA36B"><path d="M560 300 q6 -26 12 0 z"></path><path d="M580 304 q6 -34 12 0 z"></path><path d="M520 700 q6 -26 12 0 z"></path><path d="M540 704 q6 -34 12 0 z"></path><path d="M780 560 q6 -26 12 0 z"></path><path d="M240 300 q6 -26 12 0 z"></path><path d="M220 720 q6 -30 12 0 z"></path></g>
+<g fill="none" stroke="#F5EEE1" stroke-width="3" stroke-linecap="round" opacity="0.7"><path d="M200 160 q14 -12 28 0 q14 -12 28 0"></path><path d="M300 120 q10 -9 20 0 q10 -9 20 0"></path><path d="M1180 960 q12 -10 24 0 q12 -10 24 0"></path></g>
+</svg>
+<span class="dmouth" style="left: 13%; top: 47%">The river mouth</span>
+<span class="dsea" style="left: 94%; top: 52%">The sea</span>
+<a class="dchip" href="#care" style="left: 66%; top: 9.5%"><span class="dk">How the Delta holds itself</span><span class="dh">Honour, without spectacle; solidarity, without saviours</span></a><a class="dchip" href="#threshold" style="left: 76%; top: 20.5%"><span class="dk">A threshold</span><span class="dh">Who breathes the air downstream of you?</span></a><a class="dchip" href="#roots" style="left: 68%; top: 32.0%"><span class="dk">Roots</span><span class="dh">A movement that began with the sacredness of Earth</span></a><a class="dchip" href="#wellsprings" style="left: 78%; top: 43.8%"><span class="dk">Frontline wellsprings</span><span class="dh">In their own words, wherever you are</span></a><a class="dchip" href="#show-up" style="left: 66%; top: 55.6%"><span class="dk">Ways to show up</span><span class="dh">From noticing to staying, one step at a time</span></a><a class="dchip" href="#tending" style="left: 77%; top: 67.2%"><span class="dk">Tending where you stand</span><span class="dh">Your own place in the water</span></a><a class="dchip" href="#flourishing" style="left: 68%; top: 78.8%"><span class="dk">Flourishing</span><span class="dh">What is growing in the Delta</span></a><a class="dchip" href="#stewards" style="left: 76%; top: 90.0%"><span class="dk">Stewards of the Delta</span><span class="dh">This water is tended by people</span></a>
+</div>
+<p class="aerial-note">Each channel opens on its own. From any of them, “Back to the Delta” returns you here, and “The River” takes you out onto the whole River. <a href="#all">See it all as a list</a>.</p>
+</section>
 
-<section class="torn tl" style="background: #E6E2F2; padding: 34px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<div id="all" class="rooms">
+<div class="listbar"><b>Everything in the Delta, as a list</b><a href="#delta-mouth">← Back to the Delta</a></div>
+<section id="care" class="torn tl room" style="background: #E6E2F2; padding: 34px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 1 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">How the Delta holds itself</div>
 <h2 class="h2" style="font-size: 26px">Honour, without spectacle; solidarity, without saviours</h2>
 <ul class="steps" style="font-size: 16px">
@@ -134,9 +192,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li><b>A pace you can sustain.</b> Every practice here has a gentler way. Grief and rest are part of staying for the long haul.</li>
 </ul>
 <p class="p" style="font-style: italic">The Delta is young. An advisory circle of people from affected communities is being invited to shape it, to be paid for their time through the Delta Circle Fund, the first thing any new money at the Institute of Relational Being goes to. Until then, if anything here feels wrong, missing or unkind, please <a href="mailto:instituteofrelationalbeing@gmail.com?subject=The%20Delta">tell the Institute of Relational Being</a>, and it will be put right.</p>
+<nav class="roomfoot" aria-label="Channels"><span></span><a href="#delta-mouth">The Delta</a><a href="#threshold">A threshold ›</a></nav>
 </section>
 
-<section id="threshold" style="display: flex; flex-direction: column; gap: 14px">
+<section class="room" id="threshold" style="display: flex; flex-direction: column; gap: 14px">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 2 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">A threshold</div>
 <h2 class="h2">Who breathes the air downstream of you?</h2>
 <p class="p" style="font-size: 18px; max-width: 760px; color: #EDEDED">Think of where you live. What do you notice first?</p>
@@ -149,9 +209,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p" style="font-style: italic">If you are the one living downstream, you are not a case study here. You are a neighbour and a teacher, and this water is yours too.</p>
 </div>
 </sc-if>
+<nav class="roomfoot" aria-label="Channels"><a href="#care">‹ How the Delta holds itself</a><a href="#delta-mouth">The Delta</a><a href="#roots">Roots ›</a></nav>
 </section>
 
-<section id="roots" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<section class="room" id="roots" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 3 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Roots</div>
 <h2 class="h2">A movement that began with the sacredness of Earth</h2>
@@ -177,9 +239,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p" style="font-size: 15px; font-style: italic">The Delta takes these as its own care guide. The sixth is why this water also asks you to tend yourself.</p>
 <a href="https://www.ejnet.org/ej/jemez.pdf" class="lnk" target="_blank" rel="noopener">Read the Jemez Principles</a>
 </div>
+<nav class="roomfoot" aria-label="Channels"><a href="#threshold">‹ A threshold</a><a href="#delta-mouth">The Delta</a><a href="#wellsprings">Frontline wellsprings ›</a></nav>
 </section>
 
-<section id="wellsprings" style="display: flex; flex-direction: column; gap: 16px">
+<section class="room" id="wellsprings" style="display: flex; flex-direction: column; gap: 16px">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 4 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Frontline wellsprings</div>
 <h2 class="h2">In their own words, wherever you are</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">People and organisations leading this work in the places they love. Each links to their own site, so you can learn from them directly and support them in the ways they ask. Start near you, and wander far.</p>
@@ -216,9 +280,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </sc-for>
 </div></sc-if>
 <p class="minor" style="color: #C9CCD6">{{springNote}}</p>
+<nav class="roomfoot" aria-label="Channels"><a href="#roots">‹ Roots</a><a href="#delta-mouth">The Delta</a><a href="#show-up">Ways to show up ›</a></nav>
 </section>
 
-<section id="show-up" style="display: flex; flex-direction: column; gap: 16px">
+<section class="room" id="show-up" style="display: flex; flex-direction: column; gap: 16px">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 5 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Ways to show up</div>
 <h2 class="h2">From noticing to staying, one step at a time</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">There is no right place to begin, and no one needs to do everything. Choose the step that fits your life this season. Mutual aid, in Dean Spade’s words, is the radical act of caring for each other while working to change the world.</p>
@@ -238,9 +304,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </article>
 </sc-for>
 </div>
+<nav class="roomfoot" aria-label="Channels"><a href="#wellsprings">‹ Frontline wellsprings</a><a href="#delta-mouth">The Delta</a><a href="#tending">Tending where you stand ›</a></nav>
 </section>
 
-<section id="tending" class="torn tl" style="background: #DCE6D2; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<section id="tending" class="room torn tl" style="background: #DCE6D2; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 6 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">Tending where you stand</div>
 <h2 class="h2" style="font-size: 28px">Your own place in the water</h2>
 <p class="p">Solidarity grows best from honest ground. This practice asks where you come from, what you have carried and what you have been spared, so that care can flow from understanding rather than guilt. It is the sixth Jemez principle, commitment to self-transformation, made small enough to do this week.</p>
@@ -248,9 +316,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <ol class="steps"><sc-for list="{{tendSteps}}" as="st" hint-placeholder-count="4"><li>{{st}}</li></sc-for></ol>
 <p class="p" style="font-style: italic">All our ancestors once lived in close relationship with the land and ecology they were a part of. Remembering that sits beside, and never replaces, the distinct histories, rights and sovereignty of Indigenous Peoples.</p>
 <button class="aboard" aria-pressed="{{tendAboardOn}}" onClick="{{tendAboard}}">{{tendAboardLabel}}</button>
+<nav class="roomfoot" aria-label="Channels"><a href="#show-up">‹ Ways to show up</a><a href="#delta-mouth">The Delta</a><a href="#flourishing">Flourishing ›</a></nav>
 </section>
 
-<section id="flourishing" style="display: flex; flex-direction: column; gap: 16px">
+<section class="room" id="flourishing" style="display: flex; flex-direction: column; gap: 16px">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 7 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Flourishing</div>
 <h2 class="h2">What is growing in the Delta</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">Deltas are among the most alive places on Earth. Here are some of the things communities have grown, won and returned, so that the story is never only one of harm.</p>
@@ -261,9 +331,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <article class="torn tr card" style="background: #E6E2F2"><div class="k">The Pacific</div><h3 class="h3">“We are not drowning. We are fighting.”</h3><p class="p">The Pacific Climate Warriors turned a story of sinking islands into one of strength, culture and warrior spirit, carrying their message from fourteen island nations to the world.</p><a href="https://350.org/350-pacific-2024/" class="lnk" target="_blank" rel="noopener">From 350 Pacific</a></article>
 <article class="torn tl card" style="background: #F2D3BC"><div class="k">Ireland · since 2021</div><h3 class="h3">Free legal help for communities</h3><p class="p">The Centre for Environmental Justice at Community Law &amp; Mediation offers free legal advice clinics, so that low-income and marginalised communities can be heard on flooding, pollution, energy poverty and climate.</p><a href="https://communitylawandmediation.ie/centre-for-environmental-justice/" class="lnk" target="_blank" rel="noopener">From Community Law &amp; Mediation</a></article>
 </div>
+<nav class="roomfoot" aria-label="Channels"><a href="#tending">‹ Tending where you stand</a><a href="#delta-mouth">The Delta</a><a href="#stewards">Stewards of the Delta ›</a></nav>
 </section>
 
-<section id="stewards" class="torn tr" style="background: #FBF7EF; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<section id="stewards" class="room torn tr" style="background: #FBF7EF; padding: 36px 42px; display: flex; flex-direction: column; gap: 12px; color: #2F2B28">
+<nav class="roomnav" aria-label="The Delta"><a href="#delta-mouth" class="rn-back">← Back to the Delta</a><span class="rn-here">Channel 8 of 8</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">Stewards of the Delta</div>
 <h2 class="h2" style="font-size: 28px">This water is tended by people</h2>
 <p class="p">Joe, co-founder of the Institute of Relational Being, is the Delta’s first steward: reaching out to frontline groups, Indigenous organisations and people with lived experience, listening first, and only listing anyone with their consent. An advisory circle will guide what the Delta becomes. Its members will be paid through the Delta Circle Fund, which the Institute is gathering now; the circle begins formally once a full year of honoraria is in hand, and any time given before then is recorded and honoured.</p>
@@ -272,7 +344,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <a href="mailto:instituteofrelationalbeing@gmail.com?subject=Helping%20to%20tend%20the%20Delta" class="go tornbtn" style="background: #DCE6D2">Offer to help tend the Delta</a>
 <a href="mailto:instituteofrelationalbeing@gmail.com?subject=A%20wellspring%20for%20the%20Delta" class="lnk" style="align-self: center">Suggest a wellspring, or ask for a change</a>
 </div>
+<nav class="roomfoot" aria-label="Channels"><a href="#flourishing">‹ Flourishing</a><a href="#delta-mouth">The Delta</a><a href="#delta-mouth">Back to the river mouth ›</a></nav>
 </section>
+</div>
+<a href="#delta-mouth" class="roomfloat">← Back to the Delta</a>
 
 <section style="display: flex; flex-direction: column; gap: 16px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">Where this flows next</div>
@@ -316,6 +391,13 @@ class Component extends DCLogic {
     var place = 'all';
     try { var h = JSON.parse(localStorage.getItem('rr.here') || 'null'); if (h && h.region === 'la') { place = 'la'; } else if (h && h.region === 'clare') { place = 'ie'; } } catch (x) {}
     this.state = { ask: '', place: place, open: {}, depth: 'full' };
+  }
+  componentDidMount() {
+    // A link straight to a channel (e.g. #tending) is re-targeted once the page has been drawn, so that channel opens.
+    var h = window.location.hash;
+    if (h && /^#[a-z-]+$/.test(h) && h !== '#delta-mouth') {
+      setTimeout(function () { var el = document.getElementById(h.slice(1)); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace(h); } catch (e) {} el.scrollIntoView(); } }, 60);
+    }
   }
   chipVals(opts, key) {
     var self = this, cur = this.state[key];

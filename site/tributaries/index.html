@@ -62,6 +62,75 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .filmframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
 @media (prefers-reduced-motion: reduce){.filmplay{transition:none}}
+/* ---- The streams: each film, talk or reading is a small stream flowing into the River ---- */
+.scene{display:flex;flex-direction:column;gap:12px}
+.scene-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px 28px 20px 30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#123A4C}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spot{position:absolute;transform:translate(-50%,-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#2F2B28;min-width:44px;min-height:44px;max-width:168px;text-align:center;transition:opacity .3s}
+.spot-ic{width:46px;height:34px;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.spot-ic svg{width:100%;height:100%;display:block}
+.bob{animation:bob 4.5s ease-in-out infinite}
+.spot:nth-of-type(2n) .bob{animation-duration:5.5s;animation-delay:-1.2s}
+.spot:nth-of-type(3n) .bob{animation-duration:6.2s;animation-delay:-2.4s}
+@keyframes bob{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(3px,6px) rotate(5deg)}}
+.spot-l{display:flex;flex-direction:column;gap:1px;font-size:14px;font-weight:500;line-height:1.2;background:#FBF7EF;padding:6px 11px 7px;border-radius:14px 18px 12px 16px;box-shadow:0 6px 16px rgba(0,0,0,.28);transition:background .2s,transform .2s}
+.spot-l i{font-size:12px;font-weight:400;color:#5A524B}
+.spot:hover .spot-l,.spot:focus-visible .spot-l{background:#E6E2F2;transform:scale(1.05)}
+.spot:focus-visible{outline:none}
+.spot:focus-visible .spot-l{outline:2px dashed #9FD3DC;outline-offset:3px}
+.stage.f-watch .spot:not(.k-watch),.stage.f-listen .spot:not(.k-listen),.stage.f-read .spot:not(.k-read),.stage.f-learn .spot:not(.k-learn){opacity:.32}
+.sflow{stroke-dasharray:10 16;animation:sflow 3.5s linear infinite}
+@keyframes sflow{to{stroke-dashoffset:-52}}
+.rflow{stroke-dasharray:40 60;animation:rflow 9s linear infinite}
+@keyframes rflow{to{stroke-dashoffset:-200}}
+.scene-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.scene-links{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.scene-links a{font-size:16px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:5px;text-decoration-color:#9FD3DC}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters .flabel{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#C9CCD6;margin-right:4px}
+.chip.sm{font-size:14px;padding:8px 14px;min-height:44px}
+/* One stream open at a time (the scene shows when none is open) */
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.dark .roomnav,.dark>.roomfoot{border-color:rgba(237,237,237,.3)}
+.room{width:100%;max-width:900px;margin:0 auto;box-sizing:border-box;scroll-margin-top:12px}
+.room.wide{max-width:none}
+.rooms{display:flex;flex-direction:column;gap:24px}
+.rooms .room:not(:target):not(:has(:target)){display:none!important}
+.rooms .allhead:not(:target){display:none!important}
+.allhead{flex-direction:column;gap:12px;scroll-margin-top:12px}
+body:has(.rooms :target) .deckonly{display:none!important}
+.roomfloat{display:none}
+body:has(.rooms .room:target) .roomfloat,body:has(.rooms .room :target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+@media (max-width: 700px){body .roomfloat{display:none!important}}
+/* Everything at once: the list view */
+#all:target{display:flex}
+#all:target ~ .room{display:flex!important;max-width:none}
+#all:target ~ .room .roomnav,#all:target ~ .room>.roomfoot{display:none!important}
+.rooms:has(#all:target){display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:start}
+.rooms:has(#all:target)>#all,.rooms:has(#all:target)>.room.wide{grid-column:1/-1}
+.rooms.f-watch #all:target ~ .room:not(.k-watch),.rooms.f-listen #all:target ~ .room:not(.k-listen),.rooms.f-read #all:target ~ .room:not(.k-read),.rooms.f-learn #all:target ~ .room:not(.k-learn){display:none!important}
+.signposts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+@media (max-width: 980px){.spot-l{font-size:13px}.spot{max-width:140px}.spot-l i{display:none}}
+@media (max-width: 700px){
+.stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:178px 12px 14px;box-sizing:border-box}
+.stage>svg{height:170px;bottom:auto}
+.spot{position:static;transform:none;max-width:none;flex-direction:row;align-items:center;gap:6px;background:#FBF7EF;border-radius:14px 18px 12px 16px;padding:6px 8px;box-shadow:0 6px 16px rgba(0,0,0,.28);text-align:left}
+.spot-ic{width:34px;height:26px;flex:0 0 34px;filter:none}
+.spot-l{background:none;box-shadow:none;padding:0;font-size:14px}
+.spot-l i{display:block}
+.spot:hover .spot-l,.spot:focus-visible .spot-l{transform:none;background:none}
+.spot:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.spot:focus-visible .spot-l{outline:none}
+.room{padding-left:22px!important;padding-right:22px!important}
+.room.wide{padding-left:0!important;padding-right:0!important}
+}
+@media (prefers-reduced-motion: reduce){.bob,.sflow,.rflow{animation:none!important}.spot,.spot-l{transition:none}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -89,6 +158,69 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 19px; max-width: 700px; line-height: 1.5">Much of modern life rests on a few centuries of cheap, abundant energy from fossil fuels. Understanding that helps everything else make sense, and it is easier to take in than it sounds.</p>
 </div>
 
+<section id="streams" class="scene deckonly" aria-label="Streams flowing into the River">
+<div class="scene-k">Streams flowing in · choose one to open it</div>
+<div class="filters" role="group" aria-label="Show streams to"><span class="flabel">Show streams to</span><sc-for list="{{filters}}" as="fl" hint-placeholder-count="5"><button class="{{fl.cls}}" aria-pressed="{{fl.on}}" onClick="{{fl.pick}}">{{fl.label}}</button></sc-for></div>
+<div class="stage f-{{f}}">
+<svg viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="none">
+<defs><linearGradient id="tsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C4D"></stop><stop offset="0.45" stop-color="#0E2849"></stop><stop offset="1" stop-color="#174A5B"></stop></linearGradient>
+<linearGradient id="triver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2B6A7A"></stop><stop offset="0.7" stop-color="#3D8494"></stop><stop offset="1" stop-color="#9FD3DC"></stop></linearGradient>
+<radialGradient id="tglow" cx="1" cy="0.57" r="0.35"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.45"></stop><stop offset="1" stop-color="#E8C77A" stop-opacity="0"></stop></radialGradient></defs>
+<rect width="1600" height="1000" fill="url(#tsky)"></rect>
+<g fill="#F5EEE1"><circle cx="70" cy="40" r="2"></circle><circle cx="300" cy="24" r="1.6"></circle><circle cx="540" cy="48" r="2.2"></circle><circle cx="780" cy="20" r="1.5"></circle><circle cx="1020" cy="44" r="2"></circle><circle cx="1290" cy="26" r="1.7"></circle><circle cx="1540" cy="50" r="2"></circle></g>
+<path d="M0 120 C 120 60, 220 110, 330 70 S 520 40, 640 90 S 860 50, 980 80 S 1200 40, 1320 86 S 1500 60, 1600 90 L1600 0 L0 0 Z" fill="#1A1640" opacity="0.7"></path>
+<path d="M0 150 C 100 110, 200 140, 300 105 S 500 90, 600 128 S 800 96, 940 120 S 1150 90, 1300 124 S 1500 100, 1600 126 L1600 60 C 1450 40, 1300 70, 1150 50 S 800 60, 640 40 S 300 50, 0 70 Z" fill="#2A3A5E" opacity="0.6"></path>
+<path d="M0 1000 L0 880 C 160 860, 320 900, 480 875 S 820 900, 1000 870 S 1350 900, 1600 880 L1600 1000 Z" fill="#123A4C" opacity="0.8"></path>
+<path d="M130 70 C 190 200, 60 330, 138 523" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M130 70 C 190 200, 60 330, 138 523" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M390 70 C 450 200, 320 330, 398 534" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M390 70 C 450 200, 320 330, 398 534" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M650 70 C 710 200, 580 330, 658 525" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M650 70 C 710 200, 580 330, 658 525" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M910 70 C 970 200, 840 330, 918 504" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M910 70 C 970 200, 840 330, 918 504" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M1170 70 C 1230 200, 1100 330, 1178 490" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M1170 70 C 1230 200, 1100 330, 1178 490" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M1430 70 C 1490 200, 1360 330, 1438 496" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M1430 70 C 1490 200, 1360 330, 1438 496" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M260 990 C 200 900, 320 780, 254 657" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M260 990 C 200 900, 320 780, 254 657" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M650 990 C 590 900, 710 780, 644 640" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M650 990 C 590 900, 710 780, 644 640" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M1040 990 C 980 900, 1100 780, 1034 623" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M1040 990 C 980 900, 1100 780, 1034 623" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<path d="M1400 990 C 1340 900, 1460 780, 1394 630" stroke="#2B6A7A" stroke-width="14" fill="none" stroke-linecap="round" opacity="0.75"></path>
+<path d="M1400 990 C 1340 900, 1460 780, 1394 630" stroke="#9FD3DC" stroke-width="3" fill="none" stroke-linecap="round" class="sflow" opacity="0.8"></path>
+<circle cx="130" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="390" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="650" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="910" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="1170" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="1430" cy="70" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="260" cy="990" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="650" cy="990" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="1040" cy="990" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<circle cx="1400" cy="990" r="9" fill="#9FD3DC" opacity="0.85"></circle>
+<path d="M0 500 C 300 462, 600 540, 900 502 S 1400 470, 1600 492 L1600 652 C 1400 640, 1200 684, 900 662 S 300 622, 0 668 Z" fill="url(#triver)"></path>
+<rect width="1600" height="1000" fill="url(#tglow)"></rect>
+<g fill="none" stroke="#DFF3F6" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round"><path class="rflow" d="M0 560 C 300 530, 600 600, 900 566 S 1400 540, 1600 556"></path><path class="rflow" style="animation-delay: -4s" d="M0 610 C 300 585, 600 640, 900 615 S 1400 600, 1600 610"></path></g>
+<text x="1180" y="590" fill="#F5EEE1" fill-opacity="0.8" font-family="Averia Serif Libre, Georgia, serif" font-style="italic" font-size="34">the Relational River</text>
+<path d="M1500 575 l40 0 m-14 -12 l14 12 l-14 12" stroke="#F5EEE1" stroke-opacity="0.7" stroke-width="3" fill="none" stroke-linecap="round"></path>
+</svg>
+<a class="spot k-watch" href="#great-simplification" style="left: 8.7%; top: 21.3%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M4 20 C 12 31, 34 31, 42 20 Z" fill="#B98A5C" stroke="#4A3526" stroke-width="2"></path><line x1="23" y1="3" x2="23" y2="21" stroke="#4A3526" stroke-width="2"></line><path d="M24 4 L36 18 L24 18 Z" fill="#F5EEE1" stroke="#C9B99A" stroke-width="1"></path></svg></span></span><span class="spot-l">The Great Simplification<i>Film</i></span></a><a class="spot k-listen" href="#spaceship-earth" style="left: 23.6%; top: 32.9%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M6 25 C 10 8, 30 4, 41 7 C 39 22, 22 31, 6 25 Z" fill="#7E9A6B" stroke="#3E5A3A" stroke-width="1.6"></path><path d="M8 24 C 18 19, 28 13, 39 8" stroke="#DCE6D2" stroke-width="1.4" fill="none"></path></svg></span></span><span class="spot-l">Spaceship Earth<i>Podcast</i></span></a><a class="spot k-listen k-read" href="#planet-critical" style="left: 41.2%; top: 21.3%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M6 25 C 10 8, 30 4, 41 7 C 39 22, 22 31, 6 25 Z" fill="#E8C77A" stroke="#8A6A2E" stroke-width="1.6"></path><path d="M8 24 C 18 19, 28 13, 39 8" stroke="#FFF3CF" stroke-width="1.4" fill="none"></path></svg></span></span><span class="spot-l">Planet: Critical<i>Podcast and investigations</i></span></a><a class="spot k-read" href="#glenn-albrecht" style="left: 56.1%; top: 32.2%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M3 18 L43 18 L35 29 L11 29 Z" fill="#F5EEE1" stroke="#8C8178" stroke-width="1.5"></path><path d="M12 18 L23 3 L32 18 Z" fill="#E6E2F2" stroke="#8C8178" stroke-width="1.5"></path></svg></span></span><span class="spot-l">Earth Emotions<i>Book</i></span></a><a class="spot k-read" href="#ecocivilization" style="left: 73.7%; top: 21.2%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M3 18 L43 18 L35 29 L11 29 Z" fill="#F5EEE1" stroke="#8C8178" stroke-width="1.5"></path><path d="M12 18 L23 3 L32 18 Z" fill="#E6E2F2" stroke="#8C8178" stroke-width="1.5"></path></svg></span></span><span class="spot-l">Ecocivilization<i>Book</i></span></a><a class="spot k-read" href="#a-stone-made-of-circle" style="left: 88.6%; top: 32.0%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M3 18 L43 18 L35 29 L11 29 Z" fill="#F5EEE1" stroke="#8C8178" stroke-width="1.5"></path><path d="M12 18 L23 3 L32 18 Z" fill="#E6E2F2" stroke="#8C8178" stroke-width="1.5"></path></svg></span></span><span class="spot-l">A Stone Made of Circle<i>Book</i></span></a><a class="spot k-read" href="#the-raven" style="left: 16.2%; top: 83.6%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M3 18 L43 18 L35 29 L11 29 Z" fill="#F5EEE1" stroke="#8C8178" stroke-width="1.5"></path><path d="M12 18 L23 3 L32 18 Z" fill="#E6E2F2" stroke="#8C8178" stroke-width="1.5"></path></svg></span></span><span class="spot-l">The Raven<i>Newsletter</i></span></a><a class="spot k-read" href="#unearthodox" style="left: 40.6%; top: 83.4%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M3 18 L43 18 L35 29 L11 29 Z" fill="#F5EEE1" stroke="#8C8178" stroke-width="1.5"></path><path d="M12 18 L23 3 L32 18 Z" fill="#E6E2F2" stroke="#8C8178" stroke-width="1.5"></path></svg></span></span><span class="spot-l">Unearthodox Deep Dives<i>Essays</i></span></a><a class="spot k-learn" href="#planetary-health" style="left: 65.0%; top: 83.2%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><ellipse cx="23" cy="21" rx="12" ry="9" fill="#C9A36A" stroke="#6B4A34" stroke-width="1.6"></ellipse><path d="M10 18 C 13 9, 33 9, 36 18 Z" fill="#6B4A34"></path><line x1="23" y1="10" x2="26" y2="3" stroke="#6B4A34" stroke-width="2"></line></svg></span></span><span class="spot-l">Planetary health courses<i>Courses</i></span></a><a class="spot k-listen k-learn" href="#permaculture" style="left: 87.5%; top: 83.2%"><span class="spot-ic" aria-hidden="true"><span class="bob" style="display: block; width: 100%; height: 100%"><svg viewBox="0 0 46 34"><path d="M6 25 C 10 8, 30 4, 41 7 C 39 22, 22 31, 6 25 Z" fill="#7E9A6B" stroke="#3E5A3A" stroke-width="1.6"></path><path d="M8 24 C 18 19, 28 13, 39 8" stroke="#DCE6D2" stroke-width="1.4" fill="none"></path></svg></span></span><span class="spot-l">Permaculture, in many voices<i>Podcast, recordings and guides</i></span></a>
+</div>
+<p class="scene-note">Each film, talk and reading is a small stream, carrying something into the River like a leaf or a little boat. Open one to see it in full, with the people who made it and where to find it. “Back to the streams” always brings you here.</p>
+<div class="scene-links"><a href="#all">See it all as a list</a><a href="/flow">Out onto the whole River</a></div>
+</section>
+
+<div class="rooms f-{{f}}">
+<section id="all" class="allhead">
+<nav class="roomnav" aria-label="Tributaries" style="border-color: rgba(237,237,237,.3)"><a href="#streams">← Back to the streams</a><span class="rn-here">Every stream at once</span><a href="/flow" class="rn-river">The River</a></nav>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Every stream, at once</h2>
+<div class="filters" role="group" aria-label="Show streams to"><span class="flabel">Show streams to</span><sc-for list="{{filters}}" as="fl" hint-placeholder-count="5"><button class="{{fl.cls}}" aria-pressed="{{fl.on}}" onClick="{{fl.pick}}">{{fl.label}}</button></sc-for></div>
+</section>
+<section id="great-simplification" class="room wide dark k-watch" style="display: flex; flex-direction: column; gap: 28px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">The Great Simplification</span><a href="/flow" class="rn-river">The River</a></nav>
 <article class="torn tl" style="background: #CFE1E4; padding: 44px 48px; display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
 <div class="film">
 <sc-if value="{{notPlaying}}" hint-placeholder-val="{{ true }}"><button class="filmstill" onClick="{{play}}" aria-label="Play The Great Simplification here (the film plays from YouTube)"><img src="/api/still?v=-xr9rIQxwj4" alt="" loading="lazy"><span class="filmplay" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#F3ECDF" stroke-width="1.4"><circle cx="12" cy="12" r="10" fill="rgba(20,22,40,0.55)"></circle><path d="M10 8l6 4-6 4z" fill="#F3ECDF"></path></svg></span></button>
@@ -132,8 +264,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li>Who, human or more-than-human, would you want beside you in that simpler world?</li>
 </ul>
 </section>
-
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div class="signposts">
 <article class="torn tl" style="background: #E6E2F2; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Eddy · if it feels heavy</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Grief and care, together</h3>
@@ -152,14 +283,22 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p style="margin: 0; font-size: 16px; line-height: 1.5">This film comes round again further downstream, as something you might share with a workplace, a family or a circle.</p>
 <a href="/flow" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Back to the River</a>
 </article>
-<article class="torn tr" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+</div>
+<nav class="roomfoot" aria-label="More streams"><a href="#permaculture">‹ Permaculture, in many voices</a><a href="#streams">All the streams</a><a href="#spaceship-earth">Spaceship Earth ›</a></nav>
+</section>
+
+<article id="spaceship-earth" class="torn tr room k-listen" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Spaceship Earth</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Podcast · listening further</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">The Spaceship Earth Podcast</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Dan Burgess and the Becoming Crew, in conversation with people learning to live as crew on the life-giving rock we share: connection, cooperation, grief, creativity and practice-driven change.</p>
 <div style="font-size: 14px; font-style: italic">From Becoming Crew</div>
 <a href="https://becomingcrew.substack.com" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Listen to Spaceship Earth</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#great-simplification">‹ The Great Simplification</a><a href="#streams">All the streams</a><a href="#planet-critical">Planet: Critical ›</a></nav>
 </article>
-<article id="planet-critical" class="torn tl" style="background: #E6E2F2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+
+<article id="planet-critical" class="torn tl room k-listen k-read" style="background: #E6E2F2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Planet: Critical</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Podcast and investigations · deep water</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Planet: Critical</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Journalist Rachel Donald investigates why the world is in crisis, and what to do about it, connecting energy, economics, ecology, politics and power. She talks with researchers, activists and artists confronting the crisis, alongside her own investigations into climate corruption. Planet: Critical is free for everyone, carried by readers who choose to support it.</p>
@@ -173,8 +312,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div style="font-size: 14px; font-style: italic">From Planet: Critical, by Rachel Donald</div>
 <a href="https://www.planetcritical.com/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Visit Planet: Critical</a>
 <p style="margin: 0; font-size: 15px; line-height: 1.5">If this sits heavy, <a href="/eddies" style="color: inherit">the Eddies are here</a> for rest, grief and gratitude.</p>
+<nav class="roomfoot" aria-label="More streams"><a href="#spaceship-earth">‹ Spaceship Earth</a><a href="#streams">All the streams</a><a href="#glenn-albrecht">Earth Emotions ›</a></nav>
 </article>
-<article id="glenn-albrecht" class="torn tr" style="background: #DCE6D2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+
+<article id="glenn-albrecht" class="torn tr room k-read" style="background: #DCE6D2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Earth Emotions</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Book and writing · Earth emotions</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Earth Emotions, by Glenn A. Albrecht</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">The environmental philosopher Glenn A. Albrecht coined solastalgia, the homesickness you can feel at home when a beloved place changes. In Earth Emotions: New Words for a New World (Cornell University Press, 2019) he gathers words for the griefs of these times and for the joys we might grow instead, and describes the Symbiocene: an era of re-integration between humans and the rest of nature.</p>
@@ -183,8 +325,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <a href="https://glennaalbrecht.com/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Psychoterratica, his own site</a>
 <div style="font-size: 14px; font-style: italic">From Glenn A. Albrecht</div>
 <a href="/canyon#bend-11" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Walk down the Canyon to the Symbiocene</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#planet-critical">‹ Planet: Critical</a><a href="#streams">All the streams</a><a href="#ecocivilization">Ecocivilization ›</a></nav>
 </article>
-<article id="ecocivilization" class="torn tr" style="background: #E8DFC9; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+
+<article id="ecocivilization" class="torn tr room k-read" style="background: #E8DFC9; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Ecocivilization</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Book · a world built on interconnection</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Ecocivilization, by Jeremy Lent</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">What would our whole world system look like if it were built on interconnectedness? Jeremy Lent’s <i>Ecocivilization: Making a World that Works for All</i> (Melville House, 2026) imagines it, grounded in the design principles of ecosystems and in our evolved leaning toward justice, mutuality and dignity, and argues that such a future on a regenerated Earth is not only desirable but feasible.</p>
@@ -192,8 +337,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <a href="https://mhpbooks.com/books/ecocivilization" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Find the book at Melville House</a>
 <a href="https://deeptransformation.network/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Join the conversation at the Deep Transformation Network</a>
 <div style="font-size: 14px; font-style: italic">Jeremy also writes at <a href="https://patternsofmeaning.com/">Patterns of Meaning</a></div>
+<nav class="roomfoot" aria-label="More streams"><a href="#glenn-albrecht">‹ Earth Emotions</a><a href="#streams">All the streams</a><a href="#a-stone-made-of-circle">A Stone Made of Circle ›</a></nav>
 </article>
-<article id="a-stone-made-of-circle" class="torn tl" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+
+<article id="a-stone-made-of-circle" class="torn tl room k-read" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">A Stone Made of Circle</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Book · islandness and belonging</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">A Stone Made of Circle, by Hannah Close</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Hannah Close, a writer and a friend and colleague of the Institute of Relational Being, gathers her encounters with the Hebrides, the islands off Scotland’s west coast, into an island waybook: essays, poems, fieldnotes, foraged wild food recipes and photographs. It wanders through wildness, origins, belonging and enchantment, with a call to come back into relationship with the living Earth, and it offers one way of answering the question: what is an island?</p>
@@ -202,8 +350,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div style="font-size: 15px; line-height: 1.5">Outside the US, Blackwell’s and Waterstones carry the book, and any local bookshop can order it.</div>
 <div style="font-size: 14px; font-style: italic">From Humans &amp; Nature Press, at the Center for Humans &amp; Nature</div>
 <a href="/riparian" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Wander the living edge, in the Riparian</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#ecocivilization">‹ Ecocivilization</a><a href="#streams">All the streams</a><a href="#the-raven">The Raven ›</a></nav>
 </article>
-<article id="the-raven" class="torn tl" style="background: #E6E2F2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+
+<article id="the-raven" class="torn tl room k-read" style="background: #E6E2F2; padding: 32px 30px; display: flex; flex-direction: column; gap: 10px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">The Raven</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Newsletter · Building the future in place</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">The Raven, by Patrick Mazza</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Patrick Mazza brings four decades of activism and journalism, on climate, sustainable cities, forests and peace, to a free weekly newsletter about building the future in the places we live. In his latest piece (1 December 2026), he traces AI, war and climate breakdown to shared roots, then turns toward something steadier: rebuilding community within our own bioregions, drawing on the bioregional mapmaker David McCloskey of the Cascadia Institute.</p>
@@ -212,30 +363,41 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <a href="https://theraven.substack.com/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">The Raven, his newsletter</a>
 <a href="https://cascadia-institute.org/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">The Cascadia Institute, David McCloskey’s bioregional maps</a>
 <div style="font-size: 14px; font-style: italic">From Patrick Mazza. Raven, RR’s guide, would like it known that ravens make fine company in hard times.</div>
+<nav class="roomfoot" aria-label="More streams"><a href="#a-stone-made-of-circle">‹ A Stone Made of Circle</a><a href="#streams">All the streams</a><a href="#unearthodox">Unearthodox Deep Dives ›</a></nav>
 </article>
-<article class="torn tl" style="background: #F5E3B0; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+
+<article id="unearthodox" class="torn tl room k-read" style="background: #F5E3B0; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Unearthodox Deep Dives</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Essays · reading further</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Unearthodox Deep Dives</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Full-length essays from the innovators, thinkers and edge-walkers Unearthodox convenes, on reimagining how people and the rest of nature might thrive together.</p>
 <div style="font-size: 14px; font-style: italic">From Unearthodox, near Geneva</div>
 <a href="https://unearthodox.substack.com" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Read the Deep Dives</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#the-raven">‹ The Raven</a><a href="#streams">All the streams</a><a href="#planetary-health">Planetary health courses ›</a></nav>
 </article>
-<article class="torn tr" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+
+<article id="planetary-health" class="torn tr room k-learn" style="background: #CFE1E4; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Planetary health courses</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Courses · learning further</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Planetary health, wherever you are</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">A global list of planetary health courses, programmes and certificates, online and in person, including open-access courses that need no university place. Their education framework begins where RR does: with interconnection within Nature.</p>
 <div style="font-size: 14px; font-style: italic">From the Planetary Health Alliance, based at Johns Hopkins</div>
 <a href="https://planetaryhealthalliance.org/?p=146" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Browse the courses</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#unearthodox">‹ Unearthodox Deep Dives</a><a href="#streams">All the streams</a><a href="#permaculture">Permaculture, in many voices ›</a></nav>
 </article>
-<article class="torn tl" style="background: #DCE6D2; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+
+<article id="permaculture" class="torn tl room k-listen k-learn" style="background: #DCE6D2; padding: 32px 30px; display: flex; flex-direction: column; gap: 8px">
+<nav class="roomnav" aria-label="Tributaries"><a href="#streams">← Back to the streams</a><span class="rn-here">Permaculture, in many voices</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Podcast, recordings and guides · learning further</div>
 <h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 21px">Permaculture, in many voices</h3>
 <p style="margin: 0; font-size: 16px; line-height: 1.5">Mapping Coherence, an audio archive of permaculture convergences. Its first episode, Mapping Permaculture Convergences, follows Ian Lillington from city farms in 1980s England to the convergences he has helped shape since, including Return to the Village in April 2027. Alongside it are the recordings of IPC16 Online, the first online International Permaculture Convergence, so that people who could not travel can still join the conversation. Their open resources include a cohort-based Introduction to Permaculture course and an Indigenous Led Permaculture Guide, with case studies and interviews from practitioners in Malawi, South Africa, the Democratic Republic of Congo and Uganda.</p>
 <div style="font-size: 14px; font-style: italic">From the International Permaculture CoLab</div>
 <a href="https://perma.earth/colab-podcast-series-3-episode-1/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Listen to the first episode</a>
 <a href="https://perma.earth/" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Explore their recordings and resources</a>
+<nav class="roomfoot" aria-label="More streams"><a href="#planetary-health">‹ Planetary health courses</a><a href="#streams">All the streams</a><a href="#great-simplification">The Great Simplification ›</a></nav>
 </article>
 </div>
+<a class="roomfloat" href="#streams" aria-label="Back to the streams">≈ Back to the streams</a>
 </main>
 <footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. Every offering links to its makers.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
 </div>
@@ -245,7 +407,15 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var done = false; try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); done = !!(b && Array.isArray(b.gathered) && b.gathered.some(function (g) { return g && g.id === 'watched:great-simplification'; })); } catch (x) {}
-    this.state = { watched: done, land: null, playing: false, note: done ? 'You have watched this. It is noted in your Boat.' : '', inBoat: done, needsBoat: false };
+    this.state = { f: 'all', watched: done, land: null, playing: false, note: done ? 'You have watched this. It is noted in your Boat.' : '', inBoat: done, needsBoat: false };
+  }
+  componentDidMount() {
+    // Open the stream named in the link (for example #planet-critical), now that the page has been drawn.
+    var h = window.location.hash;
+    if (h && /^#[a-z0-9-]+$/.test(h)) {
+      var id = h.slice(1);
+      setTimeout(function () { if (!document.getElementById(id) && id === 'landed') { id = 'great-simplification'; } var el = document.getElementById(id); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace('#' + id); } catch (e) {} el.scrollIntoView(); } }, 60);
+    }
   }
   filmItem() { return { id: 'watched:great-simplification', title: 'The Great Simplification (watched)', kind: 'Film · watched', by: 'Nate Hagens and the Institute for the Study of Energy and Our Future', href: 'https://thegreatsimplification.com/animations' }; }
   renderVals() {
@@ -257,7 +427,10 @@ class Component extends DCLogic {
       unsure: 'That is a fine place to be. Perhaps step outside for a few minutes and let it settle before deciding anything.'
     };
     var opts = [['heavy', 'Heavy'], ['eye', 'Eye-opening'], ['familiar', 'Familiar'], ['unsure', 'Not sure yet']];
+    var F = [['all', 'Everything'], ['watch', 'Watch'], ['listen', 'Listen'], ['read', 'Read'], ['learn', 'Learn']];
     return {
+      f: s.f,
+      filters: F.map(function (o) { var on = s.f === o[0]; return { label: o[1], on: on ? 'true' : 'false', cls: on ? 'chip sm on' : 'chip sm', pick: function () { self.setState({ f: o[0] }); } }; }),
       play: function () { self.setState({ playing: true }); },
       playing: s.playing, notPlaying: !s.playing,
       watchedLabel: s.watched ? 'Watched ✓' : 'I’ve watched it', watchedOn: s.watched ? 'true' : 'false', watchedCls: s.watched ? 'chip on' : 'chip',

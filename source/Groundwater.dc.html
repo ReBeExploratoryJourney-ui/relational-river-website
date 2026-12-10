@@ -83,6 +83,101 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .srcs a{color:#2B4A5E}
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+/* ---- The mycelium beneath: threads as glowing lines between knots ---- */
+.upk{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.gw-scene{display:flex;flex-direction:column;gap:16px;scroll-margin-top:12px}
+.gw-scene.away{display:none!important}
+.gw-filters{display:flex;flex-direction:column;gap:8px}
+.gw-filters .chips{gap:8px}
+.gw-filters .chip{font-size:15px;padding:8px 14px}
+.gw-filters .chiplabel{min-width:62px;color:#C9CCD6}
+.gw-legend{display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px;line-height:1.4;color:#E6E2F2}
+.gw-legend>span{display:inline-flex;align-items:center;gap:12px;max-width:520px}
+.sw{flex:0 0 46px;height:0;border-top:3px solid #E8C77A;box-shadow:0 0 8px 1px rgba(232,199,122,.7);border-radius:2px}
+.swk{flex:0 0 46px;height:16px;position:relative}.swk::after{content:"";position:absolute;left:15px;top:0;width:14px;height:14px;background:#DCE6D2;border:2px solid #E6E2F2;border-radius:58% 42% 50% 50% / 45% 55% 45% 55%}
+.sw.noticed{border-top:3px dotted #9FD3DC;box-shadow:none}
+.gw-count{margin:0;font-size:15px;font-style:italic;color:#C9CCD6;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.gw-clear{font:inherit;font-style:normal;font-weight:600;color:#EDEDED;background:none;border:1.5px solid #9FD3DC;border-radius:12px 16px 10px 14px;padding:6px 14px;min-height:44px;cursor:pointer}
+.gw-clear:hover{background:rgba(159,211,220,.15)}
+.gw-stage{position:relative;width:100%;border-radius:22px 28px 20px 30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);background:#1D1834}
+.gw-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gw-layer{position:absolute;inset:0;pointer-events:none}
+.spore,.knot{position:absolute;transform:translate(-50%,-22px);pointer-events:auto;text-decoration:none;display:flex;flex-direction:column;align-items:center;min-width:44px;color:#F5EEE1;border-radius:14px}
+.spore i,.knot i{display:block;position:relative;width:44px;height:44px;flex:none}
+.spore i::after{content:"";position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:52% 48% 55% 45% / 47% 55% 45% 53%;transition:transform .25s}
+.spore.documented i::after{background:#E8C77A;box-shadow:0 0 12px 4px rgba(232,199,122,.55)}
+.spore.noticed i::after{background:#1D1834;border:2.5px dotted #9FD3DC;left:12px;top:12px;box-shadow:0 0 10px 2px rgba(159,211,220,.35)}
+.spore .lbl{display:block;max-width:132px;margin-top:-8px;text-align:center;font-size:13px;line-height:1.25;font-weight:500;color:#F5EEE1;text-shadow:0 1px 2px #120E22,0 0 6px #120E22,0 0 10px #120E22;padding:2px 6px;border-radius:10px 14px 9px 12px}
+.spore:hover,.spore:focus-visible,.knot:hover,.knot:focus-visible{z-index:6}
+.spore:hover i::after,.spore:focus-visible i::after{transform:scale(1.3)}
+.spore:hover .lbl,.spore:focus-visible .lbl{background:#F5EEE1;color:#2F2B28;text-shadow:none;text-decoration:underline;text-underline-offset:3px}
+.knot i::after{content:"";position:absolute;left:15px;top:15px;width:14px;height:14px;background:#DCE6D2;border:2px solid #E6E2F2;border-radius:58% 42% 50% 50% / 45% 55% 45% 55%;box-shadow:0 0 6px rgba(220,230,210,.45);transition:transform .25s}
+.knot.hub i::after{left:12px;top:12px;width:20px;height:20px;background:#F5EEE1;border-color:#E8C77A}
+.knot .lbl{display:block;max-width:170px;margin-top:-10px;text-align:center;font-size:12px;font-style:italic;line-height:1.2;color:#DCE6D2;text-shadow:0 1px 2px #120E22,0 0 6px #120E22;opacity:0;padding:2px 6px;border-radius:10px 14px 9px 12px;transition:opacity .2s}
+.knot:hover .lbl,.knot:focus-visible .lbl{opacity:1;background:#DCE6D2;color:#2F2B28;text-shadow:none;font-style:normal;font-weight:600}
+.knot:hover i::after,.knot:focus-visible i::after{transform:scale(1.35)}
+.gwln path{fill:none;stroke-linecap:round}
+.gwln .glow{stroke-width:10;stroke-opacity:.14}
+.gwln .core{stroke-width:2.6}
+.gwln .documented{stroke:#E8C77A}
+.gwln .noticed{stroke:#9FD3DC}
+.gwln .core.noticed{stroke-dasharray:2 10;animation:gwcreep 9s linear infinite}
+.gwln .core.documented{animation:gwbreathe 6s ease-in-out infinite}
+.gwln .hit{stroke:transparent;stroke-width:22;pointer-events:stroke;cursor:pointer}
+.gwln:hover .core{stroke-width:4.5}
+.gwln:hover .glow{stroke-opacity:.3}
+@keyframes gwcreep{to{stroke-dashoffset:-144}}
+@keyframes gwbreathe{0%,100%{stroke-opacity:1}50%{stroke-opacity:.55}}
+.gwseam{animation:gwseam 14s ease-in-out infinite}
+.gwseam.slow{animation-duration:20s}
+@keyframes gwseam{0%,100%{transform:translateX(0)}50%{transform:translateX(24px)}}
+.aerial-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.aerial-note a{font-style:normal;font-weight:600;color:#EDEDED}
+.gw-listbar{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1.5px dashed rgba(201,204,214,.4)}
+.gw-listbar b{font-family:'Averia Serif Libre',Georgia,serif;font-size:20px}
+.gw-listbar a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.gw-rooms:empty{display:none}
+.gw-room{padding:40px 46px 32px;display:flex;flex-direction:column;gap:12px;color:#2F2B28;max-width:920px;scroll-margin-top:12px}
+.gw-room h2:focus{outline:none}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;max-width:42%}
+.roomfloat{display:none}
+.roomfloat.on{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.roomfloat.on:hover{color:#2F2B28;background:#FBF7EF}
+.kindtag{align-self:flex-start;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:12px 16px 10px 14px;color:#2F2B28}
+.kindtag.documented{background:#F5E3B0;border:1.5px solid #8A6A1E}
+.kindtag.noticed{background:rgba(255,255,255,.5);border:1.5px dashed #2B4A5E}
+.howbox{background:rgba(255,255,255,.45);border-radius:14px 18px 12px 20px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.gw-orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.gw-org{display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.35);border-radius:16px 12px 18px 11px;padding:10px 12px}
+.gw-org .org{align-self:flex-start}
+.gw-org .follow{font-size:15px}
+.gw-kthreads{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.gw-kthread{display:flex;flex-direction:column;gap:6px;padding:14px 16px;min-height:44px;background:rgba(255,255,255,.6);border-radius:16px 12px 18px 11px;text-decoration:none;color:#2F2B28}
+.gw-kthread b{font-family:'Averia Serif Libre',Georgia,serif;font-size:18px;line-height:1.2}
+.gw-kthread .with{font-size:14px;font-style:italic;color:#4A443F}
+.gw-kthread:hover,.gw-kthread:focus-visible{background:#fff}
+.gw-kthread:hover b{text-decoration:underline}
+.gw-kthread .kindtag{font-size:11px;padding:3px 8px}
+@media (max-width: 700px){
+.gw-stage{aspect-ratio:auto!important;padding:200px 10px 12px;box-sizing:border-box}
+.gw-stage svg{height:190px;bottom:auto}
+.gw-layer{position:static;pointer-events:auto;display:grid;grid-template-columns:1fr;gap:8px}
+.spore{position:static;transform:none;flex-direction:row;align-items:center;gap:4px;min-height:48px;padding:2px 12px 2px 0;background:rgba(245,238,225,.08);border:1.5px solid rgba(245,238,225,.18);border-radius:16px 12px 18px 11px}
+.spore .lbl{margin:0;max-width:none;text-align:left;font-size:15px;text-shadow:none;padding:6px 0}
+.spore:hover .lbl,.spore:focus-visible .lbl{background:none;color:#F5EEE1}
+.knot{display:none}
+.gw-filters .chips{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.gw-filters .chip,.gw-filters .chiplabel{flex:0 0 auto;white-space:nowrap}
+.gw-room{padding:36px 22px 28px}
+.roomfoot a{max-width:none}
+.rn-river{margin-left:0}
+.roomfloat.on{font-size:14px;padding:8px 14px;max-width:46vw;left:12px;bottom:12px}
+}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -104,6 +199,114 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 52px; letter-spacing: -0.03em; line-height: 1.02">The hidden water that connects everything</h1>
 <p style="margin: 0; font-size: 19px; max-width: 760px; line-height: 1.55">Beneath every river is groundwater: slow, unseen, joining springs and streams that look separate on the surface. Groundwater is the Relational River’s (RR’s) systems view: how the waters feed one another, and where quiet threads of connection are forming between people, projects and places.</p>
 </div>
+<section id="mycelium" class="{{sceneCls}}" aria-labelledby="gw-h">
+<div class="upk">Beneath the surface · the mycelium</div>
+<h2 class="h2" id="gw-h">Threads beneath {{waterTitle}}</h2>
+<p class="p" style="color: #EDEDED; max-width: 820px">Threads of emergence between organisations and projects, gathered by RR from open, public sources. Underground, each glowing line is a thread and each knot is an organisation or project. Tap a thread or a knot to open it. Each one shows how it was noticed and where the facts come from.</p>
+<div class="gw-filters">
+<div class="chips" role="group" aria-label="Which water"><span class="chiplabel">Water</span><sc-for list="{{waterChips}}" as="c" hint-placeholder-count="6"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div class="chips" role="group" aria-label="Where"><span class="chiplabel">Where</span><sc-for list="{{regionChips}}" as="c" hint-placeholder-count="4"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div class="chips" role="group" aria-label="Theme"><span class="chiplabel">Theme</span><sc-for list="{{themeChips}}" as="c" hint-placeholder-count="6"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<div class="chips" role="group" aria-label="Kind of thread"><span class="chiplabel">Kind</span><sc-for list="{{kindChips}}" as="c" hint-placeholder-count="3"><button type="button" class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+</div>
+<div class="gw-legend">
+<span><i class="sw documented" aria-hidden="true"></i><span><b>Documented connection</b>: one the organisations themselves describe.</span></span>
+<span><i class="sw noticed" aria-hidden="true"></i><span><b>Noticed by RR</b>: a resonance; it does not claim they already know each other.</span></span>
+<span><i class="swk" aria-hidden="true"></i><span><b>A knot</b>: an organisation or project. Hover or focus one to read their name.</span></span>
+</div>
+<p class="gw-count" aria-live="polite">{{countLine}} <sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button type="button" class="gw-clear" onClick="{{clearFilters}}">Show every thread</button></sc-if></p>
+<sc-if value="{{sceneMode}}" hint-placeholder-val="{{ true }}">
+<div class="gw-stage" style="aspect-ratio: 1600 / {{stageH}}">
+<svg viewBox="0 0 1600 {{stageH}}" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="gwsoil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2246"></stop><stop offset="0.45" stop-color="#1D1834"></stop><stop offset="1" stop-color="#11263A"></stop></linearGradient>
+<linearGradient id="gwsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C4D"></stop><stop offset="1" stop-color="#0E2849"></stop></linearGradient>
+<radialGradient id="gwglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.22"></stop><stop offset="1" stop-color="#E8C77A" stop-opacity="0"></stop></radialGradient>
+</defs>
+<rect width="1600" height="{{stageH}}" fill="url(#gwsoil)"></rect>
+<rect width="1600" height="96" fill="url(#gwsky)"></rect>
+<g fill="#FFF3CF" opacity="0.7"><circle cx="210" cy="30" r="2.5"></circle><circle cx="520" cy="52" r="2"></circle><circle cx="930" cy="24" r="2.5"></circle><circle cx="1220" cy="46" r="2"></circle><circle cx="1460" cy="22" r="3"></circle></g>
+<path d="M0 96 C 160 84, 300 104, 470 92 C 640 80, 800 106, 980 94 C 1150 84, 1320 104, 1600 90 L1600 118 C 1300 128, 1000 112, 700 124 C 420 134, 200 116, 0 126 Z" fill="#3A3157"></path>
+<g fill="#2E5A44"><path d="M180 96 l10 -40 l10 40 z"></path><path d="M196 96 l14 -58 l14 58 z"></path><path d="M760 98 l12 -46 l12 46 z"></path><path d="M1330 94 l10 -38 l10 38 z"></path><path d="M1348 94 l15 -62 l15 62 z"></path></g>
+<g fill="none" stroke="#7FA36B" stroke-width="3" stroke-linecap="round" opacity="0.8"><path d="M420 96 q4 -14 0 -22 M428 96 q-2 -12 6 -20 M1040 96 q4 -14 0 -22 M1048 96 q-2 -12 6 -20 M600 98 q3 -10 -2 -18"></path></g>
+<g fill="none" stroke="#6B5A7E" stroke-width="3" stroke-linecap="round" opacity="0.55"><path d="M210 120 C 200 170, 230 210, 205 260 M210 140 C 250 170, 280 180, 300 220 M772 122 C 770 170, 740 200, 752 250 M1363 120 C 1370 160, 1340 200, 1356 240 M1363 140 C 1320 170, 1300 190, 1290 230"></path></g>
+<g fill="#3E3456" opacity="0.6"><ellipse cx="120" cy="420" rx="26" ry="14"></ellipse><ellipse cx="1500" cy="560" rx="30" ry="15"></ellipse><ellipse cx="380" cy="980" rx="18" ry="9"></ellipse><ellipse cx="1240" cy="300" rx="20" ry="10"></ellipse></g>
+<g transform="translate(0 {{seamY}})"><g fill="none" stroke="#9FD3DC" stroke-linecap="round"><path d="M0 0 C 260 -20, 520 20, 800 -2 C 1080 -24, 1340 16, 1600 -8" stroke-width="10" stroke-opacity="0.16" class="gwseam"></path><path d="M0 40 C 300 26, 640 56, 980 36 C 1260 20, 1440 46, 1600 30" stroke-width="6" stroke-opacity="0.12" class="gwseam slow"></path></g></g>
+<path d="{{hyphaeD}}" fill="none" stroke="#B9A9D6" stroke-width="1.4" stroke-opacity="0.35" stroke-linecap="round"></path>
+<sc-for list="{{lines}}" as="ln" hint-placeholder-count="6"><a href="{{ln.href}}" tabindex="-1" class="gwln"><path d="{{ln.d}}" class="{{ln.glow}}"></path><path d="{{ln.d}}" class="{{ln.core}}"></path><path d="{{ln.d}}" class="hit"></path></a></sc-for>
+<sc-for list="{{spores}}" as="sp" hint-placeholder-count="6"><circle cx="{{sp.cx}}" cy="{{sp.cy}}" r="46" fill="url(#gwglow)"></circle></sc-for>
+</svg>
+<div class="gw-layer">
+<sc-for list="{{spores}}" as="sp" hint-placeholder-count="6"><a id="{{sp.domId}}" class="{{sp.cls}}" href="{{sp.href}}" style="left: {{sp.x}}%; top: {{sp.y}}%" aria-label="{{sp.aria}}"><i aria-hidden="true"></i><span class="lbl">{{sp.title}}</span></a></sc-for>
+<sc-for list="{{knots}}" as="kn" hint-placeholder-count="6"><a id="{{kn.domId}}" class="{{kn.cls}}" href="{{kn.href}}" style="left: {{kn.x}}%; top: {{kn.y}}%" aria-label="{{kn.aria}}"><i aria-hidden="true"></i><span class="lbl">{{kn.name}}</span></a></sc-for>
+</div>
+</div>
+<p class="aerial-note">Each thread opens on its own. From any of them, “Back to the groundwater” returns you here, and you can follow a line on to the next organisation’s other threads. <a href="#threads-list">See it all as a list</a>.</p>
+</sc-if>
+<sc-if value="{{listMode}}" hint-placeholder-val="{{ false }}">
+<div id="threads-list" class="gw-listbar" tabindex="-1"><b>Every thread, as a list</b><a href="#mycelium">See the threads as a scene</a></div>
+<div class="thcards">
+<sc-for list="{{threadCards}}" as="th" hint-placeholder-count="3">
+<article class="{{th.cls}}" style="background: {{th.bg}}">
+<div class="thk">{{th.kindLabel}}</div>
+<h3 class="thh">{{th.title}}</h3>
+<p class="thp">{{th.text}}</p>
+<div class="orgs"><sc-for list="{{th.orgs}}" as="o" hint-placeholder-count="2"><a href="{{o.url}}" class="org" target="_blank" rel="noopener">{{o.name}}<span>{{o.where}}</span></a></sc-for></div>
+<p class="thp how">{{th.how}}</p>
+<details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
+<a href="{{th.href}}" class="lnk">Follow this thread underground</a>
+</article>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{noThreads}}" hint-placeholder-val="false"><p class="p" style="color: #EDEDED">No threads are visible here yet. As RR grows, they will surface.</p></sc-if>
+</section>
+
+<div id="gw-open" class="gw-rooms">
+<sc-if value="{{hasThread}}" hint-placeholder-val="{{ false }}">
+<article class="torn tl gw-room" style="background: {{ot.bg}}" aria-labelledby="gw-room-h">
+<nav class="roomnav" aria-label="Groundwater"><a href="#mycelium" class="rn-back">← Back to the groundwater</a><span class="rn-here">Thread {{ot.n}} of {{ot.total}}</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<div class="{{ot.kindCls}}">{{ot.kindLabel}}</div>
+<h2 class="h2" id="gw-room-h" tabindex="-1" style="font-size: 32px">{{ot.title}}</h2>
+<p class="p" style="font-size: 17px">{{ot.text}}</p>
+<div class="howbox"><div class="k">How we know</div><p class="p how">{{ot.how}}</p><p class="minor">{{ot.kindNote}}</p></div>
+<h3 class="h3">Along this thread</h3>
+<div class="gw-orgs"><sc-for list="{{ot.orgs}}" as="o" hint-placeholder-count="2"><div class="gw-org"><a href="{{o.url}}" class="org" target="_blank" rel="noopener">{{o.name}}<span>{{o.where}}</span></a><a href="{{o.knot}}" class="lnk follow">{{o.follow}}</a></div></sc-for></div>
+<details class="srcs" open><summary>Sources</summary><ul><sc-for list="{{ot.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
+<nav class="roomfoot" aria-label="Threads"><a href="{{ot.prevHref}}">‹ {{ot.prevTitle}}</a><a href="#mycelium">The groundwater</a><a href="{{ot.nextHref}}">{{ot.nextTitle}} ›</a></nav>
+</article>
+</sc-if>
+<sc-if value="{{hasKnot}}" hint-placeholder-val="{{ false }}">
+<article class="torn tr gw-room" style="background: #FBF7EF" aria-labelledby="gw-room-h">
+<nav class="roomnav" aria-label="Groundwater"><a href="#mycelium" class="rn-back">← Back to the groundwater</a><span class="rn-here">A knot in the mycelium</span><a href="Welcome.dc.html" class="rn-river">The River</a></nav>
+<h2 class="h2" id="gw-room-h" tabindex="-1" style="font-size: 32px">{{ok.name}}</h2>
+<div class="minor">{{ok.where}}</div>
+<a href="{{ok.url}}" class="lnk" target="_blank" rel="noopener">Visit {{ok.name}}</a>
+<h3 class="h3">{{ok.threadsHead}}</h3>
+<div class="gw-kthreads"><sc-for list="{{ok.threads}}" as="t" hint-placeholder-count="2"><a href="{{t.href}}" class="gw-kthread"><span class="{{t.kindCls}}">{{t.kindLabel}}</span><b>{{t.title}}</b><span class="with">{{t.withLine}}</span></a></sc-for></div>
+<sc-if value="{{ok.hasNear}}" hint-placeholder-val="{{ false }}"><h3 class="h3">Follow a line to the next knot</h3>
+<div class="orgs"><sc-for list="{{ok.near}}" as="n" hint-placeholder-count="2"><a href="{{n.href}}" class="org">{{n.name}}<span>{{n.count}}</span></a></sc-for></div></sc-if>
+<nav class="roomfoot" aria-label="Groundwater"><a href="#mycelium">← Back to the groundwater</a><a href="#threads-list">See it all as a list</a></nav>
+</article>
+</sc-if>
+</div>
+<a href="#mycelium" class="{{floatCls}}">← Back to the groundwater</a>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<article class="torn tr card" style="background: #F5EEE1; max-width: 860px">
+<div class="k">How RR weaves threads</div>
+<h3 class="h3">RR notices; stewards tend; organisations decide</h3>
+<p class="p"><b>From open sources.</b> RR reads what organisations choose to publish openly: open maps and directories, public groups and events, and their own websites. RR weaves a thread when two or more share a place, a watershed or a kind of work.</p>
+<p class="p"><b>Two kinds of thread.</b> A <i>documented connection</i> is one the organisations themselves describe. <i>Noticed by RR</i> is a resonance: it does not claim they already know each other, only that they might be glad to.</p>
+<p class="p"><b>Stewards feed in.</b> New threads appear as noticed by RR. River stewards can offer threads they know of, with sources, and a regular steward tending them all is the hope as RR grows.</p>
+<p class="p"><b>People stay private.</b> Only organisations and projects are threaded here. Connections between people stay quiet and consent-based: no one is ever connected without choosing it.</p>
+<p class="p"><b>Corrections are welcome.</b> Any organisation can ask for a thread to be corrected or removed, and it will be. Last gathered: {{threadsAsOf}}.</p>
+</article>
+</section>
+
+<section id="waters" style="display: flex; flex-direction: column; gap: 14px">
+<div class="upk">Above the threads</div>
+<h2 class="h2">How the waters feed one another</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
 <div style="flex: 1 1 420px; max-width: 480px">
 <svg viewBox="0 0 420 510" role="img" aria-label="How the waters of the River feed one another" style="width: 100%; height: auto">
@@ -146,34 +349,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p"><b>Fed by:</b> {{fedBy}}</p>
 <p class="p"><b>Feeds:</b> {{feeds}}</p>
 <a href="{{selHref}}" class="lnk">Visit {{selName}}</a>
+<button type="button" class="toggle" onClick="{{followSel}}">{{followSelLabel}}</button>
 </article>
 </div>
 </div>
-<section style="display: flex; flex-direction: column; gap: 18px" aria-live="polite">
-<h2 class="h2">Threads beneath {{selName}}</h2>
-<p class="p" style="color: #EDEDED; max-width: 820px">Threads of emergence between organisations and projects, gathered by RR from open, public sources. Choose a water above to follow its threads. Each one shows how it was noticed and where the facts come from.</p>
-<div class="thcards">
-<sc-for list="{{threadCards}}" as="th" hint-placeholder-count="3">
-<article class="{{th.cls}}" style="background: {{th.bg}}">
-<div class="thk">{{th.kindLabel}}</div>
-<h3 class="thh">{{th.title}}</h3>
-<p class="thp">{{th.text}}</p>
-<div class="orgs"><sc-for list="{{th.orgs}}" as="o" hint-placeholder-count="2"><a href="{{o.url}}" class="org" target="_blank" rel="noopener">{{o.name}}<span>{{o.where}}</span></a></sc-for></div>
-<p class="thp how">{{th.how}}</p>
-<details class="srcs"><summary>Sources</summary><ul><sc-for list="{{th.sources}}" as="s" hint-placeholder-count="2"><li><a href="{{s.url}}" target="_blank" rel="noopener">{{s.label}}</a></li></sc-for></ul></details>
-</article>
-</sc-for>
-</div>
-<sc-if value="{{noThreads}}" hint-placeholder-val="false"><p class="p" style="color: #EDEDED">No threads are visible here yet. As RR grows, they will surface.</p></sc-if>
-<article class="torn tr card" style="background: #F5EEE1; max-width: 860px">
-<div class="k">How RR weaves threads</div>
-<h3 class="h3">RR notices; stewards tend; organisations decide</h3>
-<p class="p"><b>From open sources.</b> RR reads what organisations choose to publish openly: open maps and directories, public groups and events, and their own websites. RR weaves a thread when two or more share a place, a watershed or a kind of work.</p>
-<p class="p"><b>Two kinds of thread.</b> A <i>documented connection</i> is one the organisations themselves describe. <i>Noticed by RR</i> is a resonance: it does not claim they already know each other, only that they might be glad to.</p>
-<p class="p"><b>Stewards feed in.</b> New threads appear as noticed by RR. River stewards can offer threads they know of, with sources, and a regular steward tending them all is the hope as RR grows.</p>
-<p class="p"><b>People stay private.</b> Only organisations and projects are threaded here. Connections between people stay quiet and consent-based: no one is ever connected without choosing it.</p>
-<p class="p"><b>Corrections are welcome.</b> Any organisation can ask for a thread to be corrected or removed, and it will be. Last gathered: {{threadsAsOf}}.</p>
-</article>
 </section>
 <section style="display: flex; flex-direction: column; gap: 18px">
 <h2 class="h2">Where this flows next</h2>
@@ -211,11 +390,126 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2000}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { sel: 'lakes', threads: null }; }
+  constructor(props) { super(props); this.state = { sel: 'lakes', threads: null, w: 'all', r: 'all', t: 'all', k: 'all', open: null, knot: null, list: false }; this._lay = {}; }
   componentDidMount() {
     var self = this;
     try { fetch('/data/threads.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.threads) { self.setState({ threads: d }); } }).catch(function () {}); } catch (e) {}
+    // Threads and knots open from the address (#thread-…, #knot-…, #threads-list), so Back and shared links work.
+    this._onHash = function () { self.fromHash(true); };
+    window.addEventListener('hashchange', this._onHash);
+    this.fromHash(false);
   }
+  componentWillUnmount() { if (this._onHash) { window.removeEventListener('hashchange', this._onHash); } }
+  fromHash(moved) {
+    var h = '';
+    try { h = decodeURIComponent((window.location.hash || '').slice(1)); } catch (e) { h = ''; }
+    var was = this.state.open, wasKnot = this.state.knot;
+    var st = { open: null, knot: null, list: false };
+    if (h.indexOf('thread-') === 0) { st.open = h.slice(7); }
+    else if (h.indexOf('knot-') === 0) { st.knot = h.slice(5); }
+    else if (h === 'threads-list') { st.list = true; }
+    this.setState(st);
+    if (!moved && !st.open && !st.knot && !st.list) { return; }
+    setTimeout(function () {
+      var el = null, focus = null;
+      if (st.open || st.knot) { focus = document.getElementById('gw-room-h'); el = focus && focus.closest ? focus.closest('article') : focus; }
+      else if (st.list) { el = focus = document.getElementById('threads-list'); }
+      else if (h === 'mycelium') {
+        el = document.getElementById('mycelium');
+        focus = (was && document.getElementById('sp-' + was)) || (wasKnot && document.getElementById('kn-' + wasKnot)) || null;
+      }
+      if (el) { el.scrollIntoView({ block: 'start' }); }
+      if (focus) { try { focus.focus({ preventScroll: true }); } catch (e) { focus.focus(); } }
+    }, 40);
+  }
+  layoutFor(list) {
+    var key = list.map(function (x) { return x.id; }).join('|');
+    if (this._lay[key]) { return this._lay[key]; }
+    // 1. Threads and organisations settle among one another like mycelium (a small force layout),
+    // 2. each thread then takes its own patch of soil, so every title can be read,
+    // 3. and each organisation's knot finds a quiet spot beside the threads that run through them.
+    var W = 1600, X0 = 110, X1 = 1490, Y0 = 200, COLS = 7, ROWH = 178;
+    function hsh(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+    var nT = list.length, ROWS = Math.max(1, Math.ceil((nT + 3) / COLS)), H = Y0 + ROWS * ROWH + 90, Y1 = H - 150;
+    var nodes = [], idx = {}, edges = [];
+    list.forEach(function (t) {
+      var ti = nodes.length; nodes.push({ key: 't:' + t.id, type: 't', x: X0 + hsh(t.id) * (X1 - X0), y: Y0 + hsh(t.id + '~') * (Y1 - Y0) });
+      (t.orgs || []).forEach(function (o) {
+        var ok = 'o:' + Component.slug(o[0]);
+        if (!(ok in idx)) { idx[ok] = nodes.length; nodes.push({ key: ok, type: 'o', x: X0 + hsh(ok) * (X1 - X0), y: Y0 + hsh(ok + '~') * (Y1 - Y0), th: [] }); }
+        nodes[idx[ok]].th.push(ti);
+        edges.push([ti, idx[ok]]);
+      });
+    });
+    var n = nodes.length, kk = Math.sqrt(((X1 - X0) * (Y1 - Y0)) / Math.max(n, 1)) * 0.75, cx = (X0 + X1) / 2, cy = (Y0 + Y1) / 2, it, i, j;
+    for (it = 0; it < 260; it++) {
+      var temp = 70 * (1 - it / 260) + 3, dx = new Array(n).fill(0), dy = new Array(n).fill(0);
+      for (i = 0; i < n; i++) {
+        for (j = i + 1; j < n; j++) {
+          var ex = nodes[i].x - nodes[j].x, ey = nodes[i].y - nodes[j].y, d = Math.sqrt(ex * ex + ey * ey) + 0.01, f = kk * kk / d;
+          dx[i] += ex / d * f; dy[i] += ey / d * f; dx[j] -= ex / d * f; dy[j] -= ey / d * f;
+        }
+      }
+      edges.forEach(function (e) {
+        var a = nodes[e[0]], b = nodes[e[1]], ex = a.x - b.x, ey = a.y - b.y, d = Math.sqrt(ex * ex + ey * ey) + 0.01, f = d * d / kk;
+        dx[e[0]] -= ex / d * f; dy[e[0]] -= ey / d * f; dx[e[1]] += ex / d * f; dy[e[1]] += ey / d * f;
+      });
+      for (i = 0; i < n; i++) {
+        dx[i] += (cx - nodes[i].x) * 0.04; dy[i] += (cy - nodes[i].y) * 0.04;
+        var m = Math.sqrt(dx[i] * dx[i] + dy[i] * dy[i]) + 0.01, s = Math.min(m, temp) / m;
+        nodes[i].x += dx[i] * s; nodes[i].y += dy[i] * s;
+      }
+    }
+    var mnx = Infinity, mxx = -Infinity, mny = Infinity, mxy = -Infinity;
+    nodes.forEach(function (p) { mnx = Math.min(mnx, p.x); mxx = Math.max(mxx, p.x); mny = Math.min(mny, p.y); mxy = Math.max(mxy, p.y); });
+    nodes.forEach(function (p) { p.x = X0 + (mxx > mnx ? (p.x - mnx) / (mxx - mnx) : 0.5) * (X1 - X0); p.y = Y0 + (mxy > mny ? (p.y - mny) / (mxy - mny) : 0.5) * (Y1 - Y0); });
+    // Patches of soil, staggered like brickwork, a little uneven.
+    var colW = (X1 - X0) / COLS, cells = [];
+    for (var r = 0; r < ROWS; r++) { for (var c = 0; c < COLS; c++) { cells.push({ x: X0 + (c + 0.5 + (r % 2 ? 0.22 : -0.22)) * colW + (hsh('c' + r + c) - 0.5) * 30, y: Y0 + 40 + r * ROWH + (hsh('r' + r + c) - 0.5) * 36, used: false }); } }
+    var ts = nodes.filter(function (p) { return p.type === 't'; });
+    ts.sort(function (a, b) { return (Math.abs(a.x - cx) + Math.abs(a.y - cy)) - (Math.abs(b.x - cx) + Math.abs(b.y - cy)); });
+    ts.forEach(function (p) {
+      var best = null, bd = Infinity;
+      cells.forEach(function (cl) { if (cl.used) { return; } var d = (cl.x - p.x) * (cl.x - p.x) + (cl.y - p.y) * (cl.y - p.y) * 1.3; if (d < bd) { bd = d; best = cl; } });
+      if (best) { best.used = true; p.x = best.x; p.y = best.y; }
+    });
+    // Knots: beside a lone thread's spore (never over its title), or among the threads they share.
+    var boxes = ts.map(function (p) { return { x0: p.x - 98, x1: p.x + 98, y0: p.y - 24, y1: p.y + 92 }; });
+    var ANG = [-140, -40, 180, 0, -90, -165, -15];
+    var perThread = {};
+    var knotsOnly = nodes.filter(function (p) { return p.type === 'o'; });
+    knotsOnly.forEach(function (p) {
+      if (p.th.length === 1) {
+        var t = nodes[p.th[0]], k = perThread[t.key] = (perThread[t.key] || 0), a = (ANG[k % ANG.length] + (hsh(p.key) - 0.5) * 16) * Math.PI / 180, rad = 78 + (k > 4 ? 30 : 0);
+        perThread[t.key]++;
+        p.x = t.x + Math.cos(a) * rad * 1.25; p.y = t.y + Math.sin(a) * rad * 0.8;
+      } else {
+        var sx = 0, sy = 0; p.th.forEach(function (ti) { sx += nodes[ti].x; sy += nodes[ti].y; }); p.x = sx / p.th.length; p.y = sy / p.th.length - 40;
+      }
+    });
+    for (it = 0; it < 60; it++) {
+      knotsOnly.forEach(function (p) {
+        boxes.forEach(function (b) {
+          if (p.x > b.x0 - 18 && p.x < b.x1 + 18 && p.y > b.y0 - 18 && p.y < b.y1 + 18) {
+            var l = p.x - (b.x0 - 18), rr = (b.x1 + 18) - p.x, u = p.y - (b.y0 - 18), dd = (b.y1 + 18) - p.y, mn = Math.min(l, rr, u, dd);
+            if (mn === l) { p.x -= l; } else if (mn === rr) { p.x += rr; } else if (mn === u) { p.y -= u; } else { p.y += dd; }
+          }
+        });
+      });
+      for (i = 0; i < knotsOnly.length; i++) {
+        for (j = i + 1; j < knotsOnly.length; j++) {
+          var A = knotsOnly[i], B = knotsOnly[j], ex2 = A.x - B.x, ey2 = A.y - B.y, d2 = Math.sqrt(ex2 * ex2 + ey2 * ey2) + 0.01;
+          if (d2 < 46) { var push = (46 - d2) / 2; A.x += ex2 / d2 * push; A.y += ey2 / d2 * push; B.x -= ex2 / d2 * push; B.y -= ey2 / d2 * push; }
+        }
+      }
+      knotsOnly.forEach(function (p) { p.x = Math.max(40, Math.min(W - 40, p.x)); p.y = Math.max(150, Math.min(H - 40, p.y)); });
+    }
+    var pos = {}; nodes.forEach(function (p) { pos[p.key] = { x: p.x, y: p.y }; });
+    var out = { pos: pos, W: W, H: Math.round(H) };
+    this._lay = {}; this._lay[key] = out;
+    return out;
+  }
+  static slug(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'org'; }
   renderVals() {
     var self = this, sel = this.state.sel;
     var N = [
@@ -390,16 +684,115 @@ class Component extends DCLogic {
     v.fedBy = E.filter(function (e) { return e[1] === sel; }).map(function (e) { return name[e[0]]; }).join(', ') || 'rain, and everything upstream';
     v.feeds = E.filter(function (e) { return e[0] === sel; }).map(function (e) { return name[e[1]]; }).join(', ') || 'the whole River';
     var TH = this.state.threads || /*THREADS*/{"as_of": "December 2026", "threads": [{"id": "listening-circles", "regions": ["world"], "themes": ["see", "grief"], "kind": "noticed", "title": "Circles that begin by listening", "waters": ["lakes", "eddies", "ocean"], "text": "Three online circles keep a rhythm of slow, shared listening. 7th Generation Labs gathers each month in the Learning Way Lodge to read one story from The Walking People together. otherWise holds otherWisdom Circles in cycles that follow the new Moon. The Work That Reconnects offers gatherings, rooted in the work of Joanna Macy, that open with gratitude.", "how": "Noticed by RR: all three are online circles with a steady rhythm, listed in RR’s lakes. This noticing does not claim the three know one another.", "orgs": [["7th Generation Labs", "https://7thgenerationlabs.com", "Oak Harbor, Washington, and online"], ["otherWise", "https://otherwise.one/project/otherwisdom-circles/", "Online"], ["The Work That Reconnects", "https://workthatreconnects.org/", "Online and worldwide"]], "sources": [["7th Generation Labs", "https://7thgenerationlabs.com"], ["otherWise: otherWisdom Circles", "https://otherwise.one/project/otherwisdom-circles/"], ["The Work That Reconnects", "https://workthatreconnects.org/"]]}, {"id": "seed-keepers", "regions": ["la", "clare"], "themes": ["land"], "kind": "noticed", "title": "Seed keepers on two shores", "waters": ["streams", "local", "ocean"], "text": "Three organisations keep living seed in circulation. Irish Seed Savers, near Lough Derg in East Clare, holds Ireland’s heritage seeds, grains and apple trees. In the Los Angeles basin, the Seed Library of Los Angeles helps residents grow and save open-pollinated seed, and the Theodore Payne Foundation offers seed from more than 200 California native species.", "how": "Noticed by RR: each lists seed saving as its core work in its public profile. Irish Seed Savers is in East Clare; the two in Los Angeles share one basin.", "orgs": [["Irish Seed Savers", "https://irishseedsavers.ie/", "Scarriff, County Clare"], ["Seed Library of Los Angeles", "https://ecologycenter.org/directory/directory-entries/seed-library-of-los-angeles-slola/", "Los Angeles basin"], ["Theodore Payne Foundation", "https://theodorepayne.org/shop-for-plants-seeds-books-more/", "Sun Valley, Los Angeles"]], "sources": [["Irish Seed Savers", "https://irishseedsavers.ie/"], ["The Clare Echo on 30 years of Irish Seed Savers", "https://clareecho.ie/green-clare-scariff-based-irish-seed-savers-association-celebrate-30th-anniversary"], ["Ecology Center directory: SLOLA", "https://ecologycenter.org/directory/directory-entries/seed-library-of-los-angeles-slola/"], ["Theodore Payne Foundation seeds", "https://theodorepayne.org/shop-for-plants-seeds-books-more/"]]}, {"id": "la-neighborhoods-climate", "regions": ["la"], "themes": ["land"], "kind": "documented", "title": "Neighborhoods tending LA’s climate future", "waters": ["local", "channels", "estuary"], "text": "The Neighborhood Council Sustainability Alliance brings together neighborhood councils and people from across Los Angeles to advance sustainability and resilience through advocacy, shared practice and community action. It began in 2015 with a first gathering at TreePeople’s center in Coldwater Canyon Park, organised Cool Blocks LA to connect neighbours, and meets on Zoom on the second Sunday of each month. Its workshops and conversations reach into energy, trees, water and heat, including inviting people into the City’s plan for meeting extreme heat, led by the Climate Emergency Mobilization Office.", "how": "The first gathering at TreePeople is documented by TreePeople and by the Alliance; the monthly meetings and Cool Blocks LA by the City’s Department of Neighborhood Empowerment; its current workshops by its own newsletter.", "orgs": [["Neighborhood Council Sustainability Alliance", "https://www.ncsa.la/", "Across Los Angeles"], ["TreePeople", "https://www.treepeople.org/home", "Coldwater Canyon, Santa Monica Mountains"], ["Climate Emergency Mobilization Office", "https://dpw.lacity.org/commissioners-boardroom/climate-emergency-mobilization-office", "City of Los Angeles"]], "sources": [["TreePeople: the Alliance takes its first steps at TreePeople Center (2015)", "https://treepeople.org/2015/02/26/la-neighborhood-council-sustainability-alliance-takes-steps-treepeople-center/"], ["EmpowerLA: alliances and coalitions", "https://neighborhoodempowerment.lacity.gov/?p=16895"], ["EmpowerLA: 25 years of Neighborhood Councils, on Cool Blocks LA", "https://neighborhoodempowerment.lacity.gov/?p=66130"]]}, {"id": "la-watershed", "regions": ["la"], "themes": ["land"], "kind": "noticed", "title": "Carers of the Los Angeles watershed", "waters": ["local", "channels"], "text": "TreePeople is based in Coldwater Canyon Park on Mulholland Drive in the Santa Monica Mountains, a short walk along the ridge from Laurel Canyon, and serves as Watershed Coordinator for the Santa Clara River Watershed. Friends of the Los Angeles River has led the Great LA River CleanUp for over 35 years, with the Los Angeles Conservation Corps and the Conservation Corps of Long Beach among its partners.", "how": "Noticed by RR: both organisations publicly describe their work as caring for water across the LA basin. The FoLAR and Conservation Corps partnership is documented.", "orgs": [["TreePeople", "https://www.treepeople.org/home", "Coldwater Canyon, Santa Monica Mountains"], ["Friends of the Los Angeles River", "https://folar.org/", "Along the LA River"]], "sources": [["TreePeople: Coldwater Canyon Park", "https://treepeople.org/?p=6682"], ["TreePeople’s work with water", "https://treepeople.org/?p=20264"], ["PBS SoCal: It takes a village to clean the L.A. River", "https://pbssocal.org/shows/earth-focus/it-takes-a-village-to-clean-the-l-a-river"], ["NBC Los Angeles: 36th Great LA River Cleanup", "https://www.nbclosangeles.com/the-scene/help-la-river-shimmer-and-thrive-by-volunteering-at-a-decades-old-cleanup/3950010/"]]}, {"id": "land-return", "regions": ["la"], "themes": ["land"], "kind": "documented", "title": "Land returning to the Tongva", "waters": ["channels", "confluences", "local"], "text": "In 2022 the Tongva Taraxat Paxaavxa Conservancy, a Tongva-led nonprofit, received a one-acre site in Altadena, Huhuunga: the first land returned to the Tongva in Los Angeles County in nearly two centuries. Resource Generation Los Angeles and the Native American Land Conservancy supported the effort.", "how": "Documented in the Conservancy’s own public statements and in reporting. Shared here as public history, with the Conservancy’s own site as the first source. RR follows their lead on anything more.", "orgs": [["Tongva Taraxat Paxaavxa Conservancy", "https://www.tongva.land/purpose", "Tovaangar (greater Los Angeles)"], ["Resource Generation", "https://resourcegeneration.org/", "United States"]], "sources": [["Tongva Taraxat Paxaavxa Conservancy: purpose and vision", "https://www.tongva.land/purpose"], ["First Nations Development Institute: returning the people’s land", "https://www.firstnations.org/stories/returning-the-peoples-land-to-the-tongva-community/"], ["LAist: why a property worth millions was returned to the Tongva", "https://laist.com/news/la-history/why-a-property-worth-millions-was-returned-to-tongva-tribe"]]}, {"id": "irish-environmental-network", "regions": ["clare"], "themes": ["land", "bio"], "kind": "documented", "title": "One network beneath Clare and Tipperary", "waters": ["local", "confluences"], "text": "Irish Seed Savers in Scarriff is a member of the Irish Environmental Network. Across Lough Derg, Cloughjordan Ecovillage in County Tipperary, Ireland’s first ecovillage, receives annual funding through that same network for its education and advocacy work.", "how": "Documented in public records of each organisation. RR noticed they share a network and a lake: Lough Derg lies between them.", "orgs": [["Irish Seed Savers", "https://irishseedsavers.ie/", "Scarriff, County Clare"], ["Cloughjordan Ecovillage", "https://www.thevillage.ie/", "Cloughjordan, County Tipperary"]], "sources": [["Wikipedia: Irish Seed Savers Association", "https://en.wikipedia.org/wiki/Irish_Seed_Savers_Association"], ["The Wheel: Cloughjordan Ecovillage case study", "https://www.wheel.ie/sites/default/files/media/file-uploads/2023-07/A3%20EMERGE%20case%20studies%20-%20Cloughjordan%20Ecovillage.pdf"]]}, {"id": "ecovillages", "regions": ["clare", "world"], "themes": ["bio"], "kind": "documented", "title": "A local ecovillage in a global web", "waters": ["ocean", "lakes"], "text": "Cloughjordan Ecovillage is part of the Global Ecovillage Network, which links ecovillages and intentional communities around the world. Cloughjordan is home to Ireland’s first member-owned community supported agriculture farm.", "how": "Documented by the ecovillage, the Global Ecovillage Network and reporting.", "orgs": [["Cloughjordan Ecovillage", "https://www.thevillage.ie/", "County Tipperary"], ["Global Ecovillage Network", "https://ecovillage.org/", "Worldwide"]], "sources": [["The Irish Times: inside Ireland’s only ecovillage", "https://www.irishtimes.com/news/environment/cloughjordan-inside-ireland-s-only-ecovillage-1.2462135"], ["GEN: Cloughjordan models sustainability", "https://ecovillage.org/resources-library/article/cloughjordan-models-sustainability/"], ["Foundation for Intentional Community: Cloughjordan", "https://www.ic.org/?p=108911"]]}, {"id": "burren", "regions": ["clare"], "themes": ["land"], "kind": "noticed", "title": "Farming with nature in the west of Clare", "waters": ["estuary", "local"], "text": "The Burren Programme is a locally-led scheme in which farmers are paid for the health of the habitats they tend, and an independent evaluation found it strengthened ties among Burren farmers. Nearby in Ennistymon, Hometree restores native woodland and temperate rainforest in the west of Ireland.", "how": "Noticed by RR: two west-of-Ireland efforts, both bringing farming and nature restoration together, in neighbouring parts of County Clare.", "orgs": [["Burren Programme", "https://www.burrenprogramme.com/", "The Burren, County Clare"], ["Hometree", "https://www.hometree.ie/", "Ennistymon, County Clare"]], "sources": [["gov.ie: Burren Programme payments and evaluation", "https://www.gov.ie/en/press-release/2383e-minister-hackett-announces-the-commencement-of-2020-farmer-payments-under-the-burren-programme"], ["EU CAP Network: evaluation of the Burren Programme", "https://eu-cap-network.ec.europa.eu/sites/default/files/publication/2023-05/evaluation-of-the-burren-programme.pdf"], ["Hometree", "https://www.hometree.ie/"]]}, {"id": "learning-places", "regions": ["clare", "world"], "themes": ["bio", "land"], "kind": "noticed", "title": "Places that teach by doing", "waters": ["tributaries", "estuary", "ocean"], "text": "Some places share what they learn openly. Cloughjordan Ecovillage shares its learning about low-carbon living through educational activities. The Burren Programme’s results are published in a public evaluation, so other regions can learn from it. In the Peruvian Amazon, Siendo Naturaleza offers short courses in regenerative agriculture, systems thinking and deep ecology to local and global learners.", "how": "Noticed by RR: each opens what it has learned for others to use.", "orgs": [["Cloughjordan Ecovillage", "https://www.thevillage.ie/", "County Tipperary"], ["Burren Programme", "https://www.burrenprogramme.com/", "County Clare"], ["Siendo Naturaleza", "https://www.siendonaturaleza.com/", "Peruvian Amazon"]], "sources": [["Siendo Naturaleza: programmes for global learners", "https://www.siendonaturaleza.com/our-programs-global"], ["Transnational Institute: the future is now at Cloughjordan", "https://www.tni.org/en/article/the-future-is-now-at-irelands-cloughjordan-ecovillage"], ["EU CAP Network: evaluation of the Burren Programme", "https://eu-cap-network.ec.europa.eu/sites/default/files/publication/2023-05/evaluation-of-the-burren-programme.pdf"]]}, {"id": "murmurations", "regions": ["world"], "themes": ["bio"], "kind": "documented", "title": "Maps that talk to each other", "waters": ["source", "confluences", "ocean"], "text": "Murmurations is an open protocol that lets organisations publish their own profiles, which an index then gathers without owning them. Transition Towns and the EcoRestoration Alliance have worked on feeding their maps into it, and the CoBot search tool built on it now reaches over 80,000 organisations.", "how": "Documented by the Murmurations and Open Co-op communities. Open data like this is where RR’s automatic threads will come from.", "orgs": [["Murmurations", "https://murmurations.network/", "Open protocol"], ["The Open Co-op", "https://open.coop/", "Worldwide"]], "sources": [["CoBot: about", "https://murm-search.vercel.app/about.html"], ["Loomio: Murmurations update", "https://loomio.com/d/q1ifbNLP/murmurations-ontology-agnostic-decentralised-mapping"], ["The Open Co-op: introducing CoBot", "https://open.coop/?p=5277"]]}, {"id": "hylo-farms", "regions": ["world"], "themes": ["land"], "kind": "documented", "title": "Farms finding each other on Hylo", "waters": ["confluences", "waterfall"], "text": "Hylo created a Farm group type through an API integration with OpenTEAM, so farms and ranches can share profiles, products and their location on Hylo’s map. Hylo Projects also carry places and times, so work in progress appears on the map too.", "how": "Documented in Hylo’s own release notes.", "orgs": [["Hylo", "https://hylo.com", "Worldwide"], ["OpenTEAM", "https://openteam.community/", "Worldwide"]], "sources": [["Terran Collective: community infrastructure for regenerative agriculture", "https://medium.com/terran-collective/community-infrastructure-for-regenerative-agriculture-to-overgrow-the-system-hylo-product-update-c91286990a36"], ["Hylo 3.0.0 release notes", "https://medium.com/terran-collective/holonic-architecture-hylo-3-0-0-release-notes-d109bdae22d8"]]}, {"id": "open-gatherings", "regions": ["world", "la"], "themes": ["bio"], "kind": "noticed", "title": "Gatherings anyone can find", "waters": ["lakes", "waterfall", "ocean"], "text": "Hylo’s public map and public events show gatherings from groups anywhere that choose to be open. Dandelion lists events from community-led organisers, the Institute of Relational Being among them. The Global Regeneration CoLab keeps an open community calendar of regenerative gatherings.", "how": "Noticed by RR: two open places where gatherings are published. Only events their hosts mark as public appear.", "orgs": [["Hylo: the Commons", "https://hylozoic.gitbook.io/hylo/hylo-user-manual/the-commons", "Worldwide"], ["IRB on Dandelion", "https://dandelion.events/o/relational-being-rebe", "Los Angeles"], ["Global Regeneration CoLab", "https://sites.google.com/grc.earth/grc-home/home", "Worldwide"]], "sources": [["Hylo user manual: the Commons", "https://hylozoic.gitbook.io/hylo/hylo-user-manual/the-commons"], ["Institute of Relational Being on Dandelion", "https://dandelion.events/o/relational-being-rebe"]]}, {"id": "bioregional-weavers", "regions": ["world"], "themes": ["bio"], "kind": "documented", "title": "Bioregional weavers, near and far", "waters": ["ocean", "confluences", "local"], "text": "The Global Regeneration CoLab offers peer-to-peer support to changemakers working on regenerative projects, and was started to meet the challenges of bioregional regeneration together. In Europe, the Bioregional Weaving Labs Collective, led by Ashoka and Commonland, has weaving labs in eight countries. One of these is in south-east Ireland, around County Waterford, and is now its own organisation. The Collective has also mapped more than 150 bioregional initiatives so people can find others working in their region.", "how": "Documented on each network’s own pages. RR noticed they share one practice, weaving a region’s people and projects together, and that their calendars and maps are open to all.", "orgs": [["Global Regeneration CoLab", "https://sites.google.com/grc.earth/grc-home/home", "Worldwide"], ["Bioregional Weaving Labs Collective", "https://bioregionalweavinglabs.substack.com/p/bioregional-weaving-guide", "Europe"], ["Bioregional Weaving Lab South East Ireland", "https://bioregion.ie/", "County Waterford"]], "sources": [["Global Regeneration CoLab", "https://sites.google.com/grc.earth/grc-home/home"], ["Daniel Wahl: Accelerating bioregional regeneration and the GRC", "https://medium.com/activate-the-future/accelerating-bioregional-regeneration-e94347f785ea"], ["GIY: about the Bioregional Weaving Labs Collective", "https://giy.ie/?p=4250"], ["GIY: Bioregional Weaving Lab South East Ireland", "https://giy.ie/programmes/bioregional-weaving-lab"], ["The Bioregional Weaving Guide", "https://bioregionalweavinglabs.substack.com/p/bioregional-weaving-guide"]]}, {"id": "life-as-lab", "kind": "documented", "title": "Philosophy and emergence, at play together", "waters": ["tributaries", "eddies", "lakes", "ocean"], "regions": ["world"], "themes": ["see"], "text": "The Institute for Practical ekoPhilosophy, founded by Dr Jessica Böhme, treats philosophy as a practical response to the crises of our time. Its Life as Lab Playground is hosted with The Emergence Network, founded by Báyò Akómoláfé, a planetary network of care and inquiry known for postactivism and making sanctuary.", "how": "Documented on both organisations’ websites, where the playground appears.", "orgs": [["Institute for Practical ekoPhilosophy", "https://www.institute-pep.com/", "Europe and online"], ["The Emergence Network", "https://emergencenetwork.org/", "Worldwide"]], "sources": [["Institute for Practical ekoPhilosophy", "https://www.institute-pep.com/"], ["Institute for Practical ekoPhilosophy: team", "https://www.institute-pep.com/team-1"], ["The Emergence Network: the playgrounds", "https://emergencenetwork.org/theplaygrounds/"]]}, {"id": "horizon-weavers", "kind": "noticed", "title": "Weavers of the third horizon", "waters": ["confluences", "ocean", "waterfall"], "regions": ["world"], "themes": ["see", "bio"], "text": "Third Horizon Earth, based in Geneva, is a nonpartisan knowledge and practice platform that connects innovators and regenerative pioneers to accelerate regenerative development. H3Uni offers co-creative learning for the third horizon, growing from the Three Horizons practice developed with the International Futures Forum.", "how": "Noticed by RR: both work with the Three Horizons idea of a different future already present in pockets today.", "orgs": [["Third Horizon Earth", "https://thirdhorizon.earth/", "Geneva, Switzerland"], ["H3Uni", "https://www.h3uni.org", "Online"]], "sources": [["Third Horizon Earth on Dandelion", "https://dandelion.events/o/thirdhorizonearth"], ["H3Uni: about", "https://www.h3uni.org/about"], ["Three horizons: a pathways practice for transformation (Ecology and Society, 2016)", "https://discovery.dundee.ac.uk/ws/files/9835190/ES_2016_8388.pdf"]]}, {"id": "siendo-irb", "kind": "documented", "title": "Being nature, being in relationship", "waters": ["ocean", "lakes", "tributaries"], "regions": ["world"], "themes": ["land", "see"], "text": "Siendo Naturaleza, a learning centre in the Peruvian Amazon founded by Eliane Cohen, an alumna of Schumacher College, and the Institute of Relational Being have collaborated many times over recent years. Both invite people into relationship with the living world they belong to.", "how": "Documented by the Institute of Relational Being, a collaborator in this work.", "orgs": [["Siendo Naturaleza", "https://www.siendonaturaleza.com/", "Peruvian Amazon"], ["Institute of Relational Being", "https://instituteofrelationalbeing.org", "Laurel Canyon, Los Angeles, and County Clare"]], "sources": [["Siendo Naturaleza: about us", "https://www.siendonaturaleza.com/about-us"], ["Institute of Relational Being", "https://instituteofrelationalbeing.org"]]}, {"id": "after-fire", "regions": ["la"], "themes": ["land", "grief"], "kind": "noticed", "title": "Tending land after fire", "waters": ["eddies", "local"], "text": "When the Eaton fire burned Huhuunga in January 2025, Tongva leaders said traditional land-tending practices had lessened the damage. TreePeople keeps a Wildfire Resilience Fund for Los Angeles’ hills and neighbourhoods.", "how": "Noticed by RR: two responses to fire in the same mountains, shared gently, from public reporting and the organisations’ own pages.", "orgs": [["Tongva Taraxat Paxaavxa Conservancy", "https://www.tongva.land/purpose", "Altadena"], ["TreePeople", "https://www.treepeople.org/home", "Santa Monica Mountains"]], "sources": [["Wikipedia: Tongva Taraxat Paxaavxa Conservancy (citing the Los Angeles Times, January 2025)", "https://en.wikipedia.org/wiki/Tongva_Taraxat_Paxaavxa_Conservancy"], ["TreePeople", "https://www.treepeople.org/home"]]}, {"id": "mountain-watersheds", "kind": "noticed", "title": "Two carers of the Santa Monica Mountains", "waters": ["local", "channels"], "regions": ["la"], "themes": ["land"], "text": "Since 1961 the Resource Conservation District of the Santa Monica Mountains has run programmes caring for watersheds, restoration, research and education across the range, from Point Mugu to Topanga. TreePeople tends the eastern end of the same mountains from Coldwater Canyon Park.", "how": "Noticed by RR: two organisations caring for the creeks and slopes of one mountain range, Laurel Canyon’s own.", "orgs": [["Resource Conservation District of the Santa Monica Mountains", "https://rcdsmm.org/who-we-are/", "Santa Monica Mountains"], ["TreePeople", "https://www.treepeople.org/home", "Coldwater Canyon"]], "sources": [["RCDSMM: who we are", "https://rcdsmm.org/who-we-are/"], ["RCDSMM: about the district", "https://rcdsmm.org/who-we-are/about-the-rcdsmm/"], ["TreePeople: Coldwater Canyon Park", "https://treepeople.org/?p=6682"]]}, {"id": "burren-learning-landscape", "kind": "noticed", "title": "The Burren as a learning landscape", "waters": ["local", "tributaries"], "regions": ["clare"], "themes": ["land", "bio"], "text": "Burrenbeo Trust, a landscape charity founded in 2008 and based in Kinvara, works to connect people to their places and their part in caring for them. It promotes the Burren as a learning landscape whose models others can use. Its neighbour the Burren Programme pays farmers for the health of the habitats they tend.", "how": "Noticed by RR: two Burren organisations, one teaching people to care for the landscape and one rewarding farmers who do.", "orgs": [["Burrenbeo Trust", "https://burrenbeo.com/?p=69", "Kinvara, the Burren"], ["Burren Programme", "https://www.burrenprogramme.com/", "The Burren, County Clare"]], "sources": [["Burrenbeo Trust: about", "https://burrenbeo.com/?p=69"], ["Burrenbeo Trust: learning landscape", "https://burrenbeo.com/?p=73"], ["gov.ie: Burren Programme", "https://www.gov.ie/en/press-release/2383e-minister-hackett-announces-the-commencement-of-2020-farmer-payments-under-the-burren-programme"]]}, {"id": "restoration-communities", "kind": "noticed", "title": "Restoring land, many communities at a time", "waters": ["ocean", "channels"], "regions": ["world"], "themes": ["land", "bio"], "text": "Ecosystem Restoration Communities, called Ecosystem Restoration Camps until 2023, grew from an idea of the ecologist and filmmaker John D. Liu in 2016. Local people and volunteers restore degraded land together, and the network now offers courses and a global knowledge exchange. Liu is also an Ecosystem Ambassador for Commonland, which co-leads the Bioregional Weaving Labs Collective.", "how": "Noticed by RR: Commonland appears in the public story of both networks.", "orgs": [["Ecosystem Restoration Communities", "https://ecosystemrestorationcamps.org/the-evolution-of-the-camps-movement/", "Worldwide"], ["Commonland", "https://www.commonland.com/", "Worldwide"]], "sources": [["ERC: the evolution of the camps movement", "https://ecosystemrestorationcamps.org/the-evolution-of-the-camps-movement/"], ["GlobalGiving: Ecosystem Restoration Communities report, May 2023", "https://cl.globalgiving.org/projects/empower-local-communities-to-restore-their-ecosystems/reports/?pageNo=3"], ["MIT Solve: Ecosystem Restoration Camps", "https://solve.mit.edu/solutions/29920"], ["GIY: about the Bioregional Weaving Labs Collective", "https://giy.ie/?p=4250"]]}, {"id": "grief-to-action", "kind": "documented", "title": "From grief for the world, to action", "waters": ["eddies", "ocean"], "regions": ["world"], "themes": ["grief"], "text": "Good Grief Network, a US nonprofit, brings people together to work through collective grief and eco-distress, in 10-week peer groups led by people it has trained. Its founder, LaUra Schmidt, has spoken of the Work That Reconnects, developed by Joanna Macy, as a model for resisting the privatisation of our pain. Facilitators in the Work That Reconnects Network hold similar spaces around the world.", "how": "Documented in reporting by Inside Climate News, and in each organisation’s own pages.", "orgs": [["Good Grief Network", "https://www.goodgriefnetwork.org/", "Worldwide, online"], ["Work That Reconnects Network", "https://workthatreconnects.org/", "Worldwide"]], "sources": [["Inside Climate News: group sessions for eco-distress", "https://insideclimatenews.org/?p=85867"], ["Good Grief Network: about", "https://www.goodgriefnetwork.org/?p=4550"], ["Psychiatric Times: group interventions for climate distress", "https://psychiatrictimes.com/view/group-interventions-climate-change-distress"]]}, {"id": "bioregional-finance", "kind": "documented", "title": "Money flowing toward bioregions", "waters": ["ocean", "confluences"], "regions": ["world"], "themes": ["money", "bio"], "text": "The Regenerative Communities Network is a global learning and action network for regenerative economies rooted in place. It began forming in 2017 with Capital Institute and has been run by its members since 2021. The BioFi Project grew out of a 2024 book on Bioregional Financing Facilities by the BioFi Project, Dark Matter Labs and the Buckminster Fuller Institute, and now helps bioregions design ways to fund regeneration.", "how": "Documented on the organisations’ own pages. RR noticed they share one aim: money that serves the health of a whole bioregion.", "orgs": [["Regenerative Communities Network", "https://capitalinstitute.org/regenerative-communities/", "Worldwide"], ["The BioFi Project", "https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/", "Worldwide"], ["Dark Matter Labs", "https://darkmatterlabs.org/", "Worldwide"]], "sources": [["Capital Institute: Regenerative Communities Network", "https://capitalinstitute.org/regenerative-communities/"], ["Cascadia Department of Bioregion: on the RCN", "https://cascadiabioregion.org/department-of-bioregion/tag/Bioregional+Organizing"], ["Buckminster Fuller Institute: the BioFi Project", "https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/"]]}, {"id": "crisis-whole", "kind": "noticed", "title": "Seeing the crisis whole, and what might grow after growth", "waters": ["ocean", "tributaries", "groundwater"], "regions": ["world"], "themes": ["see", "money"], "text": "Planet: Critical, the podcast and newsletter of journalist Rachel Donald, investigates why the world is in crisis, from energy and economics to corruption and power, and carries conversations on degrowth, including with Jason Hickel. The Post Growth Institute explores livelihoods and enterprises that do not depend on endless growth. The Great Simplification, whose reflections inspired RR’s Islands of coherence, looks at energy, our economy and the transition ahead.", "how": "Noticed by RR: all three ask, from their own public pages and episodes, what a good life could look like once endless growth is no longer the goal. This noticing does not claim they know one another.", "orgs": [["Planet: Critical", "https://www.planetcritical.com/", "Worldwide"], ["Post Growth Institute", "https://postgrowth.org/", "Worldwide"], ["The Great Simplification", "https://www.thegreatsimplification.com/", "Worldwide"]], "sources": [["Planet: Critical: start here", "https://www.planetcritical.com/start-here/"], ["Degrowth and Ecosocialism | Jason Hickel, on Planet: Critical", "https://www.planetcritical.com/degrowth-and-ecosocialism-jason-hickel/"], ["Post Growth Institute: who we are", "https://postgrowth.org/who-we-are/"]]}, {"id": "ecocivilization", "kind": "documented", "title": "Ecocivilization: what a world built on interconnection could look like", "waters": ["groundwater", "ocean", "tributaries"], "regions": ["world"], "themes": ["money", "see"], "text": "On Accidental Gods, Manda Scott talks with Jeremy Lent about eco-civilisation: the future we deserve, and how we might get there. Jeremy, founder of the Deep Transformation Network, asks what our whole world system would look like if it were built on interconnectedness, drawing on the design principles of ecosystems and on our evolved leaning toward justice, mutuality and dignity, the heart of his book Ecocivilization.", "how": "Documented by the episode itself: Jeremy Lent was Manda Scott’s guest on Accidental Gods, and the episode page links his books and the Deep Transformation Network.", "orgs": [["Deep Transformation Network", "https://deeptransformation.network/", "Online, worldwide"], ["Accidental Gods", "https://accidentalgods.life/", "England, and online"]], "sources": [["Eco-Civilisation: the future we deserve and how we will get there, with Jeremy Lent (Accidental Gods)", "https://pocketcasts.com/podcast/accidental-gods/df44e270-0899-0138-9f62-0acc26574db2/eco-civilisation-the-future-we-deserve-and-how-we-will-get-there-with-jeremy-lent/7fe6aefa-7e70-445b-8b9c-def1bcfee22c"], ["Ecocivilization: Making a World that Works for All (Melville House)", "https://mhpbooks.com/books/ecocivilization"]]}, {"id": "funding-like-water", "kind": "documented", "title": "Funding that flows like water, through relationships", "waters": ["groundwater", "ocean", "confluences"], "regions": ["world"], "themes": ["money", "bio"], "text": "What if gathering and sharing money for regenerative work could itself be regenerative, for everyone involved? CoFundEco, a community stewarded by Ben Roberts, grew from the group that wrote r3.0’s Blueprint on Funding Governance for Systemic Transformation, and now puts its ideas into practice. In 2026, r3.0’s Confluencing Fund, which shares funds with bioregional groups, took part as a funding ecosystem node in CoFundEco’s seventh Fund Share, with support from Kinship Earth. In December 2026, Regeneration Pollination partnered with CoFundEco for its monthly gathering, to share Fundshare Eight and CoFundEco’s inquiry into a commons-based pool of investment capital.", "how": "Documented by r3.0: its project page lists CoFundEco as an Advocation Partner continuing the Blueprint 8 work, and the notes of its July 2026 Bioregional Confluencing Community Call describe the Confluencing Fund joining CoFundEco’s Fund Share 7. Regeneration Pollination’s event page describes its December gathering with CoFundEco.", "orgs": [["CoFundEco", "https://www.r3-0.org/project_tag/community/", "Online, worldwide"], ["Regeneration Pollination", "https://www.regenerationpollination.earth", "Online, worldwide"], ["r3.0", "https://www.r3-0.org/wp-content/uploads/2022/09/r3.0-Blueprint-8-Funding-Governance-for-Systemic-Transformation.pdf", "Worldwide"]], "sources": [["r3.0 Advocation Partners: Co-creating Funding Ecosystems for Regeneration", "https://www.r3-0.org/project_tag/community/"], ["r3.0 Bioregional Confluencing Community Call, July 2026 (PDF)", "https://www.r3-0.org/wp-content/uploads/2026/07/r3.0-Bioregional-Confluencing-Community-Call-7-22-2026-Spotlight-Upper-New-Bioregion.pdf"], ["r3.0 Blueprint 8: Funding Governance for Systemic Transformation (PDF)", "https://www.r3-0.org/wp-content/uploads/2022/09/r3.0-Blueprint-8-Funding-Governance-for-Systemic-Transformation.pdf"], ["Regeneration Pollination with CoFundEco, 1st Friday, December 2026", "https://www.regenerationpollination.earth/event-details-registration/rp-with-cofundeco-for-1st-friday-december-2026"], ["Ben Roberts on the CoFundEco community (Medium)", "https://medium.com/@ben_roberts/kudos-for-your-commitment-to-shifting-the-funding-paradigm-for-networks-brendon-and-fito-bec58dd3ea08"]]}, {"id": "reclaiming-progress", "kind": "documented", "title": "Reclaiming progress: counting what growth leaves out", "waters": ["groundwater", "tributaries", "ocean"], "regions": ["world"], "themes": ["see", "money"], "text": "On Accidental Gods (episode 364, December 2026), Manda Scott talks with Alex Randall of the Center for Humane Technology about what counts as real progress. Alex, once a UK government policy adviser and a neuroscientist by training, finds our usual idea of progress, measured by growth and technical advance, narrow and young: its side effects are too often passed on to other people, the rest of the living world and the generations to come. Leaded petrol and long-lasting synthetic chemicals show how one innovation can do great harm no one foresaw. He points to practices such as prudent problem solving and yellow teaming, from the Consilience Project and the Civilization Research Institute, which map the wider effects of a change before it is built, and says there is no quick fix.", "how": "Documented by the episode itself: Alex Randall of the Center for Humane Technology was Manda Scott’s guest on Accidental Gods, and the episode page links the papers they discussed.", "orgs": [["Accidental Gods", "https://accidentalgods.life/", "England, and online"], ["Center for Humane Technology", "https://www.humanetech.com/", "Worldwide"], ["The Consilience Project", "https://consilienceproject.org/", "Worldwide"]], "sources": [["#364 Reclaiming Progress, with Alex Randall of the Center for Humane Technology", "https://accidentalgods.life/reclaiming-progress-with-alex-randall-of-the-center-for-humane-technology/"], ["Development in Progress, from the Consilience Project", "https://consilienceproject.org/development-in-progress/"], ["Prudent Problem Solving, from the Civilization Research Institute", "https://www.civilizationresearchinstitute.org/research/prudent-problem-solving/"]]}, {"id": "more-than-rights", "kind": "documented", "title": "More than rights: responsibility, reciprocity, repair", "waters": ["tributaries", "confluences", "ocean"], "regions": ["world"], "themes": ["see", "land"], "text": "As rivers, forests and whales are recognised in law, César Rodríguez-Garavito of the MOTH Program at NYU Law proposes four Rs for a living law: rights, responsibility, reciprocity and reparation. He builds on Indigenous declarations that put responsibilities first, among them the Kichwa People of Sarayaku’s Kawsak Sacha, the Living Forest, and He Whakaputanga Moana, the Māori and Pacific Declaration for the Ocean.", "how": "Documented: each source describes this work in its own words. You can meet the four Rs in the Riparian.", "orgs": [["Kichwa People of Sarayaku: Kawsak Sacha", "https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/", "Ecuadorian Amazon"], ["More-Than-Human Life (MOTH) Program, NYU Law", "https://mothrights.org", "Worldwide"]], "sources": [["MOTH Dispatch: We need more than rights, by César Rodríguez-Garavito (December 2026)", "https://mothrights.org"], ["Te Ao Māori News: leaders sign He Whakaputanga Moana (28 March 2024)", "https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/"]]}, {"id": "fellowship-to-mycelium", "kind": "documented", "title": "When a fellowship becomes a mycelium", "waters": ["groundwater", "ocean", "eddies"], "regions": ["world"], "themes": ["see", "grief"], "text": "After five years and around 300 Fellows, the Bio-Leadership Project chose to close its core Fellowship, deciding a year ahead and writing openly about it in a series called A Story of Endings. Rather than ending, the work is spreading like a mycelium: Fellows now hold their own gatherings, regional programmes and tending calls, guided by a handbook from Christina Williams; Jamie Pike leads BiCo, a new cooperative home for nature-centred enterprises; and founder Andres Roberts has opened LIFE SYSTEM STUDIO. An ending made by choice, and handed on with care.", "how": "Documented: the Bio-Leadership Project describes this transition in its own words, in The Evolution of Bio-Leadership (20 October 2026).", "orgs": [["The Bio-Leadership Project", "https://bio-leadership.org/", "Worldwide"], ["LIFE SYSTEM STUDIO", "https://www.lifesystemstudio.com/", "Online, worldwide"], ["Pale Blue", "https://paleblueperspective.com/", "London, Europe and online"]], "sources": [["The Evolution of Bio-Leadership (20 October 2026)", "https://bioleadership.substack.com/p/the-evolution-of-bio-leadership"], ["A Story of Endings, a series from the Bio-Leadership Project", "https://bioleadership.substack.com/s/a-story-of-endings"], ["Mycelium News, March 2026: seasonal updates from the Fellows", "https://bioleadership.substack.com/p/mycelium-news-march-2026"]]}, {"id": "underground-advocates", "kind": "documented", "title": "Underground advocates: fungi, science and law", "waters": ["streams", "confluences", "ocean"], "regions": ["world"], "themes": ["bio", "land"], "text": "Mycorrhizal fungi weave much of life together underground. SPUN, the Society for the Protection of Underground Networks, supports local researchers and communities around the world to map them through its Underground Explorers. Since January 2026, SPUN and the MOTH Program at NYU Law have run the Underground Advocates Program, helping those researchers carry fungal science into real protection and policy.", "how": "Documented: SPUN and MOTH describe this partnership on their own pages.", "orgs": [["SPUN: Society for the Protection of Underground Networks", "https://www.spun.earth/", "Worldwide"], ["More-Than-Human Life (MOTH) Program, NYU Law", "https://mothrights.org", "Worldwide"]], "sources": [["SPUN: Launching the Underground Advocates Program (14 January 2026)", "https://www.spun.earth/articles/launching-the-underground-advocates-program"]]}, {"id": "rooted-in-place", "kind": "noticed", "title": "From global dread to local roots", "waters": ["tributaries", "local", "groundwater"], "regions": ["world"], "themes": ["land", "see"], "text": "In The Raven, journalist and activist Patrick Mazza traces AI, war and climate breakdown to shared roots, and answers by turning toward community in our own bioregions. He draws on David McCloskey, whose Cascadia Institute drew the first map of the Cascadia bioregion in 1988 to help ground people in the wider life of their place. In Europe, Bioregional Weaving Labs weaves people and projects together around the health of whole bioregions.", "how": "Noticed by RR: each, from its own public pages, meets overwhelming global news by grounding in the life of a place. This noticing does not claim they know one another.", "orgs": [["The Raven, by Patrick Mazza", "https://theraven.substack.com/", "Worldwide"], ["Cascadia Institute", "https://cascadia-institute.org/", "Cascadia"], ["Bioregional Weaving Labs", "https://bioregionalweavinglabs.org/", "Europe"]], "sources": [["The Raven: Three emerging threats to humanity, all with common roots (1 December 2026)", "https://theraven.substack.com/p/three-emerging-threats-to-humanity"], ["Cascadia Institute: the Master Map of Cascadia", "https://cascadia-institute.org/"]]}, {"id": "beyond-growth", "kind": "documented", "title": "Economies beyond growth, in conversation", "waters": ["ocean", "confluences", "groundwater"], "regions": ["world"], "themes": ["money"], "text": "The Post Growth Institute is a co-directed nonprofit, governed collectively across 18 countries, inspired by natural systems to help money, power and resources circulate rather than pool. Its fellows, writers and incubator explore livelihoods and enterprises that do not depend on endless growth. In 2024 its Director of Communications, Priscilla Trịnh, joined Nate Hagens on The Great Simplification, the podcast whose Frankly 167 inspired RR’s Islands of coherence.", "how": "Documented by the Post Growth Institute in its June 2024 Ripples newsletter. RR noticed the shared question: what a good life looks like once growth is no longer the goal.", "orgs": [["Post Growth Institute", "https://postgrowth.org/", "Worldwide"], ["The Great Simplification", "https://www.thegreatsimplification.com/", "Worldwide"]], "sources": [["Post Growth Institute: who we are", "https://postgrowth.org/who-we-are/"], ["Post Growth Ripples, June 2024", "https://medium.com/postgrowth/post-growth-ripples-june-2024-56545956d31e"]]}, {"id": "myoho-irb", "kind": "documented", "title": "A valley that practises relationship", "waters": ["ocean", "lakes", "streams"], "regions": ["world"], "themes": ["land", "see"], "text": "Myoho Valley, a nature-based community in the hills of central Portugal, is a partner of the Institute of Relational Being and has become a living lab together with them: a place to practise being in relationship with the valley’s river, olive and cork trees, horses and each other. Residents, guests and volunteers help test ReBe, IRB’s app, as it grows, and make pictures with the valley’s Beings before meetings, so they have a place in decisions about the valley. What they learn flows on to Valley Radio and to the Gathering of Tribes Portugal, 10 to 16 May 2027, where IRB will host the Do Be Nature Camp.", "how": "Documented on Myoho Valley’s living lab page, and by the Institute of Relational Being, their partner in this work.", "orgs": [["Myoho Valley", "https://myohovalley.org/living-lab.html", "Ficalho, central Portugal"], ["Institute of Relational Being", "https://instituteofrelationalbeing.org", "Laurel Canyon, Los Angeles, and County Clare"]], "sources": [["Myoho Valley: the living lab", "https://myohovalley.org/living-lab.html"], ["Myoho Valley", "https://myohovalley.org/"], ["Gathering of Tribes Portugal 2027", "https://view.the-gathering.earth/gathering-of-tribes-portugal-2027/"]]}, {"id": "river-guardians", "kind": "documented", "title": "A guardian for every stretch of river", "waters": ["ocean", "channels", "local"], "regions": ["world"], "themes": ["water"], "text": "Friends of the Thames hopes that every stretch of the Thames and their tributaries will one day have their own guardian, a person or community group who watches over them and speaks up for it. Their River Director is Paul Powlesland of Lawyers for Nature, who has lived on a boat on the River Roding in East London and tended that river since founding the River Roding Trust in 2019. In late November 2026, Lawyers for Nature and Friends of the Thames became the joint secretariat of the River Thames All-Party Parliamentary Group, chaired by Roz Savage MBE, whose constituency holds the Thames’ source. It is the first such group able to look at a river’s health and governance through Rights of Nature and river guardianship, giving MPs and peers from across the catchment a place to ask what the River Thames themselves need. Its State of the Thames report will gather evidence from citizen scientists along the river. In Kent, Friends of the River Medway have their own River Guardians too.", "how": "The Thames, Roding and Parliament connections are documented by Friends of the Thames and Lawyers for Nature themselves. RR noticed that Friends of the River Medway, already in the Ocean, share the same idea of guardianship.", "orgs": [["Friends of the Thames: River Guardians Network", "https://www.friendsofthethames.org/riverguardiansnetwork", "The Thames catchment"], ["Lawyers for Nature", "https://www.lawyersfornature.com/", "Across the UK"], ["Friends of the River Medway", "https://www.formedway.org", "Kent and Sussex"]], "sources": [["Friends of the Thames: River Guardians Network", "https://www.friendsofthethames.org/riverguardiansnetwork"], ["Lawyers for Nature: about us", "https://www.lawyersfornature.com/about-us"], ["Lawyers for Nature on the River Thames APPG (LinkedIn)", "https://www.linkedin.com/posts/lawyers-for-nature_rightsofrivers-riverthames-riverguardians-activity-7532081526998499328-geIS"]]}, {"id": "two-colabs", "kind": "documented", "title": "Two CoLabs, learning together", "waters": ["ocean", "confluences", "lakes"], "regions": ["world"], "themes": ["land", "bio"], "text": "The International Permaculture CoLab’s GROW Project sets out to offer continuous training to its members and to allied networks, the Global Regeneration CoLab and the Deep Adaptation Forum among them. The two CoLabs, with the Permaculture Association in Britain, have also hosted gatherings together, such as a hackathon for the CoLab’s Funding Circle, which helps permaculture-aligned projects find funding.", "how": "Documented on the International Permaculture CoLab’s Open Collective pages.", "orgs": [["International Permaculture CoLab", "https://perma.earth/", "Worldwide"], ["Global Regeneration CoLab", "https://sites.google.com/grc.earth/grc-home/home", "Worldwide"]], "sources": [["GROW Project on Open Collective", "https://opencollective.com/grow-project"], ["Funding Circle hackathon announcement", "https://opencollective.com/permaculture-colab-us/updates/jon-us-for-the-funding-circle-hackathon-this-friday-april-24th"]]}, {"id": "schumacher-seeds", "kind": "documented", "title": "Seeds from Schumacher College", "waters": ["ocean", "lakes", "tributaries"], "regions": ["world"], "themes": ["see", "land"], "text": "Many streams in this River rise from Schumacher College, which for more than thirty years lived at Dartington in Devon, beside the River Dart. The Deep Time Walk was co-created there by Stephan Harding, one of the College’s founders, with Sergio Maraschin. Joe Culhane, co-founder of the Institute of Relational Being, holds an MA in Engaged Ecology from the College, and Eliane Cohen, who founded Siendo Naturaleza in the Peruvian Amazon, studied there too. In many ways RR is part of the College’s legacy.", "how": "Documented by Deep Time Walk, Myoho Valley and the Institute of Relational Being, which shares this lineage.", "orgs": [["Schumacher College", "https://www.schumachercollege.org/", "South Devon and online"], ["Deep Time Walk", "https://www.deeptimewalk.org/", "Worldwide"], ["Siendo Naturaleza", "https://www.siendonaturaleza.com/", "Peruvian Amazon"], ["Institute of Relational Being", "https://instituteofrelationalbeing.org", "Laurel Canyon, Los Angeles, and County Clare"]], "sources": [["Schumacher College", "https://www.schumachercollege.org/"], ["Deep Time Walk: honouring Dr Stephan Harding", "https://www.deeptimewalk.org/?p=4971"], ["Myoho Valley: the living lab (on Joe and IRB)", "https://myohovalley.org/living-lab.html"]]}, {"id": "hawkwood-meeting-place", "kind": "documented", "title": "Where Deep Time and Three Horizons meet", "waters": ["ocean", "lakes", "confluences"], "regions": ["world"], "themes": ["see"], "text": "Hawkwood Centre for Future Thinking, near Stroud, has hosted Deep Time Walk facilitator training and The Patterning of Hope, a retreat for experienced Three Horizons practitioners to deepen their practice together. Its Fellows have included Phoebe Tickell, founder of Moral Imaginations.", "how": "Documented on Hawkwood’s own programme and fellowship pages.", "orgs": [["Hawkwood Centre for Future Thinking", "https://www.hawkwoodcollege.co.uk/", "Near Stroud, Gloucestershire"], ["Deep Time Walk", "https://www.deeptimewalk.org/", "Worldwide"], ["H3Uni", "https://www.h3uni.org", "Online"]], "sources": [["Hawkwood: our programmes", "https://www.hawkwoodcollege.co.uk/our-programmes"], ["Hawkwood: The Patterning of Hope", "https://www.hawkwoodcollege.co.uk/our-programmes/programme/29588-online-the-patterning-of-hope-information-session"], ["Hawkwood: the Fellowship", "https://www.hawkwoodcollege.co.uk/?p=38960"]]}, {"id": "softening-the-descent", "kind": "documented", "title": "Softening the descent, together: from hard truths to local resilience", "waters": ["ocean", "eddies", "groundwater"], "regions": ["world"], "themes": ["see", "land", "grief"], "text": "In a December 2026 Guardian interview, the philosopher Rupert Read, who founded the Climate Majority Project, said he now sees the collapse of this civilisation as close to certain, and asked how we might soften the descent rather than pretend it away. His answer is local and shared: landscapes tended to hold floods and droughts, more food grown and stored close to home, energy saved together, public spaces restored. In his own Norfolk village he helped start a five-mile network for local sourcing and sharing, and around a hundred neighbours planted a community orchard. He calls the path between utopia and dystopia Thrutopia, an idea the novelist Manda Scott has carried into story through the Thrutopia Writing Masterclass and Accidental Gods. He also speaks honestly of the toll that facing all this has taken on him. If these words weigh heavily, the Eddies hold gentler waters, and you never need to carry this alone.", "how": "Documented in the Guardian’s profile of Rupert Read (1 December 2026), Rupert’s own Substack, and the Climate Majority Project’s and Thrutopia’s pages.", "orgs": [["Climate Majority Project", "https://climatemajorityproject.com/learn-and-join/", "UK, linking local groups"], ["Thrutopia", "https://thrutopia.life/", "Online"], ["Accidental Gods", "https://accidentalgods.life/our-podcast/", "Online"]], "sources": [["The Guardian: ‘This civilisation is going to collapse’ (1 December 2026)", "https://www.theguardian.com/lifeandstyle/2026/dec/01/civilisation-is-going-to-collapse-philosopher-rethinking-fight-against-climate-catastrophe"], ["Rupert’s Reads: My lunch with The Guardian", "https://rupertsreads.substack.com/p/my-lunch-with-the-guardian"], ["Climate Majority Project: about", "https://www.climatemajorityproject.com/about"]]}, {"id": "antarctica-tribunal", "kind": "documented", "title": "Antarctica’s case, heard in Cape Town", "waters": ["ocean", "groundwater", "estuary"], "regions": ["world"], "themes": ["water", "see"], "text": "During Antarctica Week in Cape Town, from 30 November to 4 December 2026, the International Rights of Nature Tribunal heard the Antarctica Case, weighing harm to Antarctica and the Beings of the Southern Ocean against the Universal Declaration of the Rights of Mother Earth and the Antarctica Declaration. Some witnesses spoke for whales, bringing evidence of warming, pollution, krill fishing and shipping. The day before, people gathered to sign the Antarctica Declaration, which asks that Antarctica be recognised as an entity with rights of their own, and a voice in decisions about their future. Friends and colleagues of the Institute of Relational Being were part of the week: Alessandro Mazzi, a governance researcher, served as a witness for whales, and Georgina Campbell, a Schumacher College graduate who weaves the Schumacher Global Network with Joe, helped produce the festival.", "how": "The Tribunal and its hearing are documented by the Global Alliance for the Rights of Nature, which founded and holds the Tribunal, and by the Antarctic Rights Initiative, which hosted Antarctica Week. Evidence given for whales was shared publicly by Alessandro Mazzi, and Georgina Campbell shared her part in producing the week; both are named here with Joe’s blessing, as friends and colleagues of IRB.", "orgs": [["Global Alliance for the Rights of Nature: the Tribunal", "https://www.garn.org/rights-of-nature-tribunal/", "Worldwide"], ["Antarctic Rights", "https://antarcticrights.org/antarctica-week-2026/", "Cape Town and worldwide"]], "sources": [["Antarctic Rights: Antarctica Week 2026, Cape Town", "https://antarcticrights.org/antarctica-week-2026/"], ["GARN: Rights for Antarctica", "https://www.garn.org/rights-for-antarctica/"], ["GARN: International Rights of Nature Tribunal", "https://www.garn.org/rights-of-nature-tribunal/"]]}]}/*END THREADS*/;
+    var s = this.state, slug = Component.slug;
+    var all = (TH.threads || []).filter(function (x) { return x && x.id && Array.isArray(x.orgs); });
+    var KIND = function (x) { return x.kind === 'documented' ? 'documented' : 'noticed'; };
+    var kindLabel = function (x) { return KIND(x) === 'documented' ? 'Documented connection' : 'Noticed by RR'; };
     var thBg = ['#DCE6D2', '#E6E2F2', '#F2D3BC', '#CFE1E4', '#F5EEE1'];
-    var thMine = (TH.threads || []).filter(function (x) { return x.waters.indexOf(sel) >= 0; });
-    var threadCards = thMine.map(function (x, i) {
-      return { title: x.title, text: x.text, how: x.how, bg: thBg[i % thBg.length], cls: 'torn thcard ' + (i % 2 ? 'tr' : 'tl'),
-        kindLabel: x.kind === 'documented' ? 'Documented connection' : 'Noticed by RR',
+    // Filters: which water, where, theme and kind. Options come from the threads themselves, so new ones flow in.
+    var wName = function (k) { return name[k] || (k === 'groundwater' ? 'Groundwater' : k.charAt(0).toUpperCase() + k.slice(1)); };
+    var RN = { la: 'Los Angeles', clare: 'County Clare and Lough Derg', world: 'Worldwide' };
+    var TN = { land: 'Woodland and land', bio: 'Bioregional', water: 'Rivers and waters', grief: 'Grief and care', justice: 'Justice and mutual aid', money: 'Economics and finance', see: 'Ways of seeing' };
+    function present(field, order) {
+      var seen = {}; all.forEach(function (x) { (x[field] || []).forEach(function (v) { seen[v] = true; }); });
+      var keys = order.filter(function (k) { return seen[k]; });
+      Object.keys(seen).forEach(function (k) { if (keys.indexOf(k) < 0) { keys.push(k); } });
+      return keys;
+    }
+    function chips(key, opts) {
+      return opts.map(function (o) { var on = s[key] === o[0]; var p = {}; p[key] = o[0]; return { label: o[1], on: on ? 'true' : 'false', cls: on ? 'chip on' : 'chip', pick: function () { self.setState(p); } }; });
+    }
+    var waterKeys = present('waters', N.map(function (x) { return x[0]; }).concat(['groundwater']));
+    var regionKeys = present('regions', ['la', 'clare', 'world']);
+    var themeKeys = present('themes', ['land', 'bio', 'water', 'grief', 'justice', 'money', 'see']);
+    v.waterChips = chips('w', [['all', 'All waters']].concat(waterKeys.map(function (k) { return [k, wName(k)]; })));
+    v.regionChips = chips('r', [['all', 'Everywhere']].concat(regionKeys.map(function (k) { return [k, RN[k] || k]; })));
+    v.themeChips = chips('t', [['all', 'Every theme']].concat(themeKeys.map(function (k) { return [k, TN[k] || k]; })));
+    v.kindChips = chips('k', [['all', 'Both kinds'], ['documented', 'Documented connections'], ['noticed', 'Noticed by RR']]);
+    var match = function (x) {
+      return (s.w === 'all' || (x.waters || []).indexOf(s.w) >= 0) && (s.r === 'all' || (x.regions || []).indexOf(s.r) >= 0) &&
+        (s.t === 'all' || (x.themes || []).indexOf(s.t) >= 0) && (s.k === 'all' || KIND(x) === s.k);
+    };
+    var vis = all.filter(match);
+    var filtered = s.w !== 'all' || s.r !== 'all' || s.t !== 'all' || s.k !== 'all';
+    v.filtered = filtered;
+    v.clearFilters = function () { self.setState({ w: 'all', r: 'all', t: 'all', k: 'all' }); };
+    var nDoc = vis.filter(function (x) { return KIND(x) === 'documented'; }).length;
+    v.countLine = vis.length ? (vis.length + (vis.length === 1 ? ' thread' : ' threads') + (filtered ? ' of ' + all.length : '') + ': ' + nDoc + ' documented, ' + (vis.length - nDoc) + ' noticed by RR.') : (all.length ? 'No threads match these choices yet.' : '');
+    v.waterTitle = s.w === 'all' ? 'the whole River' : wName(s.w);
+    v.noThreads = all.length === 0;
+    // Org knots, across every thread (so following a line always finds an organisation's other threads).
+    var orgThreads = {}, orgInfo = {};
+    all.forEach(function (x) { x.orgs.forEach(function (o) { var k = slug(o[0]); (orgThreads[k] = orgThreads[k] || []).push(x); if (!orgInfo[k]) { orgInfo[k] = { name: o[0], url: o[1], where: [] }; } if (o[2] && orgInfo[k].where.indexOf(o[2]) < 0) { orgInfo[k].where.push(o[2]); } }); });
+    // The scene.
+    var room = !!(s.open && all.some(function (x) { return x.id === s.open; })) || !!(s.knot && orgInfo[s.knot]);
+    v.sceneCls = 'gw-scene' + (room ? ' away' : '');
+    v.floatCls = 'roomfloat' + (room ? ' on' : '');
+    v.listMode = !!s.list && vis.length > 0;
+    v.sceneMode = !s.list && vis.length > 0;
+    var lay = v.sceneMode ? this.layoutFor(vis) : { pos: {}, W: 1600, H: 1200 };
+    v.stageH = lay.H; v.seamY = lay.H - 70;
+    var P = lay.pos, pct = function (n, of) { return (Math.round(n / of * 10000) / 100); };
+    var hsh = function (str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+    var lines = [], spores = [], knots = [], kseen = {}, hy = [];
+    if (v.sceneMode) {
+      vis.forEach(function (x) {
+        var tp = P['t:' + x.id], kd = KIND(x);
+        x.orgs.forEach(function (o, oi) {
+          var op = P['o:' + slug(o[0])]; if (!tp || !op) { return; }
+          var mx = (tp.x + op.x) / 2, my = (tp.y + op.y) / 2, ex = op.x - tp.x, ey = op.y - tp.y, len = Math.sqrt(ex * ex + ey * ey) || 1, bend = (hsh(x.id + oi) - 0.5) * 0.5 * len;
+          var d = 'M' + tp.x.toFixed(1) + ' ' + tp.y.toFixed(1) + ' Q' + (mx - ey / len * bend).toFixed(1) + ' ' + (my + ex / len * bend).toFixed(1) + ' ' + op.x.toFixed(1) + ' ' + op.y.toFixed(1);
+          lines.push({ d: d, href: '#thread-' + x.id, glow: 'glow ' + kd, core: 'core ' + kd });
+        });
+        spores.push({ domId: 'sp-' + x.id, href: '#thread-' + x.id, x: pct(tp.x, lay.W), y: pct(tp.y, lay.H), cx: tp.x.toFixed(1), cy: tp.y.toFixed(1), title: x.title, aria: x.title + ' · ' + kindLabel(x), cls: 'spore ' + kd });
+        x.orgs.forEach(function (o) {
+          var k = slug(o[0]); if (kseen[k]) { return; } kseen[k] = true;
+          var op = P['o:' + k]; if (!op) { return; }
+          var cnt = (orgThreads[k] || []).length;
+          knots.push({ domId: 'kn-' + k, href: '#knot-' + k, x: pct(op.x, lay.W), y: pct(op.y, lay.H), name: o[0], aria: o[0] + ' · ' + cnt + (cnt === 1 ? ' thread' : ' threads'), cls: 'knot' + (cnt > 1 ? ' hub' : '') });
+          for (var b = 0; b < 3; b++) { var a = hsh(k + b) * Math.PI * 2, r1 = 26 + hsh(k + 'r' + b) * 40; hy.push('M' + op.x.toFixed(0) + ' ' + op.y.toFixed(0) + ' q' + (Math.cos(a + 0.6) * r1 * 0.6).toFixed(0) + ' ' + (Math.sin(a + 0.6) * r1 * 0.6).toFixed(0) + ' ' + (Math.cos(a) * r1).toFixed(0) + ' ' + (Math.sin(a) * r1).toFixed(0)); }
+        });
+      });
+    }
+    v.lines = lines; v.spores = spores; v.knots = knots; v.hyphaeD = hy.join(' ') || 'M0 0';
+    v.threadCards = vis.map(function (x, i) {
+      return { title: x.title, text: x.text, how: x.how, bg: thBg[i % thBg.length], cls: 'torn thcard ' + (i % 2 ? 'tr' : 'tl'), href: '#thread-' + x.id,
+        kindLabel: kindLabel(x),
         orgs: x.orgs.map(function (o) { return { name: o[0], url: o[1], where: o[2] }; }),
-        sources: x.sources.map(function (s) { return { label: s[0], url: s[1] }; }) };
+        sources: (x.sources || []).map(function (sr) { return { label: sr[0], url: sr[1] }; }) };
     });
-    v.threadCards = threadCards;
-    v.noThreads = thMine.length === 0;
+    // One thread open.
+    var ot = null, cur = s.open ? all.filter(function (x) { return x.id === s.open; })[0] : null;
+    if (cur) {
+      var nav = vis.indexOf(cur) >= 0 ? vis : all, at = nav.indexOf(cur), pv = nav[(at - 1 + nav.length) % nav.length], nx = nav[(at + 1) % nav.length];
+      ot = { title: cur.title, text: cur.text, how: cur.how, n: at + 1, total: nav.length, bg: thBg[all.indexOf(cur) % thBg.length],
+        kindLabel: kindLabel(cur), kindCls: 'kindtag ' + KIND(cur),
+        kindNote: KIND(cur) === 'documented' ? 'A documented connection is one the organisations themselves describe.' : 'Noticed by RR is a resonance: it does not claim they already know each other, only that they might be glad to.',
+        orgs: cur.orgs.map(function (o) {
+          var k = slug(o[0]), others = (orgThreads[k] || []).filter(function (y) { return y !== cur; }).length;
+          return { name: o[0], url: o[1], where: o[2], knot: '#knot-' + k, follow: others ? 'Follow the line to ' + o[0] + '’s other threads (' + others + ')' : 'See ' + o[0] + ' beneath the surface' };
+        }),
+        sources: (cur.sources || []).map(function (sr) { return { label: sr[0], url: sr[1] }; }),
+        prevHref: '#thread-' + pv.id, prevTitle: pv.title, nextHref: '#thread-' + nx.id, nextTitle: nx.title };
+    }
+    v.hasThread = !!ot; v.ot = ot || {};
+    // One knot open: an organisation and every thread through them.
+    var ok = null, oi = !cur && s.knot ? orgInfo[s.knot] : null;
+    if (oi) {
+      var mine = orgThreads[s.knot] || [], near = {}, nearOrder = [];
+      mine.forEach(function (x) { x.orgs.forEach(function (o) { var k = slug(o[0]); if (k === s.knot) { return; } if (!near[k]) { near[k] = 0; nearOrder.push(k); } near[k]++; }); });
+      ok = { name: oi.name, url: oi.url, where: oi.where.join(' · '),
+        threadsHead: mine.length === 1 ? 'One thread runs through ' + oi.name : mine.length + ' threads run through ' + oi.name,
+        threads: mine.map(function (x) {
+          var withs = x.orgs.filter(function (o) { return slug(o[0]) !== s.knot; }).map(function (o) { return o[0]; });
+          return { href: '#thread-' + x.id, title: x.title, kindLabel: kindLabel(x), kindCls: 'kindtag ' + KIND(x), withLine: withs.length ? 'With ' + withs.join(', ') : '' };
+        }),
+        near: nearOrder.map(function (k) { var c = (orgThreads[k] || []).length; return { href: '#knot-' + k, name: orgInfo[k].name, count: c + (c === 1 ? ' thread' : ' threads') }; }),
+        hasNear: nearOrder.length > 0 };
+    }
+    v.hasKnot = !!ok; v.ok = ok || {};
+    v.followSel = function () { self.setState({ w: sel, list: false }); if (window.location.hash === '#mycelium') { var el = document.getElementById('mycelium'); if (el) { el.scrollIntoView({ block: 'start' }); } } else { window.location.hash = 'mycelium'; } };
+    v.followSelLabel = 'Follow the threads beneath ' + name[sel];
     v.threadsAsOf = TH.as_of || '';
     return v;
   }

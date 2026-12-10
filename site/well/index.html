@@ -104,6 +104,52 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 }
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+/* The well as a scene: two buckets and six rim stones, each opening one room at a time (pure CSS :target, as on Your Boat). */
+.aerial{display:flex;flex-direction:column;gap:12px}
+.aerial-k{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9FD3DC}
+.aerial-stage{position:relative;width:100%;aspect-ratio:16/10;border-radius:22px 28px 20px 30px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.aerial-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rchip{position:absolute;transform:translate(-50%,-50%);font-family:Jost,sans-serif;font-size:15px;font-weight:500;color:#2F2B28;background:#FBF7EF;padding:9px 16px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;text-decoration:none;white-space:nowrap;border-radius:18px 22px 16px 24px;box-shadow:0 6px 16px rgba(0,0,0,.28);transition:transform .2s,background .2s}
+.rchip:hover,.rchip:focus-visible{background:#E6E2F2;color:#2F2B28;transform:translate(-50%,-50%) scale(1.06)}
+.rchip.bucket{background:#F5E3B0;font-weight:600;font-size:16px;padding:10px 18px;border-radius:14px 20px 22px 16px}
+.rchip.stone{background:#E9E2D6;border-radius:26px 14px 24px 18px}
+.rchip .rk{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5A524B;font-weight:500}
+.aerial-note{margin:0;font-size:15px;font-style:italic;color:#C9CCD6}
+.seeall{font-size:15px;min-height:44px;display:inline-flex;align-items:center;color:#EDEDED;text-underline-offset:5px;text-decoration-color:#9FD3DC}
+.bk{transition:transform 1.1s cubic-bezier(.45,.05,.3,1)}
+.aerial-stage:has(.hs-pour:hover) .bk-pour,.aerial-stage:has(.hs-pour:focus-visible) .bk-pour,.aerial-stage:has(.hs-draw:hover) .bk-draw,.aerial-stage:has(.hs-draw:focus-visible) .bk-draw{transform:translateY(170px)}
+.rimstone{transition:fill .3s}
+.aerial-stage:has(.hs-flows:hover,.hs-flows:focus-visible) .rs-flows,.aerial-stage:has(.hs-reciprocity:hover,.hs-reciprocity:focus-visible) .rs-reciprocity,.aerial-stage:has(.hs-wealth:hover,.hs-wealth:focus-visible) .rs-wealth,.aerial-stage:has(.hs-reveal:hover,.hs-reveal:focus-visible) .rs-reveal,.aerial-stage:has(.hs-care:hover,.hs-care:focus-visible) .rs-care,.aerial-stage:has(.hs-where:hover,.hs-where:focus-visible) .rs-where{fill:#F5E3B0}
+.roomnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:-6px 0 6px;padding-bottom:10px;border-bottom:1.5px dashed rgba(47,43,40,.25)}
+.roomnav a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.rn-here{font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.rn-river{margin-left:auto}
+.roomfoot{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1.5px dashed rgba(47,43,40,.25)}
+.roomfoot a{min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+.roomnav.night,.roomfoot.night{border-color:rgba(237,237,237,.3)}
+.roomnav.night a,.roomfoot.night a{color:#EDEDED}
+.roomfloat{display:none}
+.rooms{display:flex;flex-direction:column;gap:40px}
+.rooms .room{scroll-margin-top:12px}
+.allhead{display:none}
+/* One room at a time; #all shows every room as a list. */
+.rooms:not(:target) .room:not(:target):not(:has(:target)){display:none!important}
+body:has(.rooms :target) .deckonly,body:has(.rooms:target) .deckonly{display:none!important}
+.rooms:target .allhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;border-bottom:1.5px dashed rgba(237,237,237,.3);padding-bottom:10px}
+body:has(.rooms :target) .roomfloat,body:has(.rooms:target) .roomfloat{display:inline-flex;position:fixed;left:16px;bottom:16px;z-index:40;align-items:center;gap:6px;min-height:48px;padding:10px 18px;border-radius:24px 20px 26px 22px;background:#F5E3B0;color:#2F2B28;font-weight:600;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.mine-wrap:empty{display:none}
+.bucketart{width:84px;height:auto;flex:none}
+.roomtitle{display:flex;gap:16px;align-items:center}
+@media (max-width: 700px){
+.aerial-stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:200px 12px 14px;box-sizing:border-box;background:#0E2849}
+.aerial-stage svg{height:190px;bottom:auto}
+.rchip{position:static;transform:none;white-space:normal;justify-content:center;text-align:center;font-size:14px;flex-direction:column;gap:0}
+.rchip:hover,.rchip:focus-visible{transform:none}
+.rchip.bucket{order:-1}
+.rn-river{margin-left:0}
+.bucketart{width:60px}
+}
+@media (prefers-reduced-motion: reduce){.bk,.rimstone,.rchip{transition:none}.aerial-stage .bk{transform:none!important}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -126,44 +172,14 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
 <a href="/flow" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center">Back to the whole River</a>
 
-<div class="hero" style="margin-top: -24px">
-<div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 12px">
+<div class="deckonly" style="margin-top: -24px; display: flex; flex-direction: column; gap: 12px; max-width: 820px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Well</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 50px; letter-spacing: -0.03em; line-height: 1.04">The Well of Wonder, Wit, Wisdom and Wealth</h1>
 <p style="margin: 0; font-size: 19px; max-width: 640px; line-height: 1.55">Beneath every river lies groundwater, and a well is where a community draws on it together. Here, people pour in what they can offer a more vibrant, regenerative and relational future: their skills, experience, passions and ideas. Others draw from the well to resource the projects they care about, and the Relational River (RR) helps gather the people who could make them happen.</p>
 <p style="margin: 0; font-size: 17px; max-width: 640px; line-height: 1.55">Everyone who pours in can also say what they need, so support can flow both ways, in money and in many other ways.</p>
 </div>
-<svg class="wellart" viewBox="0 0 400 360" role="img" aria-label="Four streams, wonder, wit, wisdom and wealth, flowing into a well that reflects the stars">
-<path d="M30 40 C 90 70, 120 120, 168 178" stroke="#B9A8E8" stroke-width="5" fill="none" stroke-linecap="round" class="flow"></path>
-<path d="M370 52 C 310 80, 280 130, 234 180" stroke="#7FC4D0" stroke-width="5" fill="none" stroke-linecap="round" class="flow f2"></path>
-<path d="M18 300 C 80 290, 120 260, 160 226" stroke="#E8A97A" stroke-width="5" fill="none" stroke-linecap="round" class="flow f3"></path>
-<path d="M384 296 C 320 292, 282 262, 242 228" stroke="#E8C77A" stroke-width="5" fill="none" stroke-linecap="round" class="flow f4"></path>
-<text x="24" y="28" fill="#D9CFF5" font-family="Jost, sans-serif" font-size="17">Wonder</text>
-<text x="330" y="40" fill="#BFE3EA" font-family="Jost, sans-serif" font-size="17">Wit</text>
-<text x="14" y="330" fill="#F4CDB0" font-family="Jost, sans-serif" font-size="17">Wisdom</text>
-<text x="324" y="330" fill="#F0DCA6" font-family="Jost, sans-serif" font-size="17">Wealth</text>
-<path d="M120 196 C 122 160, 170 146, 204 147 C 246 148, 284 166, 282 200 C 280 238, 240 256, 200 255 C 156 254, 118 236, 120 196 Z" fill="#8C8178"></path>
-<path d="M136 198 C 138 172, 174 162, 202 162 C 236 163, 266 176, 265 200 C 264 226, 232 240, 201 240 C 166 239, 134 226, 136 198 Z" fill="#0E2849"></path>
-<g fill="#EDEDED"><circle cx="178" cy="190" r="2"></circle><circle cx="214" cy="182" r="2.6" class="twinkle"></circle><circle cx="236" cy="206" r="1.8"></circle><circle cx="196" cy="216" r="2.2" class="twinkle t2"></circle><circle cx="160" cy="208" r="1.5"></circle></g>
-<path d="M150 186 L178 190 L214 182 L236 206 L196 216 L160 208" stroke="#EDEDED" stroke-opacity="0.35" fill="none"></path>
-<path d="M124 194 C 120 228, 150 262, 200 266 C 252 268, 286 238, 280 200" stroke="#6E655D" stroke-width="10" fill="none" stroke-linecap="round"></path>
-</svg>
-</div>
 
-<p class="note">An old folk tale tells of travellers who arrive in a hungry village with only a cooking pot and a stone. They set the pot to boil and say they are making stone soup. One neighbour adds a carrot, another a handful of herbs, another an onion, until there is a soup that feeds everyone. The well works the same way: no one has to bring everything, only what they have.</p>
-
-<section style="display: flex; flex-direction: column; gap: 18px">
-<h2 class="h2">What flows into the well</h2>
-<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))">
-<article class="torn tl card" style="background: #E6E2F2"><div class="k">Wonder</div><h3 class="h3">Visions, ideas and questions</h3><p class="p">The future you can picture, the idea that won’t leave you alone, the question worth gathering people around.</p></article>
-<article class="torn tr card" style="background: #CFE1E4"><div class="k">Wit</div><h3 class="h3">Skills and craft</h3><p class="p">What your hands and mind know how to do: building, growing, cooking, facilitating, designing, coding, mending, teaching.</p></article>
-<article class="torn tl card" style="background: #F2D3BC"><div class="k">Wisdom</div><h3 class="h3">Experience and lived knowledge</h3><p class="p">Years with a place or a practice, lessons learned the hard way, and the guidance of elders.</p></article>
-<article class="torn tr card" style="background: #F5E3B0"><div class="k">Wealth</div><h3 class="h3">Gifts to share</h3><p class="p">Money, and also places to gather and grow, tools, transport, time and networks. Wealth is anything that can help something living grow.</p></article>
-</div>
-</section>
-
-<section id="pour" class="torn tall tl" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 18px; color: #2F2B28">
-<sc-if value="{{managing}}" hint-placeholder-val="{{ false }}">
+<div class="mine-wrap" id="mine"><sc-if value="{{managing}}" hint-placeholder-val="{{ false }}">
 <div class="torn tr card" style="background: #DCE6D2" aria-live="polite">
 <div class="k">Your offering in the well</div>
 <sc-if value="{{mineShown}}" hint-placeholder-val="{{ false }}">
@@ -175,15 +191,100 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </sc-if>
 <p class="p">{{mineNote}}</p>
 </div>
-</sc-if>
-<div class="chips" role="group" aria-label="I would like to"><span class="chiplabel">I would like to</span>
-<sc-for list="{{modeChips}}" as="c" hint-placeholder-count="2"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
-</div>
+</sc-if></div>
 
-<sc-if value="{{pourMode}}" hint-placeholder-val="{{ true }}">
+<section id="well" class="aerial deckonly" aria-label="The well, with two buckets and six stones around the rim">
+<div class="aerial-k">The well at night · lower a bucket, or lift a stone from the rim</div>
+<div class="aerial-stage">
+<svg viewBox="0 0 1600 1000" aria-hidden="true" focusable="false" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="wsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#231C4D"></stop><stop offset="0.55" stop-color="#0E2849"></stop><stop offset="1" stop-color="#174A5B"></stop></linearGradient>
+<radialGradient id="wglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF6DD" stop-opacity="0.6"></stop><stop offset="1" stop-color="#FFF6DD" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="wwater" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#1C5868"></stop><stop offset="1" stop-color="#081830"></stop></radialGradient>
+<clipPath id="wbelowbeam"><rect x="0" y="312" width="1600" height="688"></rect></clipPath>
+</defs>
+<rect width="1600" height="1000" fill="url(#wsky)"></rect>
+<g fill="#FFF3CF"><circle cx="120" cy="80" r="3"></circle><circle cx="260" cy="150" r="2.5" class="twinkle"></circle><circle cx="420" cy="70" r="3.5"></circle><circle cx="610" cy="110" r="2"></circle><circle cx="980" cy="60" r="2.5" class="twinkle t2"></circle><circle cx="1130" cy="120" r="3"></circle><circle cx="1260" cy="210" r="2"></circle><circle cx="70" cy="200" r="2"></circle><circle cx="1560" cy="60" r="2.5"></circle></g>
+<circle cx="1420" cy="110" r="120" fill="url(#wglow)"></circle>
+<path d="M1438 58 A 54 54 0 1 0 1438 162 A 42 42 0 1 1 1438 58 Z" fill="#F3EBDA"></path>
+<path d="M0 700 C 200 650, 380 680, 560 690 C 760 702, 900 668, 1100 680 C 1300 692, 1460 650, 1600 668 L1600 1000 L0 1000 Z" fill="#1E3B3A"></path>
+<path d="M0 820 C 300 790, 600 812, 800 806 C 1050 800, 1300 788, 1600 812 L1600 1000 L0 1000 Z" fill="#244640"></path>
+<g stroke="#4E7A5E" stroke-width="4" stroke-linecap="round" fill="none"><path d="M150 880 l8 -26 M164 882 l2 -30 M178 880 l-6 -24"></path><path d="M1380 900 l8 -26 M1394 902 l2 -30 M1408 900 l-6 -24"></path><path d="M300 960 l6 -22 M312 962 l0 -26"></path><path d="M1240 965 l6 -22 M1252 967 l0 -26"></path></g>
+<path d="M10 290 C 150 350, 300 450, 520 570" stroke="#B9A8E8" stroke-width="9" fill="none" stroke-linecap="round" class="flow"></path>
+<path d="M1590 290 C 1450 350, 1300 450, 1080 570" stroke="#7FC4D0" stroke-width="9" fill="none" stroke-linecap="round" class="flow f2"></path>
+<path d="M10 950 C 200 930, 330 880, 440 820" stroke="#E8A97A" stroke-width="9" fill="none" stroke-linecap="round" class="flow f3"></path>
+<path d="M1590 950 C 1400 930, 1270 880, 1160 820" stroke="#E8C77A" stroke-width="9" fill="none" stroke-linecap="round" class="flow f4"></path>
+<g font-family="Jost, sans-serif" font-size="30">
+<text x="24" y="270" fill="#D9CFF5">Wonder</text>
+<text x="1576" y="270" fill="#BFE3EA" text-anchor="end">Wit</text>
+<text x="24" y="912" fill="#F4CDB0">Wisdom</text>
+<text x="1576" y="912" fill="#F0DCA6" text-anchor="end">Wealth</text>
+</g>
+<rect x="398" y="250" width="36" height="420" rx="6" fill="#6B4A34" stroke="#2A170D" stroke-width="5"></rect>
+<rect x="1166" y="250" width="36" height="420" rx="6" fill="#6B4A34" stroke="#2A170D" stroke-width="5"></rect>
+<ellipse cx="800" cy="600" rx="380" ry="80" fill="#8C8178"></ellipse>
+<ellipse cx="800" cy="604" rx="336" ry="60" fill="url(#wwater)"></ellipse>
+<g fill="#EDEDED"><circle cx="700" cy="598" r="3"></circle><circle cx="780" cy="616" r="3.6" class="twinkle"></circle><circle cx="880" cy="592" r="2.6"></circle><circle cx="930" cy="618" r="3" class="twinkle t2"></circle><circle cx="640" cy="620" r="2.2"></circle></g>
+<path d="M640 620 L700 598 L780 616 L880 592 L930 618" stroke="#EDEDED" stroke-opacity="0.3" stroke-width="2" fill="none"></path>
+<g clip-path="url(#wbelowbeam)">
+<g class="bk bk-pour">
+<line x1="620" y1="100" x2="620" y2="358" stroke="#C9B48A" stroke-width="5"></line>
+<path d="M578 402 Q620 344 662 402" fill="none" stroke="#2A170D" stroke-width="5"></path>
+<path d="M572 400 L668 400 L654 482 L586 482 Z" fill="#8A6E52" stroke="#2A170D" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M578 424 L662 424 M583 458 L657 458" stroke="#4A3526" stroke-width="5"></path>
+<ellipse cx="620" cy="400" rx="46" ry="9" fill="#E8C77A" opacity="0.85"></ellipse>
+</g>
+<g class="bk bk-draw">
+<line x1="980" y1="100" x2="980" y2="358" stroke="#C9B48A" stroke-width="5"></line>
+<path d="M938 402 Q980 344 1022 402" fill="none" stroke="#2A170D" stroke-width="5"></path>
+<path d="M932 400 L1028 400 L1014 482 L946 482 Z" fill="#8A6E52" stroke="#2A170D" stroke-width="5" stroke-linejoin="round"></path>
+<path d="M938 424 L1022 424 M943 458 L1017 458" stroke="#4A3526" stroke-width="5"></path>
+<ellipse cx="980" cy="400" rx="46" ry="9" fill="#9FD3DC" opacity="0.9"></ellipse>
+</g>
+</g>
+<rect x="380" y="290" width="840" height="26" rx="12" fill="#7A5538" stroke="#2A170D" stroke-width="5"></rect>
+<circle cx="1222" cy="303" r="16" fill="#4A3526"></circle><path d="M1222 303 L1262 330 L1262 356" stroke="#4A3526" stroke-width="9" fill="none" stroke-linecap="round"></path>
+<path d="M330 300 L800 132 L1270 300 Z" fill="#5A3A26" stroke="#2A170D" stroke-width="6" stroke-linejoin="round"></path>
+<g stroke="#3E2618" stroke-width="3" opacity="0.8"><path d="M460 254 L1140 254"></path><path d="M590 207 L1010 207"></path><path d="M710 164 L890 164"></path></g>
+<path d="M330 300 L800 132 L1270 300" fill="none" stroke="#E8C77A" stroke-width="4" opacity="0.7"></path>
+<ellipse cx="800" cy="602" rx="358" ry="70" fill="none" stroke="#6E655D" stroke-width="22" stroke-dasharray="64 7"></ellipse>
+<path d="M420 600 A 380 80 0 0 0 1180 600 L1180 860 A 380 80 0 0 1 420 860 Z" fill="#7D7268" stroke="#4F4842" stroke-width="5"></path>
+<g stroke="#5E564F" stroke-width="4" fill="none"><path d="M420 700 A 380 80 0 0 0 1180 700"></path><path d="M420 790 A 380 80 0 0 0 1180 790"></path>
+<path d="M560 668 L560 760 M700 680 L700 772 M860 682 L860 774 M1000 676 L1000 768 M1120 660 L1120 752 M480 740 L480 838 M630 770 L630 862 M780 776 L780 868 M940 774 L940 866 M1080 760 L1080 852"></path></g>
+<g stroke="#4F4842" stroke-width="4">
+<path class="rimstone rs-flows" d="M290 598 C 294 560, 380.0 554, 446 556 C 530.0 558, 594 578.0, 588 604 C 582 635.2, 500.0 646, 436 644 C 350.0 642, 286 626.4, 290 598 Z" fill="#B5AA9C"></path>
+<path class="rimstone rs-reciprocity" d="M1010 600 C 1014 562, 1100.0 556, 1166 558 C 1250.0 560, 1314 580.0, 1308 606 C 1302 637.2, 1220.0 648, 1156 646 C 1070.0 644, 1006 628.4, 1010 600 Z" fill="#B5AA9C"></path>
+<path class="rimstone rs-wealth" d="M410 738 C 414 700, 500.0 694, 566 696 C 650.0 698, 714 718.0, 708 744 C 702 775.2, 620.0 786, 556 784 C 470.0 782, 406 766.4, 410 738 Z" fill="#B5AA9C"></path>
+<path class="rimstone rs-reveal" d="M890 738 C 894 700, 980.0 694, 1046 696 C 1130.0 698, 1194 718.0, 1188 744 C 1182 775.2, 1100.0 786, 1036 784 C 950.0 782, 886 766.4, 890 738 Z" fill="#B5AA9C"></path>
+<path class="rimstone rs-care" d="M480 868 C 484 830, 570.0 824, 636 826 C 720.0 828, 784 848.0, 778 874 C 772 905.2, 690.0 916, 626 914 C 540.0 912, 476 896.4, 480 868 Z" fill="#B5AA9C"></path>
+<path class="rimstone rs-where" d="M820 868 C 824 830, 910.0 824, 976 826 C 1060.0 828, 1124 848.0, 1118 874 C 1112 905.2, 1030.0 916, 966 914 C 880.0 912, 816 896.4, 820 868 Z" fill="#B5AA9C"></path>
+</g>
+</svg>
+<a class="rchip bucket hs-pour" href="#pour" style="left: 38.75%; top: 52%"><span class="rk">Bucket</span>Pour into the well</a>
+<a class="rchip bucket hs-draw" href="#draw" style="left: 61.25%; top: 52%"><span class="rk">Bucket</span>Draw from the well</a>
+<a class="rchip stone hs-flows" href="#flows" style="left: 27.50%; top: 60.0%">What flows into the well</a>
+<a class="rchip stone hs-reciprocity" href="#reciprocity" style="left: 72.50%; top: 60.2%">Reciprocity, in many currencies</a>
+<a class="rchip stone hs-wealth" href="#wealth" style="left: 35.00%; top: 74.0%">Wealth that listens</a>
+<a class="rchip stone hs-reveal" href="#reveal" style="left: 65.00%; top: 74.0%">What the well can reveal</a>
+<a class="rchip stone hs-care" href="#care" style="left: 39.38%; top: 87.0%">Your offering is yours</a>
+<a class="rchip stone hs-where" href="#where" style="left: 60.62%; top: 87.0%">Where the well flows</a>
+</div>
+<p class="aerial-note">Lower a bucket to pour in what you can offer, or to draw on what others have poured. Each stone around the rim holds a little of how the well works. Everything opens on its own, and “Back to the well” returns you here.</p>
+<a href="#all" class="seeall">See it all as a list</a>
+</section>
+
+<p class="note deckonly">An old folk tale tells of travellers who arrive in a hungry village with only a cooking pot and a stone. They set the pot to boil and say they are making stone soup. One neighbour adds a carrot, another a handful of herbs, another an onion, until there is a soup that feeds everyone. The well works the same way: no one has to bring everything, only what they have.</p>
+
+<p class="note deckonly">The Earth has always been tended by many hands. The well is one more way for those hands to find each other.</p>
+
+<div class="rooms" id="all">
+<div class="allhead"><span class="rn-here">Everything in the well, as a list</span><a href="#well" class="lnk" style="color: #EDEDED">← Back to the well</a></div>
+
+<section id="pour" class="torn tall tl room" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 18px; color: #2F2B28">
+<nav class="roomnav" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">The first bucket</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="pourgrid">
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="h2" style="font-size: 28px">Pour into the well</h2>
+<div class="roomtitle"><svg class="bucketart" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><path d="M18 40 Q60 -6 102 40" fill="none" stroke="#2A170D" stroke-width="4"></path><path d="M12 38 L108 38 L94 104 L26 104 Z" fill="#8A6E52" stroke="#2A170D" stroke-width="4" stroke-linejoin="round"></path><path d="M18 60 L102 60 M22 84 L98 84" stroke="#4A3526" stroke-width="4"></path><ellipse cx="60" cy="38" rx="46" ry="8" fill="#E8C77A"></ellipse></svg><h2 class="h2" style="font-size: 28px">Pour into the well</h2></div>
 <div class="chips" role="group" aria-label="What are you pouring in?"><span class="chiplabel">I’m offering</span>
 <sc-for list="{{wChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
@@ -242,18 +343,20 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="minor" style="margin: 0">{{visNote}}</p>
 </aside>
 </div>
-</sc-if>
+<nav class="roomfoot" aria-label="Around the well"><a href="#where">‹ Where the well flows</a><a href="#well">The well</a><a href="#draw">Draw from the well ›</a></nav>
+</section>
 
-<sc-if value="{{drawMode}}" hint-placeholder-val="{{ false }}">
+<section id="draw" class="torn tall tr room" style="background: #FBF7EF; padding: 40px 44px; display: flex; flex-direction: column; gap: 18px; color: #2F2B28">
+<nav class="roomnav" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">The second bucket</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="display: flex; flex-direction: column; gap: 14px">
-<h2 class="h2" style="font-size: 28px">Draw from the well</h2>
+<div class="roomtitle"><svg class="bucketart" viewBox="0 0 120 110" aria-hidden="true" focusable="false"><path d="M18 40 Q60 -6 102 40" fill="none" stroke="#2A170D" stroke-width="4"></path><path d="M12 38 L108 38 L94 104 L26 104 Z" fill="#8A6E52" stroke="#2A170D" stroke-width="4" stroke-linejoin="round"></path><path d="M18 60 L102 60 M22 84 L98 84" stroke="#4A3526" stroke-width="4"></path><ellipse cx="60" cy="38" rx="46" ry="8" fill="#9FD3DC"></ellipse></svg><h2 class="h2" style="font-size: 28px">Draw from the well</h2></div>
 <p class="p" style="font-size: 17px; max-width: 760px">Describe what you hope to bring about, and RR gathers a constellation of people whose offerings fit: nearby first, and further afield where a skill isn’t found close to home. Try one of these examples, or write your own.</p>
 <div class="chips" role="group" aria-label="Example projects"><sc-for list="{{needChips}}" as="c" hint-placeholder-count="4"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
-<sc-if value="{{ownNeed}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px"><sc-if value="{{ownNeed}}" hint-placeholder-val="{{ false }}">
 <label for="w-own" class="lbl">What would you love to bring about?</label>
 <textarea id="w-own" class="field" rows="3" value="{{own}}" onChange="{{typedOwn}}" placeholder="For example: a seed library and repair café in our town, with help on funding and a website"></textarea>
 <div class="chips" role="group" aria-label="Where"><span class="chiplabel">Where</span><sc-for list="{{ownWhereChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
-</sc-if>
+</sc-if></div>
 <div class="constellation">
 <svg viewBox="0 0 600 420" role="img" aria-label="{{constLabel}}" style="width: 100%; height: auto; display: block; background: #0E2849; border-radius: 22px 30px 18px 34px">
 <g stroke="#EDEDED" stroke-width="1.4" fill="none">
@@ -299,10 +402,23 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 <p class="minor" style="margin: 0">The people in these examples are imagined, to show how the well could work. Real offerings appear only with the consent of the people who pour them in.</p>
 </div>
-</sc-if>
+<nav class="roomfoot" aria-label="Around the well"><a href="#pour">‹ Pour into the well</a><a href="#well">The well</a><a href="#flows">What flows into the well ›</a></nav>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 18px">
+<section id="flows" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
+<h2 class="h2">What flows into the well</h2>
+<div class="cards" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr))">
+<article class="torn tl card" style="background: #E6E2F2"><div class="k">Wonder</div><h3 class="h3">Visions, ideas and questions</h3><p class="p">The future you can picture, the idea that won’t leave you alone, the question worth gathering people around.</p></article>
+<article class="torn tr card" style="background: #CFE1E4"><div class="k">Wit</div><h3 class="h3">Skills and craft</h3><p class="p">What your hands and mind know how to do: building, growing, cooking, facilitating, designing, coding, mending, teaching.</p></article>
+<article class="torn tl card" style="background: #F2D3BC"><div class="k">Wisdom</div><h3 class="h3">Experience and lived knowledge</h3><p class="p">Years with a place or a practice, lessons learned the hard way, and the guidance of elders.</p></article>
+<article class="torn tr card" style="background: #F5E3B0"><div class="k">Wealth</div><h3 class="h3">Gifts to share</h3><p class="p">Money, and also places to gather and grow, tools, transport, time and networks. Wealth is anything that can help something living grow.</p></article>
+</div>
+<nav class="roomfoot night" aria-label="Around the well"><a href="#draw">‹ Draw from the well</a><a href="#well">The well</a><a href="#reciprocity">Reciprocity, in many currencies ›</a></nav>
+</section>
+
+<section id="reciprocity" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
 <h2 class="h2">Reciprocity, in many currencies</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">Money is one current among many. Each offering says which kinds of exchange it welcomes, and each person can name what they need, so support can circle back in the form that truly helps. For deeper thinking about money and resources that circulate rather than pool, the <a href="https://postgrowth.org/" style="color: inherit; text-decoration: underline">Post Growth Institute</a> is a generous companion.</p>
 <div class="cards">
@@ -335,9 +451,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <p class="p"><b>And every hour holds more than it measures.</b> Those four hours given put about sixty native plants in the ground, taught a neighbour to save seed, and in return gave a small nursery tidy books and its first gathering.</p>
 </div>
 </div>
+<nav class="roomfoot night" aria-label="Around the well"><a href="#flows">‹ What flows into the well</a><a href="#well">The well</a><a href="#wealth">Wealth that listens ›</a></nav>
 </section>
 
-<section class="torn tr" style="background: #F5E3B0; padding: 40px 44px; display: flex; flex-wrap: wrap; gap: 32px; color: #2F2B28">
+<section id="wealth" class="torn tr room" style="background: #F5E3B0; padding: 40px 44px; display: flex; flex-wrap: wrap; gap: 32px; color: #2F2B28">
+<nav class="roomnav" aria-label="The well" style="flex: 1 1 100%"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
 <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
 <div class="k">For funders, foundations and family offices</div>
 <h2 class="h2">Wealth that listens</h2>
@@ -350,9 +468,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li><b>Begin with learning.</b> The capital journey is a good first step before giving.</li>
 <li style="margin-top: 10px"><a href="/capital-journey" class="go tornbtn" style="background: #FBF7EF">Open the capital journey</a></li>
 </ul>
+<nav class="roomfoot" aria-label="Around the well" style="flex: 1 1 100%"><a href="#reciprocity">‹ Reciprocity, in many currencies</a><a href="#well">The well</a><a href="#reveal">What the well can reveal ›</a></nav>
 </section>
 
-<section style="display: flex; flex-direction: column; gap: 18px">
+<section id="reveal" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
 <h2 class="h2">What the well can reveal</h2>
 <p class="p" style="font-size: 18px; max-width: 780px; color: #EDEDED">Imagine hundreds, then thousands, of people pouring in their skills and visions. Seen together, the well becomes a living picture of what is possible, in the spirit of ecological design and systems thinking: patterns, relationships and potential that no one could see alone.</p>
 <div class="cards">
@@ -360,9 +480,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <article class="torn tr card" style="background: #F2D3BC"><div class="k">Gaps worth tending</div><h3 class="h3">What is still missing</h3><p class="p">Where a community’s hopes need a skill or gift it doesn’t yet have, and where help from further afield could flow.</p></article>
 <article class="torn tl card" style="background: #E6E2F2"><div class="k">Constellations ready to move</div><h3 class="h3">People who could begin tomorrow</h3><p class="p">Groups RR has helped gather who have said yes, have the time, and are ready for support.</p></article>
 </div>
+<nav class="roomfoot night" aria-label="Around the well"><a href="#wealth">‹ Wealth that listens</a><a href="#well">The well</a><a href="#care">Your offering is yours ›</a></nav>
 </section>
 
-<section class="torn tl care">
+<section id="care" class="torn tl care room">
+<nav class="roomnav" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
 <div class="k">How the well keeps care</div>
 <h2 class="h2" style="font-size: 26px">Your offering is yours</h2>
 <ul class="steps">
@@ -373,11 +495,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <li>Stewards tend the well, help new people pour in, and keep it a kind place.</li>
 <li>The well follows GDPR wherever it applies. <a href="/privacy" style="color: inherit">Read RR’s privacy notice</a>.</li>
 </ul>
+<nav class="roomfoot" aria-label="Around the well"><a href="#reveal">‹ What the well can reveal</a><a href="#well">The well</a><a href="#where">Where the well flows ›</a></nav>
 </section>
 
-<p class="note">The Earth has always been tended by many hands. The well is one more way for those hands to find each other.</p>
-
-<section style="display: flex; flex-direction: column; gap: 18px">
+<section id="where" class="room" style="display: flex; flex-direction: column; gap: 18px">
+<nav class="roomnav night" aria-label="The well"><a href="#well" class="rn-back">← Back to the well</a><span class="rn-here">A stone from the rim</span><a href="/flow" class="rn-river">The River</a></nav>
 <h2 class="h2">Where the well flows</h2>
 <div class="cards">
 <article class="torn tl card" style="background: #DCE6D2"><div class="k">Waterfall</div><h3 class="h3">Offer an idea</h3><p class="p">An idea at the falls can draw the people it needs from the well.</p><a href="/waterfall" class="lnk">Visit the waterfall</a></article>
@@ -385,7 +507,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <article class="torn tl card" style="background: #E6E2F2"><div class="k">Groundwater</div><h3 class="h3">Threads between projects</h3><p class="p">The connections forming between organisations, which the well can help resource.</p><a href="/groundwater" class="lnk">See emerging threads</a></article>
 <article class="torn tr card" style="background: #F2D3BC"><div class="k">Ocean and confluences</div><h3 class="h3">Projects worldwide</h3><p class="p">Organisations sharing what they offer and what they need.</p><a href="/ocean" class="lnk">Explore the ocean</a></article>
 </div>
+<nav class="roomfoot night" aria-label="Around the well"><a href="#care">‹ Your offering is yours</a><a href="#well">The well</a><a href="#pour">Pour into the well ›</a></nav>
 </section>
+</div>
+<a href="#well" class="roomfloat">← Back to the well</a>
 </main>
 
 <footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>An open commons tended by the Institute of Relational Being. The well is in its early days: the people in the examples are imagined.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
@@ -418,6 +543,11 @@ class Component extends DCLogic {
   componentDidMount() {
     var self = this, h = '';
     try { h = (location.hash || '').replace(/^#/, ''); } catch (e) {}
+    // Open the bucket or rim stone named in the address (the page renders after load, so re-target the hash once it exists).
+    if (/^[a-z]+$/.test(h)) {
+      setTimeout(function () { var el = document.getElementById(h); if (el) { try { history.replaceState(null, '', location.pathname + location.search); location.replace('#' + h); } catch (e) {} el.scrollIntoView(); } }, 80);
+      return;
+    }
     var mm = /(?:^|&)manage=([0-9a-f-]+\.[0-9a-f]+)/.exec(h);
     if (!mm) { return; }
     this.setState({ manage: mm[1], mineStatus: 'loading' });
@@ -426,7 +556,7 @@ class Component extends DCLogic {
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, code: r.status, d: d }; }); })
         .then(function (res) { if (res.ok && res.d.offering) { self.setState({ mine: res.d.offering, mineStatus: 'shown' }); } else { self.setState({ mineStatus: res.code === 404 ? 'missing' : 'offline' }); } }, function () { self.setState({ mineStatus: 'offline' }); });
     } catch (e) { this.setState({ mineStatus: 'offline' }); }
-    try { var el = document.getElementById('pour'); if (el) { el.scrollIntoView(); } } catch (e) {}
+    try { var el = document.getElementById('mine'); if (el) { el.scrollIntoView(); } } catch (e) {}
   }
   chips(opts, key) {
     var self = this, cur = this.state[key];
