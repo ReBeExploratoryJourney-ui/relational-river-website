@@ -372,6 +372,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="k">{{m.kind}}</div>
 <h3 class="h3 sm">{{m.title}}</h3>
 <div class="minor">{{m.when}}</div>
+<sc-if value="{{m.hasPicture}}" hint-placeholder-val="{{ false }}"><a href="{{m.picture}}" target="_blank" rel="noopener" class="rebepic"><img src="{{m.picture}}" alt="{{m.pictureAlt}}" loading="lazy" style="display: block; width: 100%; max-width: 420px; height: auto; border-radius: 14px 18px 12px 20px"></a></sc-if>
 <sc-if value="{{m.hasNote}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic; margin: 0">“{{m.note}}”</p></sc-if>
 <div class="row"><button class="quiet" onClick="{{m.remove}}">Let go</button></div>
 </article>
@@ -1144,15 +1145,16 @@ class Component extends DCLogic {
     });
     out.hasGathered = b.gathered.length > 0; out.noGathered = !b.gathered.length;
     // moments from ReBe
-    var RK = { 'eco-selfie': '5-in-5 Eco-Selfie', moon: 'Making with Moon', 'sit-spot': 'Sit Spot', being: 'Visiting a Being', grounding: 'Relational Grounding' };
+    var RK = { 'eco-selfie': '5-in-5 Eco-Selfie', 'eco-webe': 'Eco-WeBe', moon: 'Making with Moon', 'sit-spot': 'Sit Spot', being: 'Visiting a Being', grounding: 'Relational Grounding' };
     var rebeRows = (this.state && this.state.rebe) || [];
     out.rebe = rebeRows.map(function (m) {
       return { kind: RK[m.kind] || 'From ReBe', title: m.title, when: self.day(m.happened_at), note: m.note || '', hasNote: !!m.note,
-        remove: function () { var rb2 = self.RB(); if (!rb2) { return; } rb2.rebeLetGo(m.id).then(function () { self.setState({ rebe: ((self.state && self.state.rebe) || []).filter(function (x) { return x.id !== m.id; }) }); }, function () { self.setState({ flash: 'That moment could not be let go just now. Please try again in a moment.' }); }); } };
+        picture: m.picture_url || '', hasPicture: !!m.picture_url, pictureAlt: m.kind === 'eco-webe' ? 'The eco-WeBe collage: ' + m.title : 'Your eco-selfie collage: ' + m.title,
+        remove: function () { var rb2 = self.RB(); if (!rb2) { return; } rb2.rebeLetGo(m.id, m.picture_path).then(function () { self.setState({ rebe: ((self.state && self.state.rebe) || []).filter(function (x) { return x.id !== m.id; }) }); }, function () { self.setState({ flash: 'That moment could not be let go just now. Please try again in a moment.' }); }); } };
     });
     out.hasRebe = rebeRows.length > 0; out.noRebe = !rebeRows.length;
     out.rebeEmpty = (self.RB() && self.RB().signedIn())
-      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session, a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date only. ReBe never needs RR, and RR never needs ReBe.'
+      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session, a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date, and for an eco-selfie or eco-WeBe the picture too, if you choose. Only you can see what arrives. ReBe never needs RR, and RR never needs ReBe.'
       : 'Keep your Boat with an IRB account (further down) and moments from ReBe, IRB’s companion app for time outdoors, can arrive here when you choose. ReBe is coming soon to phones.';
     // keeping
     out.keptLine = 'Your Boat is kept on this device only, since ' + this.day(b.launched) + '. Nothing in it has been sent to the Institute of Relational Being or anyone else.';
@@ -1250,7 +1252,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=e23a9acd"></script>
+<script src="/js/boat-sync.js?v=af4c02b7"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/quest.js?v=59417dc9"></script>

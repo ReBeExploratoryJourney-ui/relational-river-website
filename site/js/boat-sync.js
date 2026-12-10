@@ -225,13 +225,33 @@
       return call('/rest/v1/wyrd_reports', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { owner_id: ownerId, reason: String(reason || '').slice(0, 500) || null } });
     },
     // ---- Moments from ReBe: kept here only when the collaborator tapped "Keep in Your Boat" in ReBe ----
-    // Words and dates only (no photos, no precise places), visible only to their owner.
+    // Words and dates (never precise places), visible only to their owner. For an eco-selfie or eco-WeBe the
+    // collaborator may have chosen to bring the picture too; it lives in a private folder only they can reach,
+    // and is shown here through a short-lived signed link.
     rebeMoments: function () {
-      return token().then(function (s) { return call('/rest/v1/rebe_moments?select=id,kind,title,note,being_slug,place,happened_at&order=happened_at.desc&limit=200', { token: s.access_token }); })
-        .then(function (rows) { return rows || []; });
+      var cols = 'id,kind,title,note,being_slug,place,happened_at';
+      return token().then(function (s) {
+        return call('/rest/v1/rebe_moments?select=' + cols + ',picture_path&order=happened_at.desc&limit=200', { token: s.access_token })
+          .catch(function () { return call('/rest/v1/rebe_moments?select=' + cols + '&order=happened_at.desc&limit=200', { token: s.access_token }); })
+          .then(function (rows) {
+            rows = rows || [];
+            var paths = rows.map(function (r) { return r.picture_path; }).filter(Boolean);
+            if (!paths.length) { return rows; }
+            return call('/storage/v1/object/sign/boat-pictures', { method: 'POST', token: s.access_token, body: { expiresIn: 3600, paths: paths } })
+              .then(function (signed) {
+                var byPath = {};
+                (signed || []).forEach(function (x) { if (x && x.path && x.signedURL) { byPath[x.path] = URL + '/storage/v1' + x.signedURL; } });
+                rows.forEach(function (r) { if (r.picture_path && byPath[r.picture_path]) { r.picture_url = byPath[r.picture_path]; } });
+                return rows;
+              }, function () { return rows; });
+          });
+      });
     },
-    rebeLetGo: function (id) {
-      return token().then(function (s) { return call('/rest/v1/rebe_moments?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: s.access_token }); });
+    rebeLetGo: function (id, picturePath) {
+      return token().then(function (s) {
+        var gone = picturePath ? call('/storage/v1/object/boat-pictures', { method: 'DELETE', token: s.access_token, body: { prefixes: [picturePath] } }).catch(function () {}) : Promise.resolve();
+        return gone.then(function () { return call('/rest/v1/rebe_moments?id=eq.' + encodeURIComponent(id), { method: 'DELETE', token: s.access_token }); });
+      });
     },
     signOut: function () {
       var s = load(SKEY);
@@ -240,7 +260,16 @@
       return Promise.resolve();
     },
     deleteAccount: function () {
-      return token().then(function (s) { return call('/rest/v1/rpc/delete_own_account', { method: 'POST', token: s.access_token, body: {} }); })
+      return token().then(function (s) {
+        // First any pictures brought into Your Boat from ReBe, so nothing of theirs stays behind.
+        var pics = call('/rest/v1/rebe_moments?select=picture_path&picture_path=not.is.null', { token: s.access_token })
+          .then(function (rows) {
+            var paths = (rows || []).map(function (r) { return r.picture_path; }).filter(Boolean);
+            return paths.length ? call('/storage/v1/object/boat-pictures', { method: 'DELETE', token: s.access_token, body: { prefixes: paths } }) : null;
+          })
+          .catch(function () {});
+        return pics.then(function () { return call('/rest/v1/rpc/delete_own_account', { method: 'POST', token: s.access_token, body: {} }); });
+      })
         .then(function () { store(SKEY, null); });
     }
   };
