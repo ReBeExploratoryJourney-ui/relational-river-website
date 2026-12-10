@@ -427,7 +427,7 @@ class Component extends DCLogic {
     var cd = this.cardData(), cardUrl = Q && f3 ? Q.cardLink(cd) : LINK;
     var note = function (k, v) { var o = {}; o[k] = v; self.setState(o); };
     var copy = function (txt, ok, key) { try { navigator.clipboard.writeText(txt).then(function () { note(key, ok); }, function () { note(key, 'Copying isn’t available here. The link is: ' + txt); }); } catch (x) { note(key, 'Copying isn’t available here. The link is: ' + txt); } };
-    var STYLES = [['moon', 'Tide and Moon', 'Night sky, Moon as she was on the day you made it, and a quiet tide'], ['herb', 'Specimen of becoming', 'A pressed fern unfurling, with a field label for your becoming'], ['seal', 'Raven’s sealed letter', 'An envelope with Raven’s wax seal, to be broken open']];
+    var STYLES = [['moon', 'Tide and Moon', 'Night sky, Moon on the day you made it, and a quiet tide'], ['herb', 'Specimen of becoming', 'A pressed fern unfurling, with a field label for your becoming'], ['seal', 'Raven’s sealed letter', 'An envelope with Raven’s wax seal, to be broken open']];
     var stepCls = function (i) { var need = Math.min(3, NW), done = [began, began && got.length >= need, woven, s.wishSent][i], curI = !began ? 0 : (got.length < need ? 1 : (!woven ? 2 : 3)); return { cls: 'step' + (done ? ' done' : '') + (i === curI ? ' cur' : ''), cur: i === curI ? 'step' : 'false' }; };
     return {
 
