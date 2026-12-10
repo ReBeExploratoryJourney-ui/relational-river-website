@@ -184,6 +184,11 @@
     var outer = waxing ? 1 : 0, inner = waxing ? (crescent ? 0 : 1) : (crescent ? 1 : 0);
     return 'M' + cx + ' ' + (cy - r) + ' A' + r + ' ' + r + ' 0 0 ' + outer + ' ' + cx + ' ' + (cy + r) + ' A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + inner + ' ' + cx + ' ' + (cy - r) + ' Z';
   }
+  // Moon from the photograph: the whole of Moon softly (earthshine), then the lit part clipped to the phase.
+  var MOON_IMG = '/assets/65d5e771747b3670dcaa271a5a85ddc8.png';
+  function moonImg(cx, cy, r, op, clip) {
+    return '<image href="' + MOON_IMG + '" x="' + (cx - r).toFixed(1) + '" y="' + (cy - r).toFixed(1) + '" width="' + (2 * r).toFixed(1) + '" height="' + (2 * r).toFixed(1) + '"' + (op < 1 ? ' opacity="' + op + '"' : '') + (clip ? ' clip-path="url(#' + clip + ')"' : '') + '/>';
+  }
   function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
   function niceDate(iso) { try { return new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
@@ -283,10 +288,10 @@
         '</div>';
     } else {
       var stars = ''; for (var j = 0; j < 46; j++) { stars += '<circle cx="' + (R() * 300).toFixed(1) + '" cy="' + (R() * 400).toFixed(1) + '" r="' + (R() * 1.1 + 0.3).toFixed(2) + '" fill="#F5EEE1" opacity="' + (R() * 0.6 + 0.2).toFixed(2) + '"/>'; }
-      var arc = ''; for (var k = 0; k < 8; k++) { var a = Math.PI * (0.92 - k * 0.12), cx = 150 + Math.cos(a) * 112, cy = 118 - Math.sin(a) * 60, pp = k / 8, near = Math.abs(((m.p - pp + 1.5) % 1) - 0.5) < 0.0625; arc += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#2B2F66" stroke="' + (near ? '#E8C77A' : 'rgba(201,214,224,.35)') + '" stroke-width="' + (near ? 1.6 : 0.8) + '"/><path d="' + moonPath(pp || 0.001, cx, cy, 6.2) + '" fill="#E9DFC9" opacity="' + (near ? 1 : 0.6) + '"/>'; }
+      var arc = ''; for (var k = 0; k < 8; k++) { var a = Math.PI * (0.92 - k * 0.12), cx = 150 + Math.cos(a) * 112, cy = 118 - Math.sin(a) * 60, pp = k / 8, near = Math.abs(((m.p - pp + 1.5) % 1) - 0.5) < 0.0625; var cid = 'bca' + k + '_' + (hash(d.t || 'x') % 9999); arc += '<clipPath id="' + cid + '"><path d="' + moonPath(pp || 0.001, cx, cy, 6.2) + '"/></clipPath><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#2B2F66"/><g opacity="' + (near ? 1 : 0.7) + '">' + moonImg(cx, cy, 6.2, 0.5) + moonImg(cx, cy, 6.2, 1, cid) + '</g><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="none" stroke="' + (near ? '#E8C77A' : 'rgba(201,214,224,.35)') + '" stroke-width="' + (near ? 1.6 : 0.8) + '"/>'; }
       html = '<div class="bc bc-moon" role="img" aria-label="A night card with Moon ' + esc(m.name) + '. I am becoming: ' + words + '">' +
         '<svg class="bg" viewBox="0 0 300 400" aria-hidden="true" preserveAspectRatio="none">' + stars +
-        '<defs><radialGradient id="bcg' + (hash(d.t || 'x') % 9999) + '"><stop offset="0" stop-color="#F3E6C4" stop-opacity=".55"/><stop offset=".55" stop-color="#E8C77A" stop-opacity=".18"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="150" cy="96" r="70" fill="url(#bcg' + (hash(d.t || 'x') % 9999) + ')"/><circle cx="150" cy="96" r="34" fill="#22265A"/><path d="' + moonPath(m.p || 0.001, 150, 96, 33) + '" fill="#F3E6C4"/>' + arc +
+        '<defs><radialGradient id="bcg' + (hash(d.t || 'x') % 9999) + '"><stop offset="0" stop-color="#F3E6C4" stop-opacity=".55"/><stop offset=".55" stop-color="#E8C77A" stop-opacity=".18"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="150" cy="96" r="70" fill="url(#bcg' + (hash(d.t || 'x') % 9999) + ')"/><clipPath id="bcm' + (hash(d.t || 'x') % 9999) + '"><path d="' + moonPath(m.p || 0.001, 150, 96, 33) + '"/></clipPath><circle cx="150" cy="96" r="34" fill="#22265A"/>' + moonImg(150, 96, 33, 0.5) + moonImg(150, 96, 33, 1, 'bcm' + (hash(d.t || 'x') % 9999)) + arc +
         '<g class="tide2" opacity=".45"><path d="M-40 352 C10 340 50 364 100 352 S190 340 240 352 S320 364 360 350 L360 420 L-40 420 Z" fill="#3B5C8C"/></g>' +
         '<g class="tide"><path d="M-40 364 C10 352 60 376 110 364 S200 352 250 364 S330 376 360 362 L360 420 L-40 420 Z" fill="#24406B"/></g></svg>' +
         '<div class="in"><div class="k">I am becoming…</div><div class="words">' + words + '</div></div>' +

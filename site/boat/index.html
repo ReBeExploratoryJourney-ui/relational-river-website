@@ -450,7 +450,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="k">Lunar journal</div>
 <h2 class="h2 dark">A cycle with Moon</h2>
 <div class="lunartop">
-<svg class="lunarnow" viewBox="0 0 120 120" role="img" aria-label="Moon tonight, {{lnName}}"><circle cx="60" cy="60" r="56" fill="#F6E7B8" opacity="0.18"></circle><circle cx="60" cy="60" r="46" fill="#3A3F63"></circle><path d="{{lnPath}}" fill="#F6E7B8"></path></svg>
+<svg class="lunarnow" viewBox="0 0 120 120" role="img" aria-label="Moon tonight, {{lnName}}"><circle cx="60" cy="60" r="56" fill="#F6E7B8" opacity="0.18"></circle><defs><clipPath id="lnLit"><path d="{{lnPath}}"></path></clipPath></defs><circle cx="60" cy="60" r="46" fill="#3A3F63"></circle><image href="/assets/65d5e771747b3670dcaa271a5a85ddc8.png" x="14" y="14" width="92" height="92" opacity="0.5"></image><image href="/assets/65d5e771747b3670dcaa271a5a85ddc8.png" x="14" y="14" width="92" height="92" clip-path="url(#lnLit)"></image></svg>
 <div style="display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px">
 <p class="p"><b>Tonight Moon is {{lnName}}</b>, night {{lnNight}} of this cycle.</p>
 <p class="p minor">{{lnPrompt}}</p>
@@ -472,7 +472,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="row"><button class="sbtn" onClick="{{lnAdd}}">{{lnAddLabel}}</button></div>
 </div>
 <div class="alabel">This cycle, night by night</div>
-<div class="nights" role="list" aria-label="{{lnNightsAria}}"><sc-for list="{{lnNights}}" as="nt" hint-placeholder-count="8"><div class="{{nt.cls}}" role="listitem" aria-label="{{nt.aria}}" title="{{nt.aria}}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#3A3F63" opacity="{{nt.op}}"></circle><path d="{{nt.path}}" fill="#F6E7B8" opacity="{{nt.op}}"></path></svg><span class="nn">{{nt.n}}</span><span class="nw">{{nt.word}}</span></div></sc-for></div>
+<div class="nights" role="list" aria-label="{{lnNightsAria}}"><sc-for list="{{lnNights}}" as="nt" hint-placeholder-count="8"><div class="{{nt.cls}}" role="listitem" aria-label="{{nt.aria}}" title="{{nt.aria}}"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="lnn{{nt.n}}"><path d="{{nt.path}}"></path></clipPath></defs><g opacity="{{nt.op}}"><circle cx="20" cy="20" r="15" fill="#3A3F63"></circle><image href="/assets/65d5e771747b3670dcaa271a5a85ddc8.png" x="5" y="5" width="30" height="30" opacity="0.5"></image><image href="/assets/65d5e771747b3670dcaa271a5a85ddc8.png" x="5" y="5" width="30" height="30" clip-path="url(#lnn{{nt.n}})"></image></g></svg><span class="nn">{{nt.n}}</span><span class="nw">{{nt.word}}</span></div></sc-for></div>
 <sc-if value="{{lnHasLog}}" hint-placeholder-val="{{ false }}">
 <ol class="log"><sc-for list="{{lnLog}}" as="e" hint-placeholder-count="2"><li><span class="when">{{e.when}}</span><b>{{e.word}}</b>{{e.rest}}</li></sc-for></ol>
 </sc-if>
@@ -1253,7 +1253,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=e23a9acd"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=4037661d"></script>
+<script src="/js/quest.js?v=59417dc9"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=5d5f3365"></script>
 <script src="/js/name-links.js?v=2b13059c"></script>
