@@ -448,7 +448,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <button class="go tornbtn same" aria-describedby="w-ret">Returning</button>
 <div class="rpanel" id="w-ret" role="tooltip"><div class="torn rcard">
 <b class="rtitle">Your Boat</b>
-<p>Your own vessel on the River: where you began, the practices you are tending, and your constellation, kept for when you return.</p>
+<p>Your own vessel on the River: where you began, the practices you are tending, and the moments you bring from ReBe, kept for when you return.</p>
 <a href="/boat" class="rlink">Go to your Boat</a>
 </div></div>
 </div>
@@ -603,10 +603,8 @@ class Component extends DCLogic {
     if (log.length >= 3) { add('Meet others in the Harbour', '/harbour'); }
     if (visited.length >= 4) { add('Bring a fellow traveller', '/boat#fellow'); }
     if (!(b.lunar && b.lunar.on)) { add('Begin your lunar journal', '/moon'); }
-    if (!stars) { add('Draw your constellation', '/boat#constellation'); }
     if (began && recs.length < 2) { add('Revisit the Source, and see what has changed', page['Source']); }
     var close = [];
-    if (stars) { close.push('Your constellation holds ' + stars + (stars === 1 ? ' relationship' : ' relationships') + '.'); }
     if (gathered) { close.push('You have brought ' + gathered + (gathered === 1 ? ' thing' : ' things') + ' aboard.'); }
     if (log.length) { close.push('Everything you opened is kept in your logbook, so you can find your way back to it.'); }
     beats.push({ at: 'moon', node: 'Moon', voyageEnd: true, recs: recs, text: (close.length ? close.join(' ') + ' ' : '') + 'Every river meanders, and so do we. Wherever you are on this journey is a good place to be. There is no last water, and nobody is keeping score: the play goes on. ' + (recs.length ? 'If you would like a next bend, here are a few gentle ways on.' : 'Keep wandering, and come back to set sail whenever you like.') });

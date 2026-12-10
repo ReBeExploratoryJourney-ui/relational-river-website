@@ -433,7 +433,7 @@ body:has(#all:target) .alltitle{display:block}
 <div class="cards">
 <article class="torn tl card" style="background: #DCE6D2"><div class="k">Streams</div><h3 class="h3">Small practices</h3><p class="p">Little ways to keep meeting your kin on ordinary days.</p><a href="/streams" class="lnk">Visit the streams</a></article>
 <article class="torn tr card" style="background: #CFE1E4"><div class="k">Eddies</div><h3 class="h3">Grief and gratitude</h3><p class="p">Loving the living world can be tender. Rest here when it is.</p><a href="/eddies" class="lnk">Visit the eddies</a></article>
-<article class="torn tl card" style="background: #E6E2F2"><div class="k">Your Boat</div><h3 class="h3">Your constellation</h3><p class="p">Your kin companion shines among the Beings, places and people close to you.</p><a href="/boat#kinship" class="lnk">Open your Boat</a></article>
+<article class="torn tl card" style="background: #E6E2F2"><div class="k">Your Boat</div><h3 class="h3">Kinship, aboard</h3><p class="p">Your kin companion and your words along the current travel with you in your Boat.</p><a href="/boat#kinship" class="lnk">Open your Boat</a></article>
 <article class="torn tr card" style="background: #F5E3B0"><div class="k">Moon</div><h3 class="h3">Moon’s hours</h3><p class="p">Visit your kin by moonlight, and notice who is awake.</p><a href="/moon" class="lnk">Visit Moon</a></article>
 </div>
 <nav class="roomfoot" aria-label="Along the bank"><a href="#more-than-rights">‹ More than rights</a><a href="#bank">The bank</a><a href="#flow">How change flows here ›</a></nav>
@@ -586,7 +586,7 @@ class Component extends DCLogic {
       hasCredit: !!cur.credit, creditText: cur.credit ? cur.credit.text : '', creditLink: cur.credit ? cur.credit.link : '', creditHref: cur.credit ? cur.credit.href : '',
       hasReBe: !!cur.rebe, reBeNote: cur.rebe || '',
       isBendOne: cur.n === 1, kinDraft: s.kinDraft, kinBtn: kinName ? 'Rename' : 'Welcome them',
-      kinHint: kinName ? (s.hasBoat ? kinName + ' shines in your Boat’s constellation.' : kinName + ' is remembered on this device.') : 'A name, or a few words about who they are. You can change it later.',
+      kinHint: kinName ? (s.hasBoat ? kinName + ' travels with you in your Boat.' : kinName + ' is remembered on this device.') : 'A name, or a few words about who they are. You can change it later.',
       typeKin: function (e) { self.state.kinDraft = e && e.target ? e.target.value : ''; },
       saveKin: function () { var name = (self.state.kinDraft || '').trim().slice(0, 40); if (!name) { self.setState({ flash: 'Write a name or a few words first.' }); return; } var nk = copy(); nk.being = name; save(nk, 'Welcome, ' + name + '. Kept {where}.'); self.setState({ kinDraft: name }); },
       isBendThree: cur.n === 3, visitAria: visitsNow + ' of three returns', visitBtn: visitsNow < 3 ? 'I visited them' : 'Another visit',
