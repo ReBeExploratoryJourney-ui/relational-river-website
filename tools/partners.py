@@ -358,7 +358,7 @@ PARTNERS = [
  {
   "name": "The Repatterning Collective",
   "place": "A small practitioner collective, gathering online",
-  "text": "Asks two questions: what if our approach to the polycrisis is part of the crisis, and what if we can repattern towards radically different regenerative futures? With Kincentric Leadership it hosts the Co-creation with the More-than-Human sandbox, monthly dialogues on rights of nature, interspecies councils, nature on the board and more, with written syntheses of each.",
+  "text": "Asks two questions: what if our approach to the polycrisis is part of the crisis, and what if we can repattern towards radically different regenerative futures? With Kincentric Leadership it hosts the Co-creation with the More-than-Human sandbox, monthly dialogues on rights of nature, interspecies councils, nature on the board and more, with written syntheses of each. Its Field Dialogues, “snapshots from a living field”, pair an audio conversation with a written synthesis, from talking salmon in Germany to a wetland’s web of relations regrowing in Uganda.",
   "theme": "Co-creation with the more-than-human",
   "k": "see",
   "href": "https://repatterningcollective.substack.com/",

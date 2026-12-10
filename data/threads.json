@@ -1754,6 +1754,55 @@
      "https://www.garn.org/rights-of-nature-tribunal/"
     ]
    ]
+  },
+  {
+   "id": "field-dialogues",
+   "kind": "documented",
+   "title": "Snapshots from a living field: listening with the more-than-human",
+   "waters": [
+    "ocean",
+    "groundwater",
+    "tributaries"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "see",
+    "water"
+   ],
+   "text": "The Co-creation with the More-than-Human sandbox, a collaboration between the Repatterning Collective and Kincentric Leadership, gathers Field Dialogues from people already co-creating with the living world, each an audio conversation with a written synthesis. Casa Gaia in Spain on listening for what is already speaking; mundo común in Colombia on speculative practice and listening devices; talking salmon in Germany; Obuntu coming home to a wetland in Uganda; the rapid rise of Rights of Nature in the UK; law students in India as truth-seekers for the more-than-human; and multispecies climate justice in Australia, rewriting law for the Beings it has left out.",
+   "how": "Documented by the sandbox itself, in the Repatterning Collective’s Field Dialogues and its December 2026 newsletter, which Joe shared with RR.",
+   "orgs": [
+    [
+     "The Repatterning Collective",
+     "https://repatterningcollective.substack.com/",
+     "Worldwide"
+    ],
+    [
+     "Kincentric Leadership",
+     "https://www.kincentricleadership.org/",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "Field Dialogues (Repatterning Collective)",
+     "https://repatterningcollective.substack.com/t/field-dialogues"
+    ],
+    [
+     "Field Dialogue 4: speculative practice as research for sense-waking and world-making",
+     "https://repatterningcollective.substack.com/p/field-dialogue-4-speculative-practice"
+    ],
+    [
+     "Field Dialogue 6: the rapid rise of Rights of Nature in the UK",
+     "https://repatterningcollective.substack.com/p/field-dialogue-6-the-rapid-rise-of"
+    ],
+    [
+     "Co-creation with the More-than-Human sandbox (Open Collective)",
+     "https://opencollective.com/repatterning-collective/updates/co-creation-with-the-more-than-human-sandbox"
+    ]
+   ]
   }
  ]
 }
