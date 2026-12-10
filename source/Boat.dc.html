@@ -1252,12 +1252,12 @@ class Component extends DCLogic {
     var rebeRows = (this.state && this.state.rebe) || [];
     out.rebe = rebeRows.map(function (m) {
       return { kind: RK[m.kind] || 'From ReBe', title: m.title, when: self.day(m.happened_at), note: m.note || '', hasNote: !!m.note,
-        picture: m.picture_url || '', hasPicture: !!m.picture_url, pictureAlt: m.kind === 'eco-webe' ? 'The eco-WeBe collage: ' + m.title : 'Your eco-selfie collage: ' + m.title,
+        picture: m.picture_url || '', hasPicture: !!m.picture_url, pictureAlt: m.kind === 'eco-webe' ? 'The Eco-WeBe collage: ' + m.title : 'Your Eco-Selfie collage: ' + m.title,
         remove: function () { var rb2 = self.RB(); if (!rb2) { return; } rb2.rebeLetGo(m.id, m.picture_path).then(function () { self.setState({ rebe: ((self.state && self.state.rebe) || []).filter(function (x) { return x.id !== m.id; }) }); }, function () { self.setState({ flash: 'That moment could not be let go just now. Please try again in a moment.' }); }); } };
     });
     out.hasRebe = rebeRows.length > 0; out.noRebe = !rebeRows.length;
     out.rebeEmpty = (self.RB() && self.RB().signedIn())
-      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session, a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date, and for an eco-selfie or eco-WeBe the picture too, if you choose. Only you can see what arrives. ReBe never needs RR, and RR never needs ReBe.'
+      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session, a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date, and for an Eco-Selfie or Eco-WeBe the picture too, if you choose. Only you can see what arrives. ReBe never needs RR, and RR never needs ReBe.'
       : 'Keep your Boat with an IRB account (further down) and moments from ReBe, IRB’s companion app for time outdoors, can arrive here when you choose. ReBe is coming soon to phones.';
     // keeping
     out.keptLine = 'Your Boat is kept on this device only, since ' + this.day(b.launched) + '. Nothing in it has been sent to the Institute of Relational Being or anyone else.';
