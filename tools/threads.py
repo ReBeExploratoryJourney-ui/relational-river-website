@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AS_OF = 'November 2026'
+AS_OF = 'December 2026'
 
 THREADS = [
     {
@@ -688,6 +688,22 @@ THREADS = [
             ['The Guardian: ‘This civilisation is going to collapse’ (1 December 2026)', 'https://www.theguardian.com/lifeandstyle/2026/dec/01/civilisation-is-going-to-collapse-philosopher-rethinking-fight-against-climate-catastrophe'],
             ['Rupert’s Reads: My lunch with The Guardian', 'https://rupertsreads.substack.com/p/my-lunch-with-the-guardian'],
             ['Climate Majority Project: about', 'https://www.climatemajorityproject.com/about'],
+        ],
+    },
+    {
+        'id': 'antarctica-tribunal', 'kind': 'documented',
+        'title': 'Antarctica’s case, heard in Cape Town',
+        'waters': ['ocean', 'groundwater', 'estuary'], 'regions': ['world'], 'themes': ['water', 'see'],
+        'text': 'During Antarctica Week in Cape Town, from 30 November to 4 December 2026, the International Rights of Nature Tribunal heard the Antarctica Case, weighing harm to Antarctica and the Beings of the Southern Ocean against the Universal Declaration of the Rights of Mother Earth and the Antarctica Declaration. Some witnesses spoke for whales, bringing evidence of warming, pollution, krill fishing and shipping. The day before, people gathered to sign the Antarctica Declaration, which asks that Antarctica be recognised as an entity with rights of their own, and a voice in decisions about their future.',
+        'how': 'The Tribunal and its hearing are documented by the Global Alliance for the Rights of Nature, which founded and holds the Tribunal, and by the Antarctic Rights Initiative, which hosted Antarctica Week. Evidence given for whales was shared publicly by one of the witnesses.',
+        'orgs': [
+            ['Global Alliance for the Rights of Nature: the Tribunal', 'https://www.garn.org/rights-of-nature-tribunal/', 'Worldwide'],
+            ['Antarctic Rights', 'https://antarcticrights.org/antarctica-week-2026/', 'Cape Town and worldwide'],
+        ],
+        'sources': [
+            ['Antarctic Rights: Antarctica Week 2026, Cape Town', 'https://antarcticrights.org/antarctica-week-2026/'],
+            ['GARN: Rights for Antarctica', 'https://www.garn.org/rights-for-antarctica/'],
+            ['GARN: International Rights of Nature Tribunal', 'https://www.garn.org/rights-of-nature-tribunal/'],
         ],
     },
 ]
