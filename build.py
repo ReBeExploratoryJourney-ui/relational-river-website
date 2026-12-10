@@ -60,6 +60,7 @@ PAGES = {
     'RelationalTechLab': ('relational-tech-lab.html', '/relational-tech-lab', 'A quiet preview of the Relational Eco Design Tech Lab: technology that belongs within the living world.'),
     'ThrutopiaPreview': ('thrutopia-preview.html', '/thrutopia-preview', 'A private preview of a Thrutopian quest on the Relational River.'),
     'Words': ('river-words.html', '/river-words', 'River words: plain, one-sentence meanings for the words the Relational River (RR) uses, from bioregion to wellspring to Symbiocene.'),
+    'Vessel': ('vessel.html', '/vessel', 'The Lighthouse beams onto this week’s illuminated vessel: the person or organisation lit up in Springs from the Relational River, with highlights and ways to engage.'),
     'Moon': ('moon.html', '/moon', 'Moon moves the waters, and we are water too: tides, turning points and Making with Moon.'),
 }
 
