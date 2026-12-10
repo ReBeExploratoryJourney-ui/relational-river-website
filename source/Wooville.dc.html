@@ -518,6 +518,8 @@ class Component extends DCLogic {
     var self = this, k = this.state.knocks || 0;
     // The evening walk: where each Woo's lantern hangs along the lanes (left %, top %), and which have been visited.
     var SPOT = [[10, 22], [29.5, 22], [70.5, 22], [90, 22], [10, 43], [29.5, 43], [70.5, 43], [90, 43], [10, 64], [29.5, 64], [70.5, 64], [90, 64]];
+    // A thirteenth Woo or more: until their house is drawn, they share a lane with an earlier one, offset a little (see docs/scenes.md).
+    var spot = function (i) { var b = SPOT[i % SPOT.length], r = Math.floor(i / SPOT.length); return [b[0] + r * 4, b[1] + r * 5]; };
     var HB = [['M-58 0 V-78 L0 -122 L58 -78 V0 Z', 'M-68 -72 L0 -128 L68 -72', -104], ['M-50 0 V-96 L-6 -134 L52 -92 V0 Z', 'M-60 -90 L-6 -140 L62 -86', -114], ['M-60 0 V-70 Q0 -130 60 -70 V0 Z', 'M-70 -66 Q0 -140 70 -66', -90]];
     var ids = W.map(function (w) { return self.slug(w.name); });
     var lit = {}; (this.state.visited || []).forEach(function (v) { lit[v] = 1; });
@@ -542,8 +544,8 @@ class Component extends DCLogic {
           prevId: pv ? ids[i - 1] : 'ferry-back', prevName: pv ? pv.name : 'The ferry back', nextId: nx ? ids[i + 1] : 'more-woos', nextName: nx ? nx.name : 'A house just lighting up',
           links: w.links.map(function (l) { return { label: l[0], href: l[1] }; }) };
       }),
-      houses: W.map(function (w, i) { var p = SPOT[i], on = !!lit[ids[i]]; return { x: Math.round(p[0] * 16), y: Math.round((p[1] - 3) * 10), rot: [-2, 1.5, -1, 2, 1, -1.5][i % 6], wall: ['#4A3A7D', '#5B4A8B', '#3E3270'][i % 3], halo: on ? 1 : 0.6, r: on ? 66 : 48, body: HB[i % 3][0], roof: HB[i % 3][1], sign: HB[i % 3][2], win: on ? 0.95 : 0.55, lamp: on ? '#FFE7A3' : '#E8C77A', delay: -((i * 0.7) % 2.6).toFixed(1) }; }),
-      wooChips: W.map(function (w, i) { var on = !!lit[ids[i]]; return { id: ids[i], name: w.name, left: SPOT[i][0], top: SPOT[i][1], cls: on ? 'hs lit' : 'hs', aria: (on ? 'Visit ' : 'Visit the lantern of ') + w.name + (on ? ' again (lantern already visited)' : '') }; }),
+      houses: W.map(function (w, i) { var p = spot(i), on = !!lit[ids[i]]; return { x: Math.round(p[0] * 16), y: Math.round((p[1] - 3) * 10), rot: [-2, 1.5, -1, 2, 1, -1.5][i % 6], wall: ['#4A3A7D', '#5B4A8B', '#3E3270'][i % 3], halo: on ? 1 : 0.6, r: on ? 66 : 48, body: HB[i % 3][0], roof: HB[i % 3][1], sign: HB[i % 3][2], win: on ? 0.95 : 0.55, lamp: on ? '#FFE7A3' : '#E8C77A', delay: -((i * 0.7) % 2.6).toFixed(1) }; }),
+      wooChips: W.map(function (w, i) { var on = !!lit[ids[i]]; return { id: ids[i], name: w.name, left: spot(i)[0], top: spot(i)[1], cls: on ? 'hs lit' : 'hs', aria: (on ? 'Visit ' : 'Visit the lantern of ') + w.name + (on ? ' again (lantern already visited)' : '') }; }),
       walkDots: W.map(function (w, i) { return { cls: lit[ids[i]] ? 'wdot on' : 'wdot' }; }),
       walkedLine: 'Lanes walked: ' + walked + ' of ' + W.length + (walked === W.length ? '. Every lantern glows for you tonight.' : ''),
       firstWooId: ids[0], firstWooName: W[0].name, lastWooId: ids[W.length - 1], lastWooName: W[W.length - 1].name,
