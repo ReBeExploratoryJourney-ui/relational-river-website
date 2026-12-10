@@ -378,7 +378,7 @@ PARTNERS = [
  {
   "name": "Lawyers for Nature",
   "place": "Across the UK, from the banks of the River Roding in East London",
-  "text": "A community interest company reshaping law so that the interests of the rest of nature are recognised: guardians for nature on company boards, support for people who watch over their rivers, Legal Aid for Nature for community groups facing local planning decisions, and the Parliament of Rivers, which connects people who speak for rivers. With Friends of the Thames, they now hold the joint secretariat of the River Thames All-Party Parliamentary Group, which asks what the river themselves need.",
+  "text": "A community interest company reshaping law so that the interests of the rest of nature are recognised: guardians for nature on company boards, support for people who watch over their rivers, Legal Aid for Nature for community groups facing local planning decisions, and the Parliament of Rivers, which connects people who speak for rivers. With Friends of the Thames, they now hold the joint secretariat of the River Thames All-Party Parliamentary Group, which asks what the river needs.",
   "theme": "Rivers and waters",
   "k": "water",
   "href": "https://www.lawyersfornature.com/",

@@ -457,7 +457,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 </div>
 <sc-if value="{{lnOff}}" hint-placeholder-val="{{ true }}">
-<p class="p">Each evening for one cycle, note where Moon is, their shape, and one word for your day. Patterns appear that no calendar shows. Two minutes a night, for twenty-nine nights.</p>
+<p class="p">Each evening for one cycle, note where Moon is, Moon’s shape, and one word for your day. Patterns appear that no calendar shows. Two minutes a night, for twenty-nine nights.</p>
 <div class="row"><button class="go tornbtn" style="background: #F5EEE1" onClick="{{lnBegin}}">Begin your lunar journal</button><a href="/lunar-journal" class="lnk">Prefer paper? Print a page for this cycle</a></div>
 </sc-if>
 <sc-if value="{{lnOn}}" hint-placeholder-val="{{ false }}">
@@ -784,7 +784,7 @@ class Component extends DCLogic {
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Relational River//Lunar journal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
       'UID:lunar-journal-' + now.getTime() + '@relationalriver.org', 'DTSTAMP:' + stamp, 'DTSTART:' + local, 'DURATION:PT5M',
       'RRULE:FREQ=DAILY' + (span === 'cycle' ? ';COUNT=29' : ''),
-      'SUMMARY:Two minutes with Moon', 'DESCRIPTION:Your lunar journal: where Moon is\\, their shape\\, and one word for your day. ' + url, 'URL:' + url, 'TRANSP:TRANSPARENT',
+      'SUMMARY:Two minutes with Moon', 'DESCRIPTION:Your lunar journal: where Moon is\\, Moon’s shape\\, and one word for your day. ' + url, 'URL:' + url, 'TRANSP:TRANSPARENT',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Two minutes with Moon', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
     try {
       var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
@@ -815,7 +815,7 @@ class Component extends DCLogic {
     if (quiet) { return { t: 'Back to “' + quiet.title + '”', x: 'It has been a few days. Go back when you can, and add a line about what you notice. Small changes count.', h: '#tending', c: 'Add to your log' }; }
     if (b.lunar && b.lunar.on && now - new Date(b.lunar.since).getTime() > 86400000) {
       var lastMoon = b.moons.length ? new Date(b.moons[b.moons.length - 1].at).getTime() : new Date(b.lunar.since).getTime();
-      if (now - lastMoon > 2 * 86400000) { return { t: 'Moon is waiting', x: 'Your lunar journal has a space for tonight: where Moon is, their shape, and one word for your day. Missed nights are part of it too.', h: '#lunar', c: 'Open your lunar journal' }; }
+      if (now - lastMoon > 2 * 86400000) { return { t: 'Moon is waiting', x: 'Your lunar journal has a space for tonight: where Moon is, Moon’s shape, and one word for your day. Missed nights are part of it too.', h: '#lunar', c: 'Open your lunar journal' }; }
     }
     if (b.stars.length < 3) { return { t: 'Add to your constellation', x: 'Who else is in your “we”? A tree, a creek, a grandmother, the bread you love. Add one or two.', h: '#constellation', c: 'Add to your constellation' }; }
     var soon = b.gathered.filter(function (g) { if (!g.closes) { return false; } var d = (new Date(g.closes + 'T23:59:59').getTime() - now) / 86400000; return d >= 0 && d <= 14; })[0];

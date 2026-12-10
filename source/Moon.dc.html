@@ -225,7 +225,7 @@ class Component extends DCLogic {
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Relational River//Lunar journal//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT',
       'UID:lunar-journal-' + now.getTime() + '@relationalriver.org', 'DTSTAMP:' + stamp, 'DTSTART:' + local, 'DURATION:PT5M',
       'RRULE:FREQ=DAILY' + (span === 'cycle' ? ';COUNT=29' : ''),
-      'SUMMARY:Two minutes with Moon', 'DESCRIPTION:Your lunar journal: where Moon is\\, their shape\\, and one word for your day. ' + url, 'URL:' + url, 'TRANSP:TRANSPARENT',
+      'SUMMARY:Two minutes with Moon', 'DESCRIPTION:Your lunar journal: where Moon is\\, Moon’s shape\\, and one word for your day. ' + url, 'URL:' + url, 'TRANSP:TRANSPARENT',
       'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Two minutes with Moon', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
     try {
       var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
@@ -257,10 +257,10 @@ class Component extends DCLogic {
   "kind": "Making with Moon",
   "title": "Making with Moon",
   "bg": "#E6E2F2",
-  "text": "Step outside, find Moon wherever they are in the sky, and pause long enough to really meet them. Then make a picture together, letting Moon’s light, the clouds and the night take part.",
+  "text": "Step outside, find Moon wherever Moon is in the sky, and pause long enough to really meet. Then make a picture together, letting Moon’s light, the clouds and the night take part.",
   "meta": "Ten minutes · at new and full Moon, or any night",
   "steps": [
-   "Step outside and find Moon, or the place in the sky where they are tonight.",
+   "Step outside and find Moon, or the place in the sky where Moon is tonight.",
    "Pause and greet them, and notice how you feel.",
    "Make a picture together, rather than taking a photo of Moon.",
    "Over a lunar cycle, your pictures become a quiet record of a relationship."
@@ -274,11 +274,11 @@ class Component extends DCLogic {
   "kind": "Noticing",
   "title": "A lunar journal",
   "bg": "#FBF7EF",
-  "text": "Each evening for one cycle, note where Moon is, their shape, and one word for your day. Patterns appear that no calendar shows.",
+  "text": "Each evening for one cycle, note where Moon is, Moon’s shape, and one word for your day. Patterns appear that no calendar shows.",
   "meta": "Two minutes a night · twenty-nine nights · on paper or in your Boat",
   "steps": [
    "Keep a small notebook by the door or the window.",
-   "Each night, sketch Moon’s shape and where they sit in the sky.",
+   "Each night, sketch Moon’s shape and where Moon sits in the sky.",
    "Add a word for how you are.",
    "At the next new Moon, read the whole cycle back."
   ]

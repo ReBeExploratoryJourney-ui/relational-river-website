@@ -152,7 +152,7 @@ SPRINGS = [
     {'id': 'sc-living-waters-2027', 'host': 'Schumacher College', 'hostHref': 'https://www.schumachercollege.org/',
      'title': 'Living Waters: an inquiry with rivers around the world', 'kind': 'Eight-week online inquiry', 'fmt': 'online',
      'when': '6 April to 25 May 2027', 'where': 'Online, and time with a river near you', 'lang': 'English',
-     'text': 'Spend eight weeks in relationship with a river or water body near you, inviting their presence and attending to how they respond, in small groups with others around the world. With Andreas Weber, Freya Mathews, Peter Reason, Sandra Wooltorton, Ezekiel Fugate and Anne Poelina, a Nyikina Warrwa leader and researcher.',
+     'text': 'Spend eight weeks in relationship with a river or water body near you, inviting the water’s presence and attending to how the water responds, in small groups with others around the world. With Andreas Weber, Freya Mathews, Peter Reason, Sandra Wooltorton, Ezekiel Fugate and Anne Poelina, a Nyikina Warrwa leader and researcher.',
      'closes': '2027-04-06', 'href': 'https://www.schumachercollege.org/living-waters', 'cta': 'Learn more and book', 'theme': 'land', 'cost': 'paid', 'costNote': '£590', 'found': "Shared by Joe, a Schumacher College alumnus, from the College's newsletter"},
     {'id': 'hw-futures-literacy-2027', 'host': 'Hawkwood Centre for Future Thinking', 'hostHref': 'https://www.hawkwoodcollege.co.uk/',
      'title': 'The Emergence Academy: Futures Literacy and Anticipatory Agility', 'kind': 'Four-day residential', 'fmt': 'person',
