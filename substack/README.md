@@ -65,6 +65,8 @@ Links to RR pages use the page's proper name as the link text ("RR's Tributaries
 
 Warm, unhurried, plain English, no hype. Beings are they/them. "Moon", not "the moon".
 
+- Write about a Being the way you'd write about a person by name: use the name (Water, Moon, Raven, the river, the tree) wherever a pronoun would read awkwardly, and keep they/them/their only where the sentence reads clearly. For example: "Notice Water's stillness and the light inside", "Pour a glass of Water and hold the glass with both hands", "note where Moon is and Moon's shape".
+
 - The Relational River is a Being with a name: introduce "the Relational River (RR)" once, then say "RR" where RR acts or holds something ("RR noticed", "RR's Springs"), never "it". Keep "the River" in poetic or journey phrases ("wander the River"). Only Raven says "I"; RR never speaks in the first person. The one exception is the closing paragraph, which is Joe speaking as himself. Prefer verbs: RR gathers, flows, offers, invites.
 - Joe Culhane is the co-founder of the Institute of Relational Being (co-created with many Beings), never "founder".
 - Address readers as "you/your". Call people who take part "collaborators", never "users".
