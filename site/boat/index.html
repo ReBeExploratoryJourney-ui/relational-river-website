@@ -137,6 +137,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .authbox .go[disabled]{opacity:0.6}
 .codein{max-width:260px;font-size:24px;letter-spacing:0.25em;text-align:center}
 .authmsg{margin:0;background:#FBF0E6;border-left:3px solid #8A2E1F;padding:10px 14px;font-size:16px;border-radius:4px}
+.signbanner{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:26px 30px;margin:0 0 8px}
 .emailbox{background:rgba(251,247,239,0.7);border-radius:20px 26px 18px 28px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
 .lunartop{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
 .lunarnow{width:96px;height:96px;flex-shrink:0;overflow:visible}
@@ -283,6 +284,15 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 
 <sc-if value="{{hasBoat}}" hint-placeholder-val="{{ false }}">
 <p class="p light" style="margin-top: -18px">{{sinceLine}}</p>
+<sc-if value="{{showSignInBanner}}" hint-placeholder-val="{{ true }}">
+<div class="torn tr signbanner" style="background: #E6E2F2">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 4px">
+<h2 class="h3" style="margin: 0">Already keep a Boat with your email?</h2>
+<p class="p" style="margin: 0">This Boat was started on this device. Sign in with your email and your own Boat comes aboard here, with anything gathered on this device joining it. Nothing is lost.</p>
+</div>
+<button class="go tornbtn" style="background: #F5EEE1" onClick="{{toSignIn}}">Sign in to your Boat</button>
+</div>
+</sc-if>
 <nav class="deckplan" aria-label="Aboard your Boat"><span>Aboard:</span><a href="#look">Its look and keepsakes</a><a href="#tending">Practices</a><a href="#gathered">Brought aboard</a><a href="#constellation">Your “we”</a><a href="#kinship">Kinship</a><a href="#lunar">Moon</a><a href="#voyage">Set sail</a><a href="#logbook">Logbook</a><a href="#harbour">Harbour</a><a href="#keeping">How it is kept</a></nav>
 <section class="deck">
 <article class="torn tl card" style="background: #E3D2F7">
@@ -616,8 +626,8 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <label class="sbtn filebtn">Restore from a copy<input type="file" accept="application/json,.json" onChange="{{restore}}"></label>
 </div>
 <div class="emailbox">
-<h3 class="h3 sm">Keep it with your email</h3>
-<p class="p">So your Boat sails with you from phone to computer, and is safe if this device is lost. Everything in it comes along, with nothing lost.</p>
+<h3 class="h3 sm" id="signin">Sign in, or keep it with your email</h3>
+<p class="p">Already have a Boat with your email? Sign in here and it comes aboard this device, joined by anything gathered here. New to keeping it with an email? The same steps start one, so your Boat sails with you from phone to computer and is safe if this device is lost.</p>
 <sc-if value="{{canEmail}}" hint-placeholder-val="{{ false }}">
 <div class="authbox">
 <sc-if value="{{authStart}}" hint-placeholder-val="{{ true }}">
@@ -1180,7 +1190,8 @@ class Component extends DCLogic {
     out.typeName = function (e) { self.state.boatName = e && e.target ? e.target.value : ''; };
     out.saveName = function () { var nb = self.boatRead() || b; nb.name = (self.state.boatName || '').trim().slice(0, 40); self.save(nb, nb.name ? 'Your Boat is now called ' + nb.name + '.' : 'Your Boat has no name for now.'); };
     var acct = !!(rb && rb.signedIn());
-    out.isAccount = acct; out.isDevice = !acct; out.acctEmail = acct ? rb.email() : '';
+    out.isAccount = acct; out.isDevice = !acct; out.showSignInBanner = !acct && !!out.canEmail;
+    out.toSignIn = function () { var h = document.getElementById('signin'); if (h) { h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } setTimeout(function () { var f = document.getElementById('authEmail'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }, 450); }; out.acctEmail = acct ? rb.email() : '';
     out.syncLine = s.syncAt ? 'Last kept in step ' + new Date(s.syncAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.' : 'Keeping in step…';
     out.signOut = function () { rb.signOut().then(function () { try { localStorage.removeItem('rr.boat.v1'); } catch (x) {} self.setState({ boat: null, syncAt: null, flash: 'You are signed out, and your Boat is off this device. It is safe in your account: sign in with your email to open it again.' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} }); };
     out.notSinking = !s.sinking && !s.deleting; out.sinking = s.sinking; out.deleting = s.deleting;
@@ -1252,7 +1263,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=af4c02b7"></script>
+<script src="/js/boat-sync.js?v=c1b1af85"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/quest.js?v=59417dc9"></script>

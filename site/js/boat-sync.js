@@ -140,6 +140,9 @@
         if (!row && !local) { return null; }
         if (!row || (localChanged && !serverChanged)) { next = local; }
         else if (!local || (serverChanged && !localChanged)) { next = row.boat; next.synced = row.updated_at; next.kind = 'account'; next.dirty = false; store(BKEY, next); return next; }
+        // A Boat started on this device that has never been with the account: the account's Boat keeps its name, look
+        // and Being, and everything gathered here joins it.
+        else if (localChanged && serverChanged && !local.synced) { next = merge(local, row.boat); }
         else if (localChanged && serverChanged) { next = merge(row.boat, local); }
         else { return local; }
         return RB.push(next).then(function (at) { next = plain(next); next.synced = at; next.dirty = false; store(BKEY, next); return next; });
