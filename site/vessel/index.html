@@ -90,9 +90,13 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .vhero{display:flex;flex-wrap:wrap;gap:32px;align-items:center}
 .vart{flex:1 1 360px;max-width:520px;position:relative}
 .vart svg{width:100%;height:auto;display:block}
-.vsail{position:absolute;left:54.5%;top:21.5%;width:30.5%;height:44%;display:flex;align-items:center;justify-content:center;padding:4%;box-sizing:border-box}
-.vsail img{max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}
-.vsail b{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:22px;line-height:1.1;color:#2F2B28;text-align:center}
+.vsail{position:absolute;left:58.3%;top:24%;width:20.8%;height:34%;display:flex;align-items:center;justify-content:center;padding:4%;box-sizing:border-box}
+.vsail img{max-width:100%;max-height:100%;object-fit:contain}
+.lstar{animation:lstw 3.4s ease-in-out infinite}
+@keyframes lstw{0%,100%{opacity:.25}50%{opacity:1}}
+.lsflag{transform-origin:232px 10px;animation:lsflap 4s ease-in-out infinite}
+@keyframes lsflap{0%,100%{transform:skewY(0deg)}50%{transform:skewY(-4deg)}}
+.vsail b{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;line-height:1.1;color:#2F2B28;text-align:center}
 .vbeam{transform-origin:34px 46px;animation:vsweep 7s ease-in-out infinite}
 @keyframes vsweep{0%,100%{transform:rotate(-2.5deg);opacity:.85}50%{transform:rotate(2deg);opacity:1}}
 .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
@@ -102,7 +106,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .hcard a.more{margin-top:auto;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 .fleet{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .fleet li{font-size:16px;line-height:1.5}
-@media (prefers-reduced-motion: reduce){.vbeam{animation:none}}
+@media (prefers-reduced-motion: reduce){.vbeam,.lstar,.lsflag{animation:none}}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -139,22 +143,45 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </div>
 <div class="vart">
 <svg viewBox="0 0 340 170" role="img" aria-label="{{artLabel}}">
-<defs><linearGradient id="vBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.75"></stop><stop offset="1" stop-color="#FFE9A8" stop-opacity="0.04"></stop></linearGradient>
-<radialGradient id="vGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.32"></stop><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"></stop></radialGradient></defs>
-<g class="vbeam"><path d="M42 40 L336 6 L336 128 L42 50 Z" fill="url(#vBeam)"></path></g>
-<ellipse cx="236" cy="78" rx="98" ry="70" fill="url(#vGlow)"></ellipse>
+<defs><linearGradient id="gsBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.78"></stop><stop offset="1" stop-color="#FFE9A8" stop-opacity="0.05"></stop></linearGradient>
+<radialGradient id="gsGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.38"></stop><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="gsSail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFAF0"></stop><stop offset="0.7" stop-color="#F6EEDC"></stop><stop offset="1" stop-color="#E6D9BE"></stop></linearGradient>
+<linearGradient id="gsHull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A4E2E"></stop><stop offset="1" stop-color="#3E2416"></stop></linearGradient></defs>
+<g class="vbeam"><path d="M42 40 L336 4 L336 132 L42 50 Z" fill="url(#gsBeam)"></path></g>
+<ellipse cx="232" cy="80" rx="104" ry="76" fill="url(#gsGlow)"></ellipse>
+<path d="M150 36 L151.2 38.8 L154 40 L151.2 41.2 L150 44 L148.8 41.2 L146 40 L148.8 38.8 Z" fill="#FFF3CF" class="lstar" style="animation-delay:0s"></path><path d="M312 22 L313.2 24.8 L316 26 L313.2 27.2 L312 30 L310.8 27.2 L308 26 L310.8 24.8 Z" fill="#FFF3CF" class="lstar" style="animation-delay:1.2s"></path><path d="M326 88 L327.2 90.8 L330 92 L327.2 93.2 L326 96 L324.8 93.2 L322 92 L324.8 90.8 Z" fill="#FFF3CF" class="lstar" style="animation-delay:2.1s"></path><path d="M120 82 L121.2 84.8 L124 86 L121.2 87.2 L120 90 L118.8 87.2 L116 86 L118.8 84.8 Z" fill="#FFF3CF" class="lstar" style="animation-delay:0.6s"></path><path d="M286 6 L287.2 8.8 L290 10 L287.2 11.2 L286 14 L284.8 11.2 L282 10 L284.8 8.8 Z" fill="#FFF3CF" class="lstar" style="animation-delay:1.7s"></path>
 <ellipse cx="34" cy="158" rx="31" ry="8" fill="#33445A"></ellipse>
 <path d="M21 156 L28 62 L40 62 L47 156 Z" fill="#F5EEE1"></path>
 <path d="M23.5 124 L44.5 124 L45.8 140 L22.3 140 Z M26 92 L42 92 L43 106 L25 106 Z" fill="#C8553D"></path>
 <rect x="21" y="56" width="26" height="6" rx="1.5" fill="#2F2B28"></rect>
 <rect x="26" y="40" width="16" height="16" rx="2" fill="#FFE9A8" stroke="#2F2B28" stroke-width="2"></rect>
 <path d="M23 40 L34 27 L45 40 Z" fill="#C8553D"></path>
-<path d="M118 158 C 150 150, 190 164, 230 156 S 300 150, 330 158" stroke="#9FD3DC" stroke-opacity="0.55" stroke-width="2" fill="none"></path>
-<path d="M150 128 L322 128 L302 152 L172 152 Z" fill="#6B4A34" stroke="#3E2A1E" stroke-width="2" stroke-linejoin="round"></path>
-<path d="M160 136 L314 136" stroke="#E8C77A" stroke-opacity="0.6" stroke-width="2"></path>
-<line x1="236" y1="128" x2="236" y2="16" stroke="#4A3526" stroke-width="4" stroke-linecap="round"></line>
-<path d="M236 16 L262 22 L236 28 Z" fill="#E8C77A"></path>
-<path d="M180 33 Q236 25 292 33 L289 117 Q236 111 183 117 Z" fill="#F5EEE1" stroke="#C9B99A" stroke-width="1.5"></path>
+<path d="M104 160 C 140 150, 180 166, 224 157 S 300 150, 336 160" stroke="#CFE1E4" stroke-opacity="0.5" stroke-width="2" fill="none"></path>
+<path d="M126 166 C 160 159, 200 170, 240 164 S 300 160, 330 166" stroke="#9FD3DC" stroke-opacity="0.35" stroke-width="1.6" fill="none"></path>
+<g stroke="#D9C7A0" stroke-opacity="0.55" stroke-width="0.7" fill="none"><path d="M112 98 L180 34 L232 10 L286 40 L326 100"></path><path d="M180 34 L150 124 M232 10 L200 124 M232 10 L262 124 M286 40 L300 124"></path></g>
+<line x1="140" y1="114" x2="108" y2="96" stroke="#4A3526" stroke-width="2.6" stroke-linecap="round"></line>
+<line x1="180" y1="124" x2="180" y2="32" stroke="#4A3526" stroke-width="3" stroke-linecap="round"></line>
+<line x1="232" y1="124" x2="232" y2="8" stroke="#4A3526" stroke-width="3.6" stroke-linecap="round"></line>
+<line x1="286" y1="112" x2="286" y2="38" stroke="#4A3526" stroke-width="3" stroke-linecap="round"></line>
+<path d="M287 44 L318 96 L287 100 Z" fill="url(#gsSail)" stroke="#C9B99A" stroke-width="1.2"></path>
+<path d="M160 50 Q180 45 200 50 Q205 78 199 104 Q180 100 161 104 Q155 78 160 50 Z" fill="url(#gsSail)" stroke="#C9B99A" stroke-width="1.2"></path>
+<path d="M164 36 Q180 33 196 36 Q199 42 196 47 Q180 45 165 47 Q162 42 164 36 Z" fill="url(#gsSail)" stroke="#C9B99A" stroke-width="1"></path>
+<path d="M214 14 Q232 11 250 14 Q253 21 250 27 Q232 25 214 27 Q211 21 214 14 Z" fill="url(#gsSail)" stroke="#C9B99A" stroke-width="1"></path>
+<path d="M196 33 Q233 25 270 33 Q278 66 268 104 Q233 97 198 104 Q188 66 196 33 Z" fill="url(#gsSail)" stroke="#C9B99A" stroke-width="1.4"></path>
+<path d="M199 37 Q233 30 267 37" stroke="#E8C77A" stroke-width="1.6" fill="none"></path>
+<g stroke="#4A3526" stroke-width="2.2" stroke-linecap="round"><line x1="192" y1="31" x2="274" y2="31"></line><line x1="156" y1="48" x2="204" y2="48"></line><line x1="160" y1="34" x2="200" y2="34"></line><line x1="210" y1="12" x2="254" y2="12"></line></g>
+<rect x="225" y="28" width="14" height="5" rx="1" fill="#5A3A26" stroke="#E8C77A" stroke-width="0.8"></rect>
+<path d="M232 8 C 246 4, 258 12, 276 6 C 262 12, 250 14, 232 14 Z" fill="#E8C77A" class="lsflag"></path>
+<path d="M180 32 C 190 29, 198 34, 210 31 C 200 35, 190 36, 180 36 Z" fill="#9FD3DC"></path>
+<path d="M286 38 C 296 35, 304 40, 316 37 C 306 41, 296 42, 286 42 Z" fill="#E3D2F7"></path>
+<path d="M136 112 L150 124 L282 124 L290 104 L330 101 L327 121 L312 152 L172 152 Q148 142 136 112 Z" fill="url(#gsHull)" stroke="#2A170D" stroke-width="1.6" stroke-linejoin="round"></path>
+<path d="M146 122 L284 122 L292 106 L328 103" stroke="#E8C77A" stroke-width="2" fill="none" stroke-linejoin="round"></path>
+<path d="M156 131 L316 131" stroke="#E8C77A" stroke-opacity="0.8" stroke-width="1.4"></path>
+<path d="M164 146 L310 146" stroke="#E8C77A" stroke-opacity="0.45" stroke-width="1"></path>
+<circle cx="178" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="195" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="212" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="229" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="246" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="263" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="280" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle><circle cx="297" cy="139" r="2.6" fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"></circle>
+<g fill="#FFE2A0" stroke="#8C6A2E" stroke-width="0.8"><rect x="298" y="107" width="6" height="7" rx="1"></rect><rect x="308" y="107" width="6" height="7" rx="1"></rect><rect x="318" y="107" width="6" height="7" rx="1"></rect></g>
+<path d="M136 112 C 128 108, 126 100, 132 98 C 136 97, 138 101, 135 103" stroke="#E8C77A" stroke-width="2.2" fill="none" stroke-linecap="round"></path>
+<circle cx="327" cy="99" r="3" fill="#FFE9A8" stroke="#8C6A2E" stroke-width="0.8"></circle>
 </svg>
 <span class="vsail"><sc-if value="{{hasLogo}}" hint-placeholder-val="{{ true }}"><img src="{{logo}}" alt="{{logoAlt}}"></sc-if><sc-if value="{{noLogo}}" hint-placeholder-val="{{ false }}"><b>{{short}}</b></sc-if></span>
 </div>
@@ -194,7 +221,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
 class Component extends DCLogic {
   renderVals() {
-    var LH = /*LIGHTHOUSE*/{"vessel": {"week": "2026-12-08", "issue": 3, "issueHref": "https://onrelationalbeing.substack.com/p/springs-from-the-relational-river-883", "name": "More-Than-Human Life (MOTH) Program", "short": "MOTH", "host": "NYU School of Law", "logo": "/assets/7ecf4df8a5242cf2eed34c14ea5449a7.png", "logoAlt": "MOTH, NYU Law", "href": "https://mothrights.org", "lead": "Based at NYU School of Law, MOTH is, in their own words, “dedicated to the advancement of rights and well-being for humans, nonhumans” and the wider living world, bringing law together with science, the arts and many other ways of knowing.", "highlights": [{"title": "More than rights: the four Rs", "text": "In the MOTH Dispatch, the Earth rights lawyer César Rodríguez-Garavito sets three more Rs beside rights: responsibility, reciprocity (“responsibility in movement”) and reparation.", "href": "/riparian#more-than-rights", "cta": "Read the four Rs in the Riparian"}, {"title": "The MOTH Dispatch", "text": "A monthly newsletter of more-than-human rights, stories and research from the MOTH team and their collaborators.", "href": "https://mothrights.org", "cta": "Sign up on MOTH’s site"}, {"title": "Underground Advocates, with SPUN", "text": "MOTH works with SPUN, which maps the fungal networks underground, helping researchers carry fungal science into real protection.", "href": "https://www.spun.earth/articles/launching-the-underground-advocates-program", "cta": "About Underground Advocates"}, {"title": "Kawsak Sacha, the Living Forest", "text": "MOTH collaborates with the Kichwa People of Sarayaku, whose declaration speaks of their territory as the Living Forest, a living and conscious Being.", "href": "https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/", "cta": "Read the Kawsak Sacha declaration"}, {"title": "Whales as persons", "text": "He Whakaputanga Moana, the Declaration for the Ocean signed by Māori and Pacific leaders, recognises whales as persons, one of the responsibilities-first traditions MOTH credits.", "href": "https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/", "cta": "Read about He Whakaputanga Moana"}], "question": "What have you received today from the lives around you, and what might you give back?"}, "past": [{"name": "Planet: Critical", "short": "Planet: Critical", "href": "https://www.planetcritical.com/", "week": "2026-12-01", "issue": 2, "issueHref": ""}, {"name": "Siendo Naturaleza", "short": "Siendo Naturaleza", "href": "https://www.siendonaturaleza.com/", "week": "2026-11-23", "issue": 1, "issueHref": ""}]}/*END LIGHTHOUSE*/;
+    var LH = /*LIGHTHOUSE*/{"vessel": {"week": "2026-12-08", "issue": 3, "issueHref": "https://onrelationalbeing.substack.com/p/springs-from-the-relational-river-883", "name": "More-Than-Human Life (MOTH) Program", "short": "MOTH", "host": "NYU School of Law", "logo": "/assets/b7d7bbd3c8e1ed7f74c0b33fdf72d004.png", "logoAlt": "MOTH, NYU Law", "href": "https://mothrights.org", "lead": "Based at NYU School of Law, MOTH is, in their own words, “dedicated to the advancement of rights and well-being for humans, nonhumans” and the wider living world, bringing law together with science, the arts and many other ways of knowing.", "highlights": [{"title": "More than rights: the four Rs", "text": "In the MOTH Dispatch, the Earth rights lawyer César Rodríguez-Garavito sets three more Rs beside rights: responsibility, reciprocity (“responsibility in movement”) and reparation.", "href": "/riparian#more-than-rights", "cta": "Read the four Rs in the Riparian"}, {"title": "The MOTH Dispatch", "text": "A monthly newsletter of more-than-human rights, stories and research from the MOTH team and their collaborators.", "href": "https://mothrights.org", "cta": "Sign up on MOTH’s site"}, {"title": "Underground Advocates, with SPUN", "text": "MOTH works with SPUN, which maps the fungal networks underground, helping researchers carry fungal science into real protection.", "href": "https://www.spun.earth/articles/launching-the-underground-advocates-program", "cta": "About Underground Advocates"}, {"title": "Kawsak Sacha, the Living Forest", "text": "MOTH collaborates with the Kichwa People of Sarayaku, whose declaration speaks of their territory as the Living Forest, a living and conscious Being.", "href": "https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/", "cta": "Read the Kawsak Sacha declaration"}, {"title": "Whales as persons", "text": "He Whakaputanga Moana, the Declaration for the Ocean signed by Māori and Pacific leaders, recognises whales as persons, one of the responsibilities-first traditions MOTH credits.", "href": "https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/", "cta": "Read about He Whakaputanga Moana"}], "question": "What have you received today from the lives around you, and what might you give back?"}, "past": [{"name": "Planet: Critical", "short": "Planet: Critical", "href": "https://www.planetcritical.com/", "week": "2026-12-01", "issue": 2, "issueHref": ""}, {"name": "Siendo Naturaleza", "short": "Siendo Naturaleza", "href": "https://www.siendonaturaleza.com/", "week": "2026-11-23", "issue": 1, "issueHref": ""}]}/*END LIGHTHOUSE*/;
     var V = LH.vessel || {}, bgs = ['#DCE6D2', '#CFE1E4', '#F2D3BC', '#E6E2F2', '#F5E3B0', '#DCE6D2'];
     var day = function (iso) { try { return new Date(iso + 'T12:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return iso; } };
     return {
