@@ -21,3 +21,9 @@ A note for anyone tending the Relational River (RR), ReBe or IRB's other offerin
 - Credit the lineages we draw on (Indigenous thinkers first, in their own words, and only where invited), and never present others' ceremonies or knowledge as ours.
 
 Where this already lives on RR: the Swimming Hole's depth "Outgrowing", the Eddies, the Canyon, Ways of seeing, and the Riparian's Kinship Current.
+
+New places shaped by it (December 2026): the compost heap in the Eddies (set down a story, habit or role that has run its course and watch it become soil; nothing is saved or sent), Raven's weather check for the four old reflexes in the Swimming Hole's Outgrowing depth (for noticing, never scoring; nothing is kept), and a small card on Etuaptmumk, Two-Eyed Seeing, in Ways of seeing (shared in Elder Albert Marshall's framing, linked to the Institute for Integrative Science & Health, beside the essay's "binocular vision", and not presented as RR's own practice).
+
+## Threads to follow
+
+The essay is the first of three linked pieces on the Living Fieldbook Project (https://livingfieldbook.substack.com). Part two, *Everything is Nature*, and part three, *The Relational Field We Do Not See*, are expected in early 2027. When each is published, a weekly run should read it in full, weave what fits into the Swimming Hole's Outgrowing depth (in RR's voice, credited and linked, with any Indigenous knowledge only in its keepers' own framing), mention it in the Substack notes, and update this compass if it shifts how we hold this time. Until then there is nothing to add.

@@ -73,6 +73,36 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .aboard:hover{background:rgba(251,247,239,0.9)}
 .aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
+/* The compost heap: words loosen, fall and darken into soil. Nothing is stored anywhere. */
+.compost{background:#F5EEE1;padding:40px 44px 34px;display:flex;flex-direction:column;gap:12px;color:#2F2B28}
+.cpform{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.cpfield{resize:vertical;min-height:96px}
+.cpwords{position:relative;z-index:1;max-width:640px;font-family:'Averia Serif Libre',Georgia,serif;font-size:22px;line-height:1.5;padding:6px 2px;min-height:44px}
+.cw{display:inline-block;white-space:nowrap;margin-right:0.32em}
+.cl{display:inline-block;color:#2F2B28;will-change:transform,opacity}
+.cpwords.falling .cl{animation:cpfall 2.8s cubic-bezier(.45,.05,.75,.6) var(--d,0s) forwards}
+@keyframes cpfall{
+0%{transform:none;color:#2F2B28;opacity:1}
+18%{transform:translate(calc(var(--dx,0px) * .12),-3px) rotate(calc(var(--r,0deg) * .25));color:#4A3B30;opacity:1}
+70%{color:#5A3E2B;opacity:.9}
+100%{transform:translate(var(--dx,0px),var(--dy,120px)) rotate(var(--r,0deg));color:#46301F;opacity:0}}
+.cpbed{position:relative;z-index:2;max-width:640px;height:90px;margin-top:-6px}
+.cpsoil{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cpsprout{position:absolute;left:46%;bottom:58px;width:42px;height:50px;transform-origin:50% 100%;animation:cpgrow 2.4s ease-out both}
+@keyframes cpgrow{0%{transform:scale(0.1,0);opacity:0}40%{opacity:1}100%{transform:none;opacity:1}}
+.cpsay{min-height:24px}
+.cpdone{display:flex;flex-direction:column;gap:4px;animation:cpin 1.2s ease both}
+@keyframes cpin{from{opacity:0}to{opacity:1}}
+.cpline{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:22px}
+@media (max-width: 700px){.compost{padding:40px 22px 34px}.cpwords{font-size:19px}}
+/* Reduce Motion: no falling letters, only a calm fade. (Class selectors outrank the page-wide * rule.) */
+@media (prefers-reduced-motion: reduce){
+.cpwords.falling .cl{animation:none!important}
+.cpwords.falling{animation:cpfade 1.8s ease forwards!important}
+.cpsprout{animation:cpfade-in 1.2s ease both!important}
+}
+@keyframes cpfade{from{opacity:1}to{opacity:0}}
+@keyframes cpfade-in{from{opacity:0}to{opacity:1}}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -134,6 +164,35 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </article>
 </sc-for>
 </div>
+<section id="compost" class="torn tall tr compost" aria-labelledby="compostTitle">
+<div class="k">The compost heap</div>
+<h2 id="compostTitle" class="h2" style="font-size: 28px">Give something to the soil</h2>
+<p class="p" style="max-width: 760px">Some stories, habits and roles have done their work: a way of always being busy, a part you have played for years, a story about how things must go. Outgrowing them, as Peter Senge and Vanessa Machado de Oliveira put it, may be “less like climbing and more like composting”: letting what has run its course break down, slowly and with care, into soil for what comes next.</p>
+<sc-if value="{{cpWrite}}" hint-placeholder-val="{{ true }}">
+<div class="cpform">
+<label for="compostIn" style="font-size: 16px; line-height: 1.5; font-weight: 600">What is ready to be composted? A story, a habit or a role, in a few words.</label>
+<textarea id="compostIn" class="field cpfield" rows="3" maxlength="280" autocomplete="off" spellcheck="true" onChange="{{cpType}}" placeholder="For example: the story that I have to hold everything together"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center">
+<button type="button" class="go tornbtn" style="background: #DCE6D2" onClick="{{cpGive}}">Give it to the soil</button>
+<sc-if value="{{cpNote}}" hint-placeholder-val="{{ false }}"><span class="minor" role="status">{{cpNote}}</span></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{cpBreaking}}" hint-placeholder-val="{{ false }}">
+<div class="cpwords" id="compostWords" aria-hidden="true"><sc-for list="{{cpWords}}" as="w" hint-placeholder-count="4"><span class="cw"><sc-for list="{{w.letters}}" as="l" hint-placeholder-count="5"><span class="cl" style="{{l.st}}">{{l.ch}}</span></sc-for></span></sc-for></div>
+</sc-if>
+<div class="cpbed" aria-hidden="true">
+<svg viewBox="0 0 600 90" preserveAspectRatio="none" class="cpsoil"><path d="M0 40 C 60 22, 120 34, 180 26 C 250 16, 320 32, 390 22 C 460 14, 530 30, 600 24 L600 90 L0 90 Z" fill="#5A3E2B"></path><path d="M0 58 C 90 46, 200 60, 300 50 C 400 42, 500 56, 600 48 L600 90 L0 90 Z" fill="#46301F"></path><g fill="#7A5A3F"><circle cx="80" cy="44" r="3"></circle><circle cx="170" cy="60" r="2"></circle><circle cx="260" cy="40" r="2.5"></circle><circle cx="350" cy="64" r="2"></circle><circle cx="430" cy="38" r="3"></circle><circle cx="520" cy="58" r="2.5"></circle></g><g fill="#C9B48A" opacity="0.7"><circle cx="120" cy="70" r="1.6"></circle><circle cx="310" cy="76" r="1.4"></circle><circle cx="470" cy="72" r="1.6"></circle></g></svg>
+<sc-if value="{{cpDone}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 60 70" class="cpsprout"><path d="M30 68 C 30 52, 31 40, 30 28" stroke="#4E7A3E" stroke-width="3.5" fill="none" stroke-linecap="round"></path><path d="M30 38 C 18 36, 10 28, 9 18 C 20 18, 29 26, 30 38 Z" fill="#7FA36B"></path><path d="M30 30 C 41 27, 49 18, 50 8 C 39 9, 31 17, 30 30 Z" fill="#9DB48A"></path></svg></sc-if>
+</div>
+<div role="status" aria-live="polite" class="cpsay">
+<sc-if value="{{cpBreaking}}" hint-placeholder-val="{{ false }}"><p class="minor" style="margin: 0">Your words are loosening, and falling into the soil.</p></sc-if>
+<sc-if value="{{cpDone}}" hint-placeholder-val="{{ false }}"><div class="cpdone"><p class="cpline">Soil is where new things begin.</p><p class="p" style="font-style: italic">Thank it, if you like, for what it carried.</p></div></sc-if>
+</div>
+<sc-if value="{{cpDone}}" hint-placeholder-val="{{ false }}"><button type="button" class="toggle" onClick="{{cpAgain}}">Compost something else</button></sc-if>
+<p class="p" style="font-size: 15px; font-weight: 600">Nothing you write here is saved or sent. It is gone once it becomes soil.</p>
+<div class="minor">The image of outgrowing as composting comes from <a href="https://livingfieldbook.substack.com/p/the-problem-with-problem-solving-8d6" target="_blank" rel="noopener">The Problem with Problem Solving</a>, by Peter Senge and Vanessa Machado de Oliveira, in the Living Fieldbook Project.</div>
+</section>
 <section class="torn tl care">
 <h2 class="h3" style="font-size: 24px">If it becomes too much</h2>
 <p class="p" style="max-width: 820px">Grief, anxiety or despair about the world are human responses, and signs of how much you care. If they become too heavy to carry, please reach out to someone you trust. If you are in crisis or thinking about harming yourself, you deserve support right now: in the US call or text 988; in Ireland and the UK call Samaritans on 116 123; anywhere else, findahelpline.com lists free, confidential lines near you.</p>
@@ -187,7 +246,40 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { open: {}, hemi: 'north' }; }
+  constructor(props) { super(props); this.cpDraft = ''; this.state = { open: {}, hemi: 'north', cp: 'write', cpWords: [], cpNote: '' }; }
+
+  // ---- The compost heap: words held in memory only for the few seconds they take to fall. Never stored or sent. ----
+  cpStill() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (x) { return false; } }
+  cpGive() {
+    var self = this, el = document.getElementById('compostIn');
+    var v = String((el && el.value) || this.cpDraft || '').replace(/\s+/g, ' ').trim().slice(0, 280);
+    if (!v) { this.setState({ cpNote: 'Write a few words first, then give them to the soil.' }); return; }
+    var n = 0, total = v.replace(/ /g, '').length || 1;
+    var words = v.split(' ').map(function (w) {
+      return { letters: Array.from(w).map(function (ch) {
+        var k = n++, dx = Math.round((Math.random() - 0.5) * 70), r = Math.round((Math.random() - 0.5) * 220);
+        var d = (k / total) * 1.6 + Math.random() * 0.5;
+        return { ch: ch, st: '--dx:' + dx + 'px;--r:' + r + 'deg;--d:' + d.toFixed(2) + 's' };
+      }) };
+    });
+    this.cpDraft = ''; if (el) { el.value = ''; }
+    this.setState({ cp: 'breaking', cpWords: words, cpNote: '' });
+    var still = this.cpStill();
+    setTimeout(function () {
+      var box = document.getElementById('compostWords'), bed = document.querySelector('#compost .cpbed');
+      if (box && bed && !still) {
+        var floor = bed.getBoundingClientRect().top + 30;
+        Array.prototype.forEach.call(box.querySelectorAll('.cl'), function (c) { var r = c.getBoundingClientRect(); c.style.setProperty('--dy', Math.max(40, Math.round(floor - r.top)) + 'px'); });
+      }
+      if (box) { box.classList.add('falling'); }
+      setTimeout(function () { self.setState({ cp: 'soil', cpWords: [] }); }, still ? 2000 : 5200);
+    }, 40);
+  }
+  cpAgain() {
+    this.cpDraft = '';
+    this.setState({ cp: 'write', cpWords: [], cpNote: '' });
+    setTimeout(function () { var el = document.getElementById('compostIn'); if (el) { el.focus(); } }, 150);
+  }
 
   practiceVals(list) {
     var self = this, open = this.state.open || {}, bgs = ['#DCE6D2', '#FBF7EF', '#CFE1E4', '#F2D3BC', '#E6E2F2', '#F5EEE1'];
@@ -235,7 +327,13 @@ class Component extends DCLogic {
       { name: 'Full Moon', when: m.nextFull + (m.daysFull <= 1 ? ' (tomorrow or so)' : ' (in about ' + m.daysFull + ' days)'), d: m.daysFull },
       { name: next.name, when: 'around ' + fmt(next.date), d: (next.date - now) / 86400000 }
     ].sort(function (a, b) { return a.d - b.d; });
+    var self = this;
     return {
+      cpWrite: s.cp === 'write', cpBreaking: s.cp === 'breaking', cpDone: s.cp === 'soil',
+      cpWords: s.cpWords || [], cpNote: s.cpNote || '',
+      cpType: function (e) { self.cpDraft = e && e.target ? String(e.target.value || '').slice(0, 280) : ''; },
+      cpGive: function () { self.cpGive(); },
+      cpAgain: function () { self.cpAgain(); },
       turns: turns, turnTitle: 'Coming round next: ' + turns[0].name.toLowerCase().replace('moon', 'Moon'),
       hemiNote: 'Solstice and equinox dates are approximate and shift by a day from year to year.',
       hemiChips: this.chipVals([['north', 'Northern Hemisphere'], ['south', 'Southern Hemisphere']], 'hemi'),

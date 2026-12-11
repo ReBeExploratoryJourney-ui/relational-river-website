@@ -205,6 +205,10 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .gopts{display:flex;flex-wrap:wrap;gap:8px}
 .gopt{font-family:Jost,sans-serif;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;cursor:pointer;border:none;border-radius:16px 12px 18px 11px;background:#E6E2F2;color:#2F2B28}
 .gopt.main{background:#F5E3B0}
+.gopt.explore{background:#CFE1E4}
+.gnote{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:16px;line-height:1.45;color:#4A433D;border-left:3px solid #9FD3DC;padding-left:12px}
+.gbubble.inhero .gnote{color:#EDE8F6;border-left-color:rgba(191,227,234,.7);text-shadow:0 1px 8px rgba(8,10,30,.85)}
+@media (max-width: 760px){.gnote{font-size:15px}}
 .gopt:hover,.gopt:focus-visible{outline:2px solid #2B4A5E;outline-offset:2px}
 .gfoot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6B625A}
 .glink{font-family:Jost,sans-serif;font-size:14px;background:none;border:none;color:#2B4A5E;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
@@ -489,7 +493,7 @@ class Component extends DCLogic {
       { at: 'The Well', node: 'The Well', text: 'And at the Well, people share what they can offer and ask for what they need. It works like stone soup: everyone brings a little, and together it becomes a meal.' },
       { at: 'moon', node: 'Moon', text: 'And above it all is Moon, who moves the waters, and us too. All our ancestors once lived in close relationship with the land and ecology they were a part of. RR is one way of remembering that.' },
       { at: 'ship', text: 'Up in the corner, my friend the Lighthouse beams onto a sailing vessel. Each week, alongside Springs from the Relational River, the vessel carries the name of a person or organisation RR is illuminating. Tap the ship to come aboard and meet them.' },
-      { at: 'moon', node: 'Moon', text: 'A few promises. What you share stays private unless you choose otherwise. Nothing is ranked. Indigenous voices are honored and illuminated wherever possible. Every project is credited and linked to its makers. RR offers ways in, then steps aside, so real relationships can grow out in the world.' }
+      { at: 'moon', node: 'Moon', noNote: true, text: 'A few promises. What you share stays private unless you choose otherwise. Nothing is ranked. Indigenous voices are honored and illuminated wherever possible. Every project is credited and linked to its makers. RR offers ways in, then steps aside, so real relationships can grow out in the world.' }
     ];
     var T = [
       ['Source', 'Everything begins here, at the Source. A few gentle questions help you become more aware of the relationships with the rest of the living world that we are always a part of: with trees, waters, creatures, places and more. There are no wrong answers, and you can come back any time. Or begin with whatever is already on your mind: there are many ways in.'],
@@ -522,7 +526,189 @@ class Component extends DCLogic {
       { at: 'Source', node: 'Source', text: 'Every river has headwaters, and so does this one. RR is offered by the Institute of Relational Being, co-founded by Joe Culhane together with the many Beings, human and more-than-human, who helped bring it to life. It carries the legacy of Schumacher College, where Joe studied Engaged Ecology. For more than thirty years the College lived at Dartington in Devon, beside the River Dart, and the Dart is part of this story too. In a way, this River is one of her tributaries.' },
       { at: 'Source', node: 'Source', text: 'Thank you for asking. Where would you like to go from here?', final: true }
     ];
+    // At each water Raven lands on (once per water per tour), one small thing from within that water.
+    var selfN = this, withNotes = function (list) {
+      var seen = {};
+      return list.map(function (bt) {
+        var k = bt.node || (bt.at === 'ship' ? 'ship' : null);
+        if (!k || bt.noNote || bt.final || bt.go || seen[k]) { return bt; }
+        seen[k] = 1;
+        var n = selfN.ravenNote(k);
+        return n ? Object.assign({}, bt, { note: n }) : bt;
+      });
+    };
+    deep = withNotes(deep); tour = withNotes(tour);
     return { voyage: this.voyageBeats(), find: [{ at: 'moon', text: 'What are you longing for today? Choose whatever feels closest.', find: true }], welcome: [{ at: 'moon', text: 'Hello, and welcome to the Relational River! I am Raven, and I would love to be your guide. Shall I tell you about the River, show you around, or help you find your way?', choice: true }], deep: pre.concat(deep, [end]), tour: pre.concat(tour, [end]), roots: roots };
+  }
+  // ---- What Raven brings up from each water ----
+  // One small provocation, observation or open question from within that part of the River, with a way
+  // to go and explore it. [text, where it leads, and optionally a sign that it has not been explored yet].
+  // The signs are read only from this device's Boat (see ravenUnexplored); with no Boat, any line may come.
+  ravenNotes() {
+    return {
+      'Source': [
+        ['At the Source, nobody is asked to get anything right. What shifts in you when a question has no wrong answer?', 'Main.dc.html'],
+        ['Some people wander in sideways, through El Niño, a houseplant or a crow. Whatever is already on your mind might be a way in too.', 'WaysIn.dc.html'],
+        ['The Source begins with where you are, and who else is here with you. It is a bigger question than it looks.', 'Main.dc.html#boat', 'began']
+      ],
+      'Springs': [
+        ['Every spring here has a closing date, and slips away once its doors close. What would you join if you knew it would not come round again?', 'Springs.dc.html#pool'],
+        ['Many of the springs are free, or pay what you can. Some were noticed by RR, and some were shared by people who simply wanted company.', 'Springs.dc.html'],
+        ['Around the spring-fed pool, the ones closing soonest drift downstream. Is there one you keep meaning to look at?', 'Springs.dc.html#pool']
+      ],
+      'Streams': [
+        ['A stream travels every day, quietly and without fuss. What in your ordinary day is already a practice, without being called one?', 'Streams.dc.html'],
+        ['Some practices here take five minutes and need nothing but a window. Watching clouds counts.', 'Streams.dc.html', 'tending'],
+        ['Some streams come round again at a new season or a new Moon, and feel different each time. Which would you like to meet again?', 'Streams.dc.html']
+      ],
+      'The Riparian': [
+        ['The Kinship Current flows in six bends, with one Being near you. Who has been quietly nearby all along, waiting to be met?', 'Riparian.dc.html#current', 'kin'],
+        ['Along the Riparian, the Whanganui River is a legal person, Te Awa Tupua. What might change if the water near you could speak where decisions are made?', 'Riparian.dc.html#te-awa-tupua'],
+        ['Who already speaks for your watershed? Often someone does, quietly, and has for years.', 'Riparian.dc.html#your-watershed'],
+        ['In the Council of All Beings, people take turns speaking for a river, a fox or a fern. Which Being might ask you to speak for them?', 'Riparian.dc.html#council-of-all-beings']
+      ],
+      'Tributaries': [
+        ['One of the tributaries is a newsletter called The Raven, by Patrick Mazza, about building the future in the places we live. I may be biased, but I think the name suits it.', 'Tributary.dc.html#the-raven', 'tribs'],
+        ['Glenn Albrecht found a word for a feeling many of us carry: solastalgia, homesickness while still at home. Is there a feeling about your place still waiting for a word?', 'Tributary.dc.html#glenn-albrecht'],
+        ['After each film here comes a quiet question: how did it land? Sometimes that question stays longer than the film.', 'Tributary.dc.html']
+      ],
+      'The Canyon': [
+        ['The last bend of the Canyon is left open on purpose. If you were to name this time, what would you call it?', 'Canyon.dc.html#bend-12', 'named'],
+        ['Further down the Canyon is the Eremocene, the Age of Loneliness. Who, or what, might you be missing without quite noticing?', 'Canyon.dc.html#bend-8'],
+        ['At the fork, the river splits toward the Ecozoic or the Technozoic. Nobody knows which way the water will go. Which pull do you feel?', 'Canyon.dc.html#bend-10'],
+        ['Glenn Albrecht says that once you start thinking about the Symbiocene, you are already in it. Are you?', 'Canyon.dc.html#bend-11']
+      ],
+      'The Swimming Hole': [
+        ['The Swimming Hole has a slow eddy called Outgrowing. What in your life might be asking to be composted rather than fixed?', 'SwimmingHole.dc.html#depth-6'],
+        ['At the oldest stones, Kyle Powys Whyte cautions that the language of crisis has often been used to hurry past care. What would it be like to meet these times without hurrying?', 'SwimmingHole.dc.html#depth-5'],
+        ['Some people only put their toes in at the edge, and that is a whole swim too. How are you arriving at the water today?', 'SwimmingHole.dc.html#depth-1'],
+        ['On the far bank, the Swimming Hole asks what you will carry out of the water. Nobody else needs to hear the answer.', 'SwimmingHole.dc.html#depth-8', 'carried']
+      ],
+      'Eddies': [
+        ['Behind a boulder, water curls back upstream. What keeps coming round to you, asking to be met again?', 'Eddies.dc.html'],
+        ['Grief about the world is one of the ways care shows itself. Is there something you have been carrying without setting it down?', 'Eddies.dc.html', 'eddy'],
+        ['The eddies return at turning points, like a new Moon or a new season. Gratitude tends to find its way in there too.', 'Eddies.dc.html']
+      ],
+      'Lakes': [
+        ['In a circle here, one person speaks at a time and the others listen without fixing, advising or commenting. When were you last listened to like that?', 'Lakes.dc.html', 'lake'],
+        ['Many circles open with a round of introductions: who we are, and a Being we are in relationship with. Which Being would you name?', 'Lakes.dc.html'],
+        ['Between gatherings, people carry a small practice outside: a Sit Spot, a picture made together, an evening with Moon.', 'Lakes.dc.html']
+      ],
+      'Islands of coherence': [
+        ['Some islands of coherence are as small as one kitchen table. What steadies the people around yours?', 'Islands.dc.html#idea', 'isle'],
+        ['Elinor Ostrom found eight conditions that help people care for what they share. Not one of them is about winning.', 'Islands.dc.html#cooperation'],
+        ['Glitch happens. When a system wobbles, small steady places can matter more than anyone expects.', 'Islands.dc.html#glitch'],
+        ['Coherence is not retreat. An island is also where seeds take root, and birds rest on their way somewhere else.', 'Islands.dc.html#care']
+      ],
+      'Waterfall': [
+        ['An idea offered to the falls is not saved or sent anywhere. What might you say if nobody were keeping it?', 'Waterfall.dc.html#idea'],
+        ['Water gathers quietly in the lake until it reaches an edge. Is something in you gathering toward an edge?', 'Waterfall.dc.html'],
+        ['Not every idea needs a plan. Some only want one small first step, or one person who cares about the same thing.', 'Waterfall.dc.html']
+      ],
+      'Local currents': [
+        ['Where does your watershed begin and end? Plenty of us have never been told the name of our nearest creek.', 'LocalCurrents.dc.html'],
+        ['Local currents only ever use a rough area, and you can wander without sharing one at all. Who might already be caring for the ground under your feet?', 'LocalCurrents.dc.html'],
+        ['The Beings of your watershed live here too, not only the people. Who lives near you that you have never quite been introduced to?', 'LocalCurrents.dc.html']
+      ],
+      'Channels': [
+        ['In the channels, action and rest belong together. What would a small act look like, with a real rest beside it?', 'Channels.dc.html'],
+        ['Seed keepers in East Clare and in Los Angeles keep living seed in circulation, on two shores. What is quietly being kept alive where you live?', 'Channels.dc.html'],
+        ['Start wherever you have the capacity today, even if it is very little. Small is a size too.', 'Channels.dc.html']
+      ],
+      'Estuary': [
+        ['An estuary is an ecotone, where fresh water meets salt and life gathers thickly. Where do your working days and the living world meet?', 'Estuary.dc.html'],
+        ['Some places are imagining Relational Resource Departments, tending the creek behind the office as well as the people inside. Who would be your two or three colleagues?', 'Estuary.dc.html'],
+        ['A meeting that starts outside is still a meeting. It might even be a better one.', 'Estuary.dc.html']
+      ],
+      'The Delta': [
+        ['Who breathes the air downstream of you? The Delta asks gently, and does not hurry the answer.', 'Delta.dc.html#threshold'],
+        ['Honour, without spectacle; solidarity, without saviours. What might standing with someone look like, without needing to be the hero?', 'Delta.dc.html#care'],
+        ['In the Delta, the Pacific Climate Warriors speak in their own words: “We are not drowning. We are fighting.”', 'Delta.dc.html#flourishing'],
+        ['There is a quiet room in the Delta called Your own place in the water. Where are you standing in the current, and who is downstream?', 'Delta.dc.html#tending', 'delta']
+      ],
+      'Confluences': [
+        ['At the confluences, RR points to kindred work rather than copying it. Where streams meet, the water grows.', 'Confluences.dc.html'],
+        ['There is a journey here about money as part of the living world. What does your money carry downstream?', 'CapitalJourney.dc.html'],
+        ['Each current here says plainly whether there is any partnership with RR. Honesty can be a kind of kinship too.', 'Confluences.dc.html']
+      ],
+      'The Harbour': [
+        ['Boats moor in the Harbour when their people would welcome company in the middle of something. What are you in the middle of?', 'Harbour.dc.html'],
+        ['Across the water lies Wooville, where the more mystical and magical offerings live. The fare is one sense of wonder.', 'Wooville.dc.html', 'wooville'],
+        ['In the Harbour you can send quiet thanks to a Boat. They will never know who sent it, only that someone was glad.', 'Harbour.dc.html']
+      ],
+      'Ocean': [
+        ['On the Ocean’s chart, currents run between wellsprings whose work is already connected. Which current would you follow?', 'Ocean.dc.html#chart', 'project'],
+        ['Some entries in the Ocean are marked “Shaped with them”, in their own words. Whose words would you like to hear next?', 'Ocean.dc.html'],
+        ['Each point of the Ocean’s compass is a theme. Which direction is calling to you today?', 'Ocean.dc.html#chart']
+      ],
+      'Groundwater': [
+        ['Some threads underground are documented, and some are only noticed by RR: a resonance, not a claim. Which two people or places do you sense belong together?', 'Groundwater.dc.html#mycelium'],
+        ['Groundwater joins springs that look separate on the surface. What in your life looks separate, yet might share the same water?', 'Groundwater.dc.html'],
+        ['Underground, one glowing thread leads to the next knot, and the next. It is a slow, curious way to wander.', 'Groundwater.dc.html#mycelium']
+      ],
+      'The Well': [
+        ['An old tale tells of travellers who made soup from a stone, and a village who brought the rest. What might you add to the pot?', 'Well.dc.html#pour', 'offer'],
+        ['At the Well, everyone who pours in can say what they need, too. Which comes harder to you, offering or asking?', 'Well.dc.html#draw'],
+        ['Reciprocity flows here in many currencies: an hour for an hour, your craft for mine, fair pay for good work.', 'Well.dc.html#reciprocity']
+      ],
+      'Moon': [
+        ['Moon’s pull on the water within us is tiny. The invitation is to notice, not to measure.', 'Moon.dc.html'],
+        ['Do you know where Moon is tonight, and Moon’s shape? It is a lovely thing to wonder about before looking.', 'Moon.dc.html'],
+        ['Some people keep a lunar journal, with one word for each night. What word would tonight be?', 'Moon.dc.html', 'lunar'],
+        ['Moon has been a companion to Earth for nearly as long as this living planet has been here. That is a long friendship.', 'Moon.dc.html']
+      ],
+      'ship': [
+        ['Aboard the vessel there is always a question to carry. It changes each week, and so might you.', 'Vessel.dc.html'],
+        ['The Lighthouse has beamed onto other vessels before this one. Their light does not go out when the beam moves on.', 'Vessel.dc.html']
+      ]
+    };
+  }
+  // A plain name for where a link leads, for screen readers.
+  placeOf(href) {
+    // Keys are written as page links so the build turns them into the same clean URLs as the hrefs.
+    var P = { 'Main.dc.html': 'the Source', 'WaysIn.dc.html': 'the ways in', 'Springs.dc.html': 'the springs', 'Streams.dc.html': 'the streams', 'Riparian.dc.html': 'the Riparian', 'Tributary.dc.html': 'the tributaries', 'Canyon.dc.html': 'the Canyon', 'SwimmingHole.dc.html': 'the Swimming Hole', 'Eddies.dc.html': 'the eddies', 'Lakes.dc.html': 'the lakes', 'Islands.dc.html': 'the islands of coherence', 'Waterfall.dc.html': 'the waterfall', 'LocalCurrents.dc.html': 'local currents', 'Channels.dc.html': 'the channels', 'Estuary.dc.html': 'the estuary', 'Delta.dc.html': 'the Delta', 'Confluences.dc.html': 'the confluences', 'CapitalJourney.dc.html': 'the Capital journey', 'Harbour.dc.html': 'the Harbour', 'Wooville.dc.html': 'Wooville', 'Ocean.dc.html': 'the ocean', 'Groundwater.dc.html': 'the groundwater', 'Well.dc.html': 'the Well', 'Moon.dc.html': 'Moon’s page', 'Vessel.dc.html': 'the illuminated vessel' };
+    return P[String(href || '').split('#')[0]] || 'that part of the River';
+  }
+  // Signs, from this device's Boat only, that a part of a water has not been explored yet.
+  ravenUnexplored() {
+    var b = null; try { b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); } catch (x) {}
+    if (!b || b.v !== 1) { return null; }
+    var arr = function (a) { return Array.isArray(a) ? a : []; };
+    var g = arr(b.gathered).map(function (x) { return x && x.id ? String(x.id) : ''; });
+    var hasG = function (p) { return g.some(function (id) { return id.indexOf(p) === 0; }); };
+    return {
+      began: !arr(b.began).length,
+      tending: !arr(b.tending).length,
+      kin: !(b.kin && b.kin.being),
+      named: !hasG('canyon:name-for-this-time'),
+      carried: !hasG('swimming-hole:carried'),
+      eddy: !hasG('eddy:'),
+      lake: !hasG('lake:'),
+      isle: !hasG('isle-'),
+      project: !hasG('project:'),
+      delta: !hasG('delta:tending'),
+      offer: !arr(b.offerings).length,
+      lunar: !(b.lunar && b.lunar.on),
+      wooville: !arr(b.wake).some(function (x) { return x && x.w === 'Wooville'; }),
+      tribs: !arr(b.log).some(function (x) { return x && x.w === 'Tributaries'; })
+    };
+  }
+  // One line per water for this tour, chosen once so it stays put while you move Back and Next,
+  // and chosen afresh next time Raven flies (gStart clears the choices), so repeat tours feel new.
+  ravenNote(k) {
+    this.gNotes = this.gNotes || {};
+    if (Object.prototype.hasOwnProperty.call(this.gNotes, k)) { return this.gNotes[k]; }
+    var pool = this.ravenNotes()[k] || [], u = this.ravenUnexplored(), last = (this.gNotesPrev || {})[k], pick = null;
+    var cand = pool;
+    if (u) {
+      var open = pool.filter(function (x) { return x[2] && u[x[2]]; });
+      cand = open.length ? open : pool.filter(function (x) { return !x[2]; });
+    }
+    if (cand.length > 1 && last) { var fresh = cand.filter(function (x) { return x[0] !== last; }); if (fresh.length) { cand = fresh; } }
+    if (cand.length) { pick = cand[Math.floor(Math.random() * cand.length)]; }
+    var n = pick ? { text: pick[0], href: pick[1], fresh: !!(u && pick[2] && u[pick[2]]) } : null;
+    this.gNotes[k] = n;
+    return n;
   }
   // ---- Launch your Boat: a voyage through the waters in your Boat's wake ----
   voyageBeats() {
@@ -531,8 +717,8 @@ class Component extends DCLogic {
       return [{ at: 'moon', text: 'There is no Boat on this device yet, so there is nowhere to sail from. You can build your Boat at the Source, then come back and set sail.', voyageEnd: true, recs: [{ label: 'Build your Boat at the Source', href: 'Main.dc.html#boat' }] }];
     }
     var order = (this.nodeNames && this.nodeNames.length) ? this.nodeNames : ['Source', 'Springs', 'Streams', 'The Riparian', 'Tributaries', 'The Canyon', 'The Swimming Hole', 'Eddies', 'Lakes', 'Islands of coherence', 'Waterfall', 'Local currents', 'Channels', 'Estuary', 'The Delta', 'Confluences', 'The Harbour', 'Ocean', 'Groundwater', 'The Well', 'Moon'];
-    var days = {}, allDays = {};
-    (Array.isArray(b.wake) ? b.wake : []).forEach(function (x) { if (x && x.w) { days[x.w] = (days[x.w] || 0) + 1; allDays[x.at] = 1; } });
+    var days = {};
+    (Array.isArray(b.wake) ? b.wake : []).forEach(function (x) { if (x && x.w) { days[x.w] = 1; } });
     var visited = order.filter(function (k) { return days[k]; });
     var log = (Array.isArray(b.log) ? b.log : []).filter(function (x) { return x && x.t; });
     var opened = {}; log.forEach(function (x) { if (x.w) { (opened[x.w] = opened[x.w] || []).push(x); } });
@@ -541,7 +727,7 @@ class Component extends DCLogic {
       var l = (opened[k] || []).slice().sort(function (a2, b2) { return (b2.at || '') < (a2.at || '') ? -1 : 1; });
       if (!l.length) { return ''; }
       var names = l.slice(0, 2).map(function (x) { return q(x.t); });
-      return ' Here you opened ' + (names.length > 1 ? names[0] + ' and ' + names[1] : names[0]) + (l.length > 2 ? ', and ' + (l.length - 2) + ' more' : '') + '.';
+      return ' Here you opened ' + (names.length > 1 ? names[0] + ' and ' + names[1] : names[0]) + (l.length > 2 ? ', among others' : '') + '.';
     };
     // Waters where something was opened count as visited too, even if the wake began later.
     Object.keys(opened).forEach(function (k) { if (!days[k] && order.indexOf(k) >= 0) { days[k] = 1; } });
@@ -549,7 +735,6 @@ class Component extends DCLogic {
     var tending = (b.tending || []).map(function (t) { return t.title ? '“' + t.title + '”' : ''; }).filter(Boolean);
     var moons = (b.moons || []).length, stars = (b.stars || []).length, gathered = (b.gathered || []).length, began = (b.began || []).length;
     var name = (b.name || '').trim(), boat = name ? 'Your Boat, ' + name + ',' : 'Your Boat';
-    var times = function (k) { var n = days[k]; return n > 1 ? ' You have come here on ' + n + ' different days.' : ''; };
     var list = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0]; };
     var R = {
       'Source': 'You began here, at the Source, noticing where you are and who is around you.' + (began ? ' Your answers are aboard, so you can see how they change over time.' : '') + ' Who feels closest to you today?',
@@ -572,15 +757,16 @@ class Component extends DCLogic {
       'Ocean': 'You sailed out to the ocean, to projects caring for land, water and people around the world.',
       'Groundwater': 'You noticed the groundwater, the quiet connections running underneath.',
       'The Well': 'You visited the Well, where gifts and needs meet, like stone soup.',
-      'Moon': 'You spent time with Moon, who moves the waters, and us too.' + (moons ? ' Your lunar journal holds ' + moons + (moons === 1 ? ' night.' : ' nights.') : '')
+      'Moon': 'You spent time with Moon, who moves the waters, and us too.' + (moons ? ' Your lunar journal is aboard, night by night.' : '')
     };
-    var beats = [];
-    var nd = Object.keys(allDays).length;
+    var beats = [], selfV = this;
+    // No tallies here: one gentle acknowledgement at the start, then at each water a reflection
+    // and one small thing from within that water (see ravenNote), never a count of visits.
     if (!visited.length) {
-      beats.push({ at: 'moon', node: 'Moon', text: boat + ' is ready to set sail, though it has not travelled far yet. That is a fine place to begin. Every river starts small.' });
+      beats.push({ at: 'moon', node: 'Moon', noNote: true, text: boat + ' is ready to set sail, though it has not travelled far yet. That is a fine place to begin. Every river starts small.' });
     } else {
-      beats.push({ at: 'moon', node: 'Moon', text: boat + ' is setting sail. ' + (nd ? 'Over ' + nd + (nd === 1 ? ' day' : ' days') + ' you' : 'You') + ' have visited ' + visited.length + (visited.length === 1 ? ' water' : ' waters') + ' of the River' + (log.length ? ', and opened ' + log.length + (log.length === 1 ? ' thing' : ' things') + ' along the way' : '') + '. Let us travel them together, from the Source toward the sea.' });
-      visited.forEach(function (k) { var t = R[k], tm = times(k) + openedLine(k), q = t.lastIndexOf('. '); if (tm && t.charAt(t.length - 1) === '?' && q > 0) { t = t.slice(0, q + 1) + tm + t.slice(q + 1); } else { t = t + tm; } beats.push({ at: k === 'Moon' ? 'moon' : k, node: k, text: t, voyage: true }); });
+      beats.push({ at: 'moon', node: 'Moon', noNote: true, text: boat + ' is setting sail. ' + (name ? 'It' : 'Your Boat') + ' remembers some of the waters you have wandered. Let us drift through them together, from the Source toward the sea.' });
+      visited.forEach(function (k) { var t = R[k], tm = openedLine(k), q = t.lastIndexOf('. '); if (tm && t.charAt(t.length - 1) === '?' && q > 0) { t = t.slice(0, q + 1) + tm + t.slice(q + 1); } else { t = t + tm; } var n = selfV.ravenNote(k); beats.push({ at: k === 'Moon' ? 'moon' : k, node: k, text: t, voyage: true, note: n }); });
     }
     // Gentle next steps: a few ways on, chosen from what is not yet in the Boat or the wake.
     var recs = [], has = function (k) { return !!days[k]; }, add = function (label, href) { if (recs.length < 3) { recs.push({ label: label, href: href }); } };
@@ -597,9 +783,9 @@ class Component extends DCLogic {
     if (!(b.lunar && b.lunar.on)) { add('Begin your lunar journal', 'Moon.dc.html'); }
     if (began && recs.length < 2) { add('Revisit the Source, and see what has changed', page['Source']); }
     var close = [];
-    if (gathered) { close.push('You have brought ' + gathered + (gathered === 1 ? ' thing' : ' things') + ' aboard.'); }
+    if (gathered) { close.push('What you have gathered is aboard too.'); }
     if (log.length) { close.push('Everything you opened is kept in your logbook, so you can find your way back to it.'); }
-    beats.push({ at: 'moon', node: 'Moon', voyageEnd: true, recs: recs, text: (close.length ? close.join(' ') + ' ' : '') + 'Every river meanders, and so do we. Wherever you are on this journey is a good place to be. There is no last water, and nobody is keeping score: the play goes on. ' + (recs.length ? 'If you would like a next bend, here are a few gentle ways on.' : 'Keep wandering, and come back to set sail whenever you like.') });
+    beats.push({ at: 'moon', node: 'Moon', noNote: true, voyageEnd: true, recs: recs, text: (close.length ? close.join(' ') + ' ' : '') + 'Every river meanders, and so do we. Wherever you are on this journey is a good place to be. There is no last water, and nobody is keeping score: the play goes on. ' + (recs.length ? 'If you would like a next bend, here are a few gentle ways on.' : 'Keep wandering, and come back to set sail whenever you like.') });
     return beats;
   }
   vBoat() {
@@ -780,7 +966,7 @@ class Component extends DCLogic {
     var self = this, b = this.gEls().bubble, g = this.g || {}, beats = this.guideScript()[g.seq] || [], beat = beats[g.idx];
     if (!b || !beat) { return; }
     var opts = [];
-    var mk = function (label, fn, main) { opts.push({ label: label, fn: fn, main: main }); };
+    var mk = function (label, fn, main, cls, aria) { opts.push({ label: label, fn: fn, main: main, cls: cls, aria: aria }); };
     if (beat.choice) {
       mk('Tell me about the River', function () { self.gGo('deep', 0); }, true); mk('Show me around', function () { self.gGo('tour', 0); }, true); mk('Find your way', function () { self.gGo('find', 0); }, true);
     } else if (beat.find && !this.gFound) {
@@ -803,12 +989,15 @@ class Component extends DCLogic {
       mk('Next', function () { self.gGo(g.seq, g.idx + 1); }, true);
       if (g.idx > 0) { mk('Back', function () { self.gGo(g.seq, g.idx - 1); }); }
       if (beat.go) { var go = beat.go; mk(go.label, function () { self.gStop(true); try { location.href = go.href; } catch (x) {} }); }
+      // A way into what Raven just brought up from this water. It ends the guide there, gently; Next stays.
+      if (beat.note && beat.note.href) { var nh = beat.note.href; mk('Care to explore more?', function () { self.gStop(true); try { location.href = nh; } catch (x) {} }, false, 'explore', 'Care to explore more? Opens ' + this.placeOf(nh) + ' and ends the guide'); }
     }
     b.innerHTML = '';
     var who = document.createElement('div'); who.className = 'gwho'; who.textContent = 'Raven'; b.appendChild(who);
     var p = document.createElement('p'); p.className = 'gtext'; p.textContent = (beat.find && this.gFound) ? (function (f) { var parts = f.links.map(function (x) { return x.label + ' for ' + x.why; }); return f.intro + ' ' + (parts.length > 1 ? parts.slice(0, -1).join(', ') + ' or ' + parts[parts.length - 1] : parts[0]) + '.'; })(this.gFound) : beat.text; b.appendChild(p);
+    if (beat.note && !beat.choice && !beat.final && !beat.find && !beat.voyageEnd) { var pn = document.createElement('p'); pn.className = 'gnote'; pn.textContent = beat.note.text; b.appendChild(pn); }
     var row = document.createElement('div'); row.className = 'gopts';
-    opts.forEach(function (o) { var btn = document.createElement('button'); btn.type = 'button'; btn.className = o.main ? 'gopt main' : 'gopt'; btn.textContent = o.label; btn.addEventListener('click', o.fn); row.appendChild(btn); });
+    opts.forEach(function (o) { var btn = document.createElement('button'); btn.type = 'button'; btn.className = (o.main ? 'gopt main' : 'gopt') + (o.cls ? ' ' + o.cls : ''); btn.textContent = o.label; if (o.aria) { btn.setAttribute('aria-label', o.aria); } btn.addEventListener('click', o.fn); row.appendChild(btn); });
     b.appendChild(row);
     var foot = document.createElement('div'); foot.className = 'gfoot';
     var count = document.createElement('span'); count.textContent = (beat.choice || beat.final || beat.find || beat.voyageEnd) ? '' : (g.idx + 1) + ' of ' + (beats.length - 1); foot.appendChild(count);
@@ -946,6 +1135,7 @@ class Component extends DCLogic {
     var self = this, e = this.gEls(); if (!e.rv) { return; }
     this.stopTour();
     this.gActive = true; this.gAt = null;
+    var prevN = {}, curN = this.gNotes || {}; Object.keys(curN).forEach(function (k) { if (curN[k]) { prevN[k] = curN[k].text; } }); this.gNotesPrev = prevN; this.gNotes = {};
     if (!this.keyFn) { this.keyFn = function (ev) { if (ev.key === 'Escape' && self.gActive) { self.gStop(); } }; document.addEventListener('keydown', this.keyFn); }
     if (!this.resizeFn) { this.resizeFn = function () { if (self.gActive && self.gAt && !self.raf) { var p = self.gPoint(self.gAt); if (p) { self.gPlace(p.x, p.y, 1); self.gBubble(); } } }; window.addEventListener('resize', this.resizeFn); }
     if (!this.anchorFn) {

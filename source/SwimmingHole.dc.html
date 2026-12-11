@@ -55,6 +55,20 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
 .holeart{border-radius:22px 30px 18px 26px}
 @media (max-width: 700px){h1{font-size:40px!important}}
+/* Raven's weather check, in the Outgrowing depth: for noticing, never scoring; nothing is kept. */
+.wx{background:#F5EEE1;padding:34px 36px;display:flex;flex-direction:column;gap:12px;color:#2F2B28;max-width:700px;box-sizing:border-box}
+.wxwho{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:0.1em;text-transform:uppercase}
+.wxraven{width:34px;height:34px;display:block;background:#2F2B28;border-radius:48% 52% 46% 54%;padding:3px;box-sizing:border-box}
+.wxh{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:22px;line-height:1.25}
+.wxp{margin:0;font-size:16px;line-height:1.55;font-style:italic}
+.wxopts{display:flex;flex-wrap:wrap;gap:10px}
+.wxopt{font-family:Jost,sans-serif;font-size:16px;color:#2F2B28;background:#FBF7EF;border:1.5px solid #8C8178;border-radius:18px 22px 16px 24px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}
+.wxopt:hover{background:#EDE4D3}
+.wxopt.on{background:#E6E2F2;border-color:#2F2B28;font-weight:600}
+.wxreply{display:flex;flex-direction:column;gap:8px;border-left:3px solid #9A5B32;padding:4px 0 4px 14px;animation:wxin .6s ease}
+@keyframes wxin{from{opacity:0}to{opacity:1}}
+.wxsmall{margin:0;font-size:14px;line-height:1.5;font-style:italic;color:#4A443F}
+@media (max-width: 700px){.wx{padding:34px 22px}}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -118,6 +132,20 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; font-style: italic">
 <sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
 </ul>
+<sc-if value="{{hasWx}}" hint-placeholder-val="{{ false }}">
+<section id="weather" class="torn tr wx" aria-labelledby="wxTitle">
+<div class="wxwho"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" class="wxraven"><span>A weather check, with Raven</span></div>
+<h3 id="wxTitle" class="wxh">When things feel shaky, which pull is strongest in you right now?</h3>
+<p class="wxp">I ask only so you can notice it. There is no right answer, nothing to score, and nothing is kept.</p>
+<div class="wxopts" role="group" aria-label="Which pull is strongest right now">
+<sc-for list="{{wxOpts}}" as="o" hint-placeholder-count="6"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+</div>
+<div role="status" aria-live="polite" class="wxsay">
+<sc-if value="{{wxHas}}" hint-placeholder-val="{{ false }}"><div class="wxreply"><p class="wxp" style="font-style: normal">{{wxSeen}}</p><p class="wxp"><b style="font-style: normal">A small way to soften it:</b> {{wxTry}}</p></div></sc-if>
+</div>
+<p class="wxsmall">Nothing you choose here is saved or sent. Come back whenever the weather in you changes. The four old reflexes are named in Peter Senge and Vanessa Machado de Oliveira’s essay, linked below.</p>
+</section>
+</sc-if>
 <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start" onClick="{{next}}">{{nextLabel}}</button></sc-if>
 </article>
 </section>
@@ -186,12 +214,12 @@ class Component extends DCLogic {
     var start = 0;
     try { var h = (location.hash || '').replace('#', ''); var m = /^depth-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(7, parseInt(m[1], 10) - 1)); } } catch (x) {}
     this.draft = '';
-    this.state = { i: start, note: '', needsBoat: false, inBoat: false };
+    this.state = { i: start, note: '', needsBoat: false, inBoat: false, wx: '' };
   }
   boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
   carryItem(v) { return { id: 'swimming-hole:carried', title: 'Carried out of the Swimming Hole: ' + v, kind: 'Swimming Hole · what you carried out', by: 'Carried by you, from the Swimming Hole', href: 'SwimmingHole.dc.html#depth-8' }; }
   go(k) {
-    this.setState({ i: k, note: '', needsBoat: false });
+    this.setState({ i: k, note: '', needsBoat: false, wx: '' });
     try { history.replaceState(null, '', '#depth-' + (k + 1)); } catch (x) {}
     setTimeout(function () { var el = document.getElementById('depth'); if (el && el.scrollIntoView) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } }, 60);
   }
@@ -264,7 +292,20 @@ class Component extends DCLogic {
     ];
     var bgs = ['#CFE1E4', '#F2D3BC', '#DCE6D2', '#E6E2F2'];
     var cur = S[i], last = S.length - 1;
+    // Raven's weather check for the four old reflexes (Outgrowing only). Held in memory for this visit; never saved or sent.
+    var WX = [
+      ['leader', 'Longing for a strong leader', 'When the ground moves, it is very human to wish someone sure would take the wheel.', 'Share one small decision with the people around you today, and notice how it feels to steer together.'],
+      ['control', 'Grasping for control', 'Holding on tight is how many of us learned to keep ourselves safe, and it is tiring.', 'Try loosening your grip on one small thing today and see what happens.'],
+      ['sides', 'Splitting into sides', 'When things wobble, an us and a them can feel like solid ground to stand on.', 'Listen to one person on the other side of something, for the sake of understanding rather than agreeing.'],
+      ['saviour', 'Casting saviours and victims', 'Hard times invite us to look for heroes and the helpless, and that story can hide how much each person carries, and can give.', 'Notice the strength in someone you might have seen only as needing rescue, and let yourself be helped as well as helpful.'],
+      ['none', 'None of these, today', 'Then perhaps the weather in you is fairly calm just now. I am glad.', 'Notice what is helping you feel steady, and thank them, whether a person, a place or a Being.'],
+      ['other', 'Something else', 'Thank you for noticing it. Every pull is worth meeting kindly.', 'Give it a name of your own, softly, and see whether it loosens a little once it is named.']
+    ];
+    var wxOn = null; WX.forEach(function (w) { if (w[0] === s.wx) { wxOn = w; } });
     return {
+      hasWx: i === 5,
+      wxOpts: WX.map(function (w) { var on = w[0] === s.wx; return { label: w[1], on: on ? 'true' : 'false', cls: on ? 'wxopt on' : 'wxopt', pick: function () { self.setState({ wx: on ? '' : w[0] }); } }; }),
+      wxHas: !!wxOn, wxSeen: wxOn ? wxOn[2] : '', wxTry: wxOn ? wxOn[3] : '',
       steps: S.map(function (st, k) { var on = k === i; return { n: String(k + 1), name: st[1], cls: on ? 'step on' : 'step', cur: on ? 'step' : 'false', pick: function () { self.go(k); } }; }),
       water: 'Depth ' + (i + 1) + ' of ' + S.length + ' · ' + cur[0], title: cur[2],
       paras: cur[3].map(function (t) { return { t: t }; }),
