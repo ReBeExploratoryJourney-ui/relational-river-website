@@ -184,12 +184,12 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var start = 0;
-    try { var h = (location.hash || '').replace('#', ''); var m = /^depth-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(6, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    try { var h = (location.hash || '').replace('#', ''); var m = /^depth-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(7, parseInt(m[1], 10) - 1)); } } catch (x) {}
     this.draft = '';
     this.state = { i: start, note: '', needsBoat: false, inBoat: false };
   }
   boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
-  carryItem(v) { return { id: 'swimming-hole:carried', title: 'Carried out of the Swimming Hole: ' + v, kind: 'Swimming Hole · what you carried out', by: 'Carried by you, from the Swimming Hole', href: 'SwimmingHole.dc.html#depth-7' }; }
+  carryItem(v) { return { id: 'swimming-hole:carried', title: 'Carried out of the Swimming Hole: ' + v, kind: 'Swimming Hole · what you carried out', by: 'Carried by you, from the Swimming Hole', href: 'SwimmingHole.dc.html#depth-8' }; }
   go(k) {
     this.setState({ i: k, note: '', needsBoat: false });
     try { history.replaceState(null, '', '#depth-' + (k + 1)); } catch (x) {}
@@ -234,6 +234,15 @@ class Component extends DCLogic {
         ['Chapter · Kyle Powys Whyte', 'Against Crisis Epistemology', 'From the Handbook of Critical Indigenous Studies (2021), edited by Aileen Moreton-Robinson, Linda Tuhiwai Smith, Chris Andersen and Steve Larkin.', 'https://papers.ssrn.com/abstract=3891125', 'Read the chapter'],
         ['Book · Tyson Yunkaporta', 'Sand Talk', 'How Indigenous thinking can help with global crises, from echidnas to evolution and cosmology to cooking.', 'https://www.textpublishing.com.au/books/sand-talk', 'See the book'],
         ['Book · Vanessa Machado de Oliveira', 'Hospicing Modernity', 'Facing humanity’s wrongs, and what that means for activism, with the Gesturing Towards Decolonial Futures collective.', 'https://decolonialfutures.net/hospicingmodernity/', 'Learn about the book']
+      ]],
+      ['A slow eddy', 'Outgrowing', 'Outgrowing: when fixing is part of the knot', [
+        'In a recent essay, The Problem with Problem Solving, the systems thinker Peter Senge and Vanessa Machado de Oliveira wonder whether what we call polycrisis or metacrisis may be better understood as the meta-consequences of modernity: the compounding, deferred costs of a way of living organised around separability, extraction and control. Within that way of seeing, they write, even well-meaning problem solving tends to repeat the very habits that made the predicament. Like a Chinese finger puzzle, the harder we pull, the tighter it holds.',
+        'They are clear that “this is not an argument against action.” Some problems have right answers and want fixing. Others ask for reflection, wisdom and changed relationship, and treating them as puzzles keeps them going. Alongside asking which solutions are needed, they ask: what are these times teaching us? They call the response outgrowing, “less like climbing and more like composting”: letting what has run its course break down into soil for what comes next.',
+        'They name four denials that hold the house of modernity up: of our part in harm, of the limits to growth on a finite planet, of our entanglement with the living metabolism of the Earth, and of how deeply the troubles are woven together. When things wobble, they notice four old reflexes too: longing for strong rulers, grasping for control, splitting into sides, and casting people as saviours or victims. Naming these gently, without blame, loosens their grip.',
+        'And they offer capacities to grow, as disciplines of unlearning rather than techniques: holding paradox, staying with not knowing, loosening control, staying in relationship without needing agreement, and discerning without falling into dogma, cynicism, despair or a rush to fix. Beside problem solving there is creating: bringing into being something you love. Relationship, they suggest, is not something we have to build. It is the condition we have always lived in, and the question is what in us has made it so hard to feel.'
+      ], 'If this feels like a lot, let it soak in slowly. Composting takes its own time.', ['Where in your life are you trying to fix something that may be asking to be outgrown?', 'Which of the old reflexes do you notice in yourself when things feel shaky?', 'What would you love to create, rather than make go away?'], [
+        ['Essay · Living Fieldbook Project', 'The Problem with Problem Solving', 'Peter Senge and Vanessa Machado de Oliveira on why the crises of our time cannot simply be fixed, and what might open when we acknowledge this. The first of three linked essays.', 'https://livingfieldbook.substack.com/p/the-problem-with-problem-solving-8d6', 'Read the essay'],
+        ['On the River · the Eddies', 'Grief, gratitude and returning', 'Places to pause, feel what is hard without being swept away, and begin again with gratitude.', 'Eddies.dc.html', 'Rest in the Eddies']
       ]],
       ['Floating', 'Float and rest', 'Floating: slowing down in urgent times', [
         'Lie back, and the water holds you. When Bayo Akomolafe invites us to slow down in urgent times, he does not mean doing nothing. He means deepening awareness: noticing the others in the room, the roots of things, and the paths hiding in what seems obvious.',

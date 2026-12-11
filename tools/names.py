@@ -82,6 +82,7 @@ CURATED = [
     [['Sonja Blignaut'], 'https://sonjablignaut.com/about/'],
     [['Care Motika'], 'https://www.caremotika.com/'],
     [['Fiona Hiscocks'], 'https://fionahiscocks.com/about'],
+    [['Peter Senge'], 'https://livingfieldbook.substack.com/p/the-problem-with-problem-solving-8d6'],
     [['Emily Johnsson', 'Wish Tree'], 'https://wishtree.life/'],
     [['Eliane Cohen'], 'https://www.siendonaturaleza.com/about-us'],
     [['Ben Roberts'], 'https://medium.com/@ben_roberts/kudos-for-your-commitment-to-shifting-the-funding-paradigm-for-networks-brendon-and-fito-bec58dd3ea08'],
