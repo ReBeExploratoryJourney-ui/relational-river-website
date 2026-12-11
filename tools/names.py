@@ -81,6 +81,7 @@ CURATED = [
     [['Joe Culhane'], 'https://joeculhane.iorb.earth'],
     [['Sonja Blignaut'], 'https://sonjablignaut.com/about/'],
     [['Care Motika'], 'https://www.caremotika.com/'],
+    [['Fiona Hiscocks'], 'https://fionahiscocks.com/about'],
     [['Eliane Cohen'], 'https://www.siendonaturaleza.com/about-us'],
     [['Ben Roberts'], 'https://medium.com/@ben_roberts/kudos-for-your-commitment-to-shifting-the-funding-paradigm-for-networks-brendon-and-fito-bec58dd3ea08'],
     [['David McCloskey', 'Cascadia Institute'], 'https://cascadia-institute.org/'],

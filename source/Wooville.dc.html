@@ -503,7 +503,11 @@ class Component extends DCLogic {
       { name: 'Joe Culhane', kicker: 'Eco-Cosmic Generalist and Field Guide · Laurel Canyon, Los Angeles',
         lantern: 'His lantern is a cosmic question mark, lit whenever The ‘I don’t know’ Radio Show is on the air.',
         text: 'The co-founder of the Institute of Relational Being (IRB), which he co-created with many Beings, and of RR. As an Eco-Cosmic Generalist and Field Guide, Joe wanders between ecology and cosmology, curious and happily unsure, helping to reveal potentially beneficial and regenerative ways forward. Through IRB he offers the Eco-Cosmic Field Guide, one-to-one sessions for exploring your mythical narrative in a co-creative and co-conspiratorial way, on a sliding scale that includes pay-what-you-can. He also hosts The ‘I don’t know’ Radio Show.',
-        links: [['The Eco-Cosmic Field Guide', 'https://joeculhane.iorb.earth/eco-cosmic-field-guide/'], ['Joe Culhane', 'https://joeculhane.iorb.earth'], ['The Institute of Relational Being', 'https://instituteofrelationalbeing.org']] }
+        links: [['The Eco-Cosmic Field Guide', 'https://joeculhane.iorb.earth/eco-cosmic-field-guide/'], ['Joe Culhane', 'https://joeculhane.iorb.earth'], ['The Institute of Relational Being', 'https://instituteofrelationalbeing.org']] },
+      { name: 'Fiona Hiscocks', kicker: 'Finding Our Way Together · online',
+        lantern: 'Her lantern is a storyteller’s lamp from Wales, lit for listening to the story that wants to be told next.',
+        text: 'A systems thinker and wayfinder who walks with people in midlife and with leaders through what she calls identity disruption: “when the old story stops making sense”. She began as an engineer at IBM, where she worked alongside Dave Snowden, then spent more than 25 years guiding people and organisations through change, and has known identity disruption twice herself. She works with story, systemic constellations, somatic practice and heart coherence, offers one-to-one coaching (with a free first conversation), workshops and talks, and is writing a book. Her free Energy Workbook is a gentle place to begin. A longtime connection of Joe from IRB, and a kindred wayfinder to Sonja up the lane.',
+        links: [['Fiona Hiscocks', 'https://fionahiscocks.com/about'], ['Finding Our Way Together', 'https://fionahiscocks.com/'], ['Work with Fiona', 'https://fionahiscocks.com/work-with-me']] }
     ];
     // Lanterns on the pier: springs whose own words carry a little magic, myth or ritual.
     var WOO = /\b(magic|magical|ritual|oracle|tarot|chant|chanting|mystic|mystical|myster|dream|enchant|witch|myth|mythic|spirit|sacred|sonic rewilding|whisper|soundscape)/i;
@@ -517,7 +521,7 @@ class Component extends DCLogic {
     // A house with no light in the window, on the far right of the hill. Knock three times.
     var self = this, k = this.state.knocks || 0;
     // The evening walk: where each Woo's lantern hangs along the lanes (left %, top %), and which have been visited.
-    var SPOT = [[10, 22], [29.5, 22], [70.5, 22], [90, 22], [10, 43], [29.5, 43], [70.5, 43], [90, 43], [10, 64], [29.5, 64], [70.5, 64], [90, 64]];
+    var SPOT = [[10, 22], [29.5, 22], [70.5, 22], [90, 22], [10, 43], [29.5, 43], [70.5, 43], [90, 43], [10, 64], [29.5, 64], [70.5, 64], [90, 64], [46, 86]];
     // A thirteenth Woo or more: until their house is drawn, they share a lane with an earlier one, offset a little (see docs/scenes.md).
     var spot = function (i) { var b = SPOT[i % SPOT.length], r = Math.floor(i / SPOT.length); return [b[0] + r * 4, b[1] + r * 5]; };
     var HB = [['M-58 0 V-78 L0 -122 L58 -78 V0 Z', 'M-68 -72 L0 -128 L68 -72', -104], ['M-50 0 V-96 L-6 -134 L52 -92 V0 Z', 'M-60 -90 L-6 -140 L62 -86', -114], ['M-60 0 V-70 Q0 -130 60 -70 V0 Z', 'M-70 -66 Q0 -140 70 -66', -90]];
