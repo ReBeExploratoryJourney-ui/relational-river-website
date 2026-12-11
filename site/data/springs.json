@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "springs": [
   {
    "id": "dtw-winter-2026",
@@ -170,6 +170,25 @@
    "cta": "Listen to the first lecture",
    "theme": "land",
    "cost": "free",
+   "found": "Shared by Joe"
+  },
+  {
+   "id": "singing-with-nightingales-2027",
+   "host": "Singing with Nightingales, with Sam Lee",
+   "hostHref": "https://samleesong.co.uk/projects/singing-with-nightingales-2/",
+   "title": "Singing with Nightingales, spring 2027",
+   "kind": "Evenings and nights in the woods, around a fire and beside a nightingale",
+   "fmt": "person",
+   "when": "Nights from Friday 9 April to Sunday 30 May 2027, most from 7pm to 1am, with some longer nights and sleep-outs",
+   "where": "Woodland in East Sussex, England",
+   "lang": "English",
+   "text": "Each spring nightingales fly from Sub-Saharan Africa to sing in the southern English woods, and folk singer Sam Lee and a small group of up to 35 gather to meet them. The evening begins around a fire, with an evening chorus walk, food cooked on the fire, songs and stories; then everyone walks silently, without lights, into the dark woods, where a guest musician improvises a duet with a nightingale. The project is at heart a conservation effort for a red-listed bird. Nights often sell out, and discounted tickets are offered through a bursary programme.",
+   "closes": "2027-05-30",
+   "href": "https://www.singingwithnightingales.co.uk/tickets",
+   "cta": "See the nights and book",
+   "theme": "land",
+   "cost": "paid",
+   "costNote": "From £125 a night, with bursary places",
    "found": "Shared by Joe"
   },
   {

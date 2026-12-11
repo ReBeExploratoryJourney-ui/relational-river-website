@@ -88,8 +88,11 @@ CURATED = [
     [['Ben Roberts'], 'https://medium.com/@ben_roberts/kudos-for-your-commitment-to-shifting-the-funding-paradigm-for-networks-brendon-and-fito-bec58dd3ea08'],
     [['David McCloskey', 'Cascadia Institute'], 'https://cascadia-institute.org/'],
     [['Patrick Mazza'], 'https://theraven.substack.com/'],
+    [['Sam Lee'], 'https://samleesong.co.uk/'],
+    [['Alana Hyde Bloom'], 'https://www.alanahydebloom.com/'],
     # Organisations and places with their own sites
     [['Institute of Relational Being'], 'https://instituteofrelationalbeing.org'],
+    [['Singing with Nightingales'], 'https://www.singingwithnightingales.co.uk/'],
     [['Buckminster Fuller Institute'], 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/'],
     [['Capital Institute'], 'https://capitalinstitute.org/regenerative-communities/'],
     [['Commonland'], 'https://www.commonland.com/'],

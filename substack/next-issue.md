@@ -34,3 +34,10 @@ Joe welcomed Fiona Hiscocks to Wooville on 10 December, along with Emily Johnsso
 ## Issue 4 or 5: Outgrowing, in the Swimming Hole
 
 Joe loved Peter Senge and Vanessa Machado de Oliveira's essay "The Problem with Problem Solving" (Living Fieldbook Project, https://livingfieldbook.substack.com/p/the-problem-with-problem-solving-8d6). The Swimming Hole now has an eighth depth, "Outgrowing" (relationalriver.org/swimming-hole#depth-6), on why the crises of our time cannot simply be fixed, and on outgrowing as "less like climbing and more like composting". In "New in the River", mention it in a sentence or two and link the essay. A possible small practice: notice one place in your life where you are trying to fix something that may be asking to be outgrown, and sit with it a few minutes without solving it.
+
+## Issue 4 or 5: two new Woos, Sam Lee and Alana Hyde Bloom, for New in the River
+
+Joe welcomed two new Woos to Wooville (relationalriver.org/wooville). Mention both in "New in the River", a sentence or two each:
+
+- **Sam Lee** (Voice and Way Alley, relationalriver.org/wooville#woo-sam-lee): a Mercury Prize-nominated folk singer, song collector and conservationist, whose Singing with Nightingales gathers small groups each spring around a fire in the Sussex woods, then walks silently into the dark, where musicians improvise duets with a nightingale. The 2027 season (9 April to 30 May) is bubbling up in the Springs. Link https://samleesong.co.uk/ and https://www.singingwithnightingales.co.uk/.
+- **Alana Hyde Bloom** (Root and Wild Lane, relationalriver.org/wooville#woo-alana-hyde-bloom): a women’s mentor and multi-disciplinary artist in Devon, a friend and colleague of Joe and IRB, whose Embodied Kinship mentoring is, in her words, “a body and nature based practice of relating”, and whose Bears Cave is a ritual theatre lab “for wanderers courting the muse”. Link https://www.alanahydebloom.com/.

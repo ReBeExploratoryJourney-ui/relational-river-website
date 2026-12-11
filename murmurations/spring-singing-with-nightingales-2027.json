@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Singing with Nightingales, spring 2027",
+  "description": "Each spring nightingales fly from Sub-Saharan Africa to sing in the southern English woods, and folk singer Sam Lee and a small group of up to 35 gather to meet them. The evening begins around a fire, with an evening chorus walk, food cooked on the fire, songs and stories; then everyone walks silently, without lights, into the dark woods, where a guest musician improvises a duet with a nightingale. The project is at heart a conservation effort for a red-listed bird. Nights often sell out, and discounted tickets are offered through a bursary programme. Nights from Friday 9 April to Sunday 30 May 2027, most from 7pm to 1am, with some longer nights and sleep-outs; Woodland in East Sussex, England; From £125 a night, with bursary places. Offered by Singing with Nightingales, with Sam Lee. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.singingwithnightingales.co.uk/tickets",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "evenings and nights in the woods, around a fire and beside a nightingale"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.singingwithnightingales.co.uk/tickets"
+  },
+  "expires_at": 1811721599
+}
