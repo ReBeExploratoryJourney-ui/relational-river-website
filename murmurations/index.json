@@ -1,6 +1,6 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
@@ -13,7 +13,6 @@
     "https://relationalriver.org/murmurations/spring-winters-whispers.json",
     "https://relationalriver.org/murmurations/spring-reith-2026-macfarlane.json",
     "https://relationalriver.org/murmurations/spring-singing-with-nightingales-2027.json",
-    "https://relationalriver.org/murmurations/spring-trp-lisbon.json",
     "https://relationalriver.org/murmurations/spring-trp-quebec.json",
     "https://relationalriver.org/murmurations/spring-trp-vancouver.json",
     "https://relationalriver.org/murmurations/spring-trp-americas.json",
