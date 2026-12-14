@@ -72,6 +72,9 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
 .aboard{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:rgba(251,247,239,0.55);border:1.5px dashed #2F2B28;border-radius:14px 18px 12px 16px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start;display:inline-flex;align-items:center;gap:8px}
 .aboard:hover{background:rgba(251,247,239,0.9)}
+/* Links to shared dawn choruses show only once some have arrived (js/dawn-chorus.js) */
+.dc-only{display:none!important}
+html.rr-dawn .dc-only{display:inline-flex!important}
 .aboard[aria-pressed="true"]{border-style:solid;background:#2F2B28;color:#FBF7EF}
 </style>
 </helmet>
@@ -115,7 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <ol class="steps"><sc-for list="{{it.steps}}" as="st" hint-placeholder-count="4"><li>{{st}}</li></sc-for></ol>
 </sc-if>
 <sc-if value="{{it.hasCredit}}" hint-placeholder-val="{{ false }}"><div class="minor">{{it.credit}}</div></sc-if>
-<sc-if value="{{it.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.href}}" class="lnk">{{it.cta}}</a></sc-if>
+<sc-if value="{{it.hasLink}}" hint-placeholder-val="{{ false }}"><a href="{{it.href}}" class="{{it.lnkCls}}">{{it.cta}}</a></sc-if>
 <sc-if value="{{it.hasLink2}}" hint-placeholder-val="{{ false }}"><a href="{{it.href2}}" class="lnk">{{it.cta2}}</a></sc-if>
 <sc-if value="{{it.hasAlso}}" hint-placeholder-val="{{ false }}"><div class="minor">{{it.also}}</div><a href="{{it.alsoHref}}" class="lnk">{{it.alsoCta}}</a></sc-if>
 <sc-if value="{{it.aboardHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{it.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{it.aboardOn}}" onClick="{{it.aboard}}">{{it.aboardLabel}}</button>
@@ -182,7 +185,7 @@ class Component extends DCLogic {
       return {
         aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard,
         kind: p.kind, title: p.title, text: p.text, meta: p.meta || '', steps: p.steps || [],
-        credit: p.credit || '', hasCredit: !!p.credit, href: p.href || '', cta: p.cta || '', hasLink: !!p.href, href2: p.href2 || '', cta2: p.cta2 || '', hasLink2: !!p.href2, also: p.also || '', alsoHref: p.alsoHref || '', alsoCta: p.alsoCta || '', hasAlso: !!p.also,
+        credit: p.credit || '', hasCredit: !!p.credit, href: p.href || '', lnkCls: p.dawnOnly ? 'lnk dc-only' : 'lnk', cta: p.cta || '', hasLink: !!p.href, href2: p.href2 || '', cta2: p.cta2 || '', hasLink2: !!p.href2, also: p.also || '', alsoHref: p.alsoHref || '', alsoCta: p.alsoCta || '', hasAlso: !!p.also,
         open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the steps' : (p.how || 'Show me how'),
         cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), bg: p.bg || bgs[k % bgs.length],
         toggle: function () { var o = {}; for (var x in open) { o[x] = open[x]; } o[p.id] = !on; self.setState({ open: o }); }
@@ -246,6 +249,25 @@ class Component extends DCLogic {
    "Notice the many sounds within the one sound.",
    "Remember that this water has travelled through clouds, soil and other Beings to reach you."
   ]
+ },
+ {
+  "id": "dawn",
+  "kind": "Listening",
+  "title": "Listen to a dawn chorus",
+  "time": "mid",
+  "where": "out",
+  "text": "Before first light, step outside or open a window, and listen as the Birds wake one by one. Each morning the chorus is a little different, and so are you.",
+  "meta": "Twenty minutes or so · outside, or at an open window, before first light",
+  "steps": [
+   "Find out when first light comes where you are, and settle in a little before.",
+   "Sit somewhere comfortable, wrap up warm, and let your eyes rest.",
+   "Listen for the first voice, then the next. Notice who sings from high up, who from low down, and who answers whom.",
+   "Stay until the chorus settles into the day, then thank the Birds before you go in."
+  ],
+  "credit": "ReBe, the Institute of Relational Being’s app, can keep a dawn chorus with you, and collaborators can choose to share a few minutes of their morning with the River, with people’s voices left out.",
+  "href": "#dawn-chorus",
+  "cta": "Hear mornings shared from ReBe",
+  "dawnOnly": true
  },
  {
   "id": "moon",
