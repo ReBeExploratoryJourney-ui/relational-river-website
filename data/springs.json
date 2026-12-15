@@ -824,6 +824,25 @@
    "cost": "free",
    "costNote": "Free; register on Eventbrite",
    "found": "Shared by Joe, from The Plant Initiative"
+  },
+  {
+   "id": "nature-institute-thinking-like-a-plant-2027",
+   "host": "The Nature Institute, with John Gouldthorpe",
+   "hostHref": "https://www.natureinstitute.org/",
+   "title": "Thinking Like a Plant: an introduction to a Goethean way of science",
+   "kind": "Online course",
+   "fmt": "online",
+   "when": "Tuesdays from 2 February to 27 April 2027, 12 noon Eastern (9am Pacific, 17:00 in the UK and Ireland)",
+   "where": "Online",
+   "lang": "English",
+   "text": "A weekly online course, the third series of The Nature Institute’s “Cultivating an Experiential Understanding of Self and World”, working through Craig Holdrege’s book Thinking Like a Plant. In their words, the Goethean approach is “first and foremost, a path of embodied and immediate encounter of the world”: slowing down to meet plants as they grow and change, and letting that way of seeing change us too.",
+   "closes": "2027-02-02",
+   "href": "https://www.natureinstitute.org/events/cultivating-an-experiential-understanding-of-self-and-world-an-introduction-to-a-goethean-way-of-science",
+   "cta": "See the course and register",
+   "theme": "see",
+   "cost": "paid",
+   "costNote": "Sliding scale, US$140 to US$420",
+   "found": "Shared by Joe, from The Plant Initiative’s December newsletter"
   }
  ]
 }

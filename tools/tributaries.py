@@ -30,6 +30,7 @@ STREAMS = [
  ('planetary-health','Planetary health courses','Courses','seed','k-learn'),
  ('permaculture','Permaculture, in many voices','Podcast, recordings and guides','leaf','k-listen k-learn'),
  ('field-dialogues','Field Dialogues','Conversations and syntheses','leaf','k-listen k-read'),
+ ('plant-voices','Voices for plants','Recorded talks and a film','leaf','k-watch k-listen'),
 ]
 
 def layout(streams):

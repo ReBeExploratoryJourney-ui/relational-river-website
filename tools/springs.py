@@ -226,6 +226,11 @@ SPRINGS = [
      'when': 'Wednesday 20 January 2027, 12 to 1pm Central (10 to 11am Pacific, 18:00 in the UK and Ireland)', 'where': 'Online, livestreamed and recorded', 'lang': 'English',
      'text': 'An hour-long online talk with Jennifer Sterling of the Aldo Leopold Foundation, moderated by Kate Brelje of The Plant Initiative, with time for questions. Aldo Leopold’s land ethic widens the circle of community to soils, waters, plants and animals; this conversation asks what it might mean to think like a plant, and where we humans belong among them. Recorded for anyone who cannot come live.',
      'closes': '2027-01-20', 'href': 'https://www.eventbrite.com/e/thinking-like-a-plant-aldo-leopolds-land-ethic-and-our-place-in-nature-tickets-2003794492267', 'cta': 'Register for the talk', 'theme': 'land', 'cost': 'free', 'costNote': 'Free; register on Eventbrite', 'found': 'Shared by Joe, from The Plant Initiative'},
+    {'id': 'nature-institute-thinking-like-a-plant-2027', 'host': 'The Nature Institute, with John Gouldthorpe', 'hostHref': 'https://www.natureinstitute.org/',
+     'title': 'Thinking Like a Plant: an introduction to a Goethean way of science', 'kind': 'Online course', 'fmt': 'online',
+     'when': 'Tuesdays from 2 February to 27 April 2027, 12 noon Eastern (9am Pacific, 17:00 in the UK and Ireland)', 'where': 'Online', 'lang': 'English',
+     'text': 'A weekly online course, the third series of The Nature Institute’s “Cultivating an Experiential Understanding of Self and World”, working through Craig Holdrege’s book Thinking Like a Plant. In their words, the Goethean approach is “first and foremost, a path of embodied and immediate encounter of the world”: slowing down to meet plants as they grow and change, and letting that way of seeing change us too.',
+     'closes': '2027-02-02', 'href': 'https://www.natureinstitute.org/events/cultivating-an-experiential-understanding-of-self-and-world-an-introduction-to-a-goethean-way-of-science', 'cta': 'See the course and register', 'theme': 'see', 'cost': 'paid', 'costNote': 'Sliding scale, US$140 to US$420', 'found': 'Shared by Joe, from The Plant Initiative’s December newsletter'},
 ]
 if __name__ == '__main__':
     data = {'updated': __import__('datetime').date.today().isoformat(), 'springs': SPRINGS}
