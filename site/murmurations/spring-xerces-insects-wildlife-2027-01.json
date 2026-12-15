@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Insects are Wildlife. Aren’t They?",
+  "description": "An hour-long online talk from the Xerces Society about their Insects are Wildlife campaign, with Rosemary Malfi and Sarina Jepsen. In some places, the laws that care for wild animals still leave out the beetles, bees, butterflies and other small Beings who hold so much of life together. A gentle way to meet them as wild neighbours, and to hear how people in different states are widening the circle of care. Thursday 14 January 2027, 10 to 11am Pacific (1pm Eastern, 18:00 in the UK and Ireland); Online, on Zoom; No fee is listed; register through Zoom. Offered by The Xerces Society for Invertebrate Conservation. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.xerces.org/events/insects-are-wildlife-arent-they",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "online talk",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.xerces.org/events/insects-are-wildlife-arent-they"
+  },
+  "expires_at": 1799971199
+}

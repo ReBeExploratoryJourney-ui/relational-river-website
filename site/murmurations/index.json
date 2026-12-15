@@ -1,6 +1,6 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
@@ -15,10 +15,8 @@
     "https://relationalriver.org/murmurations/spring-trp-quebec.json",
     "https://relationalriver.org/murmurations/spring-trp-vancouver.json",
     "https://relationalriver.org/murmurations/spring-trp-americas.json",
-    "https://relationalriver.org/murmurations/spring-biofi-deepdive-2026-12.json",
     "https://relationalriver.org/murmurations/spring-essense-imagination-2026-12.json",
     "https://relationalriver.org/murmurations/spring-xerces-invertebrates-2026-12.json",
-    "https://relationalriver.org/murmurations/spring-kincentric-governance-2026-12.json",
     "https://relationalriver.org/murmurations/spring-pham-2027-tokyo.json",
     "https://relationalriver.org/murmurations/spring-got-2027-myoho.json",
     "https://relationalriver.org/murmurations/spring-apc-2027-return-village.json",
@@ -34,7 +32,6 @@
     "https://relationalriver.org/murmurations/spring-hw-beautiful-economies-2027.json",
     "https://relationalriver.org/murmurations/spring-hw-forest-bathing-dawn-2027.json",
     "https://relationalriver.org/murmurations/spring-p4ne-nela-2027.json",
-    "https://relationalriver.org/murmurations/spring-governance-beyond-human-2026-12.json",
     "https://relationalriver.org/murmurations/spring-steward-ownership-qa-2026-12.json",
     "https://relationalriver.org/murmurations/spring-ley-12-gestures-2026.json",
     "https://relationalriver.org/murmurations/spring-otherwise-enlifenment-2026-12.json",
@@ -45,6 +42,9 @@
     "https://relationalriver.org/murmurations/spring-xerces-squash-bees-2027-02.json",
     "https://relationalriver.org/murmurations/spring-wtr-the-craft-2027.json",
     "https://relationalriver.org/murmurations/spring-gaia-regenerative-livelihoods-2027.json",
-    "https://relationalriver.org/murmurations/spring-gaia-bioregioning-2027.json"
+    "https://relationalriver.org/murmurations/spring-gaia-bioregioning-2027.json",
+    "https://relationalriver.org/murmurations/spring-xerces-insects-wildlife-2027-01.json",
+    "https://relationalriver.org/murmurations/spring-cpa-climate-cafe-2027-01.json",
+    "https://relationalriver.org/murmurations/spring-school-of-cracks-2027-garrison.json"
   ]
 }

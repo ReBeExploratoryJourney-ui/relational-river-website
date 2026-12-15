@@ -1,50 +1,58 @@
 {
  "vessel": {
-  "week": "2026-12-08",
-  "issue": 3,
-  "issueHref": "https://onrelationalbeing.substack.com/p/springs-from-the-relational-river-883",
-  "name": "More-Than-Human Life (MOTH) Program",
-  "short": "MOTH",
-  "host": "NYU School of Law",
-  "logo": "/_blob/b7d7bbd3c8e1ed7f74c0b33fdf72d004",
-  "logoAlt": "MOTH, NYU Law",
-  "href": "https://mothrights.org",
-  "lead": "Based at NYU School of Law, MOTH is, in their own words, “dedicated to the advancement of rights and well-being for humans, nonhumans” and the wider living world, bringing law together with science, the arts and many other ways of knowing.",
+  "week": "2026-12-15",
+  "issue": 4,
+  "issueHref": "",
+  "name": "Global Alliance for the Rights of Nature (GARN)",
+  "short": "GARN",
+  "host": "A worldwide network, since 2010",
+  "logo": "",
+  "logoAlt": "",
+  "href": "https://www.garn.org/",
+  "lead": "GARN is, in their own words, “a network of organizations and individuals committed to the implementation of legal systems” that respect and enforce the Rights of Nature. GARN founded and holds the International Rights of Nature Tribunal, where people speak for rivers, forests, oceans and the Beings who live in them.",
   "highlights": [
    {
-    "title": "More than rights: the four Rs",
-    "text": "In the MOTH Dispatch, the Earth rights lawyer César Rodríguez-Garavito sets three more Rs beside rights: responsibility, reciprocity (“responsibility in movement”) and reparation.",
-    "href": "Riparian.dc.html#more-than-rights",
-    "cta": "Read the four Rs in the Riparian"
+    "title": "Antarctica’s day in court",
+    "text": "In Cape Town, during Antarctica Week, the 7th International Rights of Nature Tribunal heard the Antarctica Case, with witnesses speaking for whales. On 2 December 2026 the Tribunal found “sufficient evidence to speak of ecocide”, called for a moratorium on krill fishing and endorsed the Antarctica Declaration.",
+    "href": "https://www.rightsofnaturetribunal.org/antarctica-tribunal-2026/",
+    "cta": "Read about the hearing"
    },
    {
-    "title": "The MOTH Dispatch",
-    "text": "A monthly newsletter of more-than-human rights, stories and research from the MOTH team and their collaborators.",
-    "href": "https://mothrights.org",
-    "cta": "Sign up on MOTH’s site"
+    "title": "The Universal Declaration for the Rights of Mother Earth",
+    "text": "The declaration the Tribunal draws on, which the Antarctica Declaration now stands beside.",
+    "href": "https://www.garn.org/universal-declaration-for-the-rights-of-mother-earth/",
+    "cta": "Read the declaration"
    },
    {
-    "title": "Underground Advocates, with SPUN",
-    "text": "MOTH works with SPUN, which maps the fungal networks underground, helping researchers carry fungal science into real protection.",
-    "href": "https://www.spun.earth/articles/launching-the-underground-advocates-program",
-    "cta": "About Underground Advocates"
+    "title": "Rights of Nature 101",
+    "text": "GARN’s training for anyone new to the Rights of Nature, the idea that rivers, forests and other Beings can hold rights in law.",
+    "href": "https://www.garn.org/ron-101/",
+    "cta": "Begin with RoN 101"
    },
    {
-    "title": "Kawsak Sacha, the Living Forest",
-    "text": "MOTH collaborates with the Kichwa People of Sarayaku, whose declaration speaks of their territory as the Living Forest, a living and conscious Being.",
-    "href": "https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/",
-    "cta": "Read the Kawsak Sacha declaration"
+    "title": "Conversations with Mother Nature",
+    "text": "GARN’s podcast, for listening on a walk, with recorded webinars on their YouTube channel too.",
+    "href": "https://www.garn.org/conversations-with-mother-nature/",
+    "cta": "Listen to the podcast"
    },
    {
-    "title": "Whales as persons",
-    "text": "He Whakaputanga Moana, the Declaration for the Ocean signed by Māori and Pacific leaders, recognises whales as persons, one of the responsibilities-first traditions MOTH credits.",
-    "href": "https://www.teaonews.co.nz/2024/03/28/maori-king-and-other-indigenous-pacific-leaders-sign-up-to-granting-whales-legal-personhood/",
-    "cta": "Read about He Whakaputanga Moana"
+    "title": "Antarctica’s case, in the Groundwater",
+    "text": "RR’s thread on the hearing, and on two friends of IRB who were there: Alessandro Mazzi, a witness for whales, and Georgina Campbell, who helped produce the festival.",
+    "href": "Groundwater.dc.html#thread-antarctica-tribunal",
+    "cta": "Follow the thread"
    }
   ],
-  "question": "What have you received today from the lives around you, and what might you give back?"
+  "question": "If the whales, or the river nearest you, could speak in a human court, what might they ask of us?"
  },
  "past": [
+  {
+   "name": "More-Than-Human Life (MOTH) Program",
+   "short": "MOTH",
+   "href": "https://mothrights.org",
+   "week": "2026-12-08",
+   "issue": 3,
+   "issueHref": "https://onrelationalbeing.substack.com/p/springs-from-the-relational-river-883"
+  },
   {
    "name": "Planet: Critical",
    "short": "Planet: Critical",

@@ -1,0 +1,199 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Wooville grows · Issue 4</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+</style>
+<style>
+  :root{ --sky-top:#141238; --sky-mid:#2A2160; --violet:#6A4F9A; --paper:#F5EEE1; --ink:#2A2233; --ink-soft:#5B4E5E;
+    --gold:#E9C46A; --lamp:#F6CF7A; --roof:#7A4E40; --wall:#E4D6BE; --path:#B49A7A; --green:#3F6B4E; --river:#3C8FA3; }
+  html,body{margin:0;background:var(--sky-top)}
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif}
+  svg{position:absolute;inset:0}
+  .head{position:absolute;left:56px;top:46px;color:var(--paper)}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .title{font:700 54px/1.05 'Averia Serif Libre',serif;margin:10px 0 8px}
+  .sub{font:italic 400 21px 'Averia Serif Libre',serif;opacity:.92;max-width:520px}
+  .sign{position:absolute;padding:8px 14px 9px;background:var(--paper);color:var(--ink);font:700 16px 'Averia Serif Libre',serif;box-shadow:0 4px 10px rgba(5,10,30,.4);white-space:nowrap}
+  .sign small{display:block;font:500 11px 'Jost';letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+  .badge{position:absolute;right:40px;bottom:30px;display:flex;align-items:center;gap:12px;color:var(--paper)}
+  .badge img{width:56px;height:56px}
+  .badge span{font:italic 15px 'Averia Serif Libre'}
+  .badge b{display:block;font:600 12px 'Jost';letter-spacing:.2em;text-transform:uppercase;font-style:normal;color:var(--gold)}
+</style></head><body>
+<div id="cover">
+<svg width="1456" height="816" viewBox="0 0 1456 816">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky-top)"/><stop offset="1" stop-color="var(--sky-mid)"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F6CF7A" stop-opacity=".75"/><stop offset="1" stop-color="#F6CF7A" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#F5EEE1" stop-opacity=".22"/><stop offset="1" stop-color="#F5EEE1" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1456" height="816" fill="url(#sky)"/>
+  <g id="stars"></g>
+  <circle cx="1250" cy="110" r="64" fill="url(#halo)"/><circle cx="1250" cy="110" r="32" fill="#2A3166"/><path id="moonlit" fill="#F3EBD8"/>
+  <!-- hills -->
+  <path d="M0 470 C 200 420 420 450 640 430 C 860 410 1080 440 1456 400 L1456 816 L0 816 Z" fill="#2E4B45"/>
+  <path d="M0 540 C 260 500 520 520 760 500 C 1000 480 1220 510 1456 480 L1456 816 L0 816 Z" fill="var(--green)"/>
+  <!-- the river at the foot of the town -->
+  <path d="M0 760 C 300 720 600 790 900 750 C 1150 718 1300 760 1456 740 L1456 816 L0 816 Z" fill="var(--river)" opacity=".9"/>
+  <g id="lanes"></g>
+  <g id="houses"></g>
+  <g id="lamps"></g>
+</svg>
+<div class="head">
+  <div class="kicker">New in the River · Issue #4</div>
+  <div class="title">Wooville grows<br>four lanes</div>
+  <div class="sub">and new lanterns lit for Fiona Hiscocks, Sam Lee and Alana Hyde Bloom</div>
+</div>
+<div id="signs"></div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"><span><b>relationalriver.org/wooville</b>from the Institute of Relational Being</span></div>
+</div>
+<script>
+let seed=1215; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+(function(){const cx=1250,cy=110,r=32,k=1-2*0.40,rx=Math.abs(k)*r;document.getElementById('moonlit').setAttribute('d',`M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx} ${cy+r} A${rx} ${r} 0 0 0 ${cx} ${cy-r} Z`);})();
+const st=document.getElementById('stars');
+for(let i=0;i<140;i++){const x=rnd()*1456,y=rnd()*430;el('circle',{cx:x.toFixed(0),cy:y.toFixed(0),r:(.6+rnd()*1.3).toFixed(1),fill:'#F5EEE1','fill-opacity':(.25+rnd()*.6).toFixed(2)},st);}
+// the square, and four lanes leading out from it
+const SQ=[740,600];
+const lanes=document.getElementById('lanes');
+el('ellipse',{cx:SQ[0],cy:SQ[1],rx:120,ry:46,fill:'var(--path)'},lanes);
+const L=[
+ ['Dreamers’ Lane','dreaming, story, enchantment',[[640,590],[470,560],[300,520],[130,500]],[200,420]],
+ ['Oracle Row','ritual and the old crafts',[[700,570],[640,520],[560,470],[500,445]],[470,370]],
+ ['Voice and Way Alley','voice, wayfinding, becoming human',[[790,570],[880,520],[990,470],[1090,440]],[930,360]],
+ ['Root and Wild Lane','soil, land, wild ethics',[[850,610],[1030,600],[1200,570],[1380,540]],[1150,470]],
+];
+const houses=document.getElementById('houses'), lamps=document.getElementById('lamps');
+const lit=[[1,'way'],[2,'way'],[3,'root']]; // three new lanterns, glowing brighter
+L.forEach(([name,about,pts,sign],li)=>{
+  let d=`M${SQ[0]} ${SQ[1]}`; pts.forEach(p=>d+=` L${p[0]} ${p[1]}`);
+  el('path',{d,fill:'none',stroke:'var(--path)','stroke-width':li==1?14:20,'stroke-linecap':'round','stroke-linejoin':'round'},lanes);
+  el('path',{d,fill:'none',stroke:'#CDB794','stroke-width':2,'stroke-dasharray':'6 10','stroke-linecap':'round'},lanes);
+  pts.slice(1).forEach((p,i)=>{ const side=(i%2?1:-1), s=li==1?.8:1; const x=p[0]+side*10, y=p[1]+(side<0?-26:24)*s;
+    const w=36*s,h=26*s; el('rect',{x:x-w/2,y:y-h,width:w,height:h,fill:'var(--wall)'},houses);
+    el('path',{d:`M${x-w/2-5} ${y-h} L${x} ${y-h-20*s} L${x+w/2+5} ${y-h} Z`,fill:'var(--roof)'},houses);
+    el('rect',{x:x-5*s,y:y-12*s,width:10*s,height:12*s,fill:'#4A3036'},houses);
+    const bright=(li==2&&i<2)||(li==3&&i==1);
+    el('circle',{cx:x+w/2+8,cy:y-h+4,r:bright?26:14,fill:'url(#glow)'},lamps);
+    el('circle',{cx:x+w/2+8,cy:y-h+4,r:bright?5:3.2,fill:'var(--lamp)'},lamps);
+  });
+  const s=document.createElement('div'); s.className='sign'; s.style.left=sign[0]+'px'; s.style.top=sign[1]+'px';
+  s.style.transform=`rotate(${((rnd()-.5)*5).toFixed(1)}deg)`; s.innerHTML=`${name}<small>${about}</small>`;
+  document.getElementById('signs').appendChild(s);
+});
+// lanterns round the square
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2,x=SQ[0]+Math.cos(a)*100,y=SQ[1]+Math.sin(a)*36;el('circle',{cx:x,cy:y,r:14,fill:'url(#glow)'},lamps);el('circle',{cx:x,cy:y,r:3,fill:'var(--lamp)'},lamps);}
+</script></body></html>

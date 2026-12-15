@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Climate Café Listening Circles",
+  "description": "Small listening circles, about ninety minutes long, where up to ten people can share what they feel about the changing climate, with two facilitators and no talks or advice. The Climate Psychology Alliance calls each one “a gentle container for the feelings we might struggle to voice elsewhere”. A place to set down grief, worry or numbness among others who feel it too, so no one has to carry it alone. For adults (18 and over). Through the winter, including Wednesday 6 January 2027, 7 to 8:30pm UK time (11am to 12:30pm Pacific); Mostly online, with some circles in person around the UK; Free; book a place through the events calendar. Offered by The Climate Psychology Alliance. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://climatepsychologyalliance.org/find-support/climate-cafe-listening-circles",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "listening circles",
+    "online",
+    "in person"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://climatepsychologyalliance.org/find-support/climate-cafe-listening-circles"
+  },
+  "expires_at": 1799279999
+}
