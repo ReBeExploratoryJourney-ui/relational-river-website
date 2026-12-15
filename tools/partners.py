@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PARTNERS = [
  {
+  "name": "Green School Bali",
+  "place": "Bali, Indonesia, with sister Green Schools in New Zealand and South Africa",
+  "text": "A school in Bali, opened in 2008 by John and Cynthia Hardy, where, in their words, “learning and nature thrive together”. Their mission is “to create a global community of learners, making our world sustainable”, and their campus also gathers educators, young changemakers and lifelong learners from around the world.",
+  "theme": "Earth-centred learning",
+  "k": "see",
+  "href": "https://bali.greenschool.org/",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Parayma",
   "place": "Online, with retreats in Switzerland",
   "text": "In their own words, “the support hub for changeworkers, social entrepreneurs, and aspiring systems change leaders”, founded by Nora Wilhelm. Free workshops and tools for seeing systems (the iceberg model, ecosystem maps, paradigm shifts), mentoring, a fellowship and gentle retreats for rest and reconnection, so the people tending change can keep tending themselves too. Their guided journal, Finding Purpose, Seeding Change, arrives in February 2027.",

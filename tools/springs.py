@@ -236,6 +236,11 @@ SPRINGS = [
      'when': 'Thursday 25 to Sunday 28 February 2027, from 6pm on Thursday until about 1:30pm on Sunday', 'where': 'Kloster Kappel, a former monastery on the Swiss Plateau', 'lang': 'English',
      'text': 'A weekend retreat for changeworkers, creatives and caretakers, in Parayma’s words, “to rest, reflect, and reconnect”. A chance to set down the work of tending change for a few days, in the quiet of Kloster Kappel, and to remember that the ones who care for the world need care too.',
      'closes': '2027-02-25', 'href': 'https://www.parayma.co/resource-retreat', 'cta': 'See the retreat', 'theme': 'grief', 'cost': 'paid', 'costNote': '220 CHF for Nora’s time and materials, plus your room at Kloster Kappel; need-based scholarships through Kloster Kappel', 'found': 'Shared by Joe'},
+    {'id': 'green-school-regeneration27', 'host': 'Green School Bali', 'hostHref': 'https://bali.greenschool.org/',
+     'title': '@ReGeneration27 Symposium', 'kind': 'Gathering on education and regeneration', 'fmt': 'hybrid',
+     'when': '24 to 28 February 2027 in person; live online sessions 25 to 27 February (Bali mornings), with recordings for a week', 'where': 'Green School Bali, Abiansemal, Bali, Indonesia, and online', 'lang': 'English',
+     'text': 'A gathering at Green School Bali for educators, young changemakers, researchers and lifelong learners, around a question in their words: “It’s time to reinvent how education drives solutions for our changing world.” Four days on a campus where learning and nature grow together, or the live morning sessions from wherever you are.',
+     'closes': '2027-02-24', 'href': 'https://bali.greenschool.org/regeneration27/', 'cta': 'See the symposium', 'theme': 'land', 'cost': 'paid', 'costNote': 'US$895 in person for the full four days, $325 for one day, $199 online for all three days; reduced rates for Indonesian educators', 'found': 'Shared by Joe'},
 ]
 if __name__ == '__main__':
     data = {'updated': __import__('datetime').date.today().isoformat(), 'springs': SPRINGS}

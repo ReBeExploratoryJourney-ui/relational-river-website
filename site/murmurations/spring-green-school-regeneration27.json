@@ -1,0 +1,28 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "@ReGeneration27 Symposium",
+  "description": "A gathering at Green School Bali for educators, young changemakers, researchers and lifelong learners, around a question in their words: “It’s time to reinvent how education drives solutions for our changing world.” Four days on a campus where learning and nature grow together, or the live morning sessions from wherever you are. 24 to 28 February 2027 in person; live online sessions 25 to 27 February (Bali mornings), with recordings for a week; Green School Bali, Abiansemal, Bali, Indonesia, and online; US$895 in person for the full four days, $325 for one day, $199 online for all three days; reduced rates for Indonesian educators. Offered by Green School Bali. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://bali.greenschool.org/regeneration27/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "gathering on education and regeneration",
+    "online",
+    "in person"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://bali.greenschool.org/regeneration27/"
+  },
+  "expires_at": 1803513599
+}
