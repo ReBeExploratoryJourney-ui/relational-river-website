@@ -805,6 +805,25 @@
    "costNote": "Fees are on the Garrison Institute’s booking page; their scholarship fund helps people who need support to attend",
    "found": "Noticed by RR, from the Garrison Institute’s events",
    "noticed": true
+  },
+  {
+   "id": "plant-initiative-leopold-2027-01",
+   "host": "The Plant Initiative, with the Aldo Leopold Foundation",
+   "hostHref": "https://plantinitiative.org/",
+   "title": "Thinking Like a Plant: Aldo Leopold’s Land Ethic and Our Place in Nature",
+   "kind": "Online talk",
+   "fmt": "online",
+   "when": "Wednesday 20 January 2027, 12 to 1pm Central (10 to 11am Pacific, 18:00 in the UK and Ireland)",
+   "where": "Online, livestreamed and recorded",
+   "lang": "English",
+   "text": "An hour-long online talk with Jennifer Sterling of the Aldo Leopold Foundation, moderated by Kate Brelje of The Plant Initiative, with time for questions. Aldo Leopold’s land ethic widens the circle of community to soils, waters, plants and animals; this conversation asks what it might mean to think like a plant, and where we humans belong among them. Recorded for anyone who cannot come live.",
+   "closes": "2027-01-20",
+   "href": "https://www.eventbrite.com/e/thinking-like-a-plant-aldo-leopolds-land-ethic-and-our-place-in-nature-tickets-2003794492267",
+   "cta": "Register for the talk",
+   "theme": "land",
+   "cost": "free",
+   "costNote": "Free; register on Eventbrite",
+   "found": "Shared by Joe, from The Plant Initiative"
   }
  ]
 }

@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PARTNERS = [
  {
+  "name": "The Plant Initiative",
+  "place": "Online, with talks, recordings and a podcast open to everyone",
+  "text": "Building, in their own words, “a movement to increase respect for plants”, whom they see as aware and intelligent Beings. Through free online talks (on the ethics of caring about plants, art made for other species, and corn as a partner and gift giver), a podcast, small grants to kindred groups and a Plant Networking group on Hylo, The Plant Initiative invites people to meet plants as relatives rather than resources.",
+  "theme": "Ways of seeing",
+  "k": "see",
+  "href": "https://plantinitiative.org/",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Global Alliance for the Rights of Nature (GARN)",
   "place": "A network of organisations and people in over 100 countries, on six continents",
   "text": "Since 2010, a global network working for laws that recognise the rights of natural communities, rather than treating nature as property. GARN founded and holds the International Rights of Nature Tribunal, where people speak for rivers, forests, oceans and the Beings who live in them, with Indigenous Peoples’ voices and solutions given particular weight. With the Antarctic Rights Initiative, GARN works for rights for Antarctica, and its Eco Jurisprudence Monitor tracks Earth-centred laws around the world.",
