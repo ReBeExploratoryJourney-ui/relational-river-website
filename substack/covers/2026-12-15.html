@@ -131,7 +131,7 @@
   .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
   .title{font:700 46px/1.05 'Averia Serif Libre',serif;margin:8px 0 6px}
   .sub{font:italic 400 19px 'Averia Serif Libre',serif;opacity:.92}
-  .moonlabel{position:absolute;left:840px;top:160px;width:180px;text-align:center;color:var(--paper);font:500 13px/1.3 'Jost';letter-spacing:.06em;opacity:.88}
+  .moonlabel{position:absolute;left:750px;top:160px;width:180px;text-align:center;color:var(--paper);font:500 13px/1.3 'Jost';letter-spacing:.06em;opacity:.88}
   .badge{position:absolute;left:34px;bottom:26px;display:flex;align-items:center;gap:12px;color:var(--ink)}
   .badge img{width:62px;height:62px}
   .badge span{font:italic 15px 'Averia Serif Libre';color:#26304F}
@@ -151,7 +151,7 @@
 <svg class="scene" width="1456" height="816" viewBox="0 0 1456 816">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="var(--sky-top)"/><stop offset=".6" stop-color="var(--sky-mid)"/><stop offset="1" stop-color="#2B2F66"/>
+      <stop offset="0" stop-color="#22406E"/><stop offset=".45" stop-color="#4A6F9C"/><stop offset=".72" stop-color="#C9B6B0"/><stop offset=".82" stop-color="#F3C9A0"/>
     </linearGradient>
     <linearGradient id="aur1" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="var(--aurora2)" stop-opacity="0"/><stop offset=".55" stop-color="var(--aurora)" stop-opacity=".75"/><stop offset="1" stop-color="var(--aurora)" stop-opacity="0"/>
@@ -166,7 +166,7 @@
       <stop offset="0" stop-color="#2E7F93"/><stop offset=".75" stop-color="var(--river)"/><stop offset="1" stop-color="var(--sea-light)"/>
     </linearGradient>
     <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="var(--sea-light)"/><stop offset="1" stop-color="var(--sea)"/>
+      <stop offset="0" stop-color="#6E97B8"/><stop offset=".3" stop-color="#3D6E96"/><stop offset="1" stop-color="var(--sea)"/>
     </linearGradient>
     <linearGradient id="snowg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="var(--ice)"/><stop offset=".6" stop-color="var(--snow)"/><stop offset="1" stop-color="var(--snow-shade)"/>
@@ -176,6 +176,7 @@
     </linearGradient>
     <mask id="rivermask" maskUnits="userSpaceOnUse" x="0" y="0" width="1456" height="816"><rect width="1456" height="816" fill="url(#fadeg)"/></mask>
     <filter id="aurblur" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+    <radialGradient id="sunglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1C9" stop-opacity=".9"/><stop offset="1" stop-color="#F3C9A0" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="1456" height="816" fill="url(#sky)"/>
   <g id="stars"></g>
@@ -183,9 +184,11 @@
   <g id="aurora"></g>
 
   <!-- Moon, waxing crescent nearing first quarter: lit on the right -->
-  <circle cx="930" cy="112" r="72" fill="url(#halo)"/>
-  <circle cx="930" cy="112" r="36" fill="#2A3166"/>
-  <path id="moonlit" fill="#F3EBD8"/>
+  <circle cx="840" cy="112" r="36" fill="#5C7FAA" opacity=".55"/>
+  <path id="moonlit" fill="#F3EBD8" opacity=".92"/>
+  <!-- midnight sun, low over the ice -->
+  <circle cx="1330" cy="500" r="150" fill="url(#sunglow)"/>
+  <circle cx="1330" cy="500" r="28" fill="#FBE3A6"/>
 
   <!-- far mountains of ice and the open sea, bottom right -->
   <path d="M840 520 L905 470 L950 500 L1010 440 L1075 495 L1130 455 L1200 505 L1270 470 L1340 512 L1456 480 L1456 560 L840 560 Z" fill="var(--snow-deep)" opacity=".75"/>
@@ -211,9 +214,9 @@
 <div class="head">
   <div class="kicker">Issue #4 · 15 December 2026</div>
   <div class="title">Springs from the<br>Relational River</div>
-  <div class="sub">toward the Solstice, where whales have a voice</div>
+  <div class="sub">Antarctica in the long light, where whales have a voice</div>
 </div>
-<div class="moonlabel">Waxing Moon<br>first quarter 16–17 Dec</div>
+<div class="moonlabel">Waxing Moon by day<br>first quarter 16–17 Dec</div>
 <div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"><span><b>relationalriver.org/springs</b>from the Institute of Relational Being</span></div>
 <div id="tags"></div>
 </div>
@@ -224,9 +227,9 @@ const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
 
 // Moon: lit fraction about 0.36, lit on the right (as seen from the north).
-(function(){ const cx=930, cy=112, r=36, k=1-2*0.40; // terminator ellipse half-width
+(function(){ const cx=840, cy=112, r=36, k=1-2*0.40; // terminator ellipse half-width
   const rx=Math.abs(k)*r; const sweep = k>0 ? 0 : 1;
-  document.getElementById('moonlit').setAttribute('d', `M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx} ${cy+r} A${rx} ${r} 0 0 ${sweep} ${cx} ${cy-r} Z`);
+  document.getElementById('moonlit').setAttribute('d', `M${cx} ${cy-r} A${r} ${r} 0 0 0 ${cx} ${cy+r} A${rx} ${r} 0 0 ${1-sweep} ${cx} ${cy-r} Z`);
 })();
 
 // River: sweeping S-curves from the spring to the sea.
@@ -283,16 +286,13 @@ const veil = (x0, x1, top, h, wav, fill, op) => {
   d+=` L ${x1} ${top+h}`;
   for(let i=n-1;i>=0;i--){ const x=x0+(x1-x0)*i/n; d+=` L ${x} ${top+h+Math.sin(i*1.3)*wav}`; }
   d+=' Z'; el('path',{d,fill,opacity:op},au); };
-veil(520,1300,70,330,20,'url(#aur1)',.85);
-veil(600,1380,40,300,26,'url(#aur2)',.7);
-veil(700,1250,110,360,16,'url(#aur1)',.55);
 // Stars
 const stars = document.getElementById('stars');
-for (let i=0;i<150;i++){ const x=rnd()*1456, y=rnd()*560; el('circle',{cx:x.toFixed(0),cy:y.toFixed(0),r:(.6+rnd()*1.4).toFixed(1),fill:'#F5EEE1','fill-opacity':(.25+rnd()*.6).toFixed(2)},stars); }
+for (let i=0;i<0;i++){ const x=rnd()*1456, y=rnd()*560; el('circle',{cx:x.toFixed(0),cy:y.toFixed(0),r:(.6+rnd()*1.4).toFixed(1),fill:'#F5EEE1','fill-opacity':(.25+rnd()*.6).toFixed(2)},stars); }
 
 // A few small snowy conifers along the banks
 const trees = document.getElementById('trees');
-[[360,180,22],[450,240,18],[60,300,20],[560,640,18],[700,560,16],[120,640,22]].forEach(([x,y,h])=>{
+[].forEach(([x,y,h])=>{
   el('rect',{x:x-1.5,y:y,width:3,height:6,fill:'#3A2E2A'},trees);
   el('path',{d:`M${x} ${y-h} L${x+h*.45} ${y} L${x-h*.45} ${y} Z`,fill:'#3F6B4E'},trees);
   el('path',{d:`M${x} ${y-h} L${x+h*.2} ${y-h*.5} L${x-h*.2} ${y-h*.5} Z`,fill:'var(--ice)'},trees); });

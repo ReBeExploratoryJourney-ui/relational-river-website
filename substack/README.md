@@ -37,7 +37,7 @@ Before finishing, look at this week's cover next to last week's. If they could b
 | Date | Issue | Landscape and sky | Moon | Feature |
 | --- | --- | --- | --- | --- |
 | 2026-12-08 | 3 | Layered canyon walls opening onto green hills, a starry pre-dawn sky with peach first light | New Moon (dark disc, faint rim) | The Canyon |
-| 2026-12-15 | 4 | Polar night: snowy drifts and conifers, an S-curving river meeting an icy sea with floes, aurora as soft blended veils in green and violet | Waxing, near first quarter (lit on the right) | Whales (a spout and a fluke), for Antarctica's case |
+| 2026-12-15 | 4 | Antarctica in December's midnight sun: snowfields with no trees, an S-curving river meeting an icy sea with floes, a low sun glowing behind ice peaks under a clear blue sky (no stars, no aurora: the far south has no dark nights in December) | Waxing by day, near first quarter, lit on the left as seen from the south | Whales (a spout and a fluke), for Antarctica's case |
 
 (This small log helps the next cover differ; it lives here for Claude, not in the Substack note.)
 
