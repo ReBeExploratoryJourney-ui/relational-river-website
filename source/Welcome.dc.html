@@ -918,10 +918,10 @@ class Component extends DCLogic {
       var nowT = ts - t0, wantLeft = facingLeft;
       var nearEnd = endFace !== null && t > 0.85;
       if (nearEnd) { wantLeft = endFace; }
-      else if (!facingLeft && vx < -0.6) { wantLeft = true; }
-      else if (facingLeft && vx > 0.6) { wantLeft = false; }
+      else if (!facingLeft && vx < -1.1) { wantLeft = true; }
+      else if (facingLeft && vx > 1.1) { wantLeft = false; }
       var forced = nearEnd;
-      if (wantLeft !== facingLeft && (forced || nowT - lastTurn > 1100)) { facingLeft = wantLeft; lastTurn = nowT; rv.classList.toggle('flip', facingLeft); }
+      if (wantLeft !== facingLeft && (forced || nowT - lastTurn > 1600)) { facingLeft = wantLeft; lastTurn = nowT; rv.classList.toggle('flip', facingLeft); }
       var pitch = Math.max(-0.38, Math.min(0.38, Math.atan2(vy, Math.abs(vx) + 0.9))) - 0.09 * (self.gRoll == null ? -1 : self.gRoll);
       var target = facingLeft ? -pitch : pitch;
       rot += (target - rot) * 0.05;
@@ -929,7 +929,7 @@ class Component extends DCLogic {
       self.gRot = rot;
       var climbing = vy < -0.45 && t < 0.97;
       rv.classList.toggle('climb', climbing);
-      rv.classList.toggle('glide', !climbing && ((dur > 2600 && t > 0.25 && t < 0.72) || vy > 0.6));
+      rv.classList.toggle('glide', !climbing && ((dur > 2600 && t > 0.25 && t < 0.72) || vy > 0.6 || t > 0.84)); // wings spread to land
       var sc = s1 < s0 ? s0 + (s1 - s0) * Math.pow(e, 1.6) : s0 + (s1 - s0) * Math.min(1, e * 1.8);
       if (opts.at) { var cur = self.gPoint(opts.at); if (cur) { var ee = t * t * (3 - 2 * t); pt = { x: pt.x + (cur.x - end.x) * ee, y: pt.y + (cur.y - end.y) * ee }; } }
       self.gPlace(pt.x, pt.y, sc, rot);
@@ -944,16 +944,34 @@ class Component extends DCLogic {
     };
     this.raf = requestAnimationFrame(step);
   }
+  // Fly to the next stop the way a Raven would: lift off the perch, soar out and around in a wide,
+  // easy arc, then come in from the side so Raven glides down facing the next card (or the middle of the
+  // map), wings spread for landing. Short hops stay short.
   gFly(to, opts, done) {
     opts = opts || {};
     var from = this.gPos || to;
     if (!to) { if (done) { done(); } return; }
     var dist = Math.hypot(to.x - from.x, to.y - from.y);
     if (dist < 6) { this.gPlace(to.x, to.y, opts.toScale || 1, 0); if (done) { done(); } return; }
-    var lift = opts.lift != null ? opts.lift : 40 + dist * 0.16;
-    var L0 = this.gEls().layer.getBoundingClientRect(), topSafe = -L0.top + 70;
-    var mid = { x: (from.x + to.x) / 2, y: Math.max(topSafe, Math.min(from.y, to.y) - lift) };
-    this.gPath([from, mid, to], { fromScale: opts.fromScale, toScale: opts.toScale, speed: 0.22, minDur: 1500, maxDur: 5200, follow: opts.follow, face: opts.face || null, at: opts.at, onLift: opts.onLift, camTo: opts.camTo }, done);
+    var L0 = this.gEls().layer.getBoundingClientRect(), topSafe = -L0.top + 70, W = L0.width;
+    var faceLeft = opts.faceTo ? (opts.faceTo.x < to.x - 4) : (to.x > W * 0.55);
+    var side = faceLeft ? 1 : -1; // come in from this side (+1: from the right), so Raven lands facing the other way
+    var clampX = function (x) { return Math.max(36, Math.min(W - 36, x)); };
+    var dir = to.x >= from.x ? 1 : -1;
+    var takeoff = { x: from.x + dir * 16, y: from.y - 38 };
+    // A long, shallow glide in to land, so the end of the flight is one smooth line, with no hook.
+    var approach = { x: clampX(to.x + side * 70), y: to.y - 46 };
+    var pts;
+    if (dist < 130) {
+      pts = [from, takeoff, { x: clampX((from.x + to.x) / 2 + side * 50), y: Math.max(topSafe, Math.min(from.y, to.y) - 80) }, approach, to];
+    } else {
+      var swing = Math.min(220, 170 + dist * 0.08);
+      var apex = { x: clampX(to.x + side * swing), y: Math.max(topSafe, Math.min(from.y, to.y) - 60 - dist * 0.14) };
+      // ease out toward the apex, rather than climbing straight up into it
+      var mid = { x: (takeoff.x + apex.x) / 2, y: Math.max(topSafe, Math.min(takeoff.y, apex.y) - 40) };
+      pts = Math.abs(apex.x - takeoff.x) > 140 ? [from, takeoff, mid, apex, approach, to] : [from, takeoff, apex, approach, to];
+    }
+    this.gPath(pts, { fromScale: opts.fromScale, toScale: opts.toScale, speed: 0.24, minDur: 2200, maxDur: 6400, follow: opts.follow, face: faceLeft ? 'left' : 'right', at: opts.at, onLift: opts.onLift, camTo: opts.camTo }, done);
   }
   gPerch(at) {
     var rv = this.gEls().rv; if (!rv) { return; }
@@ -1054,7 +1072,8 @@ class Component extends DCLogic {
       if (!self.gActive) { return; }
       var pdx = self.gPanDx(el), to = self.gPoint(beat.at); if (to && pdx) { to = { x: to.x - pdx, y: to.y }; }
       if (seq === 'voyage' && self.vAt && to && self.gPos) { var dd = Math.hypot(to.x - self.gPos.x, to.y - self.gPos.y); self.vSail(beat.at, false, Math.max(1500, Math.min(5200, dd * 1.25 / 0.22))); }
-      self.gFly(to, { at: beat.at, camTo: self.gCamFor(to), onLift: pdx ? function () { self.gMapPan(el, pdx); } : null }, show);
+      var nbs = self.guideScript()[seq] || [], nb = nbs[idx + 1], nxt = nb && nb.at && nb.at !== beat.at ? self.gPoint(nb.at) : null; if (nxt && pdx) { nxt = { x: nxt.x - pdx, y: nxt.y }; }
+      self.gFly(to, { at: beat.at, faceTo: nxt, camTo: self.gCamFor(to), onLift: pdx ? function () { self.gMapPan(el, pdx); } : null }, show);
     }, this.still() ? 30 : 60);
   }
   // On phones, slide the map sideways (at once) so the destination is in view before flying.
