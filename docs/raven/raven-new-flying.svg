@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 0 370 300" width="420" height="323">
+<defs><linearGradient id="rvBodyF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2244"/><stop offset="0.45" stop-color="#121428"/><stop offset="0.75" stop-color="#2A3772"/><stop offset="1" stop-color="#0D0E1C"/></linearGradient>
+<linearGradient id="rvFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121428"/><stop offset="1" stop-color="#232D5E"/></linearGradient></defs>
+<g stroke="rgba(178,192,245,.75)" stroke-width="3" stroke-linejoin="round">
+<path id="farwing" fill="url(#rvFar)" d="M280 172 C 280 204 268 230 254 262 L 244 252 L 240 276 L 230 262 L 224 284 L 214 268 L 206 286 L 200 266 L 188 280 L 190 256 C 196 228 198 198 196 168 Z"/>
+<path id="body" fill="url(#rvBodyF)" d="M418 150 C 404 141 388 134 372 130 C 358 118 336 116 320 126 C 290 128 236 128 190 136 L 166 136 L 104 116 L 88 144 L 104 172 L 166 158 L 190 160 C 236 180 296 186 324 176 L 330 184 L 336 175 L 343 182 L 347 169 C 364 166 382 160 398 155 C 406 153 412 152 418 150 Z"/>
+<path id="nearwing" fill="url(#rvBodyF)" d="M306 130 C 300 88 276 50 236 18 L 226 30 L 216 8 L 206 28 L 196 8 L 188 32 L 176 16 L 174 42 L 160 32 L 162 58 L 150 54 C 168 84 190 112 198 136 Z"/>
+</g>
+<path d="M300 128 C 292 94 270 62 236 34 M268 130 C 256 100 234 74 206 50 M236 134 C 222 108 200 86 176 66" stroke="#8C9BE0" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M372 146 L 414 151" stroke="#3A4A94" stroke-opacity=".7" stroke-width="1.6"/>
+<circle cx="362" cy="138" r="4.4" fill="#F5EEE1"/><circle cx="363" cy="138" r="2.5" fill="#0D0E1C"/>
+</svg>
