@@ -13,6 +13,8 @@ Each week (the scheduled Springs run does this):
      link checked on the organisation's own pages. Logo only if the organisation offers
      one publicly (or Joe provides it): save it in assets/ named by its md5 and refer to
      it as /_blob/<md5>; otherwise leave 'logo' empty and the sail shows 'short'.
+     Give it a short 'cardLine' too (one line in RR's voice for the Substack illumination picture,
+     made with substack/covers/illumination.js; see substack/README.md).
   3. Run:  python3 tools/lighthouse.py && python3 build.py
 
 It writes data/lighthouse.json and refreshes the copy embedded in each page that holds
@@ -31,6 +33,7 @@ VESSEL = {
     'name': 'Global Alliance for the Rights of Nature (GARN)',
     'short': 'GARN',
     'host': 'A worldwide network, since 2010',
+    'cardLine': 'Speaking for rivers, forests, oceans and the Beings who live in them, and, this month, for Antarctica.',
     'logo': '/_blob/640cf813f3a9605601a3665a303aa9f3',
     'logoAlt': 'GARN, Global Alliance for the Rights of Nature',
     'href': 'https://www.garn.org/',

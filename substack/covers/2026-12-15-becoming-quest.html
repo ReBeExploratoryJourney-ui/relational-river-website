@@ -152,6 +152,7 @@
   <div class="title">The Becoming<br>Quest</div>
   <div class="sub">Seven waters, a seed gathered at each, and a treasure of your own at the end.</div>
 </div>
+<img src="raven-perched.svg" alt="Raven" style="position:absolute;left:78px;top:218px;width:160px;height:172px">
 <div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"><span>from the Institute of Relational Being</span></div>
 <div class="foot"><b>relationalriver.org/becoming-quest</b><span>free, with no account to make</span></div>
 </div>
@@ -195,11 +196,7 @@ W.forEach(([x,y],i)=>{ shapes[i](x,y);
   const t=el('text',{x:x+(i%2?44:-44),y:y-29,'text-anchor':'middle',fill:'var(--ink)','font-family':'Averia Serif Libre','font-size':15,'font-weight':700},wg); t.textContent=['I','II','III','IV','V','VI','VII'][i]; });
 // the X where the treasure waits
 el('path',{d:`M${X[0]-24} ${X[1]-24} L${X[0]+24} ${X[1]+24} M${X[0]+24} ${X[1]-24} L${X[0]-24} ${X[1]+24}`,stroke:'var(--red)','stroke-width':9,'stroke-linecap':'round'},ex);
-// a small Raven, perched by the start of the path
+// Raven, as Raven appears on the River (raven-perched.svg), on a branch by the start of the path
 const rx=150, ry=330;
-el('path',{d:`M${rx} ${ry} C ${rx+14} ${ry-22} ${rx+44} ${ry-24} ${rx+56} ${ry-6} L${rx+74} ${ry-2} L${rx+56} ${ry+4} C ${rx+48} ${ry+18} ${rx+24} ${ry+22} ${rx+4} ${ry+16} L${rx-26} ${ry+26} L${rx-6} ${ry+8} Z`,fill:'#22202A'},ex);
-el('path',{d:`M${rx+12} ${ry+2} C ${rx+20} ${ry-14} ${rx+38} ${ry-12} ${rx+40} ${ry+4}`,fill:'none',stroke:'#4B4757','stroke-width':2},ex);
-el('circle',{cx:rx+50,cy:ry-8,r:2.4,fill:'#F5EEE1'},ex);
-el('path',{d:`M${rx+22} ${ry+18} l -4 14 M${rx+30} ${ry+18} l 2 14`,stroke:'#22202A','stroke-width':2.4,'stroke-linecap':'round'},ex);
 el('path',{d:`M${rx-30} ${ry+46} L${rx+80} ${ry+40}`,stroke:'var(--ink)','stroke-width':4,'stroke-linecap':'round',opacity:.7},ex);
 </script></body></html>
