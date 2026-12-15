@@ -116,6 +116,10 @@
     sendCode: function (email) {
       return call('/auth/v1/otp', { method: 'POST', body: { email: String(email || '').trim().toLowerCase(), create_user: true } });
     },
+    // Sign in with Hylo: Hylo's page, then IRB's hylo-auth function (which alone holds Hylo's secret)
+    // sends the collaborator back here with a one-time token in the address fragment.
+    hyloSignIn: function () { location.href = URL + '/functions/v1/hylo-auth/start?to=river'; },
+    hyloMessage: function () { try { var m = sessionStorage.getItem('rr.hylo.msg') || ''; sessionStorage.removeItem('rr.hylo.msg'); return m; } catch (e) { return ''; } },
     verify: function (email, code) {
       return call('/auth/v1/verify', { method: 'POST', body: { type: 'email', email: String(email || '').trim().toLowerCase(), token: String(code || '').replace(/\D/g, '') } })
         .then(function (r) { if (!r || !r.access_token) { throw new Error(friendly(403, { msg: 'invalid token' })); } return keep(r); });
@@ -331,4 +335,16 @@
     b.dirty = true; store(BKEY, b); RB.touched();
   }
   try { document.addEventListener('click', logClick, true); document.addEventListener('auxclick', logClick, true); } catch (e) {}
+
+  // Back from Hylo: exchange the one-time token for a session, then tidy the address.
+  (function () {
+    var h = (location.hash || '').replace(/^#/, ''); if (!/(^|&)(token_hash|hylo_error)=/.test(h)) { return; }
+    var q = {}; h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } });
+    var clean = function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
+    if (q.hylo_error) { try { sessionStorage.setItem('rr.hylo.msg', q.hylo_error); } catch (e) {} clean(); return; }
+    clean();
+    call('/auth/v1/verify', { method: 'POST', body: { type: 'magiclink', token_hash: q.token_hash } })
+      .then(function (r) { if (!r || !r.access_token) { throw new Error('no session'); } keep(r); location.reload(); },
+        function () { try { sessionStorage.setItem('rr.hylo.msg', 'Signing in with Hylo didn’t finish. Please try again, or use your email.'); } catch (e) {} location.reload(); });
+  })();
 })();

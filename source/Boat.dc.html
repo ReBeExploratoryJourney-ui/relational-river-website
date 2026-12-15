@@ -187,6 +187,10 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 }
 .chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .toggle{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#2F2B28;background:transparent;border:1.5px solid #2F2B28;border-radius:10px 14px 10px 12px;padding:8px 14px;min-height:44px;cursor:pointer;align-self:flex-start}
+.hylo-or{margin:10px 0 6px;font-style:italic;opacity:.8}
+.hylobtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border-radius:999px;border:0;background:#F5EEE1;color:#2F2B28;font:600 16px Jost,system-ui,sans-serif;cursor:pointer}
+.hylobtn:hover{background:#FFF8EC}
+.hylobtn img{display:block}
 </style>
 </helmet>
 <div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
@@ -283,6 +287,8 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 <label class="alabel" for="authEmail">Your email</label>
 <input id="authEmail" class="field" type="email" autocomplete="email" inputmode="email" maxlength="200" value="{{authEmail}}" onChange="{{typeEmail}}" placeholder="you@example.org">
 <div><button class="go tornbtn" style="background: #F5EEE1" disabled="{{authBusy}}" onClick="{{sendCode}}">{{sendLabel}}</button></div>
+<p class="hylo-or">or</p>
+<div><button class="hylobtn" disabled="{{authBusy}}" onClick="{{hyloSignIn}}"><img src="/assets/hylo-logo.png" alt="" width="26" height="26">Continue with Hylo</button></div>
 </sc-if>
 <sc-if value="{{authCode}}" hint-placeholder-val="{{ false }}">
 <p class="p">We have sent a code to <b>{{authEmail}}</b>. It can take a minute to arrive, so check your spam folder too.</p>
@@ -696,6 +702,8 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 <label class="alabel" for="authEmail">Your email</label>
 <input id="authEmail" class="field" type="email" autocomplete="email" inputmode="email" maxlength="200" value="{{authEmail}}" onChange="{{typeEmail}}" placeholder="you@example.org">
 <div><button class="go tornbtn" style="background: #F5EEE1" disabled="{{authBusy}}" onClick="{{sendCode}}">{{sendLabel}}</button></div>
+<p class="hylo-or">or</p>
+<div><button class="hylobtn" disabled="{{authBusy}}" onClick="{{hyloSignIn}}"><img src="/assets/hylo-logo.png" alt="" width="26" height="26">Continue with Hylo</button></div>
 </sc-if>
 <sc-if value="{{authCode}}" hint-placeholder-val="{{ false }}">
 <p class="p">We have sent a code to <b>{{authEmail}}</b>. It can take a minute to arrive, so check your spam folder too.</p>
@@ -748,7 +756,7 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { intro: 'meet', tilesOpen: {}, look: 'river', introName: '', repaint: false, logQuery: '', logAll: false, hb: { loaded: false, loading: false, card: null, name: '', working: '', invite: '', place: '', themes: [], hylo: '', agree: false, busy: false, msg: '' }, fromSource: (function () { try { return sessionStorage.getItem('rr.boat.from') === 'source'; } catch (x) { return false; } })(), boat: null, pending: null, flash: '', drafts: {}, starName: '', starKind: 'being', boatName: '', sinking: false, deleting: false, prev: null, syncAt: null, auth: { stage: 'start', email: '', code: '', busy: false, msg: '' }, lnSky: null, lnWord: null, lnNote: null, remindTime: '20:30', remindSpan: 'cycle' };
+    this.state = { intro: 'meet', tilesOpen: {}, look: 'river', introName: '', repaint: false, logQuery: '', logAll: false, hb: { loaded: false, loading: false, card: null, name: '', working: '', invite: '', place: '', themes: [], hylo: '', agree: false, busy: false, msg: '' }, fromSource: (function () { try { return sessionStorage.getItem('rr.boat.from') === 'source'; } catch (x) { return false; } })(), boat: null, pending: null, flash: '', drafts: {}, starName: '', starKind: 'being', boatName: '', sinking: false, deleting: false, prev: null, syncAt: null, auth: { stage: 'start', email: '', code: '', busy: false, msg: (function () { try { return (window.RiverBoat && window.RiverBoat.hyloMessage && window.RiverBoat.hyloMessage()) || ''; } catch (x) { return ''; } })() }, lnSky: null, lnWord: null, lnNote: null, remindTime: '20:30', remindSpan: 'cycle' };
   }
   // ---- keeping the Boat (on this device only) ----
   boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? this.boatClean(b) : null; } catch (x) { return null; } }
@@ -967,6 +975,7 @@ class Component extends DCLogic {
     out.sendLabel = au.busy ? 'Sending…' : 'Send me a code'; out.verifyLabel = au.busy ? 'Opening…' : 'Open your Boat';
     out.typeEmail = function (e) { self.state.auth.email = e && e.target ? e.target.value : ''; };
     out.typeCode = function (e) { var v = e && e.target ? e.target.value.replace(/\D/g, '').slice(0, 10) : ''; self.state.auth.code = v; };
+    out.hyloSignIn = function () { if (rb && rb.hyloSignIn) { setAuth({ busy: true, msg: 'Taking you to Hylo…' }); rb.hyloSignIn(); } };
     out.sendCode = function () {
       var em = (self.state.auth.email || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { setAuth({ msg: 'Please enter your email address.' }); var el = document.getElementById('authEmail'); if (el) { el.focus(); } return; }
