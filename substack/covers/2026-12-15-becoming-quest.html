@@ -1,0 +1,205 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Becoming Quest map · Issue 4</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+</style>
+<style>
+  :root{ --parch:#EBDDBE; --parch-d:#D9C49A; --ink:#4A3526; --ink-soft:#7A5E44; --water:#3C8FA3; --water-l:#7EC3CF; --gold:#B8862E; --red:#A8412F; --green:#6C8B55; }
+  html,body{margin:0;background:#2A2233}
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif;background:#2A2233}
+  svg{position:absolute;inset:0}
+  .head{position:absolute;left:96px;top:70px;color:var(--ink)}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:var(--red)}
+  .title{font:700 58px/1.02 'Averia Serif Libre',serif;margin:8px 0 8px}
+  .sub{font:italic 400 21px/1.35 'Averia Serif Libre',serif;color:var(--ink-soft);max-width:520px}
+  .foot{position:absolute;right:96px;bottom:66px;text-align:right;color:var(--ink)}
+  .foot b{display:block;font:600 14px 'Jost';letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+  .foot span{font:italic 16px 'Averia Serif Libre';color:var(--ink-soft)}
+  .badge{position:absolute;left:96px;bottom:58px;display:flex;align-items:center;gap:12px}
+  .badge img{width:58px;height:58px}
+  .badge span{font:italic 15px 'Averia Serif Libre';color:var(--ink-soft)}
+</style></head><body>
+<div id="cover">
+<svg width="1456" height="816" viewBox="0 0 1456 816">
+  <defs>
+    <radialGradient id="age" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#EBDDBE"/><stop offset="1" stop-color="#C9AE7E"/></radialGradient>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .10 0"/></filter>
+  </defs>
+  <!-- the parchment, with torn, uneven edges -->
+  <rect x="40" y="34" width="1376" height="748" rx="14" fill="url(#age)" filter="url(#rough)"/>
+  <rect x="40" y="34" width="1376" height="748" filter="url(#grain)" opacity=".9" clip-path="inset(0 round 14px)"/>
+  <rect x="74" y="66" width="1308" height="684" rx="8" fill="none" stroke="var(--ink-soft)" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 6"/>
+  <g id="land"></g>
+  <path id="trail" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-dasharray="3 12" stroke-linecap="round" opacity=".8"/>
+  <g id="waters"></g>
+  <g id="extras"></g>
+</svg>
+<div class="head">
+  <div class="kicker">Opens at the Solstice · 21 December</div>
+  <div class="title">The Becoming<br>Quest</div>
+  <div class="sub">Seven waters, a seed gathered at each, and a treasure of your own at the end.</div>
+</div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="Institute of Relational Being badge"><span>from the Institute of Relational Being</span></div>
+<div class="foot"><b>relationalriver.org/becoming-quest</b><span>free, with no account to make</span></div>
+</div>
+<script>
+let seed=21; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+// the route: seven waters, winding from the start (left) to the treasure (right)
+const W=[[170,470],[330,600],[520,520],[640,330],[830,250],[960,430],[1110,560]], X=[1290,350];
+const route=[[110,380],...W,X];
+let d=`M${route[0][0]} ${route[0][1]}`;
+for(let i=1;i<route.length;i++){const [x0,y0]=route[i-1],[x1,y1]=route[i];const mx=(x0+x1)/2+(i%2?40:-40),my=(y0+y1)/2+(i%2?-50:50);d+=` Q ${mx} ${my} ${x1} ${y1}`;}
+document.getElementById('trail').setAttribute('d',d);
+// hand-drawn hills, trees and little marks across the map
+const land=document.getElementById('land');
+for(let i=0;i<9;i++){const x=700+rnd()*620,y=120+rnd()*90;el('path',{d:`M${x-34} ${y} L${x} ${y-36} L${x+34} ${y}`,fill:'none',stroke:'var(--ink-soft)','stroke-width':2,'stroke-linejoin':'round',opacity:.55},land);}
+for(let i=0;i<22;i++){const x=120+rnd()*1200,y=330+rnd()*360;if(Math.hypot(x-760,y-560)<0)continue;
+  const near=[...W,X].some(([a,b])=>Math.hypot(a-x,b-y)<85); if(near||(x<700&&y<330)||(x>1180&&y>540))continue;
+  el('path',{d:`M${x} ${y} l -9 18 h 18 Z M${x} ${y+6} l -11 20 h 22 Z`,fill:'var(--green)',opacity:.55},land);
+  el('line',{x1:x,y1:y+26,x2:x,y2:y+32,stroke:'var(--ink)','stroke-width':2,opacity:.5},land);}
+// compass rose
+const ex=document.getElementById('extras');
+const cx=1300,cy=640;
+el('circle',{cx,cy,r:44,fill:'none',stroke:'var(--ink-soft)','stroke-width':1.5,opacity:.7},ex);
+el('path',{d:`M${cx} ${cy-56} L${cx+9} ${cy} L${cx} ${cy+56} L${cx-9} ${cy} Z`,fill:'var(--ink)',opacity:.75},ex);
+el('path',{d:`M${cx-56} ${cy} L${cx} ${cy-9} L${cx+56} ${cy} L${cx} ${cy+9} Z`,fill:'var(--ink-soft)',opacity:.55},ex);
+const n=el('text',{x:cx,y:cy-62,'text-anchor':'middle',fill:'var(--ink)','font-family':'Averia Serif Libre','font-size':16,'font-weight':700},ex); n.textContent='N';
+// seven waters: a spring, a stream, a pond, a waterfall, a lake, a puddle, the sea
+const wg=document.getElementById('waters');
+const shapes=[
+  (x,y)=>{el('ellipse',{cx:x,cy:y,rx:30,ry:15,fill:'var(--water)'},wg);el('ellipse',{cx:x,cy:y,rx:17,ry:8,fill:'none',stroke:'var(--water-l)','stroke-width':2},wg);[[0,-24,3.5],[-9,-34,2.5],[8,-40,2]].forEach(([a,b,r])=>el('circle',{cx:x+a,cy:y+b,r,fill:'var(--water)'},wg));},
+  (x,y)=>{el('path',{d:`M${x-44} ${y-10} C ${x-20} ${y-26} ${x+4} ${y+14} ${x+44} ${y-4}`,fill:'none',stroke:'var(--water)','stroke-width':9,'stroke-linecap':'round'},wg);},
+  (x,y)=>{el('path',{d:`M${x-36} ${y} C ${x-34} ${y-22} ${x+30} ${y-24} ${x+36} ${y} C ${x+34} ${y+20} ${x-30} ${y+22} ${x-36} ${y} Z`,fill:'var(--water)'},wg);el('path',{d:`M${x-14} ${y-2} q 6 -4 12 0`,stroke:'var(--water-l)','stroke-width':2,fill:'none'},wg);},
+  (x,y)=>{el('path',{d:`M${x-30} ${y-26} L${x+30} ${y-26} L${x+20} ${y-10} L${x-20} ${y-10} Z`,fill:'var(--ink-soft)',opacity:.7},wg);el('rect',{x:x-8,y:y-12,width:16,height:30,fill:'var(--water)'},wg);el('ellipse',{cx:x,cy:y+20,rx:26,ry:9,fill:'var(--water)'},wg);},
+  (x,y)=>{el('path',{d:`M${x-50} ${y+4} C ${x-46} ${y-26} ${x+40} ${y-30} ${x+52} ${y} C ${x+44} ${y+24} ${x-40} ${y+28} ${x-50} ${y+4} Z`,fill:'var(--water)'},wg);[[-16,-2],[14,6]].forEach(([a,b])=>el('path',{d:`M${x+a-8} ${y+b} q 8 -5 16 0`,stroke:'var(--water-l)','stroke-width':2,fill:'none'},wg));},
+  (x,y)=>{el('path',{d:`M${x-22} ${y} C ${x-20} ${y-12} ${x+18} ${y-14} ${x+22} ${y-2} C ${x+18} ${y+12} ${x-18} ${y+12} ${x-22} ${y} Z`,fill:'var(--water)',opacity:.85},wg);},
+  (x,y)=>{el('path',{d:`M${x-56} ${y+30} C ${x-48} ${y-8} ${x-4} ${y-30} ${x+40} ${y-24} C ${x+72} ${y-18} ${x+80} ${y+10} ${x+64} ${y+30} C ${x+30} ${y+42} ${x-20} ${y+40} ${x-56} ${y+30} Z`,fill:'var(--water)'},wg);[[-10,10],[22,-2],[30,18]].forEach(([a,b])=>el('path',{d:`M${x+a-8} ${y+b} q 8 -5 16 0`,stroke:'var(--water-l)','stroke-width':2,fill:'none'},wg));},
+];
+W.forEach(([x,y],i)=>{ shapes[i](x,y);
+  el('circle',{cx:x+(i%2?44:-44),cy:y-34,r:15,fill:'#F5EEE1',stroke:'var(--ink)','stroke-width':1.6},wg);
+  const t=el('text',{x:x+(i%2?44:-44),y:y-29,'text-anchor':'middle',fill:'var(--ink)','font-family':'Averia Serif Libre','font-size':15,'font-weight':700},wg); t.textContent=['I','II','III','IV','V','VI','VII'][i]; });
+// the X where the treasure waits
+el('path',{d:`M${X[0]-24} ${X[1]-24} L${X[0]+24} ${X[1]+24} M${X[0]+24} ${X[1]-24} L${X[0]-24} ${X[1]+24}`,stroke:'var(--red)','stroke-width':9,'stroke-linecap':'round'},ex);
+// a small Raven, perched by the start of the path
+const rx=150, ry=330;
+el('path',{d:`M${rx} ${ry} C ${rx+14} ${ry-22} ${rx+44} ${ry-24} ${rx+56} ${ry-6} L${rx+74} ${ry-2} L${rx+56} ${ry+4} C ${rx+48} ${ry+18} ${rx+24} ${ry+22} ${rx+4} ${ry+16} L${rx-26} ${ry+26} L${rx-6} ${ry+8} Z`,fill:'#22202A'},ex);
+el('path',{d:`M${rx+12} ${ry+2} C ${rx+20} ${ry-14} ${rx+38} ${ry-12} ${rx+40} ${ry+4}`,fill:'none',stroke:'#4B4757','stroke-width':2},ex);
+el('circle',{cx:rx+50,cy:ry-8,r:2.4,fill:'#F5EEE1'},ex);
+el('path',{d:`M${rx+22} ${ry+18} l -4 14 M${rx+30} ${ry+18} l 2 14`,stroke:'#22202A','stroke-width':2.4,'stroke-linecap':'round'},ex);
+el('path',{d:`M${rx-30} ${ry+46} L${rx+80} ${ry+40}`,stroke:'var(--ink)','stroke-width':4,'stroke-linecap':'round',opacity:.7},ex);
+</script></body></html>
