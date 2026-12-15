@@ -10,3 +10,7 @@ The day after the Solstice. In the greeting, offer Solstice wishes for both halv
 ## Issue 5 (Tuesday 22 December 2026): River Illumination ~ Hylo
 
 Joe asked for Hylo to be this issue's River Illumination (and the Lighthouse's illuminated vessel). Hylo has given IRB full permission to use their logo wherever we like: use Hylo's logo on the sail and in the illumination picture (`assets/hylo-logo.png`, dark on a clear background, and `assets/hylo-logo-white.png` for dark backgrounds; both lifted from the artwork Hylo shared). Their tagline on that artwork: "Social coordination for a thriving planet". Worth mentioning, once Hylo has registered the redirect URL and it works: collaborators can now sign in to ReBe and to their Boat on the River with Hylo ("Continue with Hylo"). IRB's own group on Hylo: https://www.hylo.com/groups/institute-of-relational-being. Check every claim on Hylo's own pages (https://www.hylo.com/), as always.
+
+## Issue 5 (Tuesday 22 December 2026): Parayma's guided journal, for New in the River
+
+Joe asked to mention the crowdfunding pre-order of *Finding Purpose, Seeding Change*, the guided journal by Nora Wilhelm of Parayma (https://www.parayma.co/), a new wellspring in the Ocean. Hardback pre-orders run until 20 January 2027 through a crowdfunding campaign on WeMakeIt; the book is due out 4 February 2027. Link the campaign from Parayma's own page and check the dates there before writing. Parayma's Re•Source Retreat (25 to 28 February 2027, Kloster Kappel, Switzerland) is in the Springs.
