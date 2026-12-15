@@ -117,7 +117,7 @@
   }
   function close() { if (note) { note.remove(); note = null; document.removeEventListener('keydown', onKey); if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} } } }
   function onKey(e) { if (e.key === 'Escape') { close(); } }
-  var RAVEN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M9 25 Q14 14 24 13 Q31 13 33 17 L28 18 Q30 22 26 26 Q20 30 13 28 Z" fill="#0E1024"/><circle cx="27" cy="16" r="1.4" fill="#E8C77A"/></svg>';
+  var RAVEN = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg>';
   function ask(k) {
     var st = STOPS.filter(function (x) { return x.k === k; })[0]; if (!st) { return; }
     addCss(); close(); lastFocus = document.activeElement;
