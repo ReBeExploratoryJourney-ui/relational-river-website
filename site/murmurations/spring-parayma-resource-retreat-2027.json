@@ -1,0 +1,25 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Re•Source Retreat",
+  "description": "A weekend retreat for changeworkers, creatives and caretakers, in Parayma’s words, “to rest, reflect, and reconnect”. A chance to set down the work of tending change for a few days, in the quiet of Kloster Kappel, and to remember that the ones who care for the world need care too. Thursday 25 to Sunday 28 February 2027, from 6pm on Thursday until about 1:30pm on Sunday; Kloster Kappel, a former monastery on the Swiss Plateau; 220 CHF for Nora’s time and materials, plus your room at Kloster Kappel; need-based scholarships through Kloster Kappel. Offered by Parayma, with Nora Wilhelm. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.parayma.co/resource-retreat",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "weekend retreat"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.parayma.co/resource-retreat"
+  },
+  "expires_at": 1803599999
+}

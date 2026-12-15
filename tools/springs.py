@@ -231,6 +231,11 @@ SPRINGS = [
      'when': 'Tuesdays from 2 February to 27 April 2027, 12 noon Eastern (9am Pacific, 17:00 in the UK and Ireland)', 'where': 'Online', 'lang': 'English',
      'text': 'A weekly online course, the third series of The Nature Institute’s “Cultivating an Experiential Understanding of Self and World”, working through Craig Holdrege’s book Thinking Like a Plant. In their words, the Goethean approach is “first and foremost, a path of embodied and immediate encounter of the world”: slowing down to meet plants as they grow and change, and letting that way of seeing change us too.',
      'closes': '2027-02-02', 'href': 'https://www.natureinstitute.org/events/cultivating-an-experiential-understanding-of-self-and-world-an-introduction-to-a-goethean-way-of-science', 'cta': 'See the course and register', 'theme': 'see', 'cost': 'paid', 'costNote': 'Sliding scale, US$140 to US$420', 'found': 'Shared by Joe, from The Plant Initiative’s December newsletter'},
+    {'id': 'parayma-resource-retreat-2027', 'host': 'Parayma, with Nora Wilhelm', 'hostHref': 'https://www.parayma.co/',
+     'title': 'Re•Source Retreat', 'kind': 'Weekend retreat', 'fmt': 'person',
+     'when': 'Thursday 25 to Sunday 28 February 2027, from 6pm on Thursday until about 1:30pm on Sunday', 'where': 'Kloster Kappel, a former monastery on the Swiss Plateau', 'lang': 'English',
+     'text': 'A weekend retreat for changeworkers, creatives and caretakers, in Parayma’s words, “to rest, reflect, and reconnect”. A chance to set down the work of tending change for a few days, in the quiet of Kloster Kappel, and to remember that the ones who care for the world need care too.',
+     'closes': '2027-02-25', 'href': 'https://www.parayma.co/resource-retreat', 'cta': 'See the retreat', 'theme': 'grief', 'cost': 'paid', 'costNote': '220 CHF for Nora’s time and materials, plus your room at Kloster Kappel; need-based scholarships through Kloster Kappel', 'found': 'Shared by Joe'},
 ]
 if __name__ == '__main__':
     data = {'updated': __import__('datetime').date.today().isoformat(), 'springs': SPRINGS}
