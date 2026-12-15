@@ -235,6 +235,34 @@
     // Words and dates (never precise places), visible only to their owner. For an eco-selfie or eco-WeBe the
     // collaborator may have chosen to bring the picture too; it lives in a private folder only they can reach,
     // and is shown here through a short-lived signed link.
+    // A Moon page added straight on the River: the collaborator's own picture of their paper page from
+    // Making with Moon, made smaller on their device (JPEG, at most 1800px), kept in their private Boat
+    // folder and listed with their moments from ReBe. Only when they choose a picture and tap to keep it.
+    addMoonPage: function (file, when, words) {
+      return token().then(function (s) {
+        return new Promise(function (ok, no) {
+          var img = new Image(), url = window.URL.createObjectURL(file);
+          img.onload = function () {
+            var k = Math.min(1, 1800 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+            c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+            var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+            window.URL.revokeObjectURL(url);
+            c.toBlob(function (b) { if (b) { ok(b); } else { no(new Error('That picture couldn’t be read. Please try another.')); } }, 'image/jpeg', 0.85);
+          };
+          img.onerror = function () { window.URL.revokeObjectURL(url); no(new Error('That picture couldn’t be read. Please try a JPEG or PNG.')); };
+          img.src = url;
+        }).then(function (blob) {
+          var path = s.user_id + '/moon-page-' + Date.now() + '.jpg';
+          return fetch(URL + '/storage/v1/object/boat-pictures/' + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'image/jpeg' }, body: blob })
+            .then(function (r) { if (!r.ok) { throw new Error('The picture couldn’t reach your Boat just now. Please try again.'); } return path; });
+        }).then(function (path) {
+          var day = when || new Date().toISOString().slice(0, 10);
+          return call('/rest/v1/rebe_moments', { method: 'POST', token: s.access_token, headers: { Prefer: 'return=minimal' },
+            body: { kind: 'moon', title: 'Your Moon page', note: words ? String(words).trim().slice(0, 500) : null, happened_at: day + 'T12:00:00Z', picture_path: path } })
+            .catch(function (e) { return call('/storage/v1/object/boat-pictures', { method: 'DELETE', token: s.access_token, body: { prefixes: [path] } }).catch(function () {}).then(function () { throw e; }); });
+        });
+      });
+    },
     rebeMoments: function () {
       var cols = 'id,kind,title,note,being_slug,place,happened_at';
       return token().then(function (s) {

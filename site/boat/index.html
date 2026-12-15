@@ -470,6 +470,20 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 <sc-if value="{{noRebe}}" hint-placeholder-val="{{ true }}">
 <p class="p">{{rebeEmpty}}</p>
 </sc-if>
+<sc-if value="{{canAddPage}}" hint-placeholder-val="{{ false }}">
+<article class="gitem moonadd">
+<div class="k">Making with Moon</div>
+<h3 class="h3 sm">Add a Moon page</h3>
+<p class="p" style="margin: 0">Wrote or drew on paper with Moon? Bring a picture of your page aboard. It is kept privately in your Boat, and you can let it go any time.</p>
+<label class="sbtn filebtn">{{pageFileLabel}}<input type="file" accept="image/*" onChange="{{pickPage}}"></label>
+<label class="alabel" for="pageDay">The day of your Moon session</label>
+<input id="pageDay" class="field" type="date" value="{{pageDay}}" onChange="{{typePageDay}}">
+<label class="alabel" for="pageWords">A line from your page (if you like)</label>
+<input id="pageWords" class="field" type="text" maxlength="500" value="{{pageWords}}" onChange="{{typePageWords}}" placeholder="Today Moon is in a phase of darkness…">
+<div class="row"><button class="go tornbtn" style="background: #F5E3B0" disabled="{{pageBusy}}" onClick="{{keepPage}}">{{pageButton}}</button></div>
+<sc-if value="{{pageMsg}}" hint-placeholder-val="{{ false }}"><p class="authmsg" role="status">{{pageMsg}}</p></sc-if>
+</article>
+</sc-if>
 <nav class="roomfoot" aria-label="Compartments"><a href="#gathered">‹ Brought aboard</a><a href="#deck">Your Boat from above</a><a href="#kinship">Kinship ›</a></nav>
 </section>
 
@@ -764,7 +778,7 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { intro: 'meet', tilesOpen: {}, look: 'river', introName: '', repaint: false, logQuery: '', logAll: false, hb: { loaded: false, loading: false, card: null, name: '', working: '', invite: '', place: '', themes: [], hylo: '', agree: false, busy: false, msg: '' }, fromSource: (function () { try { return sessionStorage.getItem('rr.boat.from') === 'source'; } catch (x) { return false; } })(), boat: null, pending: null, flash: '', drafts: {}, starName: '', starKind: 'being', boatName: '', sinking: false, deleting: false, prev: null, syncAt: null, auth: { stage: 'start', email: '', code: '', busy: false, msg: (function () { try { return (window.RiverBoat && window.RiverBoat.hyloMessage && window.RiverBoat.hyloMessage()) || ''; } catch (x) { return ''; } })() }, lnSky: null, lnWord: null, lnNote: null, remindTime: '20:30', remindSpan: 'cycle' };
+    this.state = { intro: 'meet', tilesOpen: {}, look: 'river', introName: '', repaint: false, logQuery: '', logAll: false, hb: { loaded: false, loading: false, card: null, name: '', working: '', invite: '', place: '', themes: [], hylo: '', agree: false, busy: false, msg: '' }, fromSource: (function () { try { return sessionStorage.getItem('rr.boat.from') === 'source'; } catch (x) { return false; } })(), boat: null, pending: null, flash: '', drafts: {}, starName: '', starKind: 'being', boatName: '', sinking: false, deleting: false, prev: null, syncAt: null, mp: { file: null, day: new Date().toISOString().slice(0, 10), words: '', busy: false, msg: '' }, auth: { stage: 'start', email: '', code: '', busy: false, msg: (function () { try { return (window.RiverBoat && window.RiverBoat.hyloMessage && window.RiverBoat.hyloMessage()) || ''; } catch (x) { return ''; } })() }, lnSky: null, lnWord: null, lnNote: null, remindTime: '20:30', remindSpan: 'cycle' };
   }
   // ---- keeping the Boat (on this device only) ----
   boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? this.boatClean(b) : null; } catch (x) { return null; } }
@@ -1242,13 +1256,28 @@ class Component extends DCLogic {
     var rebeRows = (this.state && this.state.rebe) || [];
     out.rebe = rebeRows.map(function (m) {
       return { kind: RK[m.kind] || 'From ReBe', title: m.title, when: self.day(m.happened_at), note: m.note || '', hasNote: !!m.note,
-        picture: m.picture_url || '', hasPicture: !!m.picture_url, pictureAlt: m.kind === 'eco-webe' ? 'The Eco-WeBe collage: ' + m.title : 'Your Eco-Selfie collage: ' + m.title,
+        picture: m.picture_url || '', hasPicture: !!m.picture_url, pictureAlt: m.kind === 'eco-webe' ? 'The Eco-WeBe collage: ' + m.title : m.kind === 'moon' ? 'Your Moon page: ' + m.title : 'Your Eco-Selfie collage: ' + m.title,
         remove: function () { var rb2 = self.RB(); if (!rb2) { return; } rb2.rebeLetGo(m.id, m.picture_path).then(function () { self.setState({ rebe: ((self.state && self.state.rebe) || []).filter(function (x) { return x.id !== m.id; }) }); }, function () { self.setState({ flash: 'That moment could not be let go just now. Please try again in a moment.' }); }); } };
     });
     out.hasRebe = rebeRows.length > 0; out.noRebe = !rebeRows.length;
     out.rebeEmpty = (self.RB() && self.RB().signedIn())
-      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session, a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date, and for an Eco-Selfie or Eco-WeBe the picture too, if you choose. Only you can see what arrives. ReBe never needs RR, and RR never needs ReBe.'
+      ? 'ReBe is IRB’s companion app for time outdoors, coming soon to phones. Signed in with this same account, you can tap “Keep in Your Boat” after a picture made with Beings, a Moon session (with a picture of your Moon page, if you like), a day at your Sit Spot or a visit to a Being, and the moment arrives here: words and a date, and for an Eco-Selfie or Eco-WeBe the picture too, if you choose. Only you can see what arrives. ReBe never needs RR, and RR never needs ReBe.'
       : 'Keep your Boat with an IRB account (further down) and moments from ReBe, IRB’s companion app for time outdoors, can arrive here when you choose. ReBe is coming soon to phones.';
+    // a Moon page, added straight on the River
+    var mp = (this.state && this.state.mp) || { day: '', words: '', busy: false, msg: '' }, setMp = function (patch) { var a = {}; for (var k in self.state.mp) { a[k] = self.state.mp[k]; } for (var k2 in patch) { a[k2] = patch[k2]; } self.setState({ mp: a }); };
+    out.canAddPage = !!(self.RB() && self.RB().signedIn() && self.RB().addMoonPage);
+    out.pageFileLabel = mp.file ? 'Chosen: ' + String(mp.file.name || 'your picture').slice(0, 40) : 'Choose the picture of your page';
+    out.pageDay = mp.day; out.pageWords = mp.words; out.pageBusy = !!mp.busy; out.pageMsg = mp.msg;
+    out.pageButton = mp.busy ? 'Bringing it aboard…' : 'Keep it in your Boat';
+    out.pickPage = function (ev) { var f = ev && ev.target && ev.target.files && ev.target.files[0]; if (f) { setMp({ file: f, msg: '' }); } };
+    out.typePageDay = function (ev) { setMp({ day: ev.target.value }); };
+    out.typePageWords = function (ev) { setMp({ words: ev.target.value }); };
+    out.keepPage = function () {
+      if (!mp.file) { setMp({ msg: 'Choose the picture of your page first.' }); return; }
+      setMp({ busy: true, msg: '' });
+      self.RB().addMoonPage(mp.file, mp.day, mp.words).then(function () { setMp({ file: null, words: '', busy: false, msg: 'Your Moon page is aboard.' }); self.loadRebe(); },
+        function (e) { setMp({ busy: false, msg: (e && e.message) || 'That didn’t reach your Boat just now. Please try again.' }); });
+    };
     // keeping
     out.keptLine = 'Your Boat is kept on this device only, since ' + this.day(b.launched) + '. Nothing in it has been sent to the Institute of Relational Being or anyone else.';
     out.download = function () {
@@ -1346,7 +1375,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=b7675d75"></script>
+<script src="/js/boat-sync.js?v=692885b9"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/quest.js?v=7fb1ebce"></script>
