@@ -13,7 +13,7 @@
     '/flow': 'on the whole River', '/source': 'at the Source', '/springs': 'at the Springs', '/streams': 'in the Streams',
     '/tributaries': 'in the Tributaries', '/eddies': 'in the Eddies', '/lakes': 'on the Lakes', '/islands': 'by the Islands of coherence',
     '/waterfall': 'at the Waterfall', '/local-currents': 'in the Local currents', '/channels': 'in the Channels', '/estuary': 'in the Estuary',
-    '/confluences': 'at the Confluences', '/capital-journey': 'on the Capital journey', '/canyon': 'down the Canyon', '/swimming-hole': 'in the Swimming Hole', '/wooville': 'over in Wooville', '/ocean': 'out on the Ocean', '/groundwater': 'over the Groundwater',
+    '/confluences': 'at the Confluences', '/capital-journey': 'on the Capital journey', '/canyon': 'down the Canyon', '/driftline': 'along the Driftline', '/swimming-hole': 'in the Swimming Hole', '/wooville': 'over in Wooville', '/ocean': 'out on the Ocean', '/groundwater': 'over the Groundwater',
     '/well': 'at the Well', '/moon': 'under Moon', '/harbour': 'in the Harbour', '/canal': 'on the Canal', '/ways-of-seeing': 'among the Ways of seeing',
     '/hylo': 'gathering on Hylo', '/ai': 'reading how the River uses AI', '/privacy': 'reading the privacy promise', '/wyrdos-bay': 'in Wyrdos Bay', '/riparian': 'along the Riparian', '/delta': 'in the Delta'
   };
@@ -27,7 +27,7 @@
   var FLOW = 'M500 70 Q497 105 489 122 Q481 139 470 155 Q459 171 451 189 Q444 206 443 224 Q443 242 452 257 Q460 273 475 285 Q489 297 506 307 Q522 316 540 324 Q557 332 570 345 Q583 359 588 376 Q592 393 586 411 Q580 429 567 440 Q554 451 537 461 Q520 470 502 478 Q484 485 468 493 Q452 500 438 512 Q424 525 418 541 Q412 558 412 577 Q413 595 420 612 Q428 628 440 641 Q452 653 468 663 Q484 673 502 679 Q520 685 537 691 Q555 697 571 709 Q587 720 597 734 Q607 748 607 767 Q608 786 598 802 Q589 817 576 831 Q563 845 549 859 Q536 872 530 889 Q523 906 522 920 L520 934';
   var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
   // The order the River flows in, from the Source to Moon.
-  var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/canyon', '/swimming-hole', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/harbour', '/ocean', '/groundwater', '/well', '/moon'];
+  var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/canyon', '/driftline', '/swimming-hole', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/harbour', '/ocean', '/groundwater', '/well', '/moon'];
   // Where each kind of keeping lives in your Boat.
   var SHELF = { tending: ['among the practices you are tending', 'tending'], gathered: ['among what you have gathered', 'gathered'], kinship: ['among your kin', 'kinship'], constellation: ['in your constellation', 'constellation'], offerings: ['among your offerings to the Well', 'offerings'], began: ['with your beginnings at the Source', 'began'] };
   // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.

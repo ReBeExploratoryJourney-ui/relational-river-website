@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relational River: the Driftline</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#F5EEE1;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tornbtn{-webkit-mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:transparent;border:none;padding:10px 12px;min-height:52px;cursor:pointer;border-radius:16px 20px 14px 22px}
+.step:hover{background:#EDE4D3}
+.step.on{background:#F2D3BC;font-weight:600}
+.num{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;width:30px;height:30px;border-radius:48% 52% 46% 54%;border:2px solid #9A5B32;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.field{font-family:Jost,sans-serif;font-size:17px;line-height:1.45;padding:12px 14px;box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #8C8178;border-radius:14px 18px 12px 16px;background:#FFFDF8;color:#2F2B28}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
+.driftart{border-radius:22px 30px 18px 26px}
+@media (max-width: 700px){h1{font-size:40px!important}}
+</style>
+</helmet>
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a><a href="Words.dc.html"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a><a href="Canyon.dc.html"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a><a href="Driftline.dc.html"><b>The Driftline</b><span>who belongs here? native, invasive and us</span></a><a href="SwimmingHole.dc.html"><b>The Swimming Hole</b><span>swim with the polycrisis and metacrisis</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Wooville.dc.html"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="Boat.dc.html" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 36px">
+<a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -20px">Back to the whole River</a>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Driftline · who belongs here?</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 56px; letter-spacing: -0.03em; line-height: 1">Who belongs here?</h1>
+<p style="margin: 0; font-size: 19px; max-width: 780px; line-height: 1.55">Native, alien, exotic, invasive, naturalised, weed, pest. These words carry science, history, fear and care all at once. This walk explores what they help us see, what they hide, and why it matters how we name the Beings who arrive in a place.</p>
+<p style="margin: 0; font-size: 17px; max-width: 780px; line-height: 1.55">After a flood, a river leaves a driftline along its banks: a ribbon of seeds, leaves, feathers and shells, carried from upstream and set down somewhere new. Some of what washes up takes root. Here you walk the driftline, one stretch at a time, with ecologists, poets, philosophers and Indigenous scientists who see these arrivals differently. And sooner or later, every walk along this line comes back to the most travelled species of all: us.</p>
+<p style="margin: 0; font-size: 16px; max-width: 780px; line-height: 1.55; font-style: italic; color: #C9CCD6">There is real harm in this story, and real care on every side of it. Hold the questions lightly, and with curiosity. Nobody here has the final word.</p>
+</div>
+
+<svg class="driftart" viewBox="0 0 1000 300" role="img" aria-label="A drawing of a riverbank after a flood, at first light. Along the sand lies a curving driftline of seeds, leaves, feathers and shells, and a few small green shoots have taken root in it." style="width: 100%; height: auto; display: block">
+<defs><radialGradient id="dl-dawn" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E8C77A" stop-opacity="0.7"/><stop offset="1" stop-color="#E8C77A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="1000" height="300" fill="#231C4D"/>
+<ellipse cx="780" cy="96" rx="260" ry="90" fill="url(#dl-dawn)"/>
+<g fill="#F5EEE1"><circle cx="90" cy="30" r="1.6"/><circle cx="230" cy="54" r="1.2"/><circle cx="380" cy="24" r="1.8"/><circle cx="520" cy="44" r="1.3"/><circle cx="160" cy="80" r="1.1"/><circle cx="440" cy="76" r="1"/></g>
+<path d="M0 118 C 160 100 320 112 470 104 C 640 96 820 108 1000 98 L1000 150 L0 150 Z" fill="#2E4A3E"/>
+<path d="M0 140 C 200 128 380 142 560 132 C 740 124 880 134 1000 128 L1000 300 L0 300 Z" fill="#D9C29A"/>
+<path d="M0 232 C 180 220 360 238 540 226 C 720 214 860 230 1000 222 L1000 300 L0 300 Z" fill="#2B6F80"/>
+<g fill="none" stroke="#9FD3DC" stroke-linecap="round" opacity="0.8"><path d="M60 258 C 140 252 220 262 300 256" stroke-width="2"/><path d="M420 270 C 520 262 600 272 700 266" stroke-width="2"/><path d="M780 250 C 860 244 920 254 980 248" stroke-width="1.6"/></g>
+<path d="M0 206 C 120 196 230 212 360 202 C 500 192 620 210 760 198 C 860 190 940 202 1000 196" fill="none" stroke="#8C6A45" stroke-width="7" stroke-linecap="round" opacity="0.55"/>
+<g fill="#6B4A34"><ellipse cx="70" cy="201" rx="6" ry="3"/><ellipse cx="148" cy="199" rx="4" ry="2.5"/><ellipse cx="265" cy="206" rx="5" ry="3"/><ellipse cx="412" cy="198" rx="6" ry="3"/><ellipse cx="575" cy="203" rx="4" ry="2.5"/><ellipse cx="690" cy="200" rx="5" ry="3"/><ellipse cx="842" cy="193" rx="6" ry="3"/><ellipse cx="955" cy="197" rx="4" ry="2.5"/></g>
+<g fill="#7E9A6B"><path d="M112 204 C 118 190 134 186 142 190 C 136 200 124 206 112 204 Z"/><path d="M330 203 C 338 188 356 186 362 192 C 352 202 340 205 330 203 Z"/><path d="M630 204 C 636 190 652 186 660 190 C 654 200 642 206 630 204 Z"/><path d="M900 196 C 906 182 922 178 930 182 C 924 192 912 198 900 196 Z"/></g>
+<g fill="#E8C77A"><path d="M200 203 C 214 196 232 198 240 204 C 228 208 212 208 200 203 Z"/><path d="M500 202 C 514 195 532 197 540 203 C 528 207 512 207 500 202 Z"/><path d="M780 197 C 794 190 812 192 820 198 C 808 202 792 202 780 197 Z"/></g>
+<g fill="#F5EEE1" stroke="#8C8178" stroke-width="0.8"><path d="M470 200 q 8 -10 16 0 q -8 4 -16 0 Z"/><path d="M735 199 q 7 -9 14 0 q -7 4 -14 0 Z"/></g>
+<g stroke="#F5EEE1" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M300 200 C 310 190 322 186 334 184"/><path d="M304 196 l 6 -2 M312 191 l 6 -1 M320 188 l 6 0"/></g>
+<g stroke="#5E8A50" stroke-width="2" stroke-linecap="round" fill="none"><path d="M180 198 C 180 188 176 180 172 176"/><path d="M180 192 C 186 186 192 184 196 184"/><path d="M588 198 C 588 186 592 178 598 174"/><path d="M588 190 C 582 184 576 183 572 184"/><path d="M870 192 C 870 182 866 174 862 170"/></g>
+<g fill="#5E8A50"><ellipse cx="170" cy="174" rx="5" ry="3"/><ellipse cx="198" cy="183" rx="4" ry="2.5"/><ellipse cx="600" cy="172" rx="5" ry="3"/><ellipse cx="570" cy="183" rx="4" ry="2.5"/><ellipse cx="860" cy="168" rx="5" ry="3"/></g>
+</svg>
+
+<blockquote class="torn tl" style="margin: 0; background: #DCE6D2; padding: 36px 44px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28">
+<p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1.25">Humanity, in Murray Bookchin’s words, is “nature rendered self-conscious”: not a cancer on the Earth, but part of it, able to choose how we belong.</p>
+<cite style="font-size: 15px; font-style: italic">After Murray Bookchin, Social Ecology versus Deep Ecology (1987)</cite>
+</blockquote>
+
+<section id="stretches" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<nav aria-label="Stretches of the Driftline" class="torn tall tl" style="flex: 1 1 300px; max-width: 360px; background: #FBF7EF; padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 12px 10px">Along the Driftline</div>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="8"><button class="{{s.cls}}" aria-current="{{s.cur}}" onClick="{{s.pick}}"><span class="num" aria-hidden="true">{{s.n}}</span><span>{{s.name}}</span></button></sc-for>
+</nav>
+<article id="bend" aria-live="polite" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">{{water}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{title}}</h2>
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 660px">{{p.t}}</p></sc-for>
+<sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; font-style: italic; border-left: 3px solid #9FD3DC; padding-left: 12px; max-width: 640px">{{care}} <a href="Eddies.dc.html">Rest in the Eddies</a></p></sc-if>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; font-style: italic">
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
+</ul>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start" onClick="{{next}}">{{nextLabel}}</button></sc-if>
+</article>
+</section>
+
+<sc-if value="{{hasOffers}}" hint-placeholder-val="{{ true }}">
+<section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Going further along this stretch</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; align-items: start">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3"><article class="{{o.cls}}" style="background: {{o.bg}}; padding: 30px 26px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{o.kind}}</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 19px">{{o.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">{{o.text}}</p><a href="{{o.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{o.cta}}</a></article></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isNaming}}" hint-placeholder-val="{{ false }}">
+<section id="name" class="torn tl" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px">A word of your own</h2>
+<label for="nameIn" style="font-size: 17px; line-height: 1.5">The newcomer you met, and the word you would use for them now. A name, a phrase, or a question.</label>
+<input id="nameIn" class="field" type="text" maxlength="60" autocomplete="off" value="{{nameDraft}}" onChange="{{typeName}}" placeholder="For example: plantain, a healer who followed the footpaths">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button class="go tornbtn" onClick="{{keepName}}">Keep it in your Boat</button>
+<a href="Riparian.dc.html" class="lnk">Or walk the Kinship Current with a Being near you</a>
+</div>
+<sc-if value="{{nameNote}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 16px; font-style: italic">{{nameNote}} <sc-if value="{{needsBoat}}" hint-placeholder-val="{{ false }}"><button class="linkbtn" onClick="{{buildBoat}}">Build your Boat to keep it</button></sc-if><sc-if value="{{inBoat}}" hint-placeholder-val="{{ false }}"><a href="Boat.dc.html#gathered">See it in your Boat</a></sc-if></p></sc-if>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">Your words stay on this device, inside your Boat, unless you have chosen to keep your Boat with an IRB account. You can change or remove them there at any time.</p>
+</section>
+</sc-if>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
+<div class="torn tl" style="background: #CFE1E4; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Out of doors</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Meet a newcomer</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Find a plant near you that people call a weed or invasive: in a pavement crack, a field edge, a creek bank. Sit with them a while. Where did their ancestors live? Who carried them here, and why? What do they do in this place now, and who visits them? What conditions help them thrive?</p>
+<a href="Riparian.dc.html" class="lnk">Walk the Kinship Current with them</a>
+<a href="Streams.dc.html" class="lnk">Make a Sit Spot near them</a>
+</div>
+<div class="torn tr" style="background: #E6E2F2; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Before you act</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Ask the people who know the place</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Whether to remove, tend or live alongside a newcomer depends on the place. Local land stewards, Indigenous land-care groups, restoration volunteers and native plant societies often know the whole story. Joining a work day is a way of learning it with your hands.</p>
+<a href="LocalCurrents.dc.html" class="lnk">Find groups tending the place you live</a>
+</div>
+<div class="torn tl" style="background: #F2D3BC; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">If this stirs something</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Belonging is tender</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Questions of who belongs can touch our own stories of arriving, leaving, being welcomed or pushed out. All of that belongs here too.</p>
+<a href="Eddies.dc.html" class="lnk">Pause in the Eddies</a>
+<a href="Delta.dc.html" class="lnk">Stand in solidarity in the Delta</a>
+</div>
+</section>
+
+<section class="torn tr" style="background: #FBF7EF; padding: 32px 40px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">How RR walks the Driftline</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; max-width: 860px">RR holds more than one view here, side by side, in each person’s own words wherever possible: ecologists who work to protect places from harmful newcomers, and those who ask us to judge Beings by what they do rather than where they came from. RR doesn’t take a side on removing any particular species; that belongs to the people and the land of each place, with Indigenous land stewards first among them. What RR hopes to grow is care with words: every Being on the driftline is a Being, with a story, and so are we.</p>
+</section>
+
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to everyone whose work this walk points to, including Robin Wall Kimmerer, Alejandro Frid, Banu Subramaniam, Brendon Larson, Mark A. Davis, Daniel Simberloff, Tao Orion, Emma Marris, Murray Bookchin and the authors of the IPBES assessment on invasive alien species.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var start = 0;
+    try { var h = (location.hash || '').replace('#', ''); var m = /^stretch-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(7, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    this.draft = '';
+    this.state = { i: start, note: '', needsBoat: false, inBoat: false };
+  }
+  boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
+  nameItem(name) { return { id: 'driftline:newcomer', title: 'A newcomer I met: ' + name, kind: 'Driftline · a word of your own', by: 'Written by you, on the Driftline', href: 'Driftline.dc.html#stretch-8' }; }
+  go(k) {
+    this.setState({ i: k, note: '', needsBoat: false });
+    try { history.replaceState(null, '', '#stretch-' + (k + 1)); } catch (x) {}
+    setTimeout(function () { var el = document.getElementById('bend'); if (el && el.scrollIntoView) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } }, 60);
+  }
+  renderVals() {
+    var self = this, s = this.state, i = s.i;
+    // [water, name in the list, title, paragraphs, care note or '', prompts, offers]
+    var S = [
+      ['Where the water sets things down', 'Arrivals', 'Arrivals: life has always travelled', [
+        'Seeds ride rivers, winds and the feathers and bellies of Birds. Spiders balloon across seas on silk. Over Earth’s long story, Beings have always arrived in new places, and the ones who took root became part of those places.',
+        'What changed is the speed, the distance and the sheer number of journeys. Ships, planes, trade, gardens and pets now carry Beings across oceans in days. The words people reach for, native, alien, exotic, invasive, naturalised, weed, try to make sense of that change. Each one carries a way of seeing.'
+      ], '', ['Which Beings near you arrived within living memory?', 'Who travelled with you, or your ancestors, to where you live now?', 'Which of these words do you use without thinking, and how do they feel?'], [
+        ['In the River · Streams', 'A Sit Spot', 'Return to the same living place, again and again, and notice who comes and goes.', 'Streams.dc.html', 'See the streams'],
+        ['In the River · The Canyon', 'Names for this time', 'A walk through the names people have given this age, and who gets to name it.', 'Canyon.dc.html', 'Walk down the Canyon']
+      ]],
+      ['Where the harm is real', 'Real harm', 'Real harm, and why it matters', [
+        'In 2023, the Intergovernmental Science-Policy Platform on Biodiversity and Ecosystem Services (IPBES) published the most thorough global assessment so far. It found more than 37,000 alien species carried by people to new places, more than 3,500 of them causing harm. Harmful newcomers were a significant driver in 60% of the plant and animal extinctions on record, and cost the world economy more than US$423 billion in 2019 alone.',
+        'Much of that harm falls on islands, where Birds, snails and plants lived for ages without rats, cats, snakes or goats, and on the people whose food, water and livelihoods depend on those places. For many land stewards, removing a harmful newcomer is an act of love for the Beings who were there first.'
+      ], 'This stretch holds loss: whole kinds of life gone. Go gently.', ['Which Beings near you are struggling, and what is pressing on them?', 'Who is caring for them, and how?', 'What does protecting a place mean to you?'], [
+        ['Report · IUCN on the IPBES assessment', 'Invasive alien species, by the numbers', 'The IUCN’s summary of the 2023 IPBES assessment: how many species, how much harm, and the call for action.', 'https://www.iucn.org/press-release/202309/iucn-welcomes-intergovernmental-platforms-assessment-risk-3500-invasive-alien', 'Read the summary'],
+        ['In the River · The Canyon', 'The Age of Loneliness', 'E. O. Wilson’s warning of an Eremocene, a world with far fewer kinds of life to share it with.', 'Canyon.dc.html#bend-8', 'Visit that bend'],
+        ['In the River · Eddies', 'Grief for what is lost', 'Places to pause, grieve and catch your breath.', 'Eddies.dc.html', 'Visit the Eddies']
+      ]],
+      ['Where the words come from', 'The words we use', 'The words we use about other Beings', [
+        'In 2001 the biologist and feminist scholar Banu Subramaniam noticed how closely the language of biological invasion echoes the language used against human immigrants. Species arrive as “aliens” or “exotics”, become “residents”, and may one day be “naturalised”. Calls to close borders to outsiders, she wrote, have long travelled alongside alarm about outsider plants and animals.',
+        'The ecologist Brendon Larson has asked, in a paper called “The war of the roses: demilitarizing invasion biology”, what the language of war does to conservation: invaders, battles, enemies, eradication. Words like these can stir people to act, and they can also harden our hearts, toward other Beings and, sometimes, toward each other.'
+      ], 'Language like this has been, and still is, used against people. If this touches your own story, you are welcome to pause.', ['Which words would you use for a Being who arrived recently, if you set aside the usual ones?', 'Where else have you heard the language of invasion?', 'Can we care for a place without making enemies?'], [
+        ['Essay · Banu Subramaniam', 'The Aliens Have Landed!', 'Reflections on the rhetoric of biological invasions (Meridians, 2001).', 'https://muse.jhu.edu/article/407850/summary', 'Read about the essay'],
+        ['In the River · River words', 'Plain meanings', 'RR’s own glossary, and why it calls every Being a Being.', 'Words.dc.html', 'Read the River’s words'],
+        ['In the River · The Delta', 'Justice and solidarity', 'Environmental, racial and social justice, and ways to stand alongside people who are pushed out.', 'Delta.dc.html', 'Visit the Delta']
+      ]],
+      ['Where the scientists disagree', 'Judge by what they do', 'Judge them by what they do?', [
+        'In 2011, nineteen ecologists led by Mark A. Davis wrote in the journal Nature: don’t judge species on their origins. They argued that a “native good, alien bad” view had come to rest on too much ideology and too little science, and that a changing climate, cities and new land uses make the line between native and non-native less and less meaningful. Judge a Being by what they do in a place, they said, not where they came from. Their example: tamarisk trees along rivers in the American Southwest now give nesting places to the endangered Southwestern willow flycatcher.',
+        'Weeks later, Daniel Simberloff and 140 other scientists replied that this was a straw man: conservationists target only the newcomers that cause harm, and gladly welcome many others, wheat among them. Some harms only show decades later, they warned, or quietly change soils and whole ecosystems, so newcomers are worth watching closely. Both letters care deeply about the living world. Holding them side by side is part of the work.'
+      ], '', ['What would change if we judged every Being by what they do here?', 'Which harms are slow, and easy to miss?', 'Who should decide what a place needs?'], [
+        ['Commentary · Davis and 18 others', 'Don’t judge species on their origins', 'The 2011 Nature commentary, as summarised by its authors’ universities.', 'https://www.sciencedaily.com/releases/2011/06/110608153538.htm', 'Read the summary'],
+        ['Correspondence · Simberloff and 140 others', 'Non-natives: 141 scientists object', 'The reply in Nature, on why origin still matters.', 'https://www.nature.com/articles/475036a', 'Read the reply']
+      ]],
+      ['Where the land is speaking', 'Symptoms and soil', 'Symptoms and soil: what is the land telling us?', [
+        'The permaculture designer and ecologist Tao Orion, in Beyond the War on Invasive Species (2015), asks why some newcomers spread so fast. Often, she argues, it is because the land has already been disturbed: rivers dammed or diverted, soils stripped, fire patterns changed. Tamarisk thrives on the Colorado River, she writes, where diversions have slowed the water and raised its salt. Spraying the symptom, often with herbicides, can leave the cause untouched. Her approach is to heal the conditions, and sometimes to find uses for the newcomers themselves.',
+        'The science writer Emma Marris, in Rambunctious Garden (2011), suggests that almost no place on Earth is untouched by people, so restoring a “pristine” past is always a choice about which past, and for whom. She finds hope in roadsides, farm edges and backyards, where native and newer Beings can make lively mixes together.',
+        'Not everyone agrees: some newcomers, like the emerald ash borer, harm even healthy forests. The land has many voices.'
+      ], '', ['Near you, where has the land been disturbed, and who arrived afterward?', 'What would healing the conditions look like there?', 'Which wild mixes of old and new Beings do you love?'], [
+        ['Book · Tao Orion', 'Beyond the War on Invasive Species', 'A permaculture approach to ecosystem restoration (Chelsea Green, 2015), with a thoughtful review.', 'https://www.resilience.org/stories/2016-07-11/beyond-the-war-on-invasive-species-review/', 'Read the review'],
+        ['Book · Emma Marris', 'Rambunctious Garden', 'Saving nature in a post-wild world (Bloomsbury, 2011), as reviewed in Science News.', 'https://www.sciencenews.org/article/book-review-rambunctious-garden-saving-nature-post-wild-world-emma-marris', 'Read the review'],
+        ['In the River · Tributaries', 'Permaculture, in many voices', 'Recordings and guides on designing with the land.', 'Tributary.dc.html#permaculture', 'Open the tributary']
+      ]],
+      ['Where a newcomer became a healer', 'The White Man’s Footstep', 'The White Man’s Footstep', [
+        'The Potawatomi botanist Robin Wall Kimmerer tells of plantain, a small broad-leaved plant who arrived with the first European settlers and followed them along every path and road. Her people first called plantain White Man’s Footstep, and distrusted the newcomer. Over time they came to value plantain’s leaves and seeds as medicine.',
+        'Plantain, she writes, is naturalised rather than invasive: a Being who fits into small spaces, lives alongside the others and gives back. The ecologist Alejandro Frid, who works for First Nations on British Columbia’s Central Coast, drawing on her story, asks what it would take for settlers to become naturalised to a place in the same way: not claiming to be Indigenous, but living by the laws of the land and its peoples, taking only what is needed.'
+      ], '', ['Which newcomers near you have become healers, food or shelter for others?', 'What would it mean for you to become naturalised to where you live?', 'Whose laws and stories held this land before you arrived?'], [
+        ['Essay · Alejandro Frid, in YES! Magazine', 'How Not to Be an Invasive Species', 'On plantain, Kimmerer and becoming naturalised to place (2019).', 'https://www.yesmagazine.org/environment/2019/09/20/plants-native-invasive-species', 'Read the essay'],
+        ['Book · Robin Wall Kimmerer', 'Braiding Sweetgrass', 'Indigenous wisdom, scientific knowledge and the teachings of plants, including plantain’s story.', 'https://milkweed.org/book/braiding-sweetgrass', 'Read about the book'],
+        ['In the River · Local currents', 'Begin where you are', 'Groups tending the place you live, including Indigenous-led ones, in their own words.', 'LocalCurrents.dc.html', 'Visit your local currents']
+      ]],
+      ['Where the walk comes home', 'The most travelled species', 'The most travelled species', [
+        'Sooner or later, someone says it: humans are the most invasive species on Earth. We have spread to every continent, carried thousands of other Beings with us, and changed the lands and waters we arrived in. There is truth in it.',
+        'The social ecologist Murray Bookchin warned against going further, against calling humanity “some kind of cancer in the world of life”. In Social Ecology versus Deep Ecology (1987) he argued that our ecological troubles have their roots in society: in hierarchy and domination, of people over people, and of people over the rest of nature. Humans, he wrote, are a product of natural evolution like any other species, “nature rendered self-conscious”, able to reflect and to choose.',
+        'Seen that way, the question is not whether humans belong on Earth, but how. Not every human, and not every culture, has arrived in a place the same way. The question RR carries is how we live here as good relatives.'
+      ], 'If “humans are the problem” has ever left you feeling ashamed or hopeless, you are not alone. That feeling is welcome here, and so is your care.', ['Which ways of arriving in a place feel kind to you, and which feel like taking?', 'Where do you see hierarchy and domination shaping the land near you?', 'What does being a good relative ask of you, this week?'], [
+        ['Essay · Murray Bookchin', 'Social Ecology versus Deep Ecology', 'Bookchin’s 1987 challenge to the ecology movement, free to read.', 'https://theanarchistlibrary.org/library/murray-bookchin-social-ecology-versus-deep-ecology-a-challenge-for-the-ecology-movement', 'Read the essay'],
+        ['In the River · Islands of coherence', 'Steady places', 'Households and groups that stay kind and well-related when the water is fast.', 'Islands.dc.html', 'Visit the islands'],
+        ['In the River · The Riparian', 'Rights of Nature', 'The living edge, the Kinship Current, and the movement to recognise rivers and forests as Beings with rights.', 'Riparian.dc.html', 'Walk the living edge']
+      ]],
+      ['Your own stretch', 'Meet a newcomer', 'Meet a newcomer', [
+        'Now take the walk outside. Find one Being near you who people call a weed, alien or invasive. Spend a little time with them, as you would with anyone new.',
+        'Learn their story: where their ancestors lived, how they travelled here, what they do in this place now, who eats them or shelters among them, and what helps them thrive. Then ask the people who tend this land what they think. You may come away wanting to help remove them, to live alongside them, or simply to see them more clearly. Any of these can be an act of care.',
+        'Then find a word for them of your own.'
+      ], '', ['What surprised you about their story?', 'What would they say about the word people use for them?', 'What did they teach you about belonging?'], []]
+    ];
+    var bgs = ['#CFE1E4', '#F2D3BC', '#DCE6D2', '#E6E2F2'];
+    var cur = S[i], last = S.length - 1;
+    return {
+      steps: S.map(function (st, k) { var on = k === i; return { n: String(k + 1), name: st[1], cls: on ? 'step on' : 'step', cur: on ? 'step' : 'false', pick: function () { self.go(k); } }; }),
+      water: 'Stretch ' + (i + 1) + ' of ' + S.length + ' · ' + cur[0], title: cur[2],
+      paras: cur[3].map(function (t) { return { t: t }; }),
+      hasCare: !!cur[4], care: cur[4],
+      prompts: cur[5].map(function (t) { return { t: t }; }),
+      hasNext: i < last, nextLabel: i < last ? 'Walk on: ' + S[i + 1][1] : '', next: function () { self.go(Math.min(last, i + 1)); },
+      hasOffers: cur[6].length > 0,
+      offers: cur[6].map(function (o, k) { return { kind: o[0], title: o[1], text: o[2], href: o[3], cta: o[4], bg: bgs[k % bgs.length], cls: 'torn ' + (k % 2 ? 'tr' : 'tl') }; }),
+      isNaming: i === last,
+      nameDraft: this.draft,
+      typeName: function (e) { self.draft = e && e.target ? String(e.target.value || '').slice(0, 60) : ''; },
+      nameNote: s.note, needsBoat: s.needsBoat, inBoat: s.inBoat,
+      keepName: function () {
+        var el = document.getElementById('nameIn'); var v = String((el && el.value) || self.draft || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+        if (!v) { self.setState({ note: 'Write a few words first, then keep them.', needsBoat: false, inBoat: false }); return; }
+        self.draft = v;
+        var b = self.boatRead();
+        if (b) {
+          b.gathered = Array.isArray(b.gathered) ? b.gathered : [];
+          var it = self.nameItem(v); it.at = new Date().toISOString();
+          b.gathered = b.gathered.filter(function (g) { return g && g.id !== it.id; }); b.gathered.push(it); b.dirty = true;
+          try { localStorage.setItem('rr.boat.v1', JSON.stringify(b)); } catch (x) {}
+          if (window.RiverBoat) { window.RiverBoat.touched(); }
+          self.setState({ note: 'Kept in your Boat: “' + v + '”.', needsBoat: false, inBoat: true });
+        } else {
+          self.setState({ note: 'Good words: “' + v + '”.', needsBoat: true, inBoat: false });
+        }
+      },
+      buildBoat: function () { var v = self.draft; try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: 'gathered', item: self.nameItem(v) })); } catch (x) {} window.location.href = 'Boat.dc.html'; }
+    };
+  }
+}
+</script>
+</body>
+</html>

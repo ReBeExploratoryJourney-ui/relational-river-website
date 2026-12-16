@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -32,6 +32,7 @@ PAGES = {
     'Tributary': ('tributaries.html', '/tributaries', 'Films, talks and readings that help the moment make sense.'),
     'CapitalJourney': ('capital-journey.html', '/capital-journey', 'A journey about money as part of the living world.'),
     'Canyon': ('canyon.html', '/canyon', 'The Canyon: walk downstream through the names offered for this time, from the Holocene and the Anthropocene to the Symbiocene, with Indigenous voices first.'),
+    'Driftline': ('driftline.html', '/driftline', 'The Driftline: who belongs here? A walk through native, alien, invasive and naturalised, with ecologists, poets, philosophers and Indigenous scientists, and the most travelled species of all.'),
     'SwimmingHole': ('swimming-hole.html', '/swimming-hole', 'The Swimming Hole: swim at your own depth with the polycrisis and the metacrisis, from the edge to the oldest stones, with Indigenous voices, a place to float, and a far bank of possibility.'),
     'Wooville': ('wooville.html', '/wooville', 'Wooville: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.'),
     'Streams': ('streams.html', '/streams', 'Small practices for ordinary days: Sit Spots, listening to water, making pictures with Beings.'),
@@ -162,6 +163,7 @@ def convert(name, text, override=None):
         + '<script src="/js/schools.js?v=' + JSV['schools'] + '"></script>\n'
         + '<script src="/js/season.js?v=' + JSV['season'] + '"></script>\n'
         + '<script src="/js/dawn-chorus.js?v=' + JSV['dawn-chorus'] + '"></script>\n'
+        + '<script src="/js/north.js?v=' + JSV['north'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )

@@ -32,6 +32,7 @@ STREAMS = [
  ('field-dialogues','Field Dialogues','Conversations and syntheses','leaf','k-listen k-read'),
  ('plant-voices','Voices for plants','Recorded talks and a film','leaf','k-watch k-listen'),
  ('voices-of-emergence','Voices of Emergence','Podcast, essays and learning journeys','leaf','k-listen k-read k-learn'),
+ ('orienting','Which way is North?','Practices for finding your bearings','seed','k-learn'),
 ]
 
 def layout(streams):

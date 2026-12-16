@@ -273,6 +273,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <li><b>When you have three seeds or more,</b> your treasure opens, and you weave it from your seeds.</li>
 <li><b>Take your time.</b> The Voyage runs until the next turning of the year. Your route map {{mapHome}}.</li>
 </ul>
+<details class="north-first" style="margin: 0 0 12px; max-width: 640px">
+<summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600">Before you set out: which way is North?</summary>
+<p style="margin: 6px 0 10px; line-height: 1.55">Every voyager knows their bearings. Stand where you are, guess which way North is, then check: a small way of arriving in your own place before the waters ask about your becoming.</p>
+<div data-north style="background: #FBF7EF; color: #2F2B28; border-radius: 22px 28px 18px 26px; padding: 16px"></div>
+<p style="margin: 8px 0 0"><a href="/tributaries#orienting">More ways to find your bearings</a></p>
+</details>
 <div class="row" style="margin: 6px 0 18px"><button type="button" class="btn solid big" onClick="{{beginVoyage}}">Set out on the Voyage</button></div>
 </sc-if>
 
@@ -530,19 +536,20 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=692885b9"></script>
+<script src="/js/boat-sync.js?v=c6d75397"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/quest.js?v=7fb1ebce"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
-<script src="/js/companion.js?v=5d5f3365"></script>
+<script src="/js/companion.js?v=754bedab"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=30210af5"></script>
+<script src="/js/river-words.js?v=82c539d1"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
 <script src="/js/season.js?v=dcf99416"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
+<script src="/js/north.js?v=b1b8b063"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

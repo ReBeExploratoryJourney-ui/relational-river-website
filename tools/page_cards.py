@@ -102,6 +102,7 @@ CARDS = {
     'wooville': ('Wooville', 'Take the ferry to a small town of mystical and magical offerings.'),
     'swimming-hole': ('The Swimming Hole', 'Swim at your own depth with the polycrisis and the metacrisis.'),
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
+    'driftline': ('The Driftline', 'Who belongs here? Native, invasive and naturalised Beings, and the most travelled species of all.'),
     'streams': ('Streams', 'Small practices for ordinary days, like sitting with a tree or listening to water.'),
     'lakes': ('Lakes', 'Circles, fellowships and retreats where people slow down together.'),
     'eddies': ('Eddies', 'Places to pause and rest, for grief, gratitude and turning points.'),
