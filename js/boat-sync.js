@@ -370,9 +370,18 @@
     var q = {}; h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } });
     var clean = function () { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} };
     if (q.hylo_error) { try { sessionStorage.setItem('rr.hylo.msg', q.hylo_error); } catch (e) {} clean(); return; }
-    clean();
+    // From ReBe (river-pass): the same one-time token, and the place on the page to return to (at=).
+    var fromRebe = q.from === 'rebe', at = (q.at || '').replace(/[^A-Za-z0-9_-]/g, '');
+    var again = function () { location.reload(); };
+    if (fromRebe && at) { try { history.replaceState(null, '', location.pathname + location.search + '#' + at); } catch (e) {} } else { clean(); }
     call('/auth/v1/verify', { method: 'POST', body: { type: 'magiclink', token_hash: q.token_hash } })
-      .then(function (r) { if (!r || !r.access_token) { throw new Error('no session'); } keep(r); location.reload(); },
-        function () { try { sessionStorage.setItem('rr.hylo.msg', 'Signing in with Hylo didn’t finish. Please try again, or use your email.'); } catch (e) {} location.reload(); });
+      .then(function (r) {
+        if (!r || !r.access_token) { throw new Error('no session'); }
+        var was = load(SKEY);
+        // Coming from ReBe as someone else than the Boat here: this device's Boat stays with the old account.
+        if (fromRebe && was && was.user_id && r.user && r.user.id !== was.user_id) { store(BKEY, null); }
+        keep(r); if (fromRebe) { RB.sync().then(again, again); } else { location.reload(); }
+      },
+        function () { if (fromRebe) { return; } try { sessionStorage.setItem('rr.hylo.msg', 'Signing in with Hylo didn’t finish. Please try again, or use your email.'); } catch (e) {} location.reload(); });
   })();
 })();

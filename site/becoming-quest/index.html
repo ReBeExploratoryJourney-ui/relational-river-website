@@ -451,7 +451,12 @@ class Component extends DCLogic {
       cp: Object.assign({}, st.compass || {}), cpOpen: !st.compass, cpNote: '', ideaText: '', ideaName: '', ideaNote: '', ideaSent: false,
       justCrossed: false, cpVisible: false, mdraft: {}, mnote: {}, lines: [], linesLoaded: false, linesFailed: false, flowText: '', flowNote: '' };
   }
-  componentDidMount() { var self = this; setTimeout(function () { self.draw(); }, 50); this.loadLines(); }
+  componentDidMount() {
+    var self = this; setTimeout(function () { self.draw(); }, 50); this.loadLines();
+    // Arriving at #moon, #ripple or #voyage (from ReBe, Springs or a shared link): the card is drawn after the browser's own jump, so go there now.
+    var m = /^#(moon|ripple|voyage)\b/.exec(location.hash || '');
+    if (m) { setTimeout(function () { var el = document.getElementById(m[1]); if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (x) {} } }, 250); }
+  }
   rpc(fn, args) {
     return fetch('https://xejsnwvqzijexnungonw.supabase.co/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: 'sb_publishable_OEKhbWjd_qltl0Na6AR_pQ_A-Kzlgnn', 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) })
       .then(function (r) { if (!r.ok) { throw new Error('rpc'); } return r.status === 204 ? null : r.json(); });
@@ -641,7 +646,7 @@ class Component extends DCLogic {
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=c6d75397"></script>
+<script src="/js/boat-sync.js?v=b05fd01b"></script>
 <script src="/js/boat-looks.js?v=82908355"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
 <script src="/js/quest.js?v=194180db"></script>
