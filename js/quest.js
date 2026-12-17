@@ -60,6 +60,9 @@
     var gp = later(a.group, b.group); if (gp) { out.group = gp; }
     var cp = later(a.compass, b.compass); if (cp) { out.compass = cp; }
     var dp = later(a.depth, b.depth); if (dp) { out.depth = dp; }
+    if (a.crossed || b.crossed) { out.crossed = [a.crossed, b.crossed].filter(Boolean).sort()[0]; }
+    var ma = obj(a.moonq), mb = obj(b.moonq); out.moonq = {};
+    Object.keys(ma).concat(Object.keys(mb)).forEach(function (k) { var v = later(ma[k], mb[k]); if (v) { out.moonq[k] = v; } });
     return out;
   }
   function state() {
@@ -383,5 +386,60 @@
   function group() { return obj(state().group).n ? state().group : null; }
   function askFor(st) { var g = group(), deep = depth() === 'deep', cq = g && g.c ? contextAsk(g.c, st.k, deep) : null; return cq || (deep ? st.deep : st.ask); }
 
-  window.RiverQuest = { open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, compass: compass, depth: depth, setDepth: setDepth, drawCard: drawCard, contexts: CONTEXTS, contextAsk: contextAsk, groupFromHash: groupFromHash, groupLink: groupLink, setGroup: setGroup, group: group, askFor: askFor, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
+  // ---- Crossing in: a small threshold before choosing a path ----
+  function cross() { var s = state(); if (!s.crossed) { s.crossed = stamp(); save(s); } return s; }
+
+  // ---- The Moon Quest: Full Moon to Full Moon, five Moon moments (times worked out with astronomy-engine) ----
+  var MOON_STOPS = [
+    { k: 'full1', name: 'Full Moon', at: '2026-12-24T01:29:00Z', title: 'Harvest and release',
+      practice: 'Go out and find Moon, round and bright. Name three things this year gave you, and one thing you are ready to let go of before the new calendar year.',
+      ask: 'What are you thankful for, and what are you ready to set down?' },
+    { k: 'last', name: 'Last quarter Moon', at: '2026-12-30T19:00:00Z', title: 'Letting go at the year\u2019s turn',
+      practice: 'Moon is half lit and waning, rising late at night. At the turning of the calendar year, write the thing you are setting down on a scrap of paper, and return it to the earth, a fire or a stream.',
+      ask: 'What did you set down, and how did it feel to let it go?' },
+    { k: 'new', name: 'New Moon', at: '2027-01-07T20:25:00Z', title: 'Plant an intention',
+      practice: 'Moon is dark and resting, close to Sun. In the dark, plant one intention for the month like a seed: small, alive, and yours.',
+      ask: 'What intention are you planting?' },
+    { k: 'first', name: 'First quarter Moon', at: '2027-01-15T20:35:00Z', title: 'Tend it',
+      practice: 'Moon is half lit and growing, high in the evening sky. Do one small thing for your intention today, and one small kindness for a Being near you.',
+      ask: 'What did you do, and who did you do it with?' },
+    { k: 'full2', name: 'Full Moon', at: '2027-01-22T12:18:00Z', title: 'Return and celebrate',
+      practice: 'Moon is full again, a whole cycle later. Go out, find Moon, and tell Moon what grew this month, aloud or silently. Then bring one thing back into your ordinary days.',
+      ask: 'What grew this month, and what will you carry on with?' }
+  ];
+  function moonSeed(k, text) { var s = state(); s.moonq = obj(s.moonq); s.moonq[k] = { t: String(text || '').trim().slice(0, 1200), at: stamp() }; save(s); return s; }
+
+  // ---- A becoming card as a picture, to save or share where friends are (drawn on a canvas, nothing sent) ----
+  function cardPng(d, done) {
+    try {
+      var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+      var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#231C4D'); g.addColorStop(0.55, '#0E2849'); g.addColorStop(1, '#174A5B'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      var R = rng(hash(d.t || 'x')); x.fillStyle = '#F5EEE1'; for (var i = 0; i < 140; i++) { x.globalAlpha = R() * 0.6 + 0.2; x.beginPath(); x.arc(R() * W, R() * H * 0.62, R() * 2.2 + 0.6, 0, Math.PI * 2); x.fill(); }
+      x.globalAlpha = 1; var glow = x.createRadialGradient(W / 2, 300, 10, W / 2, 300, 260); glow.addColorStop(0, 'rgba(243,230,196,.55)'); glow.addColorStop(1, 'rgba(232,199,122,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, 700);
+      x.fillStyle = '#F3EBDA'; x.beginPath(); x.arc(W / 2, 300, 92, 0, Math.PI * 2); x.fill();
+      x.fillStyle = '#E8C77A'; x.font = 'italic 44px Georgia, serif'; x.textAlign = 'center'; x.fillText('I am becoming\u2026', W / 2, 560);
+      x.fillStyle = '#F5EEE1'; x.font = '58px Georgia, serif';
+      var words = String(d.t || '').split(/\s+/), line = '', y = 660, lines = [];
+      words.forEach(function (w) { var t = line ? line + ' ' + w : w; if (x.measureText(t).width > W - 200) { lines.push(line); line = w; } else { line = t; } }); if (line) { lines.push(line); }
+      lines.slice(0, 8).forEach(function (l) { x.fillText(l, W / 2, y); y += 76; });
+      x.fillStyle = 'rgba(245,238,225,.75)'; x.font = 'italic 32px Georgia, serif';
+      x.fillText(niceDate(d.d || stamp()) + (d.who ? ' \u00b7 beside ' + d.who : ''), W / 2, H - 150);
+      x.fillStyle = '#9FD3DC'; x.font = '34px Georgia, serif'; x.fillText('The Becoming Quest \u00b7 relationalriver.org', W / 2, H - 90);
+      c.toBlob(function (b) { done(b); }, 'image/png');
+    } catch (e) { done(null); }
+  }
+  function saveCardPicture(d, note) {
+    cardPng(d, function (b) {
+      if (!b) { note('That picture couldn\u2019t be made here. A screenshot works too.'); return; }
+      var file = null; try { file = new File([b], 'becoming-card.png', { type: 'image/png' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'A becoming card' }).then(function () { note('Shared. May it find them well.'); }, function () {});
+        return;
+      }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'becoming-card.png'; document.body.appendChild(a); a.click(); a.remove();
+      note('Saved as a picture.');
+    });
+  }
+
+  window.RiverQuest = { cross: cross, moonStops: MOON_STOPS, moonSeed: moonSeed, saveCardPicture: saveCardPicture, open: open, round: ROUND, opens: OPENS, stops: STOPS, state: state, begun: begun, begin: begin, seed: seed, ripple: ripple, piece: piece, wished: wished, ask: ask, join: join, rqBeing: rqBeing, rqStart: rqStart, rqFound: rqFound, cardStyle: cardStyle, compass: compass, depth: depth, setDepth: setDepth, drawCard: drawCard, contexts: CONTEXTS, contextAsk: contextAsk, groupFromHash: groupFromHash, groupLink: groupLink, setGroup: setGroup, group: group, askFor: askFor, cardLink: cardLink, cardFromHash: cardFromHash, moon: moon };
 })();
