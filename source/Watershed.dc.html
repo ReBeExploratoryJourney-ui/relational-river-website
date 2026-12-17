@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relational River: the Watershed</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply}
+.torn.tall{-webkit-mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);mask-image:url(/_blob/9949bcc23a8bf2593838a70af72f248c);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;color:#2F2B28;background:#F5EEE1;border:none;padding:14px 26px;min-height:50px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.tornbtn{-webkit-mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip,.node{-webkit-mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.step{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font-family:Jost,sans-serif;font-size:17px;color:#2F2B28;background:transparent;border:none;padding:10px 12px;min-height:52px;cursor:pointer;border-radius:16px 20px 14px 22px}
+.step:hover{background:#EDE4D3}
+.step.on{background:#F2D3BC;font-weight:600}
+.num{font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:18px;width:30px;height:30px;border-radius:48% 52% 46% 54%;border:2px solid #9A5B32;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav a{text-decoration:none;font-size:15px;padding:12px 4px;min-height:44px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+.vmine.here{background:rgba(159,211,220,0.18)}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.field{font-family:Jost,sans-serif;font-size:17px;line-height:1.45;padding:12px 14px;box-sizing:border-box;width:100%;max-width:560px;border:1.5px solid #8C8178;border-radius:14px 18px 12px 16px;background:#FFFDF8;color:#2F2B28}
+.lnk{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.linkbtn{font:inherit;font-style:normal;font-weight:600;background:none;border:none;padding:0;text-decoration:underline;cursor:pointer;color:inherit;min-height:44px}
+.wsart{border-radius:22px 30px 18px 26px}
+.soft{font:inherit;font-weight:600;background:none;border:1.5px solid #2F2B28;border-radius:14px 18px 12px 16px;padding:10px 18px;min-height:44px;cursor:pointer;color:#2F2B28}
+.lesson ol{margin:0;padding-left:24px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.55}
+.lesson h3{margin:6px 0 0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:19px}
+@media print{
+  body{background:#fff!important}
+  header,footer,main>*:not(#teach),#teach .noprint{display:none!important}
+  #teach,#teach *{color:#000!important;background:#fff!important;-webkit-mask-image:none!important;mask-image:none!important;transform:none!important;box-shadow:none!important}
+  main{padding:0!important;max-width:none!important}
+}
+@media (max-width: 700px){h1{font-size:40px!important}}
+</style>
+</helmet>
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a><a href="Words.dc.html"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a><a href="Canyon.dc.html"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a><a href="Watershed.dc.html"><b>The Watershed</b><span>sustainability, and where it flows next</span></a><a href="Driftline.dc.html"><b>The Driftline</b><span>who belongs here? native, invasive and us</span></a><a href="SwimmingHole.dc.html"><b>The Swimming Hole</b><span>swim with the polycrisis and metacrisis</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Wooville.dc.html"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="Boat.dc.html" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 36px">
+<a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -20px">Back to the whole River</a>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">The Watershed · sustainability, and where it flows</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 56px; letter-spacing: -0.03em; line-height: 1">Sustain what, and with whom?</h1>
+<p style="margin: 0; font-size: 19px; max-width: 780px; line-height: 1.55">A watershed is all the land whose rain and streams gather into one river. Sustainability is a watershed like that: many springs and streams, old and new, flowing together. If you study it, teach it, organise for it or have given years of your life to it, this walk is for you.</p>
+<p style="margin: 0; font-size: 17px; max-width: 780px; line-height: 1.55">Walk downstream, one stretch at a time: from Indigenous care for land, through the foresters, poets and naturalists who shaped the word, the alarm years and the global goals, holistic science and the regenerative turn, and on into relationship, where the land is not a resource to sustain but a community of Beings we belong to. Each stretch honours what came before and widens the circle a little.</p>
+<p style="margin: 0; font-size: 16px; max-width: 780px; line-height: 1.55; font-style: italic; color: #C9CCD6">Every stretch has a story, a few questions and a short way to go outside. Teachers and youth groups will find a lesson for one class period at the foot of the page.</p>
+</div>
+
+<svg class="wsart" viewBox="0 0 1000 300" role="img" aria-label="A drawing of a watershed at dusk: hills and mountains, with many small streams running down from springs and snowfields, joining one another and gathering into a single river that flows toward the viewer." style="width: 100%; height: auto; display: block">
+<rect x="0" y="0" width="1000" height="300" fill="#231C4D"/>
+<g fill="#F5EEE1"><circle cx="80" cy="26" r="1.6"/><circle cx="210" cy="50" r="1.2"/><circle cx="360" cy="20" r="1.8"/><circle cx="610" cy="34" r="1.3"/><circle cx="760" cy="22" r="1.5"/><circle cx="900" cy="48" r="1.1"/></g>
+<path d="M0 150 L120 70 L210 120 L330 46 L450 118 L560 60 L690 124 L800 52 L910 110 L1000 80 L1000 300 L0 300 Z" fill="#2E3F5E"/>
+<g fill="#F5EEE1" opacity="0.85"><path d="M330 46 L350 58 L342 62 L330 56 L318 62 L312 58 Z"/><path d="M800 52 L820 64 L810 68 L800 62 L788 68 L782 64 Z"/><path d="M560 60 L576 70 L568 73 L560 69 L551 73 L546 70 Z"/></g>
+<path d="M0 200 C 160 170 300 190 430 176 C 580 160 740 184 1000 168 L1000 300 L0 300 Z" fill="#2E4A3E"/>
+<g fill="none" stroke="#9FD3DC" stroke-linecap="round" opacity="0.9">
+<path d="M120 90 C 150 140 230 170 300 200 C 380 232 450 250 500 300" stroke-width="2"/>
+<path d="M330 66 C 340 120 380 160 420 200 C 450 228 480 262 500 300" stroke-width="2"/>
+<path d="M560 76 C 556 130 540 180 520 220 C 510 250 504 274 500 300" stroke-width="2"/>
+<path d="M800 70 C 760 130 690 170 620 205 C 570 232 530 262 500 300" stroke-width="2"/>
+<path d="M910 124 C 860 170 760 200 680 222 C 600 246 540 270 500 300" stroke-width="1.6"/>
+<path d="M210 130 C 240 160 270 180 300 200" stroke-width="1.4"/>
+<path d="M690 138 C 670 170 650 190 620 205" stroke-width="1.4"/>
+<path d="M450 128 C 440 160 430 180 420 200" stroke-width="1.4"/>
+</g>
+<path d="M500 300 C 498 288 496 280 500 270 C 506 280 506 290 504 300 Z" fill="#9FD3DC" opacity="0.9"/>
+<g fill="#5E8A50"><ellipse cx="160" cy="196" rx="14" ry="22"/><ellipse cx="190" cy="204" rx="10" ry="16"/><ellipse cx="820" cy="186" rx="14" ry="22"/><ellipse cx="850" cy="194" rx="10" ry="15"/><ellipse cx="640" cy="232" rx="9" ry="14"/></g>
+<g fill="#E8C77A"><circle cx="120" cy="90" r="3"/><circle cx="330" cy="66" r="3"/><circle cx="560" cy="76" r="3"/><circle cx="800" cy="70" r="3"/><circle cx="910" cy="124" r="3"/></g>
+</svg>
+
+<blockquote class="torn tl" style="margin: 0; background: #DCE6D2; padding: 36px 44px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28">
+<p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 700; font-size: 28px; line-height: 1.25">“The land ethic simply enlarges the boundaries of the community to include soils, waters, plants, and animals, or collectively: the land.”</p>
+<cite style="font-size: 15px; font-style: italic">Aldo Leopold, A Sand County Almanac (1949)</cite>
+</blockquote>
+
+<section id="stretches" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+<nav aria-label="Stretches of the Watershed" class="torn tall tl" style="flex: 1 1 300px; max-width: 360px; background: #FBF7EF; padding: 30px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; padding: 0 12px 10px">Down the Watershed</div>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="9"><button class="{{s.cls}}" aria-current="{{s.cur}}" onClick="{{s.pick}}"><span class="num" aria-hidden="true">{{s.n}}</span><span>{{s.name}}</span></button></sc-for>
+</nav>
+<article id="bend" aria-live="polite" style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">{{water}}</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em">{{title}}</h2>
+<sc-for list="{{paras}}" as="p" hint-placeholder-count="2"><p style="margin: 0; font-size: 18px; line-height: 1.6; max-width: 660px">{{p.t}}</p></sc-for>
+<sc-if value="{{hasCare}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 16px; line-height: 1.55; font-style: italic; border-left: 3px solid #9FD3DC; padding-left: 12px; max-width: 640px">{{care}}</p></sc-if>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.8; font-style: italic">
+<sc-for list="{{prompts}}" as="p" hint-placeholder-count="3"><li>{{p.t}}</li></sc-for>
+</ul>
+<div class="torn tr" style="background: #CFE1E4; padding: 24px 30px; display: flex; flex-direction: column; gap: 6px; color: #2F2B28; max-width: 640px">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Out of doors · about ten minutes</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">{{outside}}</p>
+</div>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="go tornbtn" style="align-self: flex-start" onClick="{{next}}">{{nextLabel}}</button></sc-if>
+</article>
+</section>
+
+<sc-if value="{{hasOffers}}" hint-placeholder-val="{{ true }}">
+<section aria-live="polite" style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 30px; letter-spacing: -0.02em">Sources and further along this stretch</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; align-items: start">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="3"><article class="{{o.cls}}" style="background: {{o.bg}}; padding: 30px 26px; display: flex; flex-direction: column; gap: 8px; color: #2F2B28"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">{{o.kind}}</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 19px">{{o.title}}</h3><p style="margin: 0; font-size: 15px; line-height: 1.5">{{o.text}}</p><a href="{{o.href}}" style="font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">{{o.cta}}</a></article></sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+<section id="widen" class="torn tl" style="background: #F5EEE1; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 26px">Widen the definition</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5">In 1987 the Brundtland Commission wrote: “Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs.”</p>
+<label for="widenIn" style="font-size: 17px; line-height: 1.5">Rewrite it in your own words, so that the rivers, soils, Birds and trees count too.</label>
+<textarea id="widenIn" class="field" rows="4" maxlength="400" onChange="{{typeWiden}}" placeholder="For example: living in a place so that every Being there, human and more-than-human, can keep flourishing together">{{widenDraft}}</textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<button class="go tornbtn" onClick="{{keepWiden}}">Keep it in your Boat</button>
+<a href="Riparian.dc.html" class="lnk">Or walk the Kinship Current with a Being near you</a>
+</div>
+<sc-if value="{{widenNote}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; font-size: 16px; font-style: italic">{{widenNote}} <sc-if value="{{needsBoat}}" hint-placeholder-val="{{ false }}"><button class="linkbtn" onClick="{{buildBoat}}">Build your Boat to keep it</button></sc-if><sc-if value="{{inBoat}}" hint-placeholder-val="{{ false }}"><a href="Boat.dc.html#gathered">See it in your Boat</a></sc-if></p></sc-if>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">Your words stay on this device, inside your Boat, unless you have chosen to keep your Boat with an IRB account. You can change or remove them there at any time.</p>
+</section>
+</sc-if>
+
+<section id="teach" class="torn tr" style="background: #FBF7EF; padding: 36px 42px; display: flex; flex-direction: column; gap: 14px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">For teachers and youth groups</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 28px">Bring a class to the Watershed</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 820px">One class period, about fifty minutes, for high school, college or a youth group. It touches the history of ideas, systems thinking, ethics and place-based learning, and needs no equipment: a screen for the first ten minutes, then a patch of outdoors, even a schoolyard tree.</p>
+<div class="noprint" style="display: flex; flex-wrap: wrap; gap: 12px">
+<button class="go tornbtn" onClick="{{toggleLesson}}" aria-expanded="{{lessonOpenStr}}">{{lessonLabel}}</button>
+<button class="soft" onClick="{{printLesson}}">Print the lesson</button>
+</div>
+<sc-if value="{{lessonOpen}}" hint-placeholder-val="{{ true }}">
+<div class="lesson" style="display: flex; flex-direction: column; gap: 12px; max-width: 820px">
+<h3>The lesson (about 50 minutes)</h3>
+<ol>
+<li><b>Arrive (5 minutes).</b> Ask: “In one word, what does sustainability mean to you?” Gather the words where everyone can see them. Keep them for the end.</li>
+<li><b>Walk the Watershed (10 minutes).</b> Give each pair or small group one of the nine stretches at relationalriver.org/watershed. Each reads their stretch and chooses one sentence to read aloud. Go in order, one to nine, so the whole history flows past in the students’ own voices.</li>
+<li><b>Outside with one Being (15 minutes).</b> Everyone goes outside and finds one Being: a tree, a weed in a crack, a Bird, a stone, a puddle. Five minutes of quiet first, just noticing. Then, alone or in pairs: What does this Being need to thrive here? Who helps them? Who do they help? What would sustainability mean, from where they are?</li>
+<li><b>Widen the definition (10 minutes).</b> In small groups, rewrite the Brundtland definition (“development that meets the needs of the present without compromising the ability of future generations to meet their own needs”) so that the Being they just met counts too. There is no right answer.</li>
+<li><b>Circle (10 minutes).</b> Each group reads their definition. Look back at the opening words: what changed? End with one quiet minute, looking up and around, phones away.</li>
+</ol>
+<h3>More ways in, for another day</h3>
+<ol>
+<li><b>Walk the timeline outdoors.</b> Lay the nine stretches out along a path, a field edge or a creek, a few steps apart. Students walk it slowly, standing in each era for a moment, and say what they notice about who is included in the circle of care.</li>
+<li><b>Goethe’s leaf sequence.</b> Collect the leaves of one plant, from the base of the stem to the tip, with care and only where plenty grow. Lay them in order and draw them. Watch the form change from leaf to leaf. This is “delicate empiricism”: looking until the plant teaches you.</li>
+<li><b>A Thoreau journal.</b> Like Thoreau’s records of when flowers opened in Concord, now used by climate scientists, keep a class record of one place through the year: first flowers, first Birds, first frost.</li>
+<li><b>A letter to the seventh generation.</b> Each student writes to someone who will live here about 150 to 200 years from now. What do they hope that person will find? What are they doing about it now?</li>
+<li><b>A class Becoming Quest.</b> The <a href="BecomingQuest.dc.html">Becoming Quest</a> can be walked as a group. Its first step, the Ripple, takes about fifteen minutes. A <a href="QuestGuide.dc.html">facilitator guide</a> is there too.</li>
+</ol>
+<h3>Care</h3>
+<ol>
+<li>The first stretch speaks of Indigenous peoples’ care for land. These are living practices of living peoples. Where you can, invite a local Native educator or organisation, on their terms, and learn whose land your school is on. Don’t re-enact ceremonies.</li>
+<li>Some students carry strong feelings about the state of the world. Make room for them, gently, and point to the <a href="Eddies.dc.html">Eddies</a>, a place in the River for grief and returning. Make sure trusted adults are near.</li>
+<li>Nothing here is a test, and no one needs an account. Students who want to keep their definition can keep it in their own Boat on their own device.</li>
+</ol>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; font-style: italic">Made by the Institute of Relational Being. Free to use, share and adapt with your students. We would love to hear how it goes: <a href="mailto:instituteofrelationalbeing@gmail.com?subject=The%20Watershed%20in%20a%20class">instituteofrelationalbeing@gmail.com</a>.</p>
+</div>
+</sc-if>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
+<div class="torn tl" style="background: #E6E2F2; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">Downstream</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">Where the Watershed flows next</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Into kinship with one Being near you, money as part of the living world, and the names people are giving this time.</p>
+<a href="Riparian.dc.html" class="lnk">The Kinship Current, in the Riparian</a>
+<a href="CapitalJourney.dc.html" class="lnk">The Capital journey</a>
+<a href="Canyon.dc.html" class="lnk">The Canyon</a>
+</div>
+<div class="torn tr" style="background: #F2D3BC; padding: 32px 34px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">If this stirs something</div>
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">For long-time sustainability folk</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">If you have given years to this work, you may carry tiredness, grief, or the feeling that it was never quite enough. All of that belongs here too. Nothing you did is undone by the circle growing wider.</p>
+<a href="Eddies.dc.html" class="lnk">Pause in the Eddies</a>
+<a href="Lakes.dc.html" class="lnk">Find circles and fellowships</a>
+</div>
+</section>
+
+<section class="torn tl" style="background: #FBF7EF; padding: 32px 40px; display: flex; flex-direction: column; gap: 10px; color: #2F2B28">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 22px">How RR walks the Watershed</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; max-width: 860px">RR tells this story as a lineage, not a list of mistakes. Each stream gave something real: the long view of the seventh generation, the care of a forester counting trees, a poet’s attention, an ecologist’s alarm, a world’s promise in 1987. RR’s hope is to widen the circle of who counts, until sustainability means living well with the whole community of Beings, ourselves among them. Dates and quotations are checked against the sources linked at each stretch; if you find an error, please tell us.</p>
+</section>
+
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to the peoples who have cared for their lands since long before the word, and to everyone whose work this walk points to, including Robin Wall Kimmerer, Hans Carl von Carlowitz, Johann Wolfgang von Goethe, Alexander von Humboldt, Ralph Waldo Emerson, Henry David Thoreau, Richard Primack, Aldo Leopold, Rachel Carson, Donella Meadows, Henri Bortoft, Lynn Margulis, James Lovelock, Bill Reed, Kate Raworth and Enrique Salmón.</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="Privacy.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var start = 0;
+    try { var h = (location.hash || '').replace('#', ''); var m = /^stretch-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(8, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    var teach = /^#teach\b/.test(location.hash || '');
+    this.draft = '';
+    this.state = { i: start, note: '', needsBoat: false, inBoat: false, lesson: teach };
+  }
+  componentDidMount() {
+    if (this.state.lesson) { setTimeout(function () { var el = document.getElementById('teach'); if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (x) {} } }, 250); }
+  }
+  boatRead() { try { var b = JSON.parse(localStorage.getItem('rr.boat.v1') || 'null'); return b && b.v === 1 ? b : null; } catch (x) { return null; } }
+  widenItem(t) { return { id: 'watershed:definition', title: 'Sustainability, widened: ' + t, kind: 'Watershed · a definition of your own', by: 'Written by you, in the Watershed', href: 'Watershed.dc.html#stretch-9' }; }
+  go(k) {
+    this.setState({ i: k, note: '', needsBoat: false });
+    try { history.replaceState(null, '', '#stretch-' + (k + 1)); } catch (x) {}
+    setTimeout(function () { var el = document.getElementById('bend'); if (el && el.scrollIntoView) { var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; el.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); } }, 60);
+  }
+  renderVals() {
+    var self = this, s = this.state, i = s.i;
+    // [water, name in the list, title, paragraphs, care note or '', prompts, out of doors, offers]
+    var S = [
+      ['Where the springs rise', 'Before the word', 'Before the word: care that never needed a name', [
+        'Long before anyone wrote the word sustainability, peoples all over the Earth lived for thousands of years in relationship with the same lands and waters. Their ways of caring for land are not history. They are living practice, carried by living peoples today.',
+        'The Haudenosaunee speak of the seventh generation: “All decisions made now are made with the future generations, who will inherit the earth, in mind.” For the Onondaga Nation, this way of being with the land is held in the Great Law of Peace, “to preserve the land, water and their fellow creatures for the Seventh Generation in the future.”',
+        'The Potawatomi botanist Robin Wall Kimmerer shares the Honorable Harvest: never take the first one, ask permission, take only what you need and give thanks, never take more than half, and never go home without giving something back. In California, Native peoples have long tended land with fire, in cultural burns passed down over thousands of years, and today agencies and universities are learning from them again.'
+      ], 'These teachings belong to particular peoples and places. The best way to learn them is from the people of the land where you live, on their terms.', ['Whose land do you live, study or work on, and are they still caring for it today?', 'What would you decide differently if you held the seventh generation in mind?', 'Which part of the Honorable Harvest is hardest for you?'],
+      'Go to a plant who grows in plenty near you. Before you touch them, pause and ask, silently, if it feels right. Notice what you feel. Then give something back: a little water, a word of thanks, picking up litter nearby.', [
+        ['Haudenosaunee Confederacy', 'Life as a Haudenosaunee', 'In their own words, including the duty to the seventh generation.', 'https://haudenosauneeconfederacy.com/historical-life-as-a-haudenosaunee', 'Read their page'],
+        ['Interview · Emergence Magazine', 'Practical Reverence', 'Robin Wall Kimmerer on the Honorable Harvest.', 'https://emergencemagazine.org/interview/practical-reverence/', 'Read the interview'],
+        ['University of California', 'Good fire', 'How the Indigenous practice of cultural burning can help forests thrive.', 'https://universityofcalifornia.edu/news/how-indigenous-practice-good-fire-can-help-our-forests-thrive', 'Read the article']
+      ]],
+      ['Where the word was born', 'Foresters and poets', 'A forester counts the trees, and a poet looks closer', [
+        'In 1713 Hans Carl von Carlowitz, who oversaw mines in Saxony, worried that the forests feeding the mines’ fires were being cut faster than they could grow back. In his book Sylvicultura oeconomica he called for forests to be used so that they would last: the first documented use of the German word for sustainability, Nachhaltigkeit.',
+        'Later that century, the poet Johann Wolfgang von Goethe turned to plants. In his essay on the metamorphosis of plants (1790), he followed a single form changing from seed leaf to flower. He practised what he called a “delicate empiricism” (zarte Empirie): looking so patiently that the observer comes to know the plant from inside.',
+        'His friend Alexander von Humboldt, who met him in Jena in 1794, travelled the Americas and came home seeing nature as one living web. “Everything is interaction and reciprocal,” he wrote.'
+      ], '', ['What in your life is being used faster than it can grow back?', 'When did you last look at something until it taught you?', 'Where do you see interaction and reciprocity near you?'],
+      'Choose one plant. Look at their leaves from the bottom of the stem to the top, slowly, without naming anything. How does each leaf change from the one before? Sketch three of them if you like.', [
+        ['FAO · Unasylva', 'Carlowitz and Nachhaltigkeit', 'The UN Food and Agriculture Organization on the 300-year-old roots of sustainable forestry.', 'https://fao.org/4/i3364e/i3364e01.pdf', 'Read the article (PDF)'],
+        ['Goethe-Lexicon · University of Pittsburgh', 'Delicate empiricism', 'What Goethe meant by zarte Empirie.', 'https://goethe-lexicon.pitt.edu/GL/article/view/31', 'Read the entry'],
+        ['Yale Environment 360', 'Humboldt’s web of life', 'Andrea Wulf on the man who changed how we see nature.', 'https://e360.yale.edu/features/legacy_of_the_man_who_change_our_view_of_nature_alexander_von_humboldt_andrea_wulf', 'Read the interview']
+      ]],
+      ['Where the walkers went', 'The Concord walkers', 'The Concord walkers', [
+        'In Concord, Massachusetts, Ralph Waldo Emerson published Nature in 1836, inviting his readers into “an original relation to the universe”. His young friend Henry David Thoreau went to live by Walden Pond, and his book Walden appeared in 1854.',
+        'Thoreau walked for hours every day, and asked of himself more than his feet: “I am alarmed when it happens that I have walked a mile into the woods bodily, without getting there in spirit.” He also wrote down, year after year, when the flowers opened and the Birds returned.',
+        'A century and a half later, Richard Primack and his colleagues at Boston University used Thoreau’s notes to study climate change in Concord. Many plants there now flower days earlier than in Thoreau’s time. A poet’s attention became a scientist’s evidence.'
+      ], '', ['Where do you walk without getting there in spirit?', 'What could your own attention, kept over years, show someone later?', 'Which flower near you opens first in spring?'],
+      'Walk slowly for ten minutes, somewhere with a little green. Leave the phone in your pocket. Each time you notice your mind is elsewhere, come back to one thing you can see or hear. Then note one living thing that is doing something today: flowering, budding, singing, losing leaves.', [
+        ['Stanford Encyclopedia of Philosophy', 'Transcendentalism', 'Emerson, Thoreau and their circle.', 'https://plato.stanford.edu/entries/transcendentalism/', 'Read the entry'],
+        ['Boston University', 'Thoreau’s journals reveal climate change', 'How a nineteenth-century notebook became climate science.', 'https://www.bu.edu/articles/2007/thoreau%E2%80%99s-journals-reveal-climate-change', 'Read the story'],
+        ['In the River · Streams', 'A Sit Spot', 'Return to the same living place again and again.', 'Streams.dc.html', 'See the streams']
+      ]],
+      ['Where the circle widened', 'The land ethic', 'Wider circles: from conservation to the land ethic', [
+        'In 1864 George Perkins Marsh published Man and Nature, one of the first books to show how human hands were wearing out soils, forests and waters. It shaped a generation of foresters and conservationists. In 1892 John Muir became the first president of the new Sierra Club. His love of wild places moved many people, and the Sierra Club itself now acknowledges a complex legacy, including his words about Native peoples, whose homelands those “wild” places were.',
+        'In 1949, the year after he died, Aldo Leopold’s A Sand County Almanac was published. In “The Land Ethic” he wrote that an ethic of care could reach beyond people: it “simply enlarges the boundaries of the community to include soils, waters, plants, and animals, or collectively: the land.”',
+        'In “Thinking Like a Mountain” he remembered killing a wolf as a young forester, and seeing a “fierce green fire” die in her eyes. It changed how he saw the whole mountain, and who belongs to it.'
+      ], '', ['Who is inside your circle of community, and who is just outside it?', 'Whose homelands are the places we call wild?', 'Has a single moment ever changed how you saw a whole place?'],
+      'Find a spot where you can see some land: a hill, a park, a row of street trees. Name, silently, the members of its community you can see or sense: soils, waters, plants, animals, people. Who holds whom up?', [
+        ['National Park Service', 'George Perkins Marsh', 'The man whose 1864 book helped begin American conservation.', 'https://www.nps.gov/articles/george-perkins-marsh.htm', 'Read about Marsh'],
+        ['Sierra Club', 'Accomplishments, and a complex legacy', 'From its founding in 1892, with John Muir as first president.', 'https://sierraclub.org/accomplishments', 'Read their history'],
+        ['Aldo Leopold Foundation', 'Thinking like a mountain', 'Leopold’s most famous essay, and the land ethic.', 'https://aldoleopold.org/blogs/moving-mountains', 'Read more']
+      ]],
+      ['Where the alarm sounded', 'The alarm years', 'The alarm years: 1962 to 1972', [
+        'In 1962 Rachel Carson’s Silent Spring showed how pesticides were poisoning Birds, waters and people. It is often called the beginning of the modern environmental movement.',
+        'On 22 April 1970, about twenty million Americans gathered for the first Earth Day. In 1972 Donella Meadows, Dennis Meadows, Jørgen Randers and William Behrens published The Limits to Growth for the Club of Rome, using computer models to show that endless growth on a finite planet could not last. The same June, in Stockholm, the United Nations held its first major conference on the environment.',
+        'For many people, this is where the sustainability story begins. It gave us laws, protected places, cleaner air and water, and generations of people who chose this work. Donella Meadows later wrote a gentle note to herself and others: “Expand the boundary of caring.”'
+      ], '', ['What sounded the alarm for you, and when?', 'What did the alarm years win that we now take for granted?', 'Whose care was left outside the boundary?'],
+      'Sit outside for ten minutes and just listen. Count, on your fingers, the different Birds and other voices you can hear. Rachel Carson asked what a spring would sound like without them.', [
+        ['US Fish and Wildlife Service', 'Rachel Carson', 'The biologist and author who began the modern environmental movement.', 'https://www.fws.gov/staff-profile/rachel-carson-1907-1964-author-modern-environmental-movement', 'Read her story'],
+        ['Club of Rome', 'The Limits to Growth', 'The 1972 report, from the people who commissioned it.', 'https://www.clubofrome.org/publication/the-limits-to-growth/', 'Read about the report'],
+        ['Donella Meadows Project', 'Dancing with Systems', '“We can’t control systems or figure them out. But we can dance with them!”', 'https://donellameadows.org/archives/dancing-with-systems/', 'Read the essay']
+      ]],
+      ['Where the world made a promise', 'Our common future', 'Our common future: the needs of the present', [
+        'In 1987 the UN’s World Commission on Environment and Development, led by Gro Harlem Brundtland, published Our Common Future. It gave the definition most students still learn: “Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs.”',
+        'In 1992 the Earth Summit in Rio de Janeiro brought the world’s governments together around it. In 2015 every UN member state adopted the 17 Sustainable Development Goals, to reach by 2030.',
+        'These are real promises, made by nearly every nation together. And they leave a question open, worth asking kindly: whose needs? The needs of rivers, soils, Birds and trees are there only through ours. The next stretches follow people who began to widen the circle.'
+      ], '', ['When you hear “the needs of the present”, whose needs do you picture?', 'What does a river need?', 'Which of the 17 goals would a forest choose first?'],
+      'Find one non-human Being near you: a tree, a stream, a patch of moss. Ask, and listen for an answer in what you can see: what does this Being need from the present, and from the future?', [
+        ['Swiss Federal Office for Spatial Development', 'The Brundtland Report, 1987', 'The report and its definition of sustainable development.', 'https://www.are.admin.ch/en/1987-brundtland-report', 'Read about the report'],
+        ['United Nations', 'The 17 Goals', 'The Sustainable Development Goals, adopted in 2015.', 'https://sdgs.un.org/goals', 'See the goals']
+      ]],
+      ['Where science learned to see whole', 'Holistic science', 'Holistic science: Goethe returns', [
+        'In 1974 the scientist James Lovelock and the microbiologist Lynn Margulis set out the Gaia hypothesis: that life on Earth, together with air, oceans and rocks, keeps conditions fit for life, like one great self-regulating system.',
+        'In The Wholeness of Nature (1996), the physicist and philosopher Henri Bortoft brought Goethe’s way of science back into view: a science of conscious participation, in which seeing well is a practice and the whole shows itself in each part.',
+        'For about thirty years, Schumacher College in Devon, England, taught holistic science in that spirit, until its accredited courses closed in 2024. Its students and teachers carry the work on, around the world.'
+      ], '', ['What do you see differently when you look for the whole?', 'Do you feel part of the Earth’s living system, or a visitor to it?', 'What would a science of participation ask of you?'],
+      'Sit with one place for ten minutes. First look at it in parts: this leaf, that stone, that cloud. Then soften your eyes and let the whole scene come to you at once. What changes?', [
+        ['Book · Henri Bortoft', 'The Wholeness of Nature', 'Goethe’s way toward a science of conscious participation in nature (Lindisfarne Books, 1996).', 'https://steinerbooks.presswarehouse.com/browse/book/9780940262799/The-Wholeness-of-Nature', 'Read about the book'],
+        ['Paper · Lovelock and Margulis', 'The Gaia hypothesis', 'Atmospheric homeostasis by and for the biosphere (Tellus, 1974).', 'https://www.jameslovelock.org/atmospheric-homeostasis-by-and-for-the-biosphere-the-gaia-hypothesis/', 'Read about the paper'],
+        ['In the River · Ways of seeing', 'Three horizons, emergence, philosophy', 'More ways of seeing whole.', 'Seeing.dc.html', 'Open Ways of seeing']
+      ]],
+      ['Where the water starts to heal', 'The regenerative turn', 'The regenerative turn: beyond sustaining', [
+        'In 2007 the designer Bill Reed wrote “Shifting from ‘sustainability’ to regeneration”. He described a path running from conventional practice, through green and sustainable, to restorative and regenerative: work that does not just do less harm, but, in a later piece he co-wrote, “creates the conditions conducive for all life to thrive.”',
+        'In farming, Robert Rodale of the Rodale Institute coined the term “regenerative organic” for farming that goes beyond sustainable, building living soil year after year. Regenerative agriculture has since grown into a worldwide movement.',
+        'In 2017 the economist Kate Raworth published Doughnut Economics, a picture of an economy that meets everyone’s needs within the living limits of the planet. Many people who began in sustainability now find themselves here, designing, farming and investing for regeneration.'
+      ], '', ['Where in your life could you go beyond doing less harm?', 'What would it take for the soil under you to be richer next year?', 'What does your work help to grow?'],
+      'Find some soil: a garden bed, a park lawn, a crack in the pavement. Kneel and look closely. Who lives there? What would help this soil be more alive next year than this year?', [
+        ['Rodale Institute', 'Regenerative organic agriculture', 'Farming that goes beyond sustainable.', 'https://rodaleinstitute.org/why-organic/organic-basics/regenerative-organic-agriculture/', 'Read about it'],
+        ['The Fifth Estate', 'Regenerative development', 'Bill Reed and colleagues on the path from sustainable to regenerative.', 'https://thefifthestate.com.au/?p=98842', 'Read the article'],
+        ['In the River · Capital journey', 'Money as part of the living world', 'A journey through economies that give back.', 'CapitalJourney.dc.html', 'Begin the journey']
+      ]],
+      ['Where the river becomes kin', 'Into relationship', 'Into relationship: from resource to relative', [
+        'In 2000 the ethnobotanist Enrique Salmón, of the Rarámuri people, described “kincentric ecology”: “Indigenous people view both themselves and nature as part of an extended ecological family that shares ancestry and origins.” The land is not a resource to be managed, but kin.',
+        'Laws have begun to follow. In 2008 Ecuador became the first country to recognise nature’s rights in its constitution. In 2017 Aotearoa New Zealand recognised the Whanganui River, Te Awa Tupua, as a legal person, in a law shaped with the river’s iwi, who have long known the river as their ancestor.',
+        'Here the watershed comes home. Sustainability asked how to keep using the world without using it up. Relationship asks something else: who are we in relationship with, and how can we be good relatives? Everything upstream, from the seventh generation to the regenerative turn, still flows in this river. The circle has just grown wide enough to include everyone.'
+      ], '', ['Who would you call kin, beyond the people in your life?', 'What does being a good relative to a river ask of you?', 'How would your sustainability work change if every Being in it were family?'],
+      'Find one Being near you and spend ten minutes with them as you would with a relative you are getting to know: say hello, notice how they are today, and ask what they might need. Then write your own definition of sustainability, below.', [
+        ['Paper · Enrique Salmón', 'Kincentric ecology', 'Indigenous perceptions of the human-nature relationship (Ecological Applications, 2000).', 'https://sources.mandala.library.virginia.edu/node/34861', 'Read about the paper'],
+        ['New Zealand legislation', 'Te Awa Tupua Act 2017', '“Te Awa Tupua is a legal person”: the Whanganui River’s law.', 'https://legislation.govt.nz/act/public/2017/7/en/latest/', 'Read the Act'],
+        ['In the River · The Riparian', 'The Kinship Current', 'A guided journey into kinship with a Being near you, and the Rights of Nature.', 'Riparian.dc.html', 'Walk the living edge']
+      ]]
+    ];
+    var bgs = ['#CFE1E4', '#F2D3BC', '#DCE6D2', '#E6E2F2'];
+    var cur = S[i], last = S.length - 1;
+    return {
+      steps: S.map(function (st, k) { var on = k === i; return { n: String(k + 1), name: st[1], cls: on ? 'step on' : 'step', cur: on ? 'step' : 'false', pick: function () { self.go(k); } }; }),
+      water: 'Stretch ' + (i + 1) + ' of ' + S.length + ' · ' + cur[0], title: cur[2],
+      paras: cur[3].map(function (t) { return { t: t }; }),
+      hasCare: !!cur[4], care: cur[4],
+      prompts: cur[5].map(function (t) { return { t: t }; }),
+      outside: cur[6],
+      hasNext: i < last, nextLabel: i < last ? 'Walk on: ' + S[i + 1][1] : '', next: function () { self.go(Math.min(last, i + 1)); },
+      hasOffers: cur[7].length > 0,
+      offers: cur[7].map(function (o, k) { return { kind: o[0], title: o[1], text: o[2], href: o[3], cta: o[4], bg: bgs[k % bgs.length], cls: 'torn ' + (k % 2 ? 'tr' : 'tl') }; }),
+      isLast: i === last,
+      widenDraft: this.draft,
+      typeWiden: function (e) { self.draft = e && e.target ? String(e.target.value || '').slice(0, 400) : ''; },
+      widenNote: s.note, needsBoat: s.needsBoat, inBoat: s.inBoat,
+      keepWiden: function () {
+        var el = document.getElementById('widenIn'); var v = String((el && el.value) || self.draft || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+        if (!v) { self.setState({ note: 'Write a few words first, then keep them.', needsBoat: false, inBoat: false }); return; }
+        self.draft = v;
+        var b = self.boatRead();
+        if (b) {
+          b.gathered = Array.isArray(b.gathered) ? b.gathered : [];
+          var it = self.widenItem(v); it.at = new Date().toISOString();
+          b.gathered = b.gathered.filter(function (g) { return g && g.id !== it.id; }); b.gathered.push(it); b.dirty = true;
+          try { localStorage.setItem('rr.boat.v1', JSON.stringify(b)); } catch (x) {}
+          if (window.RiverBoat) { window.RiverBoat.touched(); }
+          self.setState({ note: 'Kept in your Boat.', needsBoat: false, inBoat: true });
+        } else {
+          self.setState({ note: 'Lovely words.', needsBoat: true, inBoat: false });
+        }
+      },
+      buildBoat: function () { var v = self.draft; try { sessionStorage.setItem('rr.boat.pending', JSON.stringify({ list: 'gathered', item: self.widenItem(v) })); } catch (x) {} window.location.href = 'Boat.dc.html'; },
+      lessonOpen: !!s.lesson, lessonOpenStr: s.lesson ? 'true' : 'false',
+      lessonLabel: s.lesson ? 'Close the lesson' : 'Open the lesson',
+      toggleLesson: function () { self.setState({ lesson: !self.state.lesson }); },
+      printLesson: function () { self.setState({ lesson: true }); setTimeout(function () { try { window.print(); } catch (x) {} }, 200); }
+    };
+  }
+}
+</script>
+</body>
+</html>

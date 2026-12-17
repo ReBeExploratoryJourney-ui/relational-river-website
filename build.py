@@ -32,6 +32,7 @@ PAGES = {
     'Tributary': ('tributaries.html', '/tributaries', 'Films, talks and readings that help the moment make sense.'),
     'CapitalJourney': ('capital-journey.html', '/capital-journey', 'A journey about money as part of the living world.'),
     'Canyon': ('canyon.html', '/canyon', 'The Canyon: walk downstream through the names offered for this time, from the Holocene and the Anthropocene to the Symbiocene, with Indigenous voices first.'),
+    'Watershed': ('watershed.html', '/watershed', 'The Watershed: sustainability and where it flows, from Indigenous care for land and the first foresters, through Emerson, Thoreau, Leopold, Carson and Brundtland, to holistic science, regeneration and relationship. With a one-period lesson for classes.'),
     'Driftline': ('driftline.html', '/driftline', 'The Driftline: who belongs here? A walk through native, alien, invasive and naturalised, with ecologists, poets, philosophers and Indigenous scientists, and the most travelled species of all.'),
     'SwimmingHole': ('swimming-hole.html', '/swimming-hole', 'The Swimming Hole: swim at your own depth with the polycrisis and the metacrisis, from the edge to the oldest stones, with Indigenous voices, a place to float, and a far bank of possibility.'),
     'Wooville': ('wooville.html', '/wooville', 'Wooville: take the ferry from the Harbour to a small town of mystical and magical offerings, where Woo is said with reverence and play.'),

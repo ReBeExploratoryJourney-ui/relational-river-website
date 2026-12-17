@@ -13,7 +13,7 @@
     ['raven', 'Raven', 'everyday', 'RR’s guide, a friendly bird who can show you around the River if you would like company.', ['Raven']],
     ['bioregion', 'Bioregion', 'place', 'A place defined by nature rather than by borders: usually the land a river and its streams drain, with the plants, other animals, soils and people who belong to it.', ['bioregions', 'bioregion', 'bioregional', 'Bioregional', 'Bioregions', 'Bioregion']],
     ['ecotone', 'Ecotone', 'place', 'A living edge where two communities of life meet and blend: a riverbank, a shoreline, a wetland, the edge of a wood. From old Greek words for home (oikos) and stretching (tonos). Ecotones often hold more kinds of life than either side, and dusk and dawn are ecotones in time.', ['ecotones', 'ecotone', 'Ecotones', 'Ecotone']],
-    ['watershed', 'Watershed', 'place', 'All the land whose rain and snow drains into the same river, lake or sea.', ['watersheds', 'watershed', 'Watershed']],
+    ['watershed', 'Watershed', 'place', 'All the land whose rain and snow drains into the same river, lake or sea. On RR, the Watershed is also a walk through the story of sustainability, into relationship.', ['watersheds', 'watershed', 'Watershed']],
     ['sit-spot', 'Sit Spot', 'place', 'One outdoor place you return to often, even a bench or a window, to sit quietly and get to know who lives there.', ['Sit Spots', 'Sit Spot', 'sit spot']],
     ['wellspring', 'Wellspring', 'people', 'RR’s word for an organisation whose work feeds the River: a group RR celebrates and points to, without any formal partnership.', ['wellsprings', 'wellspring', 'Wellsprings', 'Wellspring']],
     ['mutual-aid', 'Mutual aid', 'people', 'Neighbours meeting each other’s needs directly, as equals, rather than as charity.', ['mutual aid', 'Mutual aid', 'Mutual Aid']],
@@ -74,7 +74,7 @@
     if (off() || /^\/river-words/.test(location.pathname)) { return; }
     var used = {}, count = { n: 0 }, here = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\/+$/, '');
     // a water's own page doesn't explain its own name
-    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
+    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
     if (SELF[here]) { used[SELF[here]] = 1; }
     walk(vnodes, used, count);
   }
