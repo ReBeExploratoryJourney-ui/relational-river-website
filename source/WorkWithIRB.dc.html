@@ -143,7 +143,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <textarea id="aMore" class="field" rows="4" maxlength="800" onChange="{{typeMore}}"></textarea>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <button class="go tornbtn" onClick="{{send}}">Write to IRB</button>
-<span style="font-size: 15px">or email <a href="mailto:instituteofrelationalbeing@gmail.com">instituteofrelationalbeing@gmail.com</a></span>
+<span style="font-size: 15px">or email <a href="mailto:info@instituteofrelationalbeing.org">info@instituteofrelationalbeing.org</a></span>
 </div>
 </section>
 
@@ -185,7 +185,7 @@ class Component extends DCLogic {
         var name = self.val('aName', 'name'), org = self.val('aOrg', 'org'), when = self.val('aWhen', 'when'), more = self.val('aMore', 'more'), kind = self.state.kind || 'Not sure yet';
         var subject = 'Inviting IRB: ' + kind + (org ? ' · ' + org : '');
         var body = 'Hello IRB,\n\nI’d like to ask about: ' + kind + '\n' + (org ? 'For: ' + org + '\n' : '') + (when ? 'When and where: ' + when + '\n' : '') + (more ? '\n' + more + '\n' : '') + '\nWith thanks,\n' + name;
-        window.location.href = 'mailto:instituteofrelationalbeing@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        window.location.href = 'mailto:info@instituteofrelationalbeing.org?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       }
     };
   }

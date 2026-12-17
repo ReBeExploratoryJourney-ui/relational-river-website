@@ -169,7 +169,7 @@ PARTNERS = [
   "href": "https://www.deeptimewalk.org/",
   "links": [["Find a Deep Time Walk near you", "https://events.deeptimewalk.org/"]],
   "also": "On the West Coast, or anywhere in the continental United States? You can also invite Joe, from the Institute of Relational Being, to lead a walk for your group.",
-  "alsoHref": "mailto:instituteofrelationalbeing@gmail.com?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk",
+  "alsoHref": "mailto:info@instituteofrelationalbeing.org?subject=Inviting%20Joe%20to%20lead%20a%20Deep%20Time%20Walk",
   "alsoCta": "Invite Joe to lead a walk",
   "founder": "",
   "shaped": False
