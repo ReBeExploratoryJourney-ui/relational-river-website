@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A guide for teachers · The Watershed · Relational River</title>
+<meta name="description" content="A guide for teachers and youth leaders: bringing the Watershed, the story of sustainability and where it flows, into a class, a course or a youth group.">
+<meta property="og:title" content="A guide for teachers · The Watershed · Relational River">
+<meta property="og:description" content="A guide for teachers and youth leaders: bringing the Watershed, the story of sustainability and where it flows, into a class, a course or a youth group.">
+<meta property="og:image" content="https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
+<meta name="theme-color" content="#0E2849">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+body{margin:0}
+.gp{min-height:100vh;background:#F5EEE1;color:#2F2B28;font-family:Jost,sans-serif}
+.gw{max-width:760px;margin:0 auto;padding:28px 24px 140px;box-sizing:border-box}
+.gp a{color:#2F2B28}
+a:focus-visible,button:focus-visible{outline:2px dashed #2E6E7A;outline-offset:3px}
+.kick{margin:0 0 6px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7A5A3E}
+h1{margin:0 0 10px;font-family:'Averia Serif Libre',Georgia,serif;font-size:clamp(28px,5vw,40px);line-height:1.1}
+h2{margin:30px 0 8px;font-family:'Averia Serif Libre',Georgia,serif;font-size:23px}
+h3{margin:18px 0 4px;font-family:'Averia Serif Libre',Georgia,serif;font-size:18px}
+p,li{font-size:16px;line-height:1.6}
+ol,ul{padding-left:22px}
+.time{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#7A5A3E}
+.box{margin:14px 0;padding:14px 18px;border-left:4px solid #6E8F5A;background:#FBF6EA;border-radius:0 12px 12px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{min-height:44px;padding:8px 14px;border-radius:20px 16px 18px 14px;border:1.5px solid #5A4A3C;background:transparent;color:#2F2B28;font-family:Jost,sans-serif;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#2F2B28;color:#F5EEE1}
+.btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #2F2B28;background:#2F2B28;color:#F5EEE1;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
+.wk{margin:10px 0;padding:12px 16px;border:1.5px solid #C9BBA6;border-radius:14px 18px 12px 16px;break-inside:avoid}
+.wk b{font-family:'Averia Serif Libre',Georgia,serif;font-size:17px}
+.noprint{}
+@media print{.noprint{display:none !important}.gw{padding:0}h2{break-after:avoid}.box{break-inside:avoid}body{background:#fff}.gp{background:#fff}}
+</style>
+<style>body{background:#0E2849}</style>
+</head>
+<body>
+<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>
+<template id="rr-template">
+
+<div class="gp"><div class="gw">
+<p class="kick">The Watershed · Relational River</p>
+<h1>A guide for teachers and youth leaders</h1>
+<p>For anyone who teaches or leads young people and wants to bring the story of sustainability to life: high school and college teachers, sustainability departments, outdoor educators, youth groups. Nobody needs to be an expert in every stretch. Your role is to make room, keep it gentle, and go outside with everyone.</p>
+<p>Everything here is free to use, share and adapt. It goes with the <a href="/watershed">Watershed</a>, nine short stretches from Indigenous care for land to regeneration and relationship.</p>
+<div class="noprint"><p class="kick" style="margin-top: 18px">Notes for your group</p><div class="chips" role="group" aria-label="Notes for your group"><sc-for list="{{ctxs}}" as="c" hint-placeholder-count="4"><button type="button" class="chip" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
+<sc-if value="{{hasCtx}}" hint-placeholder-val="{{ false }}"><div class="box"><p style="margin: 0 0 4px"><b>For {{ctxName}}</b></p><ul style="margin: 0"><sc-for list="{{ctxNotes}}" as="n" hint-placeholder-count="3"><li>{{n.t}}</li></sc-for></ul></div></sc-if>
+<p style="margin-top: 14px"><button type="button" class="btn" onClick="{{print}}">Print this guide</button></p></div>
+
+<h2>Three ways to use the Watershed</h2>
+<ol>
+<li><b>One class period (about 50 minutes).</b> The ready lesson at the foot of the <a href="/watershed#teach">Watershed page</a>: read the stretches aloud in order, go outside with one Being, rewrite the Brundtland definition, close in a circle.</li>
+<li><b>A four-week thread.</b> One session a week, below. It fits inside a sustainability, environmental science, history, ethics or design course.</li>
+<li><b>A single outing.</b> For a youth group or club: walk the timeline outdoors, then spend time with one Being and share what you noticed.</li>
+</ol>
+
+<h2>What students learn</h2>
+<ul>
+<li><b>History of ideas:</b> how sustainability grew from many streams, and who was included in the circle of care at each stage.</li>
+<li><b>Systems thinking:</b> from Humboldt’s web of life and the Gaia hypothesis to Donella Meadows’ “expand the boundary of caring”.</li>
+<li><b>Ethics:</b> whose needs count, and how a definition can be widened.</li>
+<li><b>Place-based learning and observation:</b> slow attention to one Being and one place, in the spirit of Goethe and Thoreau.</li>
+<li><b>Communication:</b> reading aloud, writing together and listening in a circle.</li>
+</ul>
+
+<h2>A four-week thread</h2>
+<div class="wk"><p class="time" style="margin: 0">Week 1</p><b>The lineage</b><p style="margin: 4px 0 0">The one-period lesson. Students meet the whole watershed and one Being outside. Keep the word wall from the start for week 4.</p></div>
+<div class="wk"><p class="time" style="margin: 0">Week 2</p><b>Looking closely</b><p style="margin: 4px 0 0">Stretches 2 and 3. Goethe’s leaf sequence: gather leaves of one plant, base to tip, only where plenty grow, and draw them in order. Begin a Thoreau journal: one living thing doing something today, noted each week through the term.</p></div>
+<div class="wk"><p class="time" style="margin: 0">Week 3</p><b>Whose needs?</b><p style="margin: 4px 0 0">Stretches 4 to 6. Groups take one of the 17 Sustainable Development Goals and look at it through the eyes of a Being near the school: a tree, a creek, a Bird. What would that Being add or change?</p></div>
+<div class="wk"><p class="time" style="margin: 0">Week 4</p><b>Into relationship</b><p style="margin: 4px 0 0">Stretches 7 to 9. Each student writes a letter to someone who will live here 150 to 200 years from now, and a widened definition of sustainability. Return to the word wall from week 1: what changed?</p></div>
+
+<h2>Questions to open each stretch</h2>
+<ol>
+<li><b>Before the word:</b> whose land is our school on, and are they still caring for it today?</li>
+<li><b>Foresters and poets:</b> what in our lives is used faster than it can grow back?</li>
+<li><b>The Concord walkers:</b> where do we walk without really arriving?</li>
+<li><b>The land ethic:</b> who is inside our circle of community, and who is just outside it?</li>
+<li><b>The alarm years:</b> what sounded the alarm for you, and when?</li>
+<li><b>Our common future:</b> when you hear “the needs of the present”, whose needs do you picture?</li>
+<li><b>Holistic science:</b> what do you see differently when you look for the whole?</li>
+<li><b>The regenerative turn:</b> where could we go beyond doing less harm?</li>
+<li><b>Into relationship:</b> who would you call kin, beyond the people in your life?</li>
+</ol>
+
+<h2>If you need to assess</h2>
+<p>Nothing on the River is scored, and the Watershed works best without marks in the moment. If your course needs evidence of learning, these fit the spirit of it:</p>
+<ul>
+<li>The widened definition, with a short paragraph on why each word was chosen.</li>
+<li>The Thoreau journal, kept through the term.</li>
+<li>A reflection: what did the Being you met teach you about sustainability?</li>
+</ul>
+<p>Let students choose what to hand in; some of what happens outside is private.</p>
+
+<h2>Care</h2>
+<div class="box">
+<ul style="margin: 0">
+<li><b>Indigenous teachings</b> in the first stretch belong to living peoples. Learn whose land your school is on, and where you can, invite a local Native educator or organisation on their terms, paid for their time. Don’t re-enact ceremonies.</li>
+<li><b>Feelings about the world</b> can run deep. Make room for them gently, keep trusted adults near, and point to the <a href="/eddies">Eddies</a>, the River’s place for grief and returning.</li>
+<li><b>Access:</b> the outdoor practice works seated, at a window, or with a houseplant, a stone or a glass of water when going out isn’t possible.</li>
+<li><b>Privacy:</b> students need no account. Anything they keep stays in their own Boat on their own device.</li>
+</ul>
+</div>
+
+<h2>Go further</h2>
+<ul>
+<li>The <a href="/becoming-quest">Becoming Quest</a> can be walked as a class; its first step, the Ripple, takes about fifteen minutes. There is a <a href="/quest-guide">guide for whoever holds the quest</a>.</li>
+<li>The <a href="/riparian">Kinship Current</a>, a guided journey into kinship with one Being near you.</li>
+<li>The <a href="/capital-journey">Capital journey</a>, about money as part of the living world, and the <a href="/canyon">Canyon</a>, about the names people give this time.</li>
+</ul>
+
+<h2>Tell us how it went</h2>
+<p>We would love to hear what happened when your students went outside, and what their widened definitions said: <a href="mailto:instituteofrelationalbeing@gmail.com?subject=The%20Watershed%20with%20my%20students">instituteofrelationalbeing@gmail.com</a>. With your permission, we may share a few, without names, so other teachers can see what is possible.</p>
+<p style="font-style: italic">Made by the Institute of Relational Being. Dates and quotations on the Watershed are checked against the sources linked at each stretch.</p>
+</div></div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var m = /[#&]ctx=([a-z]+)/.exec(location.hash);
+    this.state = { c: m ? m[1] : 'general' };
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var NOTES = {
+      school: ['Ages 14 to 18: read the stretches aloud in pairs; the questions under each stretch work well as journal prompts.', 'Short, regular outdoor moments work better than one long one. Even a schoolyard tree is enough.', 'Week 3’s goals-through-a-Being’s-eyes makes a lively gallery walk.', 'Students who feel strongly about the state of the world may need a gentle word afterwards; keep trusted adults near.'],
+      college: ['The sources at each stretch are good starting points for seminar reading: Leopold, Carson, Brundtland, Bortoft, Reed, Salmón.', 'Ask students to place their own discipline in the watershed: which stream does their field come from?', 'The widened definition and its rationale make a strong short assignment, if students choose to share it.', 'Sustainability departments can run the one-period lesson as a welcome for new students each year.'],
+      youth: ['Do it all outdoors: walk the timeline along a trail, a creek or a park path.', 'Keep reading short; one sentence per stretch, read aloud, is plenty.', 'End with something to do together for a Being nearby: water a tree, clear litter from a creek, plant a seed.', 'Youth leaders take part as equals and share first in the circle.'],
+      general: []
+    };
+    var NAMES = { school: 'high schools', college: 'colleges and universities', youth: 'youth groups and clubs', general: 'everyone' };
+    var LAB = [['school', 'High school'], ['college', 'College or university'], ['youth', 'Youth group or club'], ['general', 'Anyone']];
+    var n = NOTES[s.c] || [];
+    return {
+      ctxs: LAB.map(function (c) { return { label: c[1], on: s.c === c[0] ? 'true' : 'false', pick: function () { self.setState({ c: c[0] }); try { history.replaceState(null, '', '#ctx=' + c[0]); } catch (x) {} } }; }),
+      hasCtx: n.length > 0, ctxName: NAMES[s.c] || '', ctxNotes: n.map(function (t) { return { t: t }; }),
+      print: function () { try { window.print(); } catch (x) {} }
+    };
+  }
+}
+</script>
+<script src="/js/boat-sync.js?v=f3184572"></script>
+<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/wyrd.js?v=9843b366"></script>
+<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/help-near.js?v=c1195577"></script>
+<script src="/js/companion.js?v=94db6acc"></script>
+<script src="/js/name-links.js?v=bd3edd8a"></script>
+<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/offer.js?v=774989c4"></script>
+<script src="/js/pulse.js?v=4603d5ff"></script>
+<script src="/js/schools.js?v=546180ae"></script>
+<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/dawn-chorus.js?v=cb940893"></script>
+<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/river-runtime.js?v=eca4869f"></script>
+</body>
+</html>

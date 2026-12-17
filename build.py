@@ -58,6 +58,7 @@ PAGES = {
     'WyrdBay': ('wyrdos-bay.html', '/wyrdos-bay', 'A quiet cove beyond the fog.'),
     'BecomingQuest': ('becoming-quest.html', '/becoming-quest', 'The Becoming Quest: a Solstice quest on the Relational River. Wander seven waters with Raven, gather seeds of what you are becoming, and help the River become what it is becoming.'),
     'QuestBuilder': ('quest-builder.html', '/quest-builder', 'Set up a curated Becoming Quest for a group.'),
+    'WatershedGuide': ('watershed-guide.html', '/watershed-guide', 'A guide for teachers and youth leaders: bringing the Watershed, the story of sustainability and where it flows, into a class, a course or a youth group.'),
     'QuestGuide': ('quest-guide.html', '/quest-guide', 'A facilitator guide for curated quests on the Relational River.'),
     'RelationalTechLab': ('relational-tech-lab.html', '/relational-tech-lab', 'A quiet preview of the Relational Eco Design Tech Lab: technology that belongs within the living world.'),
     'ThrutopiaPreview': ('thrutopia-preview.html', '/thrutopia-preview', 'A private preview of a Thrutopian quest on the Relational River.'),
