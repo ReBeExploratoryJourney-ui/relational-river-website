@@ -132,10 +132,10 @@
     '.rrs canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.rrs-moon{position:absolute;border-radius:50%;box-shadow:0 0 60px rgba(246,231,184,.35)}' +
     '.rrs-raven{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 0 8px rgba(246,231,184,.55))}' +
-    '.rrs-card{position:absolute;box-sizing:border-box;background:#FBF7EF;color:#2F2B28;padding:18px 24px 20px;border-radius:44px 52px 40px 56px;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .6s ease;transform-origin:85% 100%}' +
-    '.rrs-bump{position:absolute;background:#FBF7EF;border-radius:50%;z-index:-1}' +
-    '.rrs-puff{position:absolute;background:#FBF7EF;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
-    '.rrs-who{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+    '.rrs-card{position:absolute;box-sizing:border-box;color:#FBF7EF;background:linear-gradient(155deg,rgba(52,62,128,.86) 0%,rgba(26,30,72,.9) 55%,rgba(16,40,70,.9) 100%);border:1.5px solid rgba(246,231,184,.6);box-shadow:0 0 0 4px rgba(157,180,255,.08),0 14px 44px rgba(0,0,0,.5),0 0 46px rgba(157,180,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform-origin:90% 100%}' +
+    '.rrs-puff{position:absolute;box-sizing:border-box;border-radius:50%;background:rgba(40,48,104,.9);border:1.5px solid rgba(246,231,184,.6);box-shadow:0 0 14px rgba(157,180,255,.35)}' +
+    '.rrs-who{margin:0 0 .4em;font-family:"Averia Serif Libre",Georgia,serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#F6E7B8}' +
+    '.rrs-say span{transition:none}' +
     '.rrs-fly{position:absolute;pointer-events:none;filter:drop-shadow(0 0 6px rgba(246,231,184,.9)) drop-shadow(0 0 18px rgba(200,215,255,.6))}' +
     '.rrs-fly svg{width:100%;height:auto;display:block;overflow:visible}' +
     '.rrs-corner{position:absolute}' +
@@ -147,7 +147,7 @@
     '.rrs-fin .rrs-gos{justify-content:center}' +
     '.rrs-fin .rrs-url{color:#F6E7B8;margin:0}' +
     '.rrs-fin .rrs-irb{margin:8px 0 0;color:#DCE3F5;letter-spacing:.14em;text-transform:uppercase}' +
-    '.rrs-say{margin:0;font-size:19px;line-height:1.45}' +
+    '.rrs-say{margin:0;font-size:19px;line-height:1.45;letter-spacing:.005em}' +
     '.rrs-when{position:absolute;font-family:"Averia Serif Libre",Georgia,serif;font-weight:700;color:#F6E7B8;text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
     '.rrs-when small{display:block;font-family:Jost,sans-serif;font-weight:400;color:#DCE3F5;font-size:.45em;margin-top:4px}' +
     '.rrs-bar{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:6px 10px;justify-content:center;flex-wrap:wrap}' +
@@ -196,7 +196,7 @@
       '<img class="rrs-corner" src="' + BADGE_IMG + '" alt="Institute of Relational Being">' +
       '<div class="rrs-when" aria-hidden="true" style="opacity:0"></div>' +
       '<div class="rrs-puffs"><span class="rrs-puff"></span><span class="rrs-puff"></span><span class="rrs-puff"></span></div>' +
-      '<div class="rrs-card"><span class="rrs-bumps"></span><p class="rrs-who">Raven says</p><p class="rrs-say" aria-live="polite"></p></div>' +
+      '<div class="rrs-card"><p class="rrs-who">Raven</p><p class="rrs-say" aria-live="polite"></p></div>' +
       '<div class="rrs-veil" aria-hidden="true"></div>' +
       '<div class="rrs-stage" aria-hidden="true"></div>' +
       '<div class="rrs-fin"></div>' +
@@ -215,7 +215,6 @@
     this.nearWing = el.querySelector('.rrs-near');
     this.corner = el.querySelector('.rrs-corner');
     this.puffs = [].slice.call(el.querySelectorAll('.rrs-puff'));
-    this.bumps = el.querySelector('.rrs-bumps');
     this.veil = el.querySelector('.rrs-veil');
     this.stage = el.querySelector('.rrs-stage');
     this.fin = el.querySelector('.rrs-fin');
@@ -260,6 +259,7 @@
     this.syncPlay();
     this.layout();
     this.draw();
+    try { document.fonts.ready.then(function () { self.layout(); self.beatShown = -1; self.draw(); }); } catch (e) {}
     requestAnimationFrame(function () { el.classList.add('on'); });
     el.tabIndex = -1;
     try { el.focus({ preventScroll: true }); } catch (e) {}
@@ -337,38 +337,32 @@
       L.when = { x: W * 0.04, y: H * 0.06, size: Math.max(22, H * 0.045) };
     } else if (squareish) {
       // Side by side, as on wide screens: Earth on the left, Raven's words above Raven on the right
-      L.card = { right: m * 0.035, width: W * 0.47, bottom: H - L.raven.top + gap };
-      L.earth = { x: W * 0.29, y: H * 0.48, r: m * 0.255 };
+      L.card = { right: m * 0.035, width: W * 0.44, bottom: H - L.raven.top + gap };
+      L.earth = { x: W * 0.265, y: H * 0.48, r: m * 0.24 };
       L.when = { x: m * 0.04, y: m * 0.04, size: Math.max(20, m * 0.042) };
     } else {
       // Tall: Raven's words float up and to the left of Raven, with Earth above
       var cr = W - L.raven.left + fs * 0.3;
       L.card = { right: cr, width: W - cr - m * 0.04, bottom: H - L.head.y + fs * 2.2 };
-      var cardTop = L.head.y - fs * 2.2 - (fs * 1.45 * 4 + fs * 1.9);
+      var cardTop = L.head.y - fs * 2.2 - this.tallestThought(W - cr - m * 0.04, fs) - fs * 0.6;
       var topM = this.film ? m * 0.04 : 60;
       var r = Math.min(W * 0.4, (cardTop - topM) / 2.2);
       L.earth = { x: Math.min(W * 0.45, W - r * 1.2), y: topM + (cardTop - topM) / 2, r: r };
       L.when = { x: m * 0.05, y: this.film ? m * 0.05 : 66, size: Math.max(20, m * 0.045) };
       gap = 0;
     }
-    var bd = wide ? m * 0.13 : m * 0.15;
+    var bd = wide ? m * 0.065 : m * 0.075;
     L.corner = { x: W - bd - m * 0.03, y: m * 0.03, d: bd };
     this.corner.style.cssText = 'left:' + L.corner.x + 'px;top:' + L.corner.y + 'px;width:' + bd + 'px;height:' + bd + 'px';
     this.moon.style.cssText = 'left:' + L.moon.x + 'px;top:' + L.moon.y + 'px;width:' + d + 'px;height:' + d + 'px';
     this.fly.style.width = rw + 'px';
     var c = L.card, cs = this.card.style;
     cs.right = c.right + 'px'; cs.width = c.width + 'px'; cs.bottom = c.bottom + 'px'; cs.left = 'auto'; cs.top = 'auto';
-    cs.padding = (fs * 0.9) + 'px ' + (fs * 1.2) + 'px';
-    cs.borderRadius = (fs * 1.5) + 'px ' + (fs * 1.8) + 'px ' + (fs * 1.4) + 'px ' + (fs * 1.9) + 'px';
     this.sayEl.style.fontSize = fs + 'px';
-    // Cloudy edges: soft bumps along the bubble's top and bottom
-    var bumps = '';
-    for (var k = 0; k < 5; k++) {
-      var bx = 14 + k * 18, bs = fs * (2.4 + (k % 3) * 0.45);
-      bumps += '<span class="rrs-bump" style="left:calc(' + bx + '% - ' + bs / 2 + 'px);top:' + (-bs * 0.28) + 'px;width:' + bs + 'px;height:' + bs + 'px"></span>';
-      if (k < 4) bumps += '<span class="rrs-bump" style="left:calc(' + (bx + 8) + '% - ' + bs / 2 + 'px);bottom:' + (-bs * 0.24) + 'px;width:' + bs + 'px;height:' + bs + 'px"></span>';
-    }
-    this.bumps.innerHTML = bumps;
+    this.card.querySelector('.rrs-who').style.fontSize = Math.max(11, fs * 0.6) + 'px';
+    cs.padding = (fs * 0.85) + 'px ' + (fs * 1.1) + 'px ' + (fs * 0.95) + 'px';
+    var rad = fs * 1.1;
+    cs.borderRadius = rad + 'px ' + rad + 'px ' + (fs * 0.35) + 'px ' + rad + 'px'; // the corner nearest Raven tucks in
     // Three small puffs trail from the bubble down to Raven's head
     var p0 = L.side ? { x: W - c.right - c.width * 0.22, y: H - c.bottom + fs * 0.4 } : { x: W - c.right - fs * 1.2, y: H - c.bottom + fs * 0.2 };
     var p1 = L.side ? { x: L.head.x - fs * 0.2, y: L.head.y - fs * 0.5 } : { x: L.head.x - fs * 0.5, y: L.head.y - fs * 0.6 };
@@ -386,6 +380,20 @@
     var u1 = this.fin.querySelector('.rrs-url'), u2 = this.fin.querySelector('.rrs-irb');
     if (u1) u1.style.fontSize = (fs * 1.15) + 'px';
     if (u2) u2.style.fontSize = (fs * 0.62) + 'px';
+  };
+
+  // How tall the bubble grows for the longest of Raven's thoughts at this width
+  Moment.prototype.tallestThought = function (width, fs) {
+    var cs = this.card.style, keep = this.sayEl.innerHTML, h = 0;
+    cs.width = width + 'px'; cs.padding = (fs * 0.85) + 'px ' + (fs * 1.1) + 'px ' + (fs * 0.95) + 'px';
+    this.sayEl.style.fontSize = fs + 'px';
+    for (var i = 0; i < this.beats.length; i++) {
+      if (!this.beats[i].say) continue;
+      this.sayEl.textContent = this.beats[i].say;
+      h = Math.max(h, this.card.offsetHeight);
+    }
+    this.sayEl.innerHTML = keep;
+    return h || fs * 8;
   };
 
   // view: how far to tip Earth toward us (degrees), so a polar circle can be seen more fully
@@ -706,12 +714,12 @@
     if (Math.abs(facing) < 0.05) facing = facing < 0 ? -0.05 : 0.05;
     var sway = this.still || t < TURN + 0.5 ? 0 : Math.sin((t - TURN) * 1.3) * 2.5;
     var perchA = this.still ? 1 : (t >= T1 ? 1 : 0);
-    this.raven.style.cssText = 'left:' + rv.left + 'px;top:' + rv.top + 'px;width:' + rv.w + 'px;opacity:' + perchA + ';transform:scaleX(' + (-facing).toFixed(3) + ') rotate(' + sway.toFixed(2) + 'deg)';
-    // (the perched drawing faces right; scaleX(-1) turns Raven toward Earth)
+    this.raven.style.cssText = 'left:' + rv.left + 'px;top:' + rv.top + 'px;width:' + rv.w + 'px;opacity:' + perchA + ';transform:scaleX(' + facing.toFixed(3) + ') rotate(' + sway.toFixed(2) + 'deg)';
+    // (the perched drawing faces right; scaleX(-1) turns Raven to the left, toward Earth and Sun)
 
     // The IRB badge in the corner
     var badgeU = since('badge') >= 0 ? ease(since('badge') / 1.5) : 0;
-    this.corner.style.opacity = String(intro * (1 - badgeU));
+    this.corner.style.opacity = String(0.42 * intro * (1 - badgeU));
 
     // The moment of turning, in time
     var tA = during('time', L.side ? 9 : 0);
@@ -727,12 +735,21 @@
     if (!this.film && i === this.beats.length - 2) cardA = Math.min(cardA, 1);
     var pop = 0.94 + 0.06 * cardA;
     this.card.style.opacity = String(cardA);
+    if (b.say && this.words) {
+      var w0 = i === 0 && !this.still ? 6.3 : 0.3;
+      var rate = Math.max(3.4, this.words.length / (b.d * 0.5));
+      var shownW = this.still ? 1e9 : (local - w0) * rate;
+      for (var wi = 0; wi < this.words.length; wi++) this.words[wi].style.opacity = String(clamp(shownW - wi, 0.08, 1));
+    }
     this.card.style.transform = 'scale(' + pop.toFixed(3) + ')';
     var self2 = this;
     this.puffs.forEach(function (pf, k) { pf.style.opacity = String(clamp(cardA * 3 - (2 - k), 0, 1)); });
     if (this.beatShown !== i) {
       this.beatShown = i;
-      if (b.say) this.sayEl.textContent = b.say;
+      if (b.say) {
+        this.sayEl.innerHTML = b.say.split(' ').map(function (w) { return '<span>' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>'; }).join(' ');
+        this.words = [].slice.call(this.sayEl.querySelectorAll('span'));
+      }
       this.dots.forEach(function (dd, k) { if (k === i) dd.setAttribute('aria-current', 'step'); else dd.removeAttribute('aria-current'); });
     }
 
