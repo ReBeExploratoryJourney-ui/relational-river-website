@@ -30,6 +30,23 @@
   var TILT = 23.44;
   var MOON_IMG = '/assets/65d5e771747b3670dcaa271a5a85ddc8.png';
   var RAVEN_IMG = '/assets/raven-perched.svg';
+  var BADGE_IMG = '/assets/e60ba6b780b37c0e60f2bc53fb539523.png'; // the whole IRB badge
+  var DISC_IMG = '/assets/04ec7331e1b2a5f8a98ee1510202f446.png'; // the badge's pale disc
+  // The Beings of the IRB badge, as on RR's Arrival: picture, where they sit (percent of the badge: left, top,
+  // width, height), how they move, and where they begin (vmin from the centre) and their first turn.
+  var PIECES = [['f1306e7aa133e9a61d69a54e12e71be2', 16.16, 44.02, 26.9, 21.95, 'hop', -54, 4, -50], ['362b22c8177ebe50caacc98fe94e7294', 24.32, 16.06, 25.23, 28.85, 'slither', -52, -28, 0], ['de0e6db01dcc637a79ac9adbc2616088', 44.63, 40.63, 38.91, 41.8, 'fly', 30, 32, -8], ['bfb801c7bcdb6319b211c26434b9704b', 37.08, 19.45, 32.07, 33.76, 'walk', -2, -30, 8], ['84edbc1175d6e4202b1fc72d7aa976de', 51.82, 43.67, 20.77, 21.25, 'scuttle', 24, 4, 15], ['33636c63326920830fef8e925497408a', 25.43, 64.79, 19.6, 16.35, 'flutter', -46, 32, 25], ['eeead7f46a92c9d910b7b58d5f958678', 39.21, 49.95, 13.37, 25.9, 'swim', -16, 30, -20], ['b8a597606357285d9080ba5eb07446db', 52.18, 28.72, 28.17, 21.67, 'twinkle', 54, -28, -12], ['74e70889cead732eaeba6f453f39d988', 62.21, 23.4, 9.02, 8.78, 'sway', 34, -30, 20], ['1b8f843f3a941492fccce87512e04698', 72.29, 45.14, 6.84, 4.2, 'drip', 46, -8, 0], ['f19331838f0c8a20ee03030935c65e67', 34.14, 55.07, 7.4, 10.92, 'breathe', -27, 10, -10], ['69c69f8ffdbb055a0821f3edabeff0c3', 78.37, 44.28, 2.68, 2.68, 'drip', 60, 8, 0], ['acd144c01a20d0b08f15d24252aac5bd', 73.91, 50.2, 5.17, 3.85, 'drip', 58, 26, 0], ['91736144c59d0f0e5cbfe9c138d46968', 18.64, 17.12, 21.83, 25.33, 'twinkle', -26, -40, 10], ['6c6184a515e10944631a5b072e489b40', 52.53, 16.21, 4.51, 4.75, 'twinkle', 18, -40, 0], ['4fb34e992bd74958194ebf01261e4e65', 21.83, 41.79, 26.24, 28.17, 'twinkle', -38, -14, -15], ['5f7da01e4ef9deb955da5590c43c4de5', 52.13, 64.39, 21.53, 11.01, 'twinkle', 6, 40, 12]];
+  // Raven in flight, drawn from Joe's photograph in three layers (far wing, body, near wing), as in ReBe.
+  // Both wings meet the body along y 232 and beat by folding toward that line. Raven faces right.
+  var RV_GRAD = '<linearGradient id="rrsRv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2244"/><stop offset="0.45" stop-color="#121428"/><stop offset="0.75" stop-color="#2A3772"/><stop offset="1" stop-color="#0D0E1C"/></linearGradient>';
+  var RV_STROKE = ' fill="url(#rrsRv)" stroke="rgba(178,192,245,0.75)" stroke-width="3" stroke-linejoin="round"';
+  var RV_FAR = 'M200.7 86.1 L199.6 90.1 L199.2 94.3 L198.2 96.8 L197.1 97.1 L195.7 95.2 L194.0 91.7 L192.6 89.5 L191.7 89.6 L191.2 92.2 L190.8 97.4 L190.0 100.6 L188.7 100.3 L187.6 99.0 L187.2 97.8 L186.2 96.7 L184.9 96.2 L184.3 97.0 L184.0 99.6 L184.1 103.5 L184.5 107.0 L184.9 110.0 L184.1 111.9 L182.6 113.5 L182.1 117.2 L182.2 122.2 L181.5 125.6 L180.2 128.0 L179.4 131.0 L178.9 134.4 L177.6 136.9 L176.0 138.8 L175.4 141.3 L175.2 144.0 L174.3 146.2 L173.0 148.3 L172.5 151.4 L172.3 155.1 L171.7 157.8 L170.7 159.6 L170.3 161.9 L170.2 164.5 L169.5 167.2 L168.6 170.0 L168.2 172.7 L168.1 175.2 L167.6 177.5 L167.0 180.1 L166.7 184.8 L166.6 190.2 L166.2 192.9 L165.6 195.0 L165.3 202.2 L165.2 212.2 L165.0 217.5 L164.6 219.1 L163.8 220.0 L162.8 221.2 L162.4 225.3 L162.4 228.6 L167.0 231.0 L176.3 232.6 L190.2 233.4 L208.8 233.4 L222.7 233.2 L231.9 232.6 L236.6 231.8 L236.5 229.8 L236.0 228.6 L235.2 227.9 L233.8 227.4 L232.1 227.2 L230.7 227.5 L229.6 228.1 L228.3 228.4 L226.9 228.2 L225.9 227.1 L224.8 225.2 L221.8 222.9 L219.6 221.7 L218.1 219.4 L217.1 216.2 L216.8 206.7 L217.8 196.9 L219.4 188.1 L220.5 178.1 L220.7 166.3 L221.0 156.1 L221.6 148.6 L221.9 140.1 L221.7 129.5 L221.2 122.0 L220.5 119.3 L219.7 119.0 L218.6 120.0 L217.6 120.7 L216.5 120.2 L214.9 114.9 L212.5 103.5 L210.6 95.5 L209.3 94.2 L208.6 95.1 L208.5 96.7 L208.1 98.1 L207.1 99.0 L206.2 99.2 L205.4 98.6 L204.6 96.3 L203.5 91.8 L202.6 88.2 L201.8 86.7 L201.1 86.1 Z';
+  var RV_BODY = 'M118.1 244.4 L119.8 246.6 L122.6 248.7 L126.5 250.7 L131.7 251.7 L137.9 251.8 L144.5 250.8 L151.0 249.0 L156.3 246.9 L160.2 245.1 L162.2 244.2 L162.9 244.4 L163.7 245.3 L164.0 246.0 L167.5 246.6 L174.2 246.9 L184.0 247.1 L197.0 247.1 L206.9 246.9 L213.8 246.4 L217.8 245.8 L218.6 244.9 L221.3 243.1 L224.9 241.3 L230.8 239.3 L239.2 237.2 L242.0 236.3 L243.2 235.6 L242.7 235.1 L240.5 234.7 L237.6 234.0 L236.4 233.3 L236.1 232.1 L236.3 230.5 L236.0 228.9 L234.8 227.8 L232.5 227.4 L229.2 227.9 L226.7 227.6 L225.6 226.2 L223.5 224.1 L219.6 221.7 L216.9 219.5 L216.4 218.0 L213.2 217.4 L206.7 217.1 L197.0 216.9 L184.0 216.9 L174.2 217.1 L167.7 217.6 L164.3 218.2 L164.1 219.1 L162.7 220.3 L159.8 220.5 L154.7 219.7 L147.0 217.8 L140.3 216.4 L135.8 216.2 L131.6 217.5 L127.0 220.7 L123.8 223.9 L122.6 226.5 L121.8 228.6 L120.7 230.2 L120.1 232.0 L119.9 234.4 L119.4 236.8 L118.1 239.0 L117.2 240.8 L117.0 242.0 L117.6 243.5 Z';
+  var RV_NEAR = 'M162.4 235.7 L162.5 241.8 L163.2 244.8 L163.8 245.1 L164.6 249.1 L165.0 257.4 L165.5 263.5 L166.2 265.3 L166.5 267.0 L166.3 269.9 L166.2 273.5 L166.4 277.7 L166.9 280.7 L167.6 281.9 L168.2 284.7 L168.6 290.5 L169.2 295.2 L170.2 297.6 L171.0 299.8 L171.5 302.6 L172.0 304.6 L172.7 305.6 L173.1 307.6 L173.2 311.1 L173.7 314.1 L175.0 315.9 L176.2 318.3 L177.0 321.9 L178.1 325.1 L179.8 327.1 L181.0 329.5 L181.6 332.5 L182.3 335.0 L183.6 336.3 L184.5 339.3 L184.7 344.8 L185.1 348.9 L186.1 350.3 L186.5 353.3 L186.0 359.4 L186.1 363.6 L187.2 364.5 L188.5 363.4 L189.7 360.9 L190.8 358.7 L191.8 357.4 L192.8 357.0 L193.5 357.5 L194.0 360.3 L194.1 366.1 L194.6 369.9 L195.9 370.1 L197.1 368.7 L197.9 366.4 L198.8 364.5 L200.2 363.6 L201.2 364.6 L201.7 368.0 L202.4 370.9 L203.3 372.3 L204.7 371.0 L206.4 366.4 L207.8 362.7 L208.7 361.4 L209.6 361.8 L211.0 363.6 L212.2 364.7 L213.0 364.3 L214.0 361.8 L215.3 357.0 L216.4 351.9 L216.8 347.1 L217.5 343.6 L218.5 341.8 L219.6 341.3 L220.6 342.1 L221.6 342.2 L222.3 341.1 L222.8 334.9 L222.9 322.4 L222.6 311.2 L222.0 303.8 L221.5 297.1 L221.4 290.0 L221.2 283.4 L220.5 277.8 L219.6 272.5 L218.2 267.5 L217.2 261.2 L216.7 253.3 L217.1 247.5 L218.6 244.9 L221.3 243.1 L224.9 241.3 L230.8 239.3 L239.2 237.2 L242.0 236.3 L243.2 235.6 L242.7 235.1 L240.5 234.7 L237.6 234.0 L236.4 233.3 L236.1 232.4 L236.3 231.4 L231.8 231.0 L222.6 230.7 L208.8 230.6 L190.2 230.6 L176.3 231.4 L167.0 233.1 Z';
+  var RV_FLY = '<svg viewBox="0 0 323 347" overflow="visible" aria-hidden="true"><defs>' + RV_GRAD + '</defs>' +
+    '<g class="rrs-far"><path d="' + RV_FAR + '"' + RV_STROKE + '/><path d="M189.8 224.8 L199.1 109.6 M207.0 224.8 L209.9 118.2" fill="none" stroke="#5E72C4" stroke-width="2" opacity="0.45" stroke-linecap="round"/></g>' +
+    '<path d="' + RV_BODY + '"' + RV_STROKE + '/><path d="M162.4 227.0 L130.7 225.5 M162.4 236.3 L133.6 242.1" fill="none" stroke="#7B83B0" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>' +
+    '<path d="M234.4 230.6 L247.4 231.3" stroke="#3A4A94" stroke-width="1.2" opacity="0.7"/><circle cx="227.9" cy="228.4" r="2.6" fill="#F5EEE1"/><circle cx="228.5" cy="228.4" r="1.5" fill="#050508"/>' +
+    '<g class="rrs-near"><path d="' + RV_NEAR + '"' + RV_STROKE + '/><path d="M189.8 239.2 L199.1 351.5 M207.0 239.2 L209.9 344.3" fill="none" stroke="#5E72C4" stroke-width="2" opacity="0.45" stroke-linecap="round"/></g></svg>';
 
   function turnNear(now) {
     var best = null;
@@ -69,13 +86,13 @@
     var north = dec ? 'winter' : 'summer', south = dec ? 'summer' : 'winter';
     var w = whenLine(turn, film);
     return [
-      { d: 7, say: 'Good present to you. I’m Raven, perched on Moon. Let’s look back at Earth together.' },
+      { d: 14, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
       { d: 9, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
       { d: 9, say: dec
         ? 'In the north, it’s the winter solstice: the longest night of the year. Near the North Pole, Sun doesn’t rise at all.'
         : 'In the north, it’s the summer solstice: the longest day of the year. Near the North Pole, Sun doesn’t set at all.', show: 'north' },
-      { d: 9, say: dec
-        ? 'In the south, it’s the summer solstice: the longest day. Near the South Pole, Sun doesn’t set.'
+      { d: 10, say: dec
+        ? 'In the south, it’s the summer solstice: the longest day. Near the South Pole, Sun doesn’t set. Wild, huh?'
         : 'In the south, it’s the winter solstice: the longest night. Near the South Pole, Sun doesn’t rise.', show: 'south' },
       { d: 9, say: dec
         ? 'After this moment, the light begins returning to the north, and easing in the south.'
@@ -85,8 +102,11 @@
         ? 'All of life keeps time with this lean. Seeds rest under northern snow, while Arctic terns feast in the long southern light. Every Being is moving with the seasons, and so are we.'
         : 'All of life keeps time with this lean. Arctic terns raise their young under the midnight sun, while seeds rest under southern frost. Every Being is moving with the seasons, and so are we.', show: 'life' },
       { d: 9, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
+      { d: 9, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
+      { d: 10, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
       { d: 9, say: 'The Relational River is a place to wander at your own pace: to slow down, to meet the Beings who share your place, and to find others tending theirs.', show: 'river' },
-      { d: 10, say: 'This Solstice, the River offers the Becoming Quest: a few small gestures, as gentle or as deep as you like. Will you join me?', show: 'invite' }
+      { d: 10, say: 'This Solstice, the River offers the Becoming Quest: a few small gestures, as gentle or as deep as you like. Will you join me?', show: 'invite' },
+      { d: 13, say: '', show: 'badge' }
     ].map(function (b) { b.north = north; b.south = south; return b; });
   }
 
@@ -112,8 +132,21 @@
     '.rrs canvas{position:absolute;inset:0;width:100%;height:100%}' +
     '.rrs-moon{position:absolute;border-radius:50%;box-shadow:0 0 60px rgba(246,231,184,.35)}' +
     '.rrs-raven{position:absolute;transform-origin:50% 100%;filter:drop-shadow(0 0 8px rgba(246,231,184,.55))}' +
-    '.rrs-card{position:absolute;box-sizing:border-box;background:#FBF7EF;color:#2F2B28;padding:18px 22px 20px;border-radius:18px 22px 16px 24px;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .6s ease}' +
-    '.rrs-who{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5B4F87;margin:0 0 4px;font-weight:500}' +
+    '.rrs-card{position:absolute;box-sizing:border-box;background:#FBF7EF;color:#2F2B28;padding:18px 24px 20px;border-radius:44px 52px 40px 56px;box-shadow:0 10px 40px rgba(0,0,0,.35);transition:opacity .6s ease;transform-origin:85% 100%}' +
+    '.rrs-bump{position:absolute;background:#FBF7EF;border-radius:50%;z-index:-1}' +
+    '.rrs-puff{position:absolute;background:#FBF7EF;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.3)}' +
+    '.rrs-who{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}' +
+    '.rrs-fly{position:absolute;pointer-events:none;filter:drop-shadow(0 0 6px rgba(246,231,184,.9)) drop-shadow(0 0 18px rgba(200,215,255,.6))}' +
+    '.rrs-fly svg{width:100%;height:auto;display:block;overflow:visible}' +
+    '.rrs-corner{position:absolute}' +
+    '.rrs-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#1F3A66 0%,#0E2849 45%,#060A1C 100%);opacity:0;pointer-events:none}' +
+    '.rrs-stage{position:absolute;pointer-events:none}' +
+    '.rrs-stage img{position:absolute;display:block}' +
+    '.rrs-piece{will-change:transform,opacity}' +
+    '.rrs-fin{position:absolute;left:0;right:0;text-align:center;opacity:0}' +
+    '.rrs-fin .rrs-gos{justify-content:center}' +
+    '.rrs-fin .rrs-url{color:#F6E7B8;margin:0}' +
+    '.rrs-fin .rrs-irb{margin:8px 0 0;color:#DCE3F5;letter-spacing:.14em;text-transform:uppercase}' +
     '.rrs-say{margin:0;font-size:19px;line-height:1.45}' +
     '.rrs-when{position:absolute;font-family:"Averia Serif Libre",Georgia,serif;font-weight:700;color:#F6E7B8;text-shadow:0 2px 12px rgba(0,0,0,.6)}' +
     '.rrs-when small{display:block;font-family:Jost,sans-serif;font-weight:400;color:#DCE3F5;font-size:.45em;margin-top:4px}' +
@@ -131,6 +164,7 @@
     '.rrs-go{font-family:"Averia Serif Libre",Georgia,serif;font-weight:700;font-size:17px;color:#2F2B28;background:#F2D3BC;border:1.5px solid #2F2B28;border-radius:14px 18px 12px 16px;padding:10px 18px;min-height:48px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}' +
     '.rrs-go.soft{background:#CFE1E4}' +
     '.rrs-url{white-space:nowrap;margin:12px 0 0;font-family:"Averia Serif Libre",Georgia,serif;font-weight:700;font-size:21px;color:#5B4F87}' +
+    '.rrs-film .rrs-piece{will-change:auto}' +
     '.rrs-film .rrs-bar,.rrs-film .rrs-close{display:none}.rrs-film,.rrs-film .rrs-card{transition:none}';
 
   // ---- The moment itself ----
@@ -158,8 +192,14 @@
       '<canvas aria-hidden="true"></canvas>' +
       '<img class="rrs-moon" src="' + MOON_IMG + '" alt="">' +
       '<img class="rrs-raven" src="' + RAVEN_IMG + '" alt="">' +
+      '<div class="rrs-fly">' + RV_FLY + '</div>' +
+      '<img class="rrs-corner" src="' + BADGE_IMG + '" alt="Institute of Relational Being">' +
       '<div class="rrs-when" aria-hidden="true" style="opacity:0"></div>' +
-      '<div class="rrs-card"><p class="rrs-who">Raven</p><p class="rrs-say" aria-live="polite"></p><div class="rrs-end" hidden></div></div>' +
+      '<div class="rrs-puffs"><span class="rrs-puff"></span><span class="rrs-puff"></span><span class="rrs-puff"></span></div>' +
+      '<div class="rrs-card"><span class="rrs-bumps"></span><p class="rrs-who">Raven says</p><p class="rrs-say" aria-live="polite"></p></div>' +
+      '<div class="rrs-veil" aria-hidden="true"></div>' +
+      '<div class="rrs-stage" aria-hidden="true"></div>' +
+      '<div class="rrs-fin"></div>' +
       '<button type="button" class="rrs-btn rrs-close">' + (this.page ? '← Into the River' : 'Close · into the River') + '</button>' +
       '<div class="rrs-bar"><button type="button" class="rrs-btn rrs-back">‹ Back</button><span class="rrs-dots"></span><button type="button" class="rrs-btn rrs-play"></button><button type="button" class="rrs-btn rrs-next">Next ›</button></div>';
     document.body.appendChild(el);
@@ -169,8 +209,31 @@
     this.raven = el.querySelector('.rrs-raven');
     this.card = el.querySelector('.rrs-card');
     this.sayEl = el.querySelector('.rrs-say');
-    this.endEl = el.querySelector('.rrs-end');
     this.whenEl = el.querySelector('.rrs-when');
+    this.fly = el.querySelector('.rrs-fly');
+    this.farWing = el.querySelector('.rrs-far');
+    this.nearWing = el.querySelector('.rrs-near');
+    this.corner = el.querySelector('.rrs-corner');
+    this.puffs = [].slice.call(el.querySelectorAll('.rrs-puff'));
+    this.bumps = el.querySelector('.rrs-bumps');
+    this.veil = el.querySelector('.rrs-veil');
+    this.stage = el.querySelector('.rrs-stage');
+    this.fin = el.querySelector('.rrs-fin');
+    this.pieces = PIECES.map(function (d) {
+      var im = document.createElement('img');
+      im.className = 'rrs-piece'; im.src = '/assets/' + d[0] + '.png'; im.alt = '';
+      im.style.left = d[1] + '%'; im.style.top = d[2] + '%'; im.style.width = d[3] + '%';
+      im.style.transformOrigin = d[5] === 'sway' ? '50% 100%' : '50% 50%';
+      self.stage.appendChild(im);
+      return im;
+    });
+    this.disc = document.createElement('img'); this.disc.src = DISC_IMG; this.disc.alt = '';
+    this.whole = document.createElement('img'); this.whole.src = BADGE_IMG; this.whole.alt = '';
+    [this.disc, this.whole].forEach(function (im) { im.style.cssText = 'left:0;top:0;width:100%;height:100%;opacity:0'; self.stage.appendChild(im); });
+    this.fin.innerHTML = this.film
+      ? '<p class="rrs-url">relationalriver.org/becoming-quest</p><p class="rrs-irb">Institute of Relational Being</p>'
+      : '<div class="rrs-gos"><a class="rrs-go" href="/becoming-quest">Join the Becoming Quest</a><a class="rrs-go soft" href="/flow">Wander the River</a></div>';
+    this.fin.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { document.documentElement.style.overflow = self.prevOverflow || ''; }); });
     var dots = el.querySelector('.rrs-dots');
     this.dots = this.beats.map(function (b, i) {
       var d = document.createElement('button');
@@ -246,39 +309,83 @@
     if (this.page) location.href = '/flow';
   };
 
-  // Where everything sits, for wide screens, squares and phones.
+  // Where everything sits, for wide screens, squares and phones. Moon rests low on the right with Raven on top;
+  // Raven's words float above Raven in a thought bubble; the IRB badge sits in the top right corner.
   Moment.prototype.layout = function () {
     var W = this.el.clientWidth || window.innerWidth, H = this.el.clientHeight || window.innerHeight;
     var dpr = this.film ? 1 : Math.min(2, window.devicePixelRatio || 1);
     this.canvas.width = Math.round(W * dpr); this.canvas.height = Math.round(H * dpr);
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.W = W; this.H = H;
-    var wide = W / H > 1.25, m = Math.min(W, H);
-    var L = this.L = { wide: wide };
-    var moonD = wide ? m * 0.2 : m * 0.2;
-    L.moon = { x: W - moonD - (wide ? W * 0.05 : m * 0.05), y: wide ? H * 0.1 : m * 0.11, d: moonD };
+    var wide = W / H > 1.25, m = Math.min(W, H), narrow = W <= 620;
+    var squareish = !wide && W / H >= 0.9;
+    var L = this.L = { wide: wide, side: wide || squareish, m: m };
+    var fs = this.film ? (wide ? H * 0.034 : m * 0.034) : clamp(m * 0.032, 16, 22);
+    L.fs = fs;
+    var below = this.film ? (wide ? H * 0.07 : H * 0.04) : (narrow ? 118 : 76); // room for the controls
+    var d = wide ? m * 0.2 : m * 0.17;
+    L.moon = { x: W - d - (wide ? W * 0.05 : m * 0.05), y: H - d - below, d: d };
+    // Perched Raven: feet (57% across, 87% down in the drawing) on Moon's crown, turned to face Earth
+    var rw = d * 0.72, rh = rw * 347 / 323;
+    L.raven = { w: rw, h: rh, left: L.moon.x + d * 0.5 - rw * 0.43, top: L.moon.y + d * 0.04 - rh * 0.87 };
+    L.feet = { x: L.moon.x + d * 0.5, y: L.moon.y + d * 0.04 };
+    L.head = { x: L.raven.left + rw * 0.3, y: L.raven.top + rh * 0.12 };
+    var gap = fs * 2.6; // room for the trailing puffs
     if (wide) {
-      L.earth = { x: W * 0.36, y: H * 0.54, r: H * 0.33 };
-      L.card = { left: W * 0.6, top: L.moon.y + moonD + H * 0.05, width: W * 0.35 };
-      L.when = { x: W * 0.05, y: H * 0.07, size: Math.max(22, H * 0.045) };
+      L.card = { right: W * 0.035, width: W * 0.38, bottom: H - L.raven.top + gap };
+      L.earth = { x: W * 0.35, y: H * 0.5, r: H * 0.35 };
+      L.when = { x: W * 0.04, y: H * 0.06, size: Math.max(22, H * 0.045) };
+    } else if (squareish) {
+      // Side by side, as on wide screens: Earth on the left, Raven's words above Raven on the right
+      L.card = { right: m * 0.035, width: W * 0.47, bottom: H - L.raven.top + gap };
+      L.earth = { x: W * 0.29, y: H * 0.48, r: m * 0.255 };
+      L.when = { x: m * 0.04, y: m * 0.04, size: Math.max(20, m * 0.042) };
     } else {
-      L.earth = { x: W * 0.44, y: H * (W / H > 0.9 ? 0.45 : 0.4), r: m * (W / H > 0.9 ? 0.27 : 0.34) };
-      L.card = { left: m * 0.05, bottom: this.film ? H * 0.04 : (W <= 620 ? 116 : 70), width: W - m * 0.1 };
-      L.when = { x: m * 0.05, y: this.film ? m * 0.06 : 70, size: Math.max(20, m * 0.045) };
+      // Tall: Raven's words float up and to the left of Raven, with Earth above
+      var cr = W - L.raven.left + fs * 0.3;
+      L.card = { right: cr, width: W - cr - m * 0.04, bottom: H - L.head.y + fs * 2.2 };
+      var cardTop = L.head.y - fs * 2.2 - (fs * 1.45 * 4 + fs * 1.9);
+      var topM = this.film ? m * 0.04 : 60;
+      var r = Math.min(W * 0.4, (cardTop - topM) / 2.2);
+      L.earth = { x: Math.min(W * 0.45, W - r * 1.2), y: topM + (cardTop - topM) / 2, r: r };
+      L.when = { x: m * 0.05, y: this.film ? m * 0.05 : 66, size: Math.max(20, m * 0.045) };
+      gap = 0;
     }
-    this.moon.style.cssText = 'left:' + L.moon.x + 'px;top:' + L.moon.y + 'px;width:' + moonD + 'px;height:' + moonD + 'px';
-    var rw = moonD * 0.72;
-    this.ravenBase = { left: L.moon.x + moonD * 0.14, top: L.moon.y - rw * 1.074 * 0.8, w: rw };
+    var bd = wide ? m * 0.13 : m * 0.15;
+    L.corner = { x: W - bd - m * 0.03, y: m * 0.03, d: bd };
+    this.corner.style.cssText = 'left:' + L.corner.x + 'px;top:' + L.corner.y + 'px;width:' + bd + 'px;height:' + bd + 'px';
+    this.moon.style.cssText = 'left:' + L.moon.x + 'px;top:' + L.moon.y + 'px;width:' + d + 'px;height:' + d + 'px';
+    this.fly.style.width = rw + 'px';
     var c = L.card, cs = this.card.style;
-    cs.left = c.left + 'px'; cs.width = c.width + 'px';
-    cs.top = c.top != null ? c.top + 'px' : 'auto';
-    cs.bottom = c.bottom != null ? c.bottom + 'px' : 'auto';
-    var fs = this.film ? (wide ? H * 0.034 : m * 0.036) : clamp(m * 0.032, 16, 22);
+    cs.right = c.right + 'px'; cs.width = c.width + 'px'; cs.bottom = c.bottom + 'px'; cs.left = 'auto'; cs.top = 'auto';
+    cs.padding = (fs * 0.9) + 'px ' + (fs * 1.2) + 'px';
+    cs.borderRadius = (fs * 1.5) + 'px ' + (fs * 1.8) + 'px ' + (fs * 1.4) + 'px ' + (fs * 1.9) + 'px';
     this.sayEl.style.fontSize = fs + 'px';
-    this.card.querySelector('.rrs-who').style.fontSize = Math.max(12, fs * 0.62) + 'px';
-    if (this.film) cs.padding = (fs * 0.9) + 'px ' + (fs * 1.1) + 'px';
+    // Cloudy edges: soft bumps along the bubble's top and bottom
+    var bumps = '';
+    for (var k = 0; k < 5; k++) {
+      var bx = 14 + k * 18, bs = fs * (2.4 + (k % 3) * 0.45);
+      bumps += '<span class="rrs-bump" style="left:calc(' + bx + '% - ' + bs / 2 + 'px);top:' + (-bs * 0.28) + 'px;width:' + bs + 'px;height:' + bs + 'px"></span>';
+      if (k < 4) bumps += '<span class="rrs-bump" style="left:calc(' + (bx + 8) + '% - ' + bs / 2 + 'px);bottom:' + (-bs * 0.24) + 'px;width:' + bs + 'px;height:' + bs + 'px"></span>';
+    }
+    this.bumps.innerHTML = bumps;
+    // Three small puffs trail from the bubble down to Raven's head
+    var p0 = L.side ? { x: W - c.right - c.width * 0.22, y: H - c.bottom + fs * 0.4 } : { x: W - c.right - fs * 1.2, y: H - c.bottom + fs * 0.2 };
+    var p1 = L.side ? { x: L.head.x - fs * 0.2, y: L.head.y - fs * 0.5 } : { x: L.head.x - fs * 0.5, y: L.head.y - fs * 0.6 };
+    var sizes = [fs * 1.0, fs * 0.7, fs * 0.45];
+    this.puffs.forEach(function (pf, k) {
+      var u = (k + 0.6) / 3.4, x = p0.x + (p1.x - p0.x) * u, y = p0.y + (p1.y - p0.y) * u, z = sizes[k];
+      pf.style.cssText = 'left:' + (x - z / 2) + 'px;top:' + (y - z / 2) + 'px;width:' + z + 'px;height:' + z + 'px';
+    });
     this.whenEl.style.cssText = 'left:' + L.when.x + 'px;top:' + L.when.y + 'px;font-size:' + L.when.size + 'px;max-width:' + (wide ? W * 0.5 : W * 0.6) + 'px;opacity:' + (this.whenEl.style.opacity || 0);
-    this.proj = null;
+    // The gathering at the end
+    var sd = wide ? H * 0.56 : Math.min(W * 0.78, H * 0.5);
+    L.stage = { x: (W - sd) / 2, y: wide ? H * 0.08 : H * 0.12, d: sd };
+    this.stage.style.cssText = 'left:' + L.stage.x + 'px;top:' + L.stage.y + 'px;width:' + sd + 'px;height:' + sd + 'px';
+    this.fin.style.top = (L.stage.y + sd + fs * 1.2) + 'px';
+    var u1 = this.fin.querySelector('.rrs-url'), u2 = this.fin.querySelector('.rrs-irb');
+    if (u1) u1.style.fontSize = (fs * 1.15) + 'px';
+    if (u2) u2.style.fontSize = (fs * 0.62) + 'px';
   };
 
   // view: how far to tip Earth toward us (degrees), so a polar circle can be seen more fully
@@ -438,7 +545,7 @@
     function label(text, x, y, color, alpha, align) {
       if (alpha <= 0) return;
       ctx.globalAlpha = alpha;
-      if (!L.wide) {
+      {
         var tw = ctx.measureText(text).width, pad = fsz * 0.45;
         ctx.fillStyle = 'rgba(6,10,28,.72)';
         ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - pad, y - fsz * 0.85, tw + pad * 2, fsz * 1.7, fsz * 0.6) : ctx.rect(x - pad, y - fsz * 0.85, tw + pad * 2, fsz * 1.7); ctx.fill();
@@ -454,8 +561,8 @@
     var pA = during('pause', 0);
     if (pA > 0) {
       ctx.save(); ctx.globalAlpha = pA;
-      var bw = L.wide ? W * 0.3 : W * 0.5, bx = L.wide ? W * 0.62 : Math.min(W, H) * 0.05;
-      var by = L.wide ? H * 0.8 : L.when.y + fsz * 1.6;
+      var bw = L.wide ? W * 0.24 : L.side ? W * 0.38 : W * 0.5, bx = L.side ? W * 0.04 : Math.min(W, H) * 0.05;
+      var by = L.wide ? H * 0.89 : L.side ? H * 0.88 : L.when.y + fsz * 1.6;
       ctx.strokeStyle = 'rgba(220,227,245,.8)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bw, by); ctx.stroke();
       var ps = since('pause'), steps = 11;
@@ -502,7 +609,7 @@
     // The Relational River: a ribbon of light flowing down from Earth
     if (riverIn > 0) {
       ctx.save();
-      var top = E.y + E.r * 0.98, bottom = L.wide ? H + 20 : (H - (this.card.offsetHeight || 0) - 80);
+      var top = E.y + E.r * 0.98, bottom = L.side ? H + 20 : Math.max(top + 40, (this.card.offsetTop || H) - 16);
       var len = (bottom - top) * ease(since('river') / 4);
       ctx.lineCap = 'round';
       for (var w = 0; w < 3; w++) {
@@ -526,46 +633,160 @@
       }
       ctx.shadowBlur = 0;
       ctx.globalAlpha = ease((since('river') - 2) / 2);
-      ctx.fillStyle = '#F6E7B8'; ctx.textAlign = L.wide ? 'left' : 'right';
+      ctx.fillStyle = '#F6E7B8'; ctx.textAlign = L.side ? 'left' : 'right';
       ctx.font = '700 ' + (fsz * 1.25) + 'px "Averia Serif Libre", Georgia, serif';
-      ctx.fillText('The Relational River', L.wide ? E.x + E.r * 0.5 : W - Math.min(W, H) * 0.05, top + Math.min(len, (bottom - top)) * 0.5);
+      ctx.fillText('The Relational River', L.side ? E.x + E.r * 0.35 : W - Math.min(W, H) * 0.05, top + Math.min(len, (bottom - top)) * 0.5);
       ctx.restore();
     }
 
-    // Moon and Raven
-    var M = L.moon;
+    // Cosmic transitions: Earth's path round Sun, faintly drawn
+    var cA = during('cosmos', 0);
+    if (cA > 0) {
+      ctx.save(); ctx.globalAlpha = cA * 0.8;
+      var sx = -W * 0.12, R0 = E.x - sx;
+      ctx.setLineDash([2, 10]); ctx.strokeStyle = '#F6E7B8'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(sx, E.y, R0, R0 * 0.42, 0, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+      ctx.setLineDash([]);
+      // the four turnings of the year, as small lights along the path
+      [-0.5, 0, 0.5].forEach(function (q, k) {
+        var ang = q * Math.PI * 0.62, px = sx + R0 * Math.cos(ang), py = E.y + R0 * 0.42 * Math.sin(ang);
+        if (k === 1) return;
+        ctx.fillStyle = '#F6E7B8'; ctx.beginPath(); ctx.arc(px, py, fsz * 0.3, 0, 6.283); ctx.fill();
+      });
+      ctx.restore();
+    }
+    // Becoming anew: small lights rising from Earth out into the cosmos
+    var aA = during('anew', 0);
+    if (aA > 0) {
+      var r3 = seeded(41), as = since('anew');
+      for (var q2 = 0; q2 < 70; q2++) {
+        var ang2 = r3() * 6.283, spd = 0.06 + r3() * 0.12, ph = r3();
+        var dist = E.r * (1.02 + ((ph + as * spd) % 1) * 1.6);
+        var fade = 1 - ((ph + as * spd) % 1);
+        ctx.globalAlpha = aA * fade * 0.9;
+        ctx.fillStyle = q2 % 3 ? '#FBF7EF' : '#F6E7B8';
+        ctx.shadowColor = 'rgba(246,231,184,.9)'; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.arc(E.x + Math.cos(ang2) * dist, E.y + Math.sin(ang2) * dist, (1.5 + r3() * 2.5) * Math.max(1, E.r / 250), 0, 6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    }
+
+    // ---- Moon, and Raven flying up from Earth to land on Moon ----
     this.moon.style.opacity = String(intro);
-    var rb = this.ravenBase, sway = this.still ? 0 : Math.sin(t * 1.3) * 2.5;
-    this.raven.style.cssText = 'left:' + rb.left + 'px;top:' + rb.top + 'px;width:' + rb.w + 'px;opacity:' + intro + ';transform:scaleX(-1) rotate(' + sway + 'deg)';
+    var T0 = 1.2, T1 = 5.4, TURN = 5.9, flying = !this.still && t < T1;
+    var rv = L.raven;
+    if (!this.still && t < TURN + 0.5) {
+      // A curve from Earth's edge (toward Moon) up over and down onto Moon's crown
+      var dx = L.feet.x - E.x, dy = L.feet.y - E.y, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      var q0 = { x: E.x + dx / dl * E.r * 0.92, y: E.y + dy / dl * E.r * 0.92 };
+      var q2 = { x: L.feet.x, y: L.feet.y - rv.h * 0.22 };
+      var q1 = { x: (q0.x + q2.x) / 2, y: Math.min(q0.y, q2.y) - H * 0.28 };
+      var u3 = ease(clamp((t - T0) / (T1 - T0), 0, 1));
+      var fx = (1 - u3) * (1 - u3) * q0.x + 2 * (1 - u3) * u3 * q1.x + u3 * u3 * q2.x;
+      var fy = (1 - u3) * (1 - u3) * q0.y + 2 * (1 - u3) * u3 * q1.y + u3 * u3 * q2.y;
+      var tx2 = 2 * (1 - u3) * (q1.x - q0.x) + 2 * u3 * (q2.x - q1.x), ty2 = 2 * (1 - u3) * (q1.y - q0.y) + 2 * u3 * (q2.y - q1.y);
+      var tilt = clamp(Math.atan2(ty2, tx2) * 180 / Math.PI, -32, 32) * (1 - ease((t - T1 + 0.6) / 0.6));
+      var size = 0.6 + 0.4 * ease(clamp((t - T0) / (T1 - T0) * 1.3, 0, 1));
+      var beat = Math.sin((t - T0) * Math.PI * 2 * 2.2), glide = ease((t - T1 + 0.7) / 0.5);
+      var fold = 1 - 0.72 * (0.5 + 0.5 * beat) * (1 - glide);
+      var sc = rv.w / 323;
+      this.farWing.setAttribute('transform', 'translate(191 232) scale(1 ' + (fold * 0.98).toFixed(3) + ') translate(-191 -232)');
+      this.nearWing.setAttribute('transform', 'translate(191 232) scale(1 ' + fold.toFixed(3) + ') translate(-191 -232)');
+      this.fly.style.left = (fx - 191 * sc) + 'px';
+      this.fly.style.top = (fy - 232 * sc) + 'px';
+      this.fly.style.transformOrigin = (191 * sc) + 'px ' + (232 * sc) + 'px';
+      this.fly.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg) scale(' + size.toFixed(3) + ')';
+      this.fly.style.opacity = flying ? String(ease((t - T0) / 0.5)) : '0';
+    } else {
+      this.fly.style.opacity = '0';
+    }
+    // Perched: lands facing the way they flew, then turns to look at Earth
+    var turnU = this.still ? 1 : ease((t - TURN) / 0.45);
+    var facing = Math.cos(turnU * Math.PI); // 1 = facing right, -1 = facing Earth
+    if (Math.abs(facing) < 0.05) facing = facing < 0 ? -0.05 : 0.05;
+    var sway = this.still || t < TURN + 0.5 ? 0 : Math.sin((t - TURN) * 1.3) * 2.5;
+    var perchA = this.still ? 1 : (t >= T1 ? 1 : 0);
+    this.raven.style.cssText = 'left:' + rv.left + 'px;top:' + rv.top + 'px;width:' + rv.w + 'px;opacity:' + perchA + ';transform:scaleX(' + (-facing).toFixed(3) + ') rotate(' + sway.toFixed(2) + 'deg)';
+    // (the perched drawing faces right; scaleX(-1) turns Raven toward Earth)
+
+    // The IRB badge in the corner
+    var badgeU = since('badge') >= 0 ? ease(since('badge') / 1.5) : 0;
+    this.corner.style.opacity = String(intro * (1 - badgeU));
 
     // The moment of turning, in time
-    var tA = during('time', L.wide ? 9 : 0);
+    var tA = during('time', L.side ? 9 : 0);
     var wb = this.beats[4];
     if (this.whenEl.dataset.k !== '1' && wb.when) { this.whenEl.innerHTML = wb.when.big + '<small>' + wb.when.small + '</small>'; this.whenEl.dataset.k = '1'; }
     this.whenEl.style.opacity = String(tA);
 
-    // Raven's words
-    var cardA = this.film ? Math.min(ease((local - 0.2) / 0.8), 1 - ease((local - b.d + 0.6) / 0.6)) : 1;
-    if (i === this.beats.length - 1) cardA = this.film ? ease((local - 0.2) / 0.8) : 1;
-    if (i === 0 && this.film) cardA = Math.min(cardA, ease((t - 1.8) / 1));
+    // Raven's words, in a thought bubble above Raven
+    var cardA;
+    if (!b.say) cardA = 0;
+    else if (i === 0 && !this.still) cardA = Math.min(ease((local - 6.3) / 0.7), this.film ? 1 - ease((local - b.d + 0.6) / 0.6) : 1);
+    else cardA = this.film ? Math.min(ease((local - 0.2) / 0.7), 1 - ease((local - b.d + 0.6) / 0.6)) : ease(local / 0.4);
+    if (!this.film && i === this.beats.length - 2) cardA = Math.min(cardA, 1);
+    var pop = 0.94 + 0.06 * cardA;
     this.card.style.opacity = String(cardA);
+    this.card.style.transform = 'scale(' + pop.toFixed(3) + ')';
+    var self2 = this;
+    this.puffs.forEach(function (pf, k) { pf.style.opacity = String(clamp(cardA * 3 - (2 - k), 0, 1)); });
     if (this.beatShown !== i) {
       this.beatShown = i;
-      this.sayEl.textContent = b.say;
-      this.dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
-      var last = i === this.beats.length - 1;
-      this.endEl.hidden = !last;
-      if (last && !this.endEl.dataset.k) {
-        this.endEl.dataset.k = '1';
-        this.endEl.innerHTML = this.film
-          ? '<p class="rrs-url">relationalriver.org/becoming-quest</p>'
-          : '<div class="rrs-gos"><a class="rrs-go" href="/becoming-quest">Join the Becoming Quest</a><a class="rrs-go soft" href="/flow">Wander the River</a></div>';
-        var self = this;
-        this.endEl.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { document.documentElement.style.overflow = self.prevOverflow || ''; }); });
-        if (this.film) this.endEl.querySelector('.rrs-url').style.fontSize = (parseFloat(this.sayEl.style.fontSize) * 0.95) + 'px';
+      if (b.say) this.sayEl.textContent = b.say;
+      this.dots.forEach(function (dd, k) { if (k === i) dd.setAttribute('aria-current', 'step'); else dd.removeAttribute('aria-current'); });
+    }
+
+    // ---- The close: the scene fades, and the Beings of the IRB badge come together ----
+    var bs0 = since('badge');
+    this.veil.style.opacity = String(bs0 < 0 ? 0 : ease(bs0 / 2));
+    if (bs0 < 0) {
+      this.stage.style.opacity = '0'; this.fin.style.opacity = '0'; this.fin.style.pointerEvents = 'none';
+    } else {
+      this.stage.style.opacity = '1';
+      var unit = L.m / 100, SV = L.stage.d / unit;
+      var tb = this.still ? 20 : (bs0 - 1.0) / 0.55; // RR's arrival clock, a little quicker
+      var dissolve = ease((tb - 14) / 4.5);
+      for (var pi = 0; pi < PIECES.length; pi++) {
+        var D = PIECES[pi], im = this.pieces[pi];
+        var hx = (D[1] + D[3] / 2 - 50) / 100 * SV, hy = (D[2] + D[4] / 2 - 50) / 100 * SV;
+        var pull = 1 - 0.2 * clamp((tb - 2) / 4, 0, 1);
+        var sx0 = D[6] * pull - hx, sy0 = D[7] * pull - hy;
+        var wx = 2.4 * Math.sin(0.35 * tb + pi), wy = 1.6 * Math.sin(0.28 * tb + pi * 2);
+        var appear = 0.8 + pi * 0.2, op = clamp((tb - appear) / 1.4, 0, 1);
+        var rr = Math.sin(pi * 12.9898 + 5 * 78.233) * 43758.5453; rr = rr - Math.floor(rr);
+        var g0 = 5.6 + rr * 1.4, gp = easeCubic((tb - g0) / (13.6 - g0)), kk = 1 - gp;
+        var mo = motion(D[5], tb * 0.675, pi), mk = Math.pow(kk, 1.3);
+        var txx = (sx0 + wx + mo.dx * mk) * kk * unit, tyy = (sy0 + wy + mo.dy * mk) * kk * unit;
+        var rot = D[8] * kk + mo.rot * mk;
+        im.style.transform = 'translate(' + txx.toFixed(1) + 'px,' + tyy.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + (1 + (mo.sx - 1) * mk).toFixed(3) + ',' + (1 + (mo.sy - 1) * mk).toFixed(3) + ') skewX(' + (mo.sk * mk).toFixed(2) + 'deg)';
+        im.style.opacity = String((op * (1 + (mo.op - 1) * mk) * (1 - dissolve)).toFixed(3));
       }
+      this.disc.style.opacity = String(dissolve);
+      this.whole.style.opacity = String(dissolve);
+      var finA = this.still ? 1 : ease((tb - 15.5) / 3);
+      this.fin.style.opacity = String(finA);
+      this.fin.style.pointerEvents = finA > 0.5 ? 'auto' : 'none';
     }
   };
+
+  function easeCubic(x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  // How each Being of the badge moves on their way in (from RR's Arrival)
+  function motion(kind, t, i) {
+    var s = Math.sin, a = i * 1.7, h;
+    var m = { dx: 0, dy: 0, rot: 0, sx: 1, sy: 1, sk: 0, op: 1 };
+    if (kind === 'slither') { m.dx = 1.4 * s(1.3 * t + a); m.dy = 0.7 * s(2.6 * t + a); m.rot = 9 * s(1.3 * t + a + 0.6); m.sk = 11 * s(2.6 * t + a); }
+    else if (kind === 'walk') { m.dy = -0.9 * Math.abs(s(2.4 * t + a)); m.rot = 4 * s(2.4 * t + a); m.dx = 0.8 * s(1.2 * t + a); }
+    else if (kind === 'hop') { h = Math.abs(s(Math.PI * 1.15 * t + a)); m.dy = -2.6 * Math.pow(h, 0.8); m.rot = -7 * h; m.sy = 1 - 0.09 * (1 - h); m.sx = 1 + 0.05 * (1 - h); m.dx = 0.6 * s(0.7 * t + a); }
+    else if (kind === 'fly') { m.dy = 1.6 * s(1.1 * t + a); m.dx = 2.4 * s(0.6 * t + a); m.rot = 7 * s(1.1 * t + a + 1); m.sy = 1 + 0.12 * s(7 * t + a); }
+    else if (kind === 'swim') { m.rot = 13 * s(2.2 * t + a); m.dx = 1.6 * s(1.1 * t + a); m.dy = 0.9 * s(2.2 * t + a); m.sk = 6 * s(2.2 * t + a + 1); }
+    else if (kind === 'scuttle') { m.dx = 0.7 * s(5 * t + a) + 1.0 * s(0.9 * t + a); m.dy = 0.5 * s(6.3 * t + a + 1) + 0.6 * s(0.7 * t + a); m.rot = 6 * s(3.1 * t + a); }
+    else if (kind === 'flutter') { m.rot = 24 * s(0.9 * t + a); m.dx = 2.2 * s(0.9 * t + a); m.dy = 1.1 * s(1.8 * t + a); }
+    else if (kind === 'sway') { m.rot = 11 * s(1.2 * t + a); }
+    else if (kind === 'breathe') { m.sx = m.sy = 1 + 0.07 * s(1.6 * t + a); m.rot = 3 * s(0.8 * t + a); }
+    else if (kind === 'drip') { m.dy = 0.9 * s(1.8 * t + a); m.sy = 1 + 0.1 * s(3.6 * t + a); m.sx = 1 - 0.06 * s(3.6 * t + a); m.rot = 6 * s(0.9 * t + a); }
+    else if (kind === 'twinkle') { m.op = 0.7 + 0.3 * s(2.1 * t + a); m.rot = 5 * s(0.4 * t + a); }
+    return m;
+  }
 
   // ---- When to show ----
   var shown = null;
