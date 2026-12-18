@@ -585,7 +585,7 @@
     label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
     label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
 
-    label(dec ? 'Fires and candles through the long northern night' : 'Fires and candles through the long southern night', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
+    label(L.side && !L.wide ? 'Fires and candles in the long night' : dec ? 'Fires and candles through the long northern night' : 'Fires and candles through the long southern night', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
 
     // Sun standing still: sunrise along the horizon, slowing, pausing, turning back
     var pA = during('pause', 0);
