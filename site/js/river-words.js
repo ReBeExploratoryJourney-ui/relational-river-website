@@ -13,7 +13,7 @@
     ['raven', 'Raven', 'everyday', 'RR’s guide, a friendly bird who can show you around the River if you would like company.', ['Raven']],
     ['bioregion', 'Bioregion', 'place', 'A place defined by nature rather than by borders: usually the land a river and its streams drain, with the plants, other animals, soils and people who belong to it.', ['bioregions', 'bioregion', 'bioregional', 'Bioregional', 'Bioregions', 'Bioregion']],
     ['ecotone', 'Ecotone', 'place', 'A living edge where two communities of life meet and blend: a riverbank, a shoreline, a wetland, the edge of a wood. From old Greek words for home (oikos) and stretching (tonos). Ecotones often hold more kinds of life than either side, and dusk and dawn are ecotones in time.', ['ecotones', 'ecotone', 'Ecotones', 'Ecotone']],
-    ['watershed', 'Watershed', 'place', 'All the land whose rain and snow drains into the same river, lake or sea. On RR, the Watershed is also a walk through the story of sustainability, into relationship.', ['watersheds', 'watershed', 'Watershed']],
+    ['watershed', 'Watershed', 'place', 'All the land whose rain and snow drains into the same river, lake or sea. On RR, the Watershed is also a journey through the story of sustainability, into relationship.', ['watersheds', 'watershed', 'Watershed']],
     ['sit-spot', 'Sit Spot', 'place', 'One outdoor place you return to often, even a bench or a window, to sit quietly and get to know who lives there.', ['Sit Spots', 'Sit Spot', 'sit spot']],
     ['wellspring', 'Wellspring', 'people', 'RR’s word for an organisation whose work feeds the River: a group RR celebrates and points to, without any formal partnership.', ['wellsprings', 'wellspring', 'Wellsprings', 'Wellspring']],
     ['mutual-aid', 'Mutual aid', 'people', 'Neighbours meeting each other’s needs directly, as equals, rather than as charity.', ['mutual aid', 'Mutual aid', 'Mutual Aid']],
@@ -21,7 +21,7 @@
     ['regenerative', 'Regenerative', 'ideas', 'Going beyond doing less harm, toward helping places, living systems and communities heal and grow healthier over time.', ['regenerative', 'Regenerative', 'regeneration', 'Regeneration']],
     ['relational', 'Relational', 'ideas', 'About relationships: seeing yourself as part of a web of connections with people, places and the rest of nature, rather than separate from them.', ['relational']],
     ['relational-id', 'Relational ID', 'ideas', 'A reflection from the Institute of Relational Being on who is in your “we”: the Beings, places and people you belong with.', ['Relational ID']],
-    ['entangled', 'Entangled', 'ideas', 'Woven together. RR speaks of humans as part of nature, entangled with the rest of life, not standing outside it.', ['entangled']],
+    ['entangled', 'Entangled', 'ideas', 'Woven together. RR speaks of humans as part of nature, entangled with the rest of life, not set apart from it.', ['entangled']],
     ['three-horizons', 'Three Horizons', 'ideas', 'A way of seeing change: how things are now, the messy transition, and a future that is already appearing in small pockets today.', ['Three Horizons', 'three horizons']],
     ['islands-of-coherence', 'Islands of coherence', 'ideas', 'Steady, kind, well-connected places in turbulent times, which can help a whole system change when they link up.', ['Islands of coherence', 'islands of coherence']],
     ['degrowth', 'Degrowth', 'ideas', 'The idea that wealthy economies could aim for wellbeing rather than endless growth, using less energy and fewer materials.', ['degrowth', 'Degrowth']],
@@ -35,7 +35,7 @@
     ['anthropocene', 'Anthropocene', 'time', 'A suggested name for this time, meaning the age of humans, because human activity now shapes the whole Earth. Geologists have not made it official.', ['Anthropocene']],
     ['symbiocene', 'Symbiocene', 'time', 'Glenn A. Albrecht’s name for a hoped-for age when humans live in mutually good relationship with the rest of life.', ['Symbiocene']],
     ['source', 'The Source', 'waters', 'Where every journey on RR begins: a minute of gentle questions that suggest a good first place to visit.', ['the Source']],
-    ['springs', 'Springs', 'waters', 'Offerings with a closing date, such as talks, walks, courses and gatherings, that you can join soon.', ['Springs']],
+    ['springs', 'Springs', 'waters', 'Offerings with a closing date, such as talks, outings, courses and gatherings, that you can join soon.', ['Springs']],
     ['streams', 'Streams', 'waters', 'Small practices for ordinary days, like sitting with a tree or listening to water.', ['Streams']],
     ['inlet', 'Inlet', 'waters', 'One of RR’s short ways in: a few light questions about something already on your mind, then one small thing to try.', ['inlets', 'inlet']],
     ['tributaries', 'Tributaries', 'waters', 'Films, talks and readings that help these times make sense, each credited to the people who made them.', ['Tributaries']],
@@ -46,14 +46,14 @@
     ['estuary', 'Estuary', 'waters', 'Ways to bring care for the living world into workplaces, schools and councils.', ['Estuary']],
     ['confluences', 'Confluences', 'waters', 'Kindred websites and networks that help people find each other and work together.', ['Confluences']],
     ['groundwater', 'Groundwater', 'waters', 'Quiet connections RR notices between projects and places, from what they share publicly.', ['Groundwater']],
-    ['canal', 'The Canal', 'waters', 'Guided paths toward deeper learning and offerings, climbed one step at a time, only when you are ready.', ['the Canal']],
+    ['canal', 'The Canal', 'waters', 'Guided paths toward deeper learning and offerings, taken one stage at a time, only when you are ready.', ['the Canal']],
     ['the-well', 'The Well', 'waters', 'Where you can offer what you can give, such as time or skills, and ask for what you need.', ['the Well']],
     ['wooville', 'Wooville', 'waters', 'A small town across the water, reached by ferry from the Harbour, where mystical and magical offerings live. “Woo” is said there with reverence and play, never as a put-down.', ['Wooville']],
     ['polycrisis', 'Polycrisis', 'time', 'When crises in many systems, such as climate, food, money and health, become tangled together and make each other worse. A word first offered by Edgar Morin and Anne Brigitte Kern in 1999.', ['polycrisis', 'Polycrisis']],
     ['metacrisis', 'Metacrisis', 'time', 'The crisis within and between all the other crises: roots in how we see, value and relate to reality, one another and the rest of life.', ['metacrisis', 'Metacrisis', 'meta-crisis']],
     ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
-    ['canyon', 'The Canyon', 'waters', 'A walk through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
-    ['driftline', 'The Driftline', 'waters', 'A walk along the riverbank asking who belongs here: native, alien, invasive and naturalised Beings, and the most travelled species of all, us.', ['the Driftline']]
+    ['canyon', 'The Canyon', 'waters', 'A journey through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
+    ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalised Beings, and the most travelled species of all, us.', ['the Driftline']]
   ];
   var GROUPS = [['everyday', 'Everyday River words'], ['place', 'Place'], ['people', 'People and gathering'], ['ideas', 'Ideas'], ['time', 'Names for this time'], ['waters', 'The waters of the River']];
   var BY = {}; W.forEach(function (w) { BY[w[0]] = w; });

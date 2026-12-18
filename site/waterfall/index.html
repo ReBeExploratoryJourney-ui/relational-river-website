@@ -87,7 +87,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 12px">
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9CCD6">The waterfall</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 400; font-size: 54px; line-height: 1.05; color: #DCDCDC">Where gathered energy spills into new streams</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55">Water gathers quietly in the lake until it reaches an edge, then cascades into motion. Offer an idea, a hope or a question to the falls, and see which streams it might feed: offerings already in the River, people who might care, and one small first step.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">Water gathers quietly in the lake until it reaches an edge, then cascades into motion. Offer an idea, a hope or a question to the falls, and see which streams it might feed: offerings already in the River, people who might care, and one small first move.</p>
 </div>
 <div style="flex: 0 1 360px; width: 100%; max-width: 360px; position: relative">
 <img src="/assets/3e2f8e1980a595d86c0e38594cf1309d.svg" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: auto; display: block">
@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px">
-<div class="torn tl" style="background: #E8C77A; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">One small first step</div><p style="margin: 0; font-size: 17px; line-height: 1.5">{{step}}</p></div>
+<div class="torn tl" style="background: #E8C77A; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">One small first move</div><p style="margin: 0; font-size: 17px; line-height: 1.5">{{step}}</p></div>
 <div class="torn tr" style="background: #E6E2F2; padding: 28px 30px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">A question to sit with</div><p style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.4">{{question}}</p></div>
 </div>
 <sc-if value="{{careNote}}" hint-placeholder-val="{{ false }}">
@@ -198,7 +198,7 @@ class Component extends DCLogic {
       { keys: ['school', 'child', 'children', 'kid', 'teach', 'teacher', 'student', 'youth', 'class', 'education'], theme: 'young people and learning', items: [
         { water: 'Estuary', title: 'The living world at school', text: 'Simple ways to bring seasons, place and the Beings nearby into how a school learns and decides.', by: 'The estuary', href: '/estuary', cta: 'Visit the estuary' },
         { water: 'Stream', title: 'Make a picture together', text: 'A gentle practice for a class: greet a Being near the school, then make a picture with them, not of them.', by: 'Institute of Relational Being', href: '/streams', cta: 'See the streams' }],
-        step: 'Ask one teacher or parent whether they would walk the school grounds with you to meet the Beings who live there.', q: 'What do the children already notice that the adults have stopped seeing?' },
+        step: 'Ask one teacher or parent whether they would explore the school grounds with you to meet the Beings who live there.', q: 'What do the children already notice that the adults have stopped seeing?' },
       { keys: ['seed', 'food', 'garden', 'farm', 'soil', 'compost', 'grow', 'harvest'], theme: 'food, soil and growing', items: [
         { water: 'Local currents', title: 'Transition groups near you', text: 'Local groups working on food, energy, repair and community.', by: 'Transition Network', href: 'https://maps.transitionnetwork.org/', cta: 'Open their map' },
         { water: 'Local currents', title: 'Growers in your bioregion', text: 'Community gardens and food growers gathered by watershed.', by: 'Local currents', href: '/local-currents', cta: 'See who is near you' }],
@@ -212,7 +212,7 @@ class Component extends DCLogic {
         { water: 'Confluence', title: 'Bioregional Financing Facilities', text: 'Finance grown in dialogue with a place, under local governance.', by: 'BioFi Project and Dark Matter Labs', href: 'https://darkmatterlabs.org/Bioregional-Financing-Facilities', cta: 'Read on their site' }],
         step: 'Write down where the money for this idea might come from, and who would have a say in how it is used.', q: 'If this money could speak, what would it ask of you?' },
       { keys: ['anthropocene', 'symbiocene', 'capitalocene', 'holocene', 'ecozoic', 'epoch', 'chthulucene', 'pyrocene', 'plantationocene', 'wasteocene', 'plasticene'], theme: 'names for this time', items: [
-        { water: 'Canyon', title: 'The Canyon', text: 'Walk downstream through the names people have offered for this time, with Indigenous voices first, to where the canyon opens into the Symbiocene.', by: 'The Canyon', href: '/canyon', cta: 'Walk down the Canyon' },
+        { water: 'Canyon', title: 'The Canyon', text: 'Flow downstream through the names people have offered for this time, with Indigenous voices first, to where the canyon opens into the Symbiocene.', by: 'The Canyon', href: '/canyon', cta: 'Flow down the Canyon' },
         { water: 'Tributary', title: 'Earth Emotions', text: 'Glenn A. Albrecht’s words for our griefs and joys about the Earth, and his vision of the Symbiocene.', by: 'Glenn A. Albrecht', href: '/tributaries#glenn-albrecht', cta: 'Open the tributary' }],
         step: 'Say your name for this time out loud to one other person, and ask them for theirs.', q: 'What would your name for this time help people notice?' },
       { keys: ['energy', 'climate', 'oil', 'carbon', 'warming', 'heat', 'emission'], theme: 'energy and climate', items: [
@@ -220,7 +220,7 @@ class Component extends DCLogic {
         { water: 'Channel', title: 'Center for Biological Diversity', text: 'Climate law, public lands and campaigns you can join.', by: 'Center for Biological Diversity', href: 'https://www.biologicaldiversity.org/', cta: 'See their actions' }],
         step: 'Notice one way energy reaches your day, and where it comes from.', q: 'What would you keep, even with far less energy?' },
       { keys: ['species', 'animal', 'wildlife', 'bird', 'endangered', 'habitat', 'cougar', 'insect', 'bee', 'pollinator'], theme: 'wild neighbours', items: [
-        { water: 'Channel', title: 'Center for Biological Diversity', text: 'Standing up, in law and in public, for Beings who cannot speak in a courtroom.', by: 'Center for Biological Diversity', href: 'https://www.biologicaldiversity.org/', cta: 'See their actions' },
+        { water: 'Channel', title: 'Center for Biological Diversity', text: 'Speaking up, in law and in public, for Beings who cannot speak in a courtroom.', by: 'Center for Biological Diversity', href: 'https://www.biologicaldiversity.org/', cta: 'See their actions' },
         { water: 'Stream', title: 'Meet your wild neighbours', text: 'Learn the names of the creatures and plants around you, alongside naturalists all over the world.', by: 'iNaturalist', href: 'https://www.inaturalist.org/', cta: 'Visit iNaturalist' }],
         step: 'Learn the name of one wild neighbour you see often, and where they shelter.', q: 'Who lived here before the roads, and who is still trying to?' },
       { keys: ['work', 'organisation', 'organization', 'company', 'team', 'leader', 'leadership', 'business', 'workplace', 'council', 'founder', 'entrepreneur', 'startup', 'ceo'], theme: 'organisations and leadership', items: [
@@ -312,19 +312,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

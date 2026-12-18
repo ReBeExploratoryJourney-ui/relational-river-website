@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Five things a tree can do that AI can’t · Relational River</title>
-<meta name="description" content="For anyone thinking about AI. A quick game, then a walk.">
+<meta name="description" content="For anyone thinking about AI. A quick game, then time with a tree.">
 <meta property="og:title" content="Five things a tree can do that AI can’t · Relational River">
-<meta property="og:description" content="For anyone thinking about AI. A quick game, then a walk.">
+<meta property="og:description" content="For anyone thinking about AI. A quick game, then time with a tree.">
 <meta property="og:image" content="https://relationalriver.org/og/tree-vs-ai.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
@@ -161,7 +161,7 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 <div class="choices" role="group" aria-label="{{question}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><button class="choice" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><button class="go tornbtn" style="background: #F5EEE1" onClick="{{cont}}">{{contLabel}}</button><span class="minor" role="status">{{selNote}}</span></div></sc-if>
 <sc-if value="{{isSingle}}" hint-placeholder-val="{{ true }}"><div class="choices" role="group" aria-label="{{question}}"><sc-for list="{{choices}}" as="c" hint-placeholder-count="4"><button class="choice" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></sc-if>
-<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><div><button class="quietlink" onClick="{{back}}">Back a step</button></div></sc-if>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><div><button class="quietlink" onClick="{{back}}">Go back</button></div></sc-if>
 </div>
 </sc-if>
 
@@ -349,7 +349,7 @@ class Component extends DCLogic {
     if (s.stage === 'timer') {
       var mins = Math.ceil(s.left / 60);
       v.timerTitle = s.timer === 'ask' ? 'Welcome back' : 'Five minutes of clouds';
-      v.timerText = s.timer === 'idle' ? 'When you are ready, start the five minutes, then put your phone face down or look up from your screen. Find a window or step outside, and watch the sky. Nothing will happen here until you come back.' : s.timer === 'run' ? 'Look up. Let the clouds do whatever they do. This page will wait.' : 'You gave the sky a few minutes of your attention.';
+      v.timerText = s.timer === 'idle' ? 'When you are ready, start the five minutes, then put your phone face down or look up from your screen. Find a window or head outside, and watch the sky. Nothing will happen here until you come back.' : s.timer === 'run' ? 'Look up. Let the clouds do whatever they do. This page will wait.' : 'You gave the sky a few minutes of your attention.';
       v.timerLeft = s.timer === 'run' ? (mins > 1 ? 'About ' + mins + ' minutes to go' : 'About a minute to go') : '';
       v.timerRunning = s.timer === 'run'; v.timerIdle = s.timer === 'idle'; v.timerAsk = s.timer === 'ask';
       v.timerStart = function () {
@@ -522,9 +522,9 @@ class Component extends DCLogic {
         return { title: hard ? 'Warmth and safety first' : has(a.feel, 'worried') ? 'Getting ready, together' : 'Staying safe, and caring for each other', needs: hard ? ['basics', 'health'] : null, text: (hard ? 'If you need a warm, dry place, shelters and warming centres often open during storms and cold snaps, and the help below can point you to them, wherever you are. Libraries and community centres can be good places to rest and charge a phone. ' : '') + 'Know your local warnings, check on neighbours who may need a hand, and keep drains and paths clear when storms come. Your local currents may include mutual aid groups near you.', links: links.concat([['Your local currents', '/local-currents']]) };
       },
       threshold: 'Would you like to get to know the weather where you live this El Niño winter, slowly, with your own senses, the way those fishers did?',
-      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, stand there for three minutes and observe the sky, the wind, the smells, the sounds, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. Who else was out there with you?'] },
-      water: ['Walk the Riparian, the living edge', '/riparian'], also: [['Moon, who moves the waters', '/moon'], ['Rest in the eddies', '/eddies'], ['Your local currents', '/local-currents']],
-      share: function (a) { var f = { curious: 'scattered wonder, with a high chance of creek', worried: 'cloudy with a chance of courage, clearing as neighbours check in', tired: 'overcast, with a 70% chance of a slow walk and fewer headlines', excited: 'stormy and thrilled, with sensible boots', hard: 'heavy weather, with neighbours close by' }; var bits = texts(f, a.feel); return 'My inner forecast: ' + (bits.length ? bits.join(', turning ') : f.curious) + '.'; },
+      practice: { id: 'inlet:el-nino', title: 'Seven days of weather noticing', steps: ['Choose one spot outside, and one time of day.', 'Each day for a week, spend three minutes there and observe the sky, the wind, the smells, the sounds, and who else is out.', 'Write one word for the weather, and one for yourself.', 'Once this week, check on a neighbour: a person, a tree, a creek or a nest.', 'At the end of the week, read your words back. Who else was out there with you?'] },
+      water: ['Follow the Riparian, the living edge', '/riparian'], also: [['Moon, who moves the waters', '/moon'], ['Rest in the eddies', '/eddies'], ['Your local currents', '/local-currents']],
+      share: function (a) { var f = { curious: 'scattered wonder, with a high chance of creek', worried: 'cloudy with a chance of courage, clearing as neighbours check in', tired: 'overcast, with a 70% chance of a slow afternoon and fewer headlines', excited: 'stormy and thrilled, with sensible boots', hard: 'heavy weather, with neighbours close by' }; var bits = texts(f, a.feel); return 'My inner forecast: ' + (bits.length ? bits.join(', turning ') : f.curious) + '.'; },
       shareAsk: 'What’s yours?',
       sources: [['NOAA Climate Prediction Center: El Niño updates', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml'], ['NOAA Climate.gov: El Niño and US winters', 'https://www.climate.gov/news-features/blogs/enso/united-states-el-ni%C3%B1o-impacts-0'], ['NOAA: El Niño around the world', 'https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensocycle/elninosfc.shtml']]
     };
@@ -585,14 +585,14 @@ class Component extends DCLogic {
       kicker: 'Energy', title: 'Your energy family tree', bg: '#F5E3B0',
       sub: 'Where did this morning’s coffee get its power? A short journey back through the ancestors of your energy.',
       steps: [
-        { id: 'morning', q: 'What powered your morning?', choices: [['drink', 'A hot drink'], ['food', 'Breakfast'], ['heat', 'A warm home'], ['phone', 'A charged phone'], ['drive', 'A drive'], ['walk', 'A walk, a bike ride or the bus'], ['through', 'Not much: I just got through it']] },
+        { id: 'morning', q: 'What powered your morning?', choices: [['drink', 'A hot drink'], ['food', 'Breakfast'], ['heat', 'A warm home'], ['phone', 'A charged phone'], ['drive', 'A drive'], ['walk', 'A walk or a roll, a bike ride or the bus'], ['through', 'Not much: I just got through it']] },
         { id: 'guess', q: 'Where do you think most of that energy began?', choices: [['sun', 'The Sun'], ['fossil', 'Oil, gas or coal'], ['renew', 'Wind, water or solar panels'], ['plug', 'The plug in the wall'], ['unsure', 'I have no idea']] },
         { id: 'feel', q: 'How do you feel about energy and the future?', choices: [['curious', 'Curious'], ['uneasy', 'Uneasy'], ['overwhelmed', 'Overwhelmed'], ['hopeful', 'Hopeful']] }
       ],
       reveal: function (a) {
         var gz = A(a.guess);
         var g = has(gz, 'sun') ? 'You saw it. Most people do not.' : only(gz, 'unsure') ? 'Most of us were never told. That is where curiosity begins.' : has(gz, 'plug') && gz.length === 1 ? 'The wall is only the last link in a very long chain.' : 'Yes, and look further back.';
-        var M = { drink: 'Your hot drink: the leaves or beans grew in this year’s sunshine, and the water was heated by gas or electricity, which carry older sunlight.', food: 'Your breakfast: sunlight caught by plants within the last year or so, the freshest energy there is.', heat: 'Your warm home: most heating runs on gas or electricity, often ancient sunlight, though more and more comes from wind and sun.', phone: 'Your phone: charged from a grid that mixes ancient sunlight from fossil fuels with today’s, from wind, water and solar.', drive: 'Your drive: most cars still run on oil, sunlight gathered by tiny ocean lives millions of years ago.', walk: 'Your walk, ride or bus: your own body runs on food, which runs on recent sunlight, and a shared bus carries many people on one engine. Walking and cycling are the most direct line to the Sun of all.', through: 'Just getting through: your body ran on whatever food you had, which is recent sunlight, and on a kind of strength that never appears in any energy statistics.' };
+        var M = { drink: 'Your hot drink: the leaves or beans grew in this year’s sunshine, and the water was heated by gas or electricity, which carry older sunlight.', food: 'Your breakfast: sunlight caught by plants within the last year or so, the freshest energy there is.', heat: 'Your warm home: most heating runs on gas or electricity, often ancient sunlight, though more and more comes from wind and sun.', phone: 'Your phone: charged from a grid that mixes ancient sunlight from fossil fuels with today’s, from wind, water and solar.', drive: 'Your drive: most cars still run on oil, sunlight gathered by tiny ocean lives millions of years ago.', walk: 'Your walk or roll, ride or bus: your own body runs on food, which runs on recent sunlight, and a shared bus carries many people on one engine. Moving under your own power is the most direct line to the Sun of all.', through: 'Just getting through: your body ran on whatever food you had, which is recent sunlight, and on a kind of strength that never appears in any energy statistics.' };
         var mz = A(a.morning), fz = A(a.feel), F = { curious: '', uneasy: 'Unease is a reasonable response. It can also be the start of a different relationship with energy.', overwhelmed: 'It is a lot. You do not have to solve it today. You can start by noticing.', hopeful: 'Hope helps. So does the Sun, who keeps giving.' };
         return { lead: g + ' Almost all of it began with the Sun.', paras: texts(M, mz).concat(['Food and firewood hold recent sunlight, caught by plants this year or not long ago. Wind is the Sun warming the air; rain and rivers are the Sun lifting water into the sky. And oil, gas and coal are ancient sunlight, gathered by plants and tiny ocean lives millions of years ago, and buried.', 'So your morning was powered by the Sun, much of it through very old relatives. That ancient sunlight is a one-time inheritance, and humanity is spending it far faster than it formed, though some lives use a great deal more of it than others. This is what people mean by peak oil, or energy descent. The educator Nate Hagens calls this moment the Great Simplification.', texts(F, fz).join(' ') + mixed(fz.filter(function (k) { return k !== 'curious'; }), ' Holding more than one feeling about the future is honest.')]) };
       },
@@ -614,7 +614,7 @@ class Component extends DCLogic {
       ],
       reveal: function (a) {
         var W = { bank: 'Big banks lend and invest across the whole economy, which can include things like fossil fuels. Many publish what they fund, if you look.', local: 'Credit unions and local banks often keep money closer to home, lending to neighbours and local businesses.', pension: 'Pensions are some of the largest pools of money on Earth, and many offer choices about where your share is invested.', home: 'Money held in a home, a piece of land or a small business is money you can see and touch, part of a place and its relationships.', mattress: 'Money under the mattress does not do much harm, or much good. It just waits.', little: 'If there is not much money to rest, that is a real weight, and nothing here asks more of you. Your attention and care are wealth too.', paycheck: 'Money that arrives and leaves again does not get to sleep at all. It is busy keeping a roof, food and the days together, which is the most important work money ever does.', debt: 'If you owe more than you have, your money is not sleeping. It is working very hard, often for someone else, through interest. A great many people carry this, for many reasons, and it says nothing about your worth.' };
-        var K = { yes: 'You already pay attention. That is rare.', bit: 'A little knowing is a fine start.', no: 'Most of us were never shown. Curiosity can be gentle.', rather: 'Not wanting to know is very human. You can look when you are ready.', want: 'Wanting to find out is the first step of a different relationship with money.' };
+        var K = { yes: 'You already pay attention. That is rare.', bit: 'A little knowing is a fine start.', no: 'Most of us were never shown. Curiosity can be gentle.', rather: 'Not wanting to know is very human. You can look when you are ready.', want: 'Wanting to find out is the beginning of a different relationship with money.' };
         var V = { soil: 'grow food and healthy soil', homes: 'house people well', care: 'support care and community', wild: 'protect wild places', energy: 'power homes with clean energy', local: 'stay close to home, among neighbours', rest: 'simply rest, without harming anyone', breathe: 'help you breathe a little easier' };
         var wz = A(a.where), kz = A(a.know), dz = texts(V, a.wish);
         var tight = has(wz, 'little') || has(wz, 'debt') || has(wz, 'paycheck');
@@ -635,7 +635,7 @@ class Component extends DCLogic {
     I['tree-vs-ai'] = {
       wonder: 'What does a tree know about time that you are only beginning to learn?',
       kicker: 'AI and the living world', title: 'Five things a tree can do that AI can’t', bg: '#DCE6D2',
-      sub: 'For anyone thinking about AI. A quick game, then a walk.',
+      sub: 'For anyone thinking about AI. A quick game, then time with a tree.',
       steps: [
         { id: 'use', q: 'How does AI show up in your life?', choices: [['lots', 'I use it a lot'], ['some', 'Sometimes'], ['work', 'Mostly for work'], ['rarely', 'Rarely'], ['never', 'Never'], ['make', 'I help make it']] },
         { id: 'feel', q: 'How do you feel about it?', choices: [['excited', 'Excited'], ['curious', 'Curious'], ['uneasy', 'Uneasy'], ['tired', 'Tired of hearing about it']] },
@@ -650,7 +650,7 @@ class Component extends DCLogic {
         return { lead: lead, paras: ['A tree makes their own food from sunlight, water and air. They breathe out oxygen, some of which you are breathing now. Their rings keep a record of wet years and dry ones, sometimes across centuries. Many trees trade sugars and nutrients with fungal partners in the soil, part of a web scientists are still learning about. And a single tree can be home to birds, insects, fungi, mosses, mammals and more.', 'AI can describe all of this. Only the tree can do it. And only you can sit beside them.', texts(U, a.use).join(' '), both, 'RR uses AI in a few careful ways, and is open about how. You can read about it, if you like.'] };
       },
       threshold: 'Would you like to spend ten minutes with a tree, no screens involved?',
-      practice: { id: 'inlet:tree-vs-ai', title: 'Ten minutes with a tree', steps: ['Find a tree and stand or sit with them for ten minutes.', 'Notice who else lives on or around them.', 'Touch their bark, and notice how warm or cool it feels.', 'Afterwards, write one thing the tree knows that you do not.'] },
+      practice: { id: 'inlet:tree-vs-ai', title: 'Ten minutes with a tree', steps: ['Find a tree and rest with them for ten minutes, in whatever way is comfortable.', 'Notice who else lives on or around them.', 'Touch their bark, and notice how warm or cool it feels.', 'Afterwards, write one thing the tree knows that you do not.'] },
       water: ['From the ladder to the web, in Ways of seeing', '/ways-of-seeing#web'], also: [['Small practices in the streams', '/streams'], ['The Riparian', '/riparian'], ['How RR uses AI', '/ai']],
       share: function (a, L) { var g = A(L.guess).map(function (l) { return lower(String(l)).replace(/^they /, ''); }); return 'Five things a tree can do that AI can’t. ' + (g.length ? 'My favourite' + (g.length > 1 ? 's: ' : ': ') + andJoin(g) + '.' : 'All five are wonderful.'); }, shareAsk: 'What’s yours?', sources: []
     };
@@ -707,15 +707,15 @@ class Component extends DCLogic {
         { id: 'rain', q: 'What is the rain doing where you are lately?', choices: [['lots', 'Lots of rain'], ['back', 'It has just come back'], ['none', 'None for ages'], ['snow', 'It is snow or frost here'], ['storm', 'A big storm is coming'], ['hard', 'Rain is hard on me where I live']] }
       ],
       reveal: function (a) {
-        var Sm = { love: 'You love it, and you are far from alone: it is one of the most widely loved smells there is.', memory: 'Smell is closely tied to memory, so rain can carry you back to a place, a season or a person in an instant.', relief: 'Relief is part of the story: for the land, as much as for you.', unsure: 'If you are not sure you know it, the next rain after a dry spell is your chance. Step outside in the first few minutes.', rare: 'Where rain is rare, its smell can be all the more precious when it comes.' };
+        var Sm = { love: 'You love it, and you are far from alone: it is one of the most widely loved smells there is.', memory: 'Smell is closely tied to memory, so rain can carry you back to a place, a season or a person in an instant.', relief: 'Relief is part of the story: for the land, as much as for you.', unsure: 'If you are not sure you know it, the next rain after a dry spell is your chance. Head outside, or open a window, in the first few minutes.', rare: 'Where rain is rare, its smell can be all the more precious when it comes.' };
         var R = { lots: 'If you are having a lot of rain this winter, El Niño may have something to do with it.', back: 'If the rain has just come back, the ground may be waking up right now.', none: 'If it has been dry for ages, the first rain will smell all the stronger when it comes.', snow: 'Snow and frost carry their own clean, sharp smell. The microbes are waiting under the cold.', storm: 'If a big storm is coming, please stay safe. The smell before the rain often arrives on the wind first.', hard: 'If rain is hard on you, a leaking roof, a tent, a car, a long wait outside, it may be difficult to love its smell, and that is completely understandable. Please stay as dry and safe as you can. The note below can help you find shelter and warmth near you, wherever you are.' };
         var rz = A(a.rain); if (has(rz, 'hard')) { rz = ['hard'].concat(rz.filter(function (k) { return k !== 'hard'; })); }
         return { lead: 'That smell has a name: petrichor. Two Australian scientists, Isabel Joy Bear and Richard Thomas, named it in 1964.', paras: [texts(Sm, a.smell).join(' '), 'Part of it comes from geosmin, a substance made by soil microbes, which human noses can smell in astonishingly tiny amounts. So when you breathe in the first rain, you are greeting a whole underground community.', texts(R, rz).join(' ')] };
       },
       care: function (a) { if (!has(a.rain, 'hard')) { return null; } return { title: 'Staying dry and safe', needs: ['basics', 'health'], text: 'Shelters, warming centres, day centres and libraries can offer a dry place during heavy rain. Here is help as close to you as RR can reach.', links: [['Your local currents, including mutual aid', '/local-currents']] }; },
       threshold: 'Would you like to greet the rain as a visitor, rather than an inconvenience?',
-      practice: { id: 'inlet:first-rain', title: 'Greet the rain', steps: ['Next time it rains, and only if you can stay dry and safe, step outside for one minute, or open a window or a door.', 'Breathe in slowly. What can you smell?', 'Watch where the water goes: into soil, drains, gutters, creeks.', 'Follow it, in your mind, all the way to your nearest river.'] },
-      water: ['Walk the Riparian, where water meets land', '/riparian'], also: [['El Niño has arrived', '/el-nino'], ['Your local currents and watershed', '/local-currents']],
+      practice: { id: 'inlet:first-rain', title: 'Greet the rain', steps: ['Next time it rains, and only if you can stay dry and safe, go outside for one minute, or open a window or a door.', 'Breathe in slowly. What can you smell?', 'Watch where the water goes: into soil, drains, gutters, creeks.', 'Follow it, in your mind, all the way to your nearest river.'] },
+      water: ['Follow the Riparian, where water meets land', '/riparian'], also: [['El Niño has arrived', '/el-nino'], ['Your local currents and watershed', '/local-currents']],
       share: function () { return 'The smell of rain on dry ground has a name: petrichor.'; }, shareAsk: 'Did you know?', sources: []
     };
 
@@ -724,7 +724,7 @@ class Component extends DCLogic {
       kicker: 'A quiz', title: 'What kind of water are you?', bg: '#CFE1E4',
       sub: 'Five quick questions. Every answer is a good one, and you can choose more than one.',
       steps: [
-        { id: 'q1', q: 'On a free afternoon, you are most likely to…', choices: [['spring', 'Start something new'], ['stream', 'Take a slow walk'], ['eddy', 'Return to an old favourite'], ['lake', 'Gather friends'], ['waterfall', 'Make something happen'], ['island', 'Stay home, steady and cosy']] },
+        { id: 'q1', q: 'On a free afternoon, you are most likely to…', choices: [['spring', 'Start something new'], ['stream', 'Drift slowly outdoors'], ['eddy', 'Return to an old favourite'], ['lake', 'Gather friends'], ['waterfall', 'Make something happen'], ['island', 'Stay home, steady and cosy']] },
         { id: 'q2', q: 'Your friends come to you for…', choices: [['spring', 'Fresh ideas'], ['island', 'Steadiness'], ['lake', 'A listening ear'], ['groundwater', 'Introductions to the right people'], ['waterfall', 'Courage'], ['ocean', 'The big picture']] },
         { id: 'q3', q: 'When things get hard, you…', choices: [['stream', 'Keep going, little by little'], ['eddy', 'Circle back and rest'], ['lake', 'Reach out'], ['waterfall', 'Act'], ['groundwater', 'Quietly hold things together'], ['ocean', 'Zoom out']] },
         { id: 'q4', q: 'Pick a sound.', choices: [['spring', 'Birdsong at dawn'], ['stream', 'Rain on leaves'], ['ocean', 'Wind over the sea'], ['island', 'A crackling fire'], ['lake', 'Friends laughing'], ['groundwater', 'Deep silence']] },
@@ -741,7 +741,7 @@ class Component extends DCLogic {
         stream: ['a stream', 'Small, steady, always moving.', 'You keep going, little by little, and that quietly changes the landscape. Streams are where small practices live.', '/streams', 'Visit the streams'],
         eddy: ['an eddy', 'You circle back, and that is wisdom.', 'You know the value of pausing and returning. Eddies are where rivers rest, and where grief and gratitude are welcome.', '/eddies', 'Visit the eddies'],
         lake: ['a lake', 'Still water where others gather.', 'People slow down around you. You make belonging possible. Lakes are where we slow down together.', '/lakes', 'Visit the lakes'],
-        waterfall: ['a waterfall', 'Where ideas tumble into action.', 'You turn hopes into first steps, and you give others courage. The Waterfall is where ideas find their way.', '/waterfall', 'Visit the Waterfall'],
+        waterfall: ['a waterfall', 'Where ideas tumble into action.', 'You turn hopes into first moves, and you give others courage. The Waterfall is where ideas find their way.', '/waterfall', 'Visit the Waterfall'],
         island: ['an island of coherence', 'Steady in fast water.', 'When things get turbulent, you stay calm and kind, and others find their footing near you.', '/islands', 'Visit the islands of coherence'],
         groundwater: ['groundwater', 'Quiet, connecting everything underneath.', 'You hold things together where no one sees, and you know who should meet whom.', '/groundwater', 'Visit the groundwater'],
         ocean: ['the ocean', 'Wide, deep, holding the big picture.', 'You see how everything flows together. Every river finds their way to you.', '/ocean', 'Visit the ocean']
@@ -811,7 +811,7 @@ class Component extends DCLogic {
         { id: 'wish', q: 'What would you love to see?', choices: [['outside', 'Meetings that begin outside'], ['land', 'Learning who lived on these lands before'], ['chair', 'An empty chair for the river or forest'], ['future', 'Decisions that consider future generations of all species'], ['wellbeing', 'Time with the living world as part of wellbeing']] }
       ],
       reveal: function (a, L) {
-        var O = { school: 'In a school or university, the grounds themselves can become a teacher.', health: 'In healthcare, time with the living world is increasingly understood as part of wellbeing, for patients and staff alike.', council: 'In local government, the river, the trees and the watershed are already your constituents, in a way.', self: 'Working for yourself, your Relational Resource Department can be a practice of one, and that is a fine place to begin.', several: 'With several jobs, time is precious and rest is scarce. Even one minute at a window between shifts counts, and you carry it from workplace to workplace.', unpaid: 'Caring work keeps the world going, paid or not. A household is an organisation too, and it already tends relationships, with people and often with gardens, other animals and the weather.', between: 'Being between jobs can be a hard place to stand. You are still part of many communities, and a Relational Resource Department can begin anywhere: a library, a park bench, a community garden.' };
+        var O = { school: 'In a school or university, the grounds themselves can become a teacher.', health: 'In healthcare, time with the living world is increasingly understood as part of wellbeing, for patients and staff alike.', council: 'In local government, the river, the trees and the watershed are already your constituents, in a way.', self: 'Working for yourself, your Relational Resource Department can be a practice of one, and that is a fine place to begin.', several: 'With several jobs, time is precious and rest is scarce. Even one minute at a window between shifts counts, and you carry it from workplace to workplace.', unpaid: 'Caring work keeps the world going, paid or not. A household is an organisation too, and it already tends relationships, with people and often with gardens, other animals and the weather.', between: 'Being between jobs can be a hard place to be. You are still part of many communities, and a Relational Resource Department can begin anywhere: a library, a park bench, a community garden.' };
         var nz = but(a.now, 'none'), Nw = { policy: 'A sustainability policy is a foundation. Relationship is what brings it to life.', plants: 'A few plants is a start. They are colleagues, of a kind.', outside: 'Meeting outside is already a relational practice.', core: 'If the living world is central to your work, a Relational Resource Department could help everyone feel it, not just know it.' };
         var nowText = only(a.now, 'none') || !nz.length ? 'If the living world does not show up at work yet, there is a lot of room to begin.' : texts(Nw, nz).join(' ');
         var wishes = A(L.wish).map(function (l) { return lower(String(l)); });
@@ -839,9 +839,9 @@ class Component extends DCLogic {
         return { lead: 'Officially, we still live in the Holocene: in 2024 geologists turned down the proposal to name the Anthropocene as a new epoch. The naming is still open, and people have offered many other names.', paras: [texts(W, wz).join(' '), texts(T, a.truest).join(' '), texts(N, a.next).join(' ')] };
       },
       care: function (a) { if (!has(a.word, 'today')) { return null; } return { title: 'If today is hard enough', needs: ['talk', 'basics', 'money'], text: 'You do not need to think about ages or epochs to belong here. If life is heavy right now, here is free help as close to you as RR can reach, and the Eddies are a place to rest.', links: [['Rest in the Eddies', '/eddies']] }; },
-      threshold: 'Would you like to walk down through the names, toward the Symbiocene?',
+      threshold: 'Would you like to flow down through the names, toward the Symbiocene?',
       practice: { id: 'inlet:naming-time', title: 'Name this time', steps: ['Find a quiet minute, indoors or out.', 'Notice one thing near you that is very old, like a stone, a tree or the light, and one thing that is very new.', 'Ask yourself: what would I call this time?', 'Write your name for it somewhere you will see it, and let it change whenever it changes.'] },
-      water: ['Walk down the Canyon', '/canyon'], also: [['Who’s missing from your street?', '/whos-missing'], ['Eddies, for grief and gratitude', '/eddies']],
+      water: ['Flow down the Canyon', '/canyon'], also: [['Who’s missing from your street?', '/whos-missing'], ['Eddies, for grief and gratitude', '/eddies']],
       share: function () { return 'Officially, we still live in the Holocene. What would you call this time?'; }, shareAsk: 'Yours?',
       sources: [['IUGS: the 2024 decision on the Anthropocene', 'https://www.iugs.org/_files/ugd/f1fc07_40d1a7ed58de458c9f8f24de5e739663.pdf'], ['Heather Davis and Zoe Todd: On the Importance of a Date (ACME, 2017)', 'https://acme-journal.org/index.php/acme/article/view/1539'], ['Glenn A. Albrecht: Exiting the Anthropocene and entering the Symbiocene', 'https://www.kosmosjournal.org/?p=12365']]
     };
@@ -869,19 +869,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

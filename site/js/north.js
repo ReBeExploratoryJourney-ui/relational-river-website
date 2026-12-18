@@ -65,7 +65,7 @@
 
   function compass(el) {
     el.classList.add('nr');
-    el.innerHTML = ROSE + '<div class="nr-side"><p class="nr-say" aria-live="polite">Stand still for a moment. Without looking at anything, which way do you feel North is?</p>' +
+    el.innerHTML = ROSE + '<div class="nr-side"><p class="nr-say" aria-live="polite">Be still for a moment. Without looking at anything, which way do you feel North is?</p>' +
       '<button type="button" class="nr-btn">Turn on the compass</button>' +
       '<p class="nr-quiet">Your phone’s compass is read only while this page is open, and nothing is kept or sent anywhere.</p></div>';
     var turn = el.querySelector('.nr-turn'), say = el.querySelector('.nr-say'), btn = el.querySelector('.nr-btn');

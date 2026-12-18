@@ -723,7 +723,7 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 </div>
 <div class="emailbox">
 <h3 class="h3 sm" id="signin">Sign in, or keep it with your email</h3>
-<p class="p">Already have a Boat with your email? Sign in here and it comes aboard this device, joined by anything gathered here. New to keeping it with an email? The same steps start one, so your Boat sails with you from phone to computer and is safe if this device is lost.</p>
+<p class="p">Already have a Boat with your email? Sign in here and it comes aboard this device, joined by anything gathered here. New to keeping it with an email? Signing in the same way starts one, so your Boat sails with you from phone to computer and is safe if this device is lost.</p>
 <sc-if value="{{canEmail}}" hint-placeholder-val="{{ false }}">
 <div class="authbox">
 <sc-if value="{{authStart}}" hint-placeholder-val="{{ true }}">
@@ -916,7 +916,7 @@ class Component extends DCLogic {
     if (near) { return { k: near[1], t: 'The season is turning', x: 'A good moment to look back at where you began and notice what has changed since. You can return to the Source and keep fresh answers beside the old ones.', h: '/source', c: 'Return to the Source' }; }
     if ((age < 1.5 || age > syn - 1.5) && b && b.lunar && b.lunar.on) { return { k: 'New Moon', t: 'A new Moon, a new cycle', x: 'Read your lunar journal back, the whole cycle at once, and begin the next one tonight.', h: '#lunar', c: 'Open your lunar journal' }; }
     if (age < 1.5 || age > syn - 1.5) { return { k: 'New Moon', t: 'A new Moon, a quiet beginning', x: 'A good night to set a small intention for a practice you are tending.', h: '#tending', c: 'See your practices' }; }
-    if (Math.abs(age - syn / 2) < 1.5) { return { k: 'Full Moon', t: 'Moon is full', x: 'Step outside tonight, meet Moon, and make a picture together.', h: '/moon', c: 'Making with Moon' }; }
+    if (Math.abs(age - syn / 2) < 1.5) { return { k: 'Full Moon', t: 'Moon is full', x: 'Go outside or to a window tonight, meet Moon, and make a picture together.', h: '/moon', c: 'Making with Moon' }; }
     var toFull = age < syn / 2 ? syn / 2 - age : syn + syn / 2 - age, toNew = syn - age;
     var full = toFull <= toNew, n = Math.max(1, Math.round(full ? toFull : toNew));
     return { k: 'Moon', t: 'The next ' + (full ? 'full' : 'new') + ' Moon is in ' + n + (n === 1 ? ' day' : ' days'), x: 'Turning points come round, like the water in an eddy. When they do, your Boat will have an invitation waiting.', h: '/moon', c: 'About Moon and the tides' };
@@ -957,7 +957,7 @@ class Component extends DCLogic {
       launchDevice: function () {
         var acct = !!(self.RB() && self.RB().signedIn());
         var nb = { v: 1, kind: acct ? 'account' : 'device', launched: new Date().toISOString(), name: (self.state.introName || '').trim().slice(0, 40), look: self.state.look || 'river', began: [], tending: [], stars: [], gathered: [], lunar: null, moons: [], wake: [], log: [], seen: { last: new Date().toISOString() } };
-        var msg = (acct ? 'Your Boat is built, kept with your IRB account.' : 'Your Boat is built, here on this device.') + ' Before you sail on, perhaps step outside and greet one Being nearby. Your Boat will notice when you come back with a note.';
+        var msg = (acct ? 'Your Boat is built, kept with your IRB account.' : 'Your Boat is built, here on this device.') + ' Before you sail on, perhaps go outside and greet one Being nearby. Your Boat will notice when you come back with a note.';
         if (s.pending) { var m2 = self.addPending(nb, s.pending); if (m2) { msg += ' ' + m2; } try { sessionStorage.removeItem('rr.boat.pending'); } catch (x) {} }
         self.setState({ pending: null }); self.save(nb, msg);
         try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {}
@@ -1054,7 +1054,7 @@ class Component extends DCLogic {
     var FW = [['the-river', 'The whole River', '/flow', 'The Relational River: an open, unhurried place for remembering that we belong to the living world.'],
       ['whos-missing', 'Who’s missing from your street?', '/whos-missing', 'A gentle way into one of the biggest stories of our time, starting from where you live.'],
       ['scroll-swap', 'Clouds for scrolling', '/scroll-swap', 'Trade five minutes of scrolling for five minutes of clouds.'],
-      ['tree-vs-ai', 'A tree and AI', '/tree-vs-ai', 'Five things a tree can do that AI can’t. A quick game, then a walk.'],
+      ['tree-vs-ai', 'A tree and AI', '/tree-vs-ai', 'Five things a tree can do that AI can’t. A quick game, then time with a tree.'],
       ['tonight-sky', 'Tonight’s sky', '/tonight-sky', 'Meteor showers, solstices, the next full Moon: an invitation to look up.'],
       ['climate-weather', 'Climate weather inside', '/climate-weather', 'A one-minute check-in for anyone who thinks about climate change and feels… something.']];
     var fw = FW.filter(function (f) { return f[0] === s.fellow; })[0] || FW[0];
@@ -1159,7 +1159,7 @@ class Component extends DCLogic {
     var mName = this.phaseName(mNow.age);
     out.lnName = mName; out.lnPath = this.phasePath(mNow.age, 60, 60, 46); out.lnNight = Math.floor(mNow.age) + 1; out.lnPrompt = PROMPT[mName] || '';
     out.lnOn = !!ln; out.lnOff = !ln;
-    out.lnBegin = function () { var nb = self.boatRead() || b; nb.lunar = { since: new Date().toISOString(), on: true }; self.save(nb, 'Your lunar journal is open. Step outside when you can, and meet Moon.'); };
+    out.lnBegin = function () { var nb = self.boatRead() || b; nb.lunar = { since: new Date().toISOString(), on: true }; self.save(nb, 'Your lunar journal is open. Go outside or to a window when you can, and meet Moon.'); };
     var todayKey = new Date().toDateString();
     var tonight = b.moons.filter(function (m) { return new Date(m.at).toDateString() === todayKey; }).pop() || null;
     out.lnDoneTonight = !!tonight;
@@ -1310,7 +1310,7 @@ class Component extends DCLogic {
     var acct = !!(rb && rb.signedIn());
     out.isAccount = acct; out.isDevice = !acct; out.showSignInBanner = !acct && !!out.canEmail;
     out.toSignIn = function () { try { location.hash = 'signin'; } catch (e) {} var h = document.getElementById('signin'); if (h) { h.scrollIntoView({ behavior: 'smooth', block: 'center' }); } setTimeout(function () { var f = document.getElementById('authEmail'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } } }, 450); }; out.acctEmail = acct ? rb.email() : '';
-    out.syncLine = s.syncAt ? 'Last kept in step ' + new Date(s.syncAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.' : 'Keeping in step…';
+    out.syncLine = s.syncAt ? 'Last kept in tune ' + new Date(s.syncAt).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + '.' : 'Keeping in tune…';
     out.signOut = function () { rb.signOut().then(function () { try { localStorage.removeItem('rr.boat.v1'); } catch (x) {} self.setState({ boat: null, syncAt: null, flash: 'You are signed out, and your Boat is off this device. It is safe in your account: sign in with your email to open it again.' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (x) {} }); };
     out.notSinking = !s.sinking && !s.deleting; out.sinking = s.sinking; out.deleting = s.deleting;
     out.sinkText = acct ? 'This deletes everything in your Boat, from your account and from this device, and it cannot be undone. Your IRB account stays open. You may like to download a copy first.' : 'This deletes everything in your Boat on this device, and it cannot be undone. You may like to download a copy first.';
@@ -1382,19 +1382,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

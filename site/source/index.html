@@ -216,7 +216,7 @@ class Component extends DCLogic {
       water: ['Listening to water', 'Find a creek, a fountain or the sea, and simply listen for five minutes, noticing what changes.'],
       garden: ['Making a picture with a garden Being', 'Pick one plant, greet them, and make a picture together, at their pace.'],
       animals: ['Meeting the creatures nearby', 'Notice the birds, insects and other animals around your home this week, one at a time.'],
-      sky: ['Making with Moon', 'Step outside at dusk and notice where Moon is tonight, and how the light changes.'],
+      sky: ['Making with Moon', 'Go outside or to a window at dusk and notice where Moon is tonight, and how the light changes.'],
       park: ['A city Being', 'Every city park holds old trees and visiting birds. Choose one to return to.']
     };
     var tribs = {
@@ -232,7 +232,7 @@ class Component extends DCLogic {
       numb: ['Coming back to the senses', 'Numbness is common and kind to ourselves. Start with one breath outside, nothing more.'],
       overwhelmed: ['Grief and care, together', 'You are not alone in this. Good Grief Network and the Work That Reconnects offer circles to hold it with others.'],
       hopeful: ['Gratitude, shared', 'Share one thing that gives you hope with someone today.'],
-      rather: ['Just five minutes outside', 'No need to think about any of it today. Step outside for five minutes and notice one living thing.']
+      rather: ['Just five minutes outside', 'No need to think about any of it today. Spend five minutes outside and notice one living thing.']
     };
     var seen = {};
     var eddyCards = s.feel.map(function (k) { return eddies[k]; }).filter(function (e) { if (seen[e[0]]) { return false; } seen[e[0]] = true; return true; }).map(function (e) { var c = { water: 'Eddy · returns later too', title: e[0], text: e[1], by: 'Good Grief Network · The Work That Reconnects', href: '/local-currents', cta: 'Find a circle', bg: '#E6E2F2' }; var ab = self.aboardFor('gathered', { id: 'source:eddy:' + e[0].toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: e[0], kind: 'Eddy · returns', by: 'Good Grief Network · The Work That Reconnects', href: '/local-currents' }); c.aboardOn = ab.aboardOn; c.aboardHint = ab.aboardHint; c.aboardLabel = ab.aboardLabel; c.aboard = ab.aboard; return c; });
@@ -279,19 +279,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

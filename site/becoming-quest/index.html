@@ -185,7 +185,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <h1 class="h1">The Becoming Quest</h1>
 <p class="hemi">{{hemiLine}}</p>
 <p class="lede">Everything on the Relational River (RR) is becoming something: water becoming cloud, seed becoming tree, Moon becoming full and new again. RR is still becoming what RR is becoming, and so are you. At this turning of the year, Raven invites you on a quest. Nobody knows where becoming leads, and that is half the fun.</p>
-<p class="care">Free, always, and no account needed. If you are carrying a lot right now, one small step is enough, and so is none.</p>
+<p class="care">Free, always, and no account needed. If you are carrying a lot right now, one small gesture is enough, and so is none.</p>
 
 <sc-if value="{{notYet}}" hint-placeholder-val="{{ false }}">
 <div class="card soon">
@@ -201,7 +201,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{showThreshold}}" hint-placeholder-val="{{ true }}">
 <div class="card threshold" id="threshold">
 <p class="kick">Before you choose · crossing in</p>
-<div class="raven"><span class="who">Raven</span><p>Every quest begins at a threshold. If you can, step outside or to a window as the light changes. Notice what you are leaving behind for a while, and take one slow breath. When you are ready, cross in.</p></div>
+<div class="raven"><span class="who">Raven</span><p>Every quest begins at a threshold. If you can, go outside or to a window as the light changes. Notice what you are leaving behind for a while, and take one slow breath. When you are ready, cross in.</p></div>
 <div class="row"><button type="button" class="btn solid" onClick="{{crossIn}}">I’m crossing in</button><button type="button" class="link" onClick="{{crossIn}}">Skip this</button></div>
 </div>
 </sc-if>
@@ -238,7 +238,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <li class="{{f1Cls}}">
 <div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather one · Out there</h3><span class="st">{{f1St}}</span></div>
 <sc-if value="{{f1Open}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>Step outside, or go to the nearest window, or close your eyes and remember a place you love. Find a Being who is becoming something: a bud, a cloud, a puddle drying, a bird growing up. Stay with them a little while.</p></div>
+<div class="raven"><span class="who">Raven</span><p>Go outside, or to the nearest window, or close your eyes and remember a place you love. Find a Being who is becoming something: a bud, a cloud, a puddle drying, a bird growing up. Stay with them a little while.</p></div>
 <label class="small" for="rqWho" style="display: block; margin-bottom: 6px">Who did you find?</label>
 <input id="rqWho" class="field one" maxlength="120" value="{{rqWho}}" onChange="{{rqWhoType}}" placeholder="the old oak by the bus stop">
 <label class="small" for="rqWhat" style="display: block; margin: 10px 0 6px">What are they becoming?</label>
@@ -302,14 +302,14 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{m.isLater}}" hint-placeholder-val="{{ true }}"><p class="small" style="margin: 4px 0 0">This moment opens on {{m.date}}. {{m.preview}}</p></sc-if>
 </li></sc-for>
 </ol>
-<p class="p">Each night between, step out and find Moon. Notice the shape, where in the sky, and who else is awake. A page to print and sketch each night: <a href="/lunar-journal">the lunar journal</a>.</p>
+<p class="p">Each night between, go outside or to a window and find Moon. Notice the shape, where in the sky, and who else is awake. A page to print and sketch each night: <a href="/lunar-journal">the lunar journal</a>.</p>
 <p class="small">If you use ReBe, its Making with Moon sessions open at the Full Moon, the New Moon and the Full Moon of this quest: paper, a pen, three breaths with Moon, and an Eco-Selfie with whoever keeps you company. For a note at each Moon, follow the weekly <a href="https://onrelationalbeing.substack.com">Springs from the Relational River</a>, which will carry the Moon Quest along.</p>
 </div>
 </sc-if>
 
 <sc-if value="{{atVoyage}}" hint-placeholder-val="{{ false }}">
 <div class="card" id="voyage">
-<ol class="stepper" aria-label="Your Voyage, step by step"><sc-for list="{{steps}}" as="p" hint-placeholder-count="4"><li class="{{p.cls}}" aria-current="{{p.cur}}"><span class="n">{{p.n}}</span><span>{{p.label}}</span></li></sc-for></ol>
+<ol class="stepper" aria-label="Your Voyage, stage by stage"><sc-for list="{{steps}}" as="p" hint-placeholder-count="4"><li class="{{p.cls}}" aria-current="{{p.cur}}"><span class="n">{{p.n}}</span><span>{{p.label}}</span></li></sc-for></ol>
 
 <sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}">
 <div class="raven"><span class="who">Raven</span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
@@ -321,7 +321,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </ul>
 <details class="north-first" style="margin: 0 0 12px; max-width: 640px">
 <summary style="cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600">Before you set out: which way is North?</summary>
-<p style="margin: 6px 0 10px; line-height: 1.55">Every voyager knows their bearings. Stand where you are, guess which way North is, then check: a small way of arriving in your own place before the waters ask about your becoming.</p>
+<p style="margin: 6px 0 10px; line-height: 1.55">Every voyager knows their bearings. Wherever you are, guess which way North is, then check: a small way of arriving in your own place before the waters ask about your becoming.</p>
 <div data-north style="background: #FBF7EF; color: #2F2B28; border-radius: 22px 28px 18px 26px; padding: 16px"></div>
 <p style="margin: 8px 0 0"><a href="/tributaries#orienting">More ways to find your bearings</a></p>
 </details>
@@ -329,7 +329,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 
 <sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}">
-<h2 class="h2">Step 2 · Gather seeds at {{nwWord}} waters</h2>
+<h2 class="h2">Part 2 · Gather seeds at {{nwWord}} waters</h2>
 <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><div class="next"><p class="p" style="margin: 0 0 10px">{{nextLine}}</p><div class="row"><a class="btn solid" href="{{nextHref}}" style="text-decoration: none; display: inline-flex; align-items: center">Go to {{nextName}}</a><span class="small">Look for Raven at the bottom of the page.</span></div></div></sc-if>
 <p class="small" style="margin: 10px 0">Or tap any water on your map to answer from here.</p>
 </sc-if>
@@ -347,7 +347,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <p class="kick">The Becoming Quest · {{stopName}}</p>
 <div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
 <p style="margin: -4px 0 10px"><button type="button" class="link" onClick="{{flipDepth}}">{{depthLabel}}</button></p>
-<p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or step outside for a few minutes and find a Being nearby who is also becoming.</p>
+<p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or head outside for a few minutes and find a Being nearby who is also becoming.</p>
 <label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from {{stopName}}</label>
 <textarea id="seed" class="field short" maxlength="600" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
 <div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{seedKeep}}">Gather this seed</button><a class="small" href="{{stopHref}}">Visit {{stopName}} on the River</a></div>
@@ -355,7 +355,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 
 <sc-if value="{{begunV}}" hint-placeholder-val="{{ false }}">
-<h2 class="h2" style="margin-top: 26px">Step 3 · Open your treasure</h2>
+<h2 class="h2" style="margin-top: 26px">Part 3 · Open your treasure</h2>
 <sc-if value="{{treasureLocked}}" hint-placeholder-val="{{ true }}"><p class="locked">{{lockLine}}</p></sc-if>
 <sc-if value="{{treasureOpen}}" hint-placeholder-val="{{ false }}">
 <p class="p">Your treasure is what you are becoming, woven from the seeds you gathered. You don’t need every one.</p>
@@ -369,7 +369,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{woven}}" hint-placeholder-val="{{ false }}">
 <div class="treasure" style="margin-top: 18px"><p class="kick" style="color: #7A5A3E">Your becoming · {{frameTitle}}</p><div class="txt">{{weaveText}}</div><p class="small" style="color: #5A4A3C; margin: 14px 0 0">Woven from seeds gathered along the Relational River · The Becoming Quest</p></div>
 <p class="thanks">{{wovenHome}}</p>
-<h2 class="h2" style="margin-top: 26px">Step 4 · A gift for the River, if you like</h2>
+<h2 class="h2" style="margin-top: 26px">Part 4 · A gift for the River, if you like</h2>
 <div class="deeper">
 <p class="p" style="margin-bottom: 10px">RR is becoming too, and you have just wandered the River’s waters. What might the River become? A practice you wish were here, a Being, a gathering, a wild idea. Your wish goes to the people who tend RR at the Institute of Relational Being.</p>
 <sc-if value="{{wishOpen}}" hint-placeholder-val="{{ true }}">
@@ -651,19 +651,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

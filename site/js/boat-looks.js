@@ -48,7 +48,7 @@
     { id: 'raft', name: 'Log raft', line: 'Two logs lashed together and a broad leaf for a sail. Unhurried, and steady.',
       art: '<rect x="6" y="28" width="52" height="5" rx="2.5" fill="#9C744C"' + S + '/><rect x="8" y="33" width="48" height="5" rx="2.5" fill="#B08758"' + S + '/><path d="M14 27 L14 39 M50 27 L50 39" stroke="#5A4632" stroke-width="1.4"/>' + mast(32, 6, 28) + '<path d="M33 7 C 48 10, 50 22, 33 27 C 38 20, 38 13, 33 7 Z" fill="#8FB27A"' + S + '/><path d="M33 8 C 38 14, 39 20, 34 26" fill="none" stroke="#4F7A3F" stroke-width="1"/>',
       a: { m: [32, 6], b: [57, 30], h: [32, 33], s: [41, 17] } },
-    { id: 'feather', name: 'Feather boat', line: 'A feather found on a walk, set upright as a sail, in kinship with the birds.',
+    { id: 'feather', name: 'Feather boat', line: 'A feather found outside, set upright as a sail, in kinship with the birds.',
       art: '<path d="M10 31 C 16 39, 48 39, 54 31 Z" fill="#2C4A5A"' + S + '/><path d="M30 31 C 30 20, 34 10, 40 3" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/><path d="M40 3 C 50 8, 50 22, 31 29 C 30 20, 33 10, 40 3 Z" fill="#CFE1E4"' + S + '/><path d="M34 22 L44 16 M33 26 L46 20 M36 14 L44 9" stroke="#8FB8C4" stroke-width="0.9"/>',
       a: { m: [40, 3], b: [53, 32], h: [32, 35], s: [40, 16] } },
     { id: 'fern', name: 'Fern sloop', line: 'A forest-green hull and a sail with a fern frond unfurling across it.',

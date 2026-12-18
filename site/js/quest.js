@@ -35,7 +35,7 @@
       deep: 'What are you still carrying from an old story of how the world works? What would it take to set it down, and who would you want beside you when you do?',
       ask: 'Trees let their leaves go to make room for what comes next. What might you set down, to make room for what you are becoming?' },
     { k: 'moon', name: 'Moon', path: '/moon', x: 86, y: 16, mx: 24, my: 86,
-      deep: 'Moon keeps time with the tides. Which rhythms of your life feel out of step with the living world around you, and what is one way you are coming back into time?',
+      deep: 'Moon keeps time with the tides. Which rhythms of your life feel out of tune with the living world around you, and what is one way you are coming back into time?',
       ask: 'Moon is always becoming: waxing, waning, new again. Where are you in your own cycle right now?' }
   ];
 
@@ -130,7 +130,7 @@
     note.innerHTML = '<p class="k">The Becoming Quest · ' + esc(st.name) + '</p>' +
       '<p class="s" style="margin:0">Raven, perched nearby:</p><p class="q">' + esc(qtext) + '</p>' +
       '<p class="s" style="margin:-4px 0 10px"><button type="button" data-tq="depth" style="min-height:36px;padding:4px 12px;font-weight:500;font-size:14px">' + (dv === 'deep' ? 'A gentler question, please' : 'A deeper question, please') + '</button></p>' +
-      '<p class="s">If you can, step outside for a few minutes first, and find a Being nearby who is also becoming: a bud, a cloud, a creek, a sky. A line is plenty. It stays on your device' + (get(BKEY) ? ', and in Your Boat' : '') + '.</p>' +
+      '<p class="s">If you can, head outside for a few minutes first, and find a Being nearby who is also becoming: a bud, a cloud, a creek, a sky. A line is plenty. It stays on your device' + (get(BKEY) ? ', and in Your Boat' : '') + '.</p>' +
       '<label for="tq-seed" class="s" style="display:block;margin-bottom:4px">Your seed from ' + esc(st.name) + '</label>' +
       '<textarea id="tq-seed" maxlength="600" placeholder="A line, a noticing, a Being you met…">' + esc(had) + '</textarea>' +
       '<div class="row"><button type="button" class="solid" data-tq="keep">Gather this seed</button><button type="button" data-tq="close">Not now</button><a href="/becoming-quest">Your route map</a></div>' +

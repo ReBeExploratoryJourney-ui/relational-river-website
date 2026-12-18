@@ -198,7 +198,7 @@ class Component extends DCLogic {
       return {
         kind: p.kind, title: p.title, text: p.text, meta: p.meta || '', steps: p.steps || [],
         credit: p.credit || '', hasCredit: !!p.credit, href: p.href || '', cta: p.cta || '', hasLink: !!p.href,
-        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the steps' : (p.how || 'Show me how'),
+        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the practice' : (p.how || 'Show me how'),
         cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), bg: p.bg || bgs[k % bgs.length],
         toggle: function () { var o = {}; for (var x in open) { o[x] = open[x]; } o[p.id] = !on; self.setState({ open: o }); },
         anchor: p.id, isJournal: p.id === 'journal',
@@ -265,10 +265,10 @@ class Component extends DCLogic {
   "kind": "Making with Moon",
   "title": "Making with Moon",
   "bg": "#E6E2F2",
-  "text": "Step outside, find Moon wherever Moon is in the sky, and pause long enough to really meet. Then make a picture together, letting Moon’s light, the clouds and the night take part.",
+  "text": "Go outside or to a window, find Moon wherever Moon is in the sky, and pause long enough to really meet. Then make a picture together, letting Moon’s light, the clouds and the night take part.",
   "meta": "Ten minutes · at new and full Moon, or any night",
   "steps": [
-   "Step outside and find Moon, or the place in the sky where Moon is tonight.",
+   "Go outside, or to a window, and find Moon, or the place in the sky where Moon is tonight.",
    "Pause and greet them, and notice how you feel.",
    "Make a picture together, rather than taking a photo of Moon.",
    "Over a lunar cycle, your pictures become a quiet record of a relationship."
@@ -309,12 +309,12 @@ class Component extends DCLogic {
   "kind": "Together",
   "title": "Moon with friends",
   "bg": "#DCE6D2",
-  "text": "Invite a friend or two, near or far, to step outside at the same full or new Moon, wherever each of you is. Afterwards, share what you noticed.",
+  "text": "Invite a friend or two, near or far, to go outside at the same full or new Moon, wherever each of you is. Afterwards, share what you noticed.",
   "meta": "About half an hour · outside · free",
   "how": "How to try it",
   "steps": [
    "Choose the next full or new Moon, shown above, and a time that suits you all.",
-   "Each of you steps outside to spend a few quiet minutes with Moon.",
+   "Each of you heads outside, or to a window, to spend a few quiet minutes with Moon.",
    "Afterwards, call or message one another to share, only if you wish."
   ],
   "href": "/lakes",
@@ -326,19 +326,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

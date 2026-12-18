@@ -113,7 +113,7 @@ html.rr-dawn .dc-only{display:inline-flex!important}
 <sc-for list="{{whereChips}}" as="c" hint-placeholder-count="3"><button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
 </div>
 </div>
-<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="p" style="color: #EDEDED; font-size: 17px">Nothing quite fits that combination yet. Try another, or simply step outside for a moment.</p></sc-if>
+<sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="p" style="color: #EDEDED; font-size: 17px">Nothing quite fits that combination yet. Try another, or simply go outside for a moment.</p></sc-if>
 <div class="cards">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
 <article class="{{it.cls}}" style="background: {{it.bg}}">
@@ -194,7 +194,7 @@ class Component extends DCLogic {
         aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard,
         kind: p.kind, title: p.title, text: p.text, meta: p.meta || '', steps: p.steps || [],
         credit: p.credit || '', hasCredit: !!p.credit, href: p.href || '', lnkCls: p.dawnOnly ? 'lnk dc-only' : 'lnk', cta: p.cta || '', hasLink: !!p.href, href2: p.href2 || '', cta2: p.cta2 || '', hasLink2: !!p.href2, also: p.also || '', alsoHref: p.alsoHref || '', alsoCta: p.alsoCta || '', hasAlso: !!p.also,
-        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the steps' : (p.how || 'Show me how'),
+        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the practice' : (p.how || 'Show me how'),
         cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), bg: p.bg || bgs[k % bgs.length],
         toggle: function () { var o = {}; for (var x in open) { o[x] = open[x]; } o[p.id] = !on; self.setState({ open: o }); }
       };
@@ -264,7 +264,7 @@ class Component extends DCLogic {
   "title": "Listen to a dawn chorus",
   "time": "mid",
   "where": "out",
-  "text": "Before first light, step outside or open a window, and listen as the Birds wake one by one. Each morning the chorus is a little different, and so are you.",
+  "text": "Before first light, go outside or open a window, and listen as the Birds wake one by one. Each morning the chorus is a little different, and so are you.",
   "meta": "Twenty minutes or so · outside, or at an open window, before first light",
   "steps": [
    "Find out when first light comes where you are, and settle in a little before.",
@@ -283,10 +283,10 @@ class Component extends DCLogic {
   "title": "Meet Moon at new and full Moon",
   "time": "short",
   "where": "out",
-  "text": "Twice a month, step outside and find Moon wherever Moon is in the sky. Over a lunar cycle your evenings become a quiet record of a relationship.",
+  "text": "Twice a month, go outside or to a window and find Moon wherever Moon is in the sky. Over a lunar cycle your evenings become a quiet record of a relationship.",
   "meta": "Ten minutes · evening, outside",
   "steps": [
-   "Step outside at dusk or later and find Moon. On cloudy nights, Moon is there all the same.",
+   "Go outside, or to a window, at dusk or later and find Moon. On cloudy nights, Moon is there all the same.",
    "Pause long enough to really meet them.",
    "If it feels right, make a picture together, letting the clouds and night take part.",
    "Note one word for how this evening felt."
@@ -324,15 +324,15 @@ class Component extends DCLogic {
  },
  {
   "id": "watershed",
-  "kind": "Walking",
-  "title": "Walk your watershed",
+  "kind": "Exploring",
+  "title": "Follow your watershed",
   "time": "long",
   "where": "out",
   "text": "Follow water downhill near where you live. Learn your creek’s name, where the creek begins and where the creek meets the sea, and who has lived alongside them, long before today’s borders and still now.",
   "meta": "An hour or more · outside",
   "steps": [
    "Look at a map and find the nearest creek or river, even one that now runs underground.",
-   "Walk along or towards them, noticing where the water goes.",
+   "Go along or towards them, in whatever way you move, noticing where the water goes.",
    "Learn the name of the First Peoples of this land, from their own websites or organisations.",
    "Finish by sitting beside the water for a few minutes."
   ],
@@ -341,16 +341,16 @@ class Component extends DCLogic {
  },
 {
   "id": "deeptime",
-  "kind": "Walking through time",
-  "title": "Walk through deep time",
+  "kind": "Journeying through time",
+  "title": "Journey through deep time",
   "time": "long",
   "where": "out",
-  "text": "Walk 4.6 kilometres through 4.6 billion years of the living Earth’s story, each metre a million years. Humans appear only in the last few steps, and that changes how the whole walk feels.",
+  "text": "Travel 4.6 kilometres through 4.6 billion years of the living Earth’s story, each metre a million years. Humans appear only in the last few metres, and that changes how the whole journey feels.",
   "meta": "About an hour and a half · outside",
   "steps": [
-   "Find a walk near you on the Deep Time Walk website, led by a trained facilitator, or download the free Deep Time Walk app and walk it yourself.",
-   "Find a route of about 4.6 kilometres: a park loop, a beach or a trail.",
-   "Walk at an easy pace and let the story of the Earth unfold around you, from the first rocks to the first forests.",
+   "Find a walk near you on the Deep Time Walk website, led by a trained facilitator, or download the free Deep Time Walk app and take the journey yourself, at your own pace.",
+   "Find a route of about 4.6 kilometres: a park loop, a beach, a trail, or any path that suits how you move.",
+   "Go at an easy pace, in whatever way you move, and let the story of the Earth unfold around you, from the first rocks to the first forests.",
    "At the end, sit for a few minutes with how short a time humans have been here, and how much came before us."
   ],
   "credit": "The Deep Time Walk was co-created in 2007 at Schumacher College by Dr Stephan Harding and geologist Sergio Maraschin, and is offered by Deep Time Walk CIC, a not-for-profit in the UK.",
@@ -388,19 +388,19 @@ class Component extends DCLogic {
 }
 </script>
 <script src="/js/boat-sync.js?v=f3184572"></script>
-<script src="/js/boat-looks.js?v=82908355"></script>
+<script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=194180db"></script>
+<script src="/js/quest.js?v=b89b84d3"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
-<script src="/js/river-words.js?v=ccbdb174"></script>
+<script src="/js/river-words.js?v=6202dfd6"></script>
 <script src="/js/offer.js?v=774989c4"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
 <script src="/js/schools.js?v=546180ae"></script>
-<script src="/js/season.js?v=dcf99416"></script>
+<script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
-<script src="/js/north.js?v=b1b8b063"></script>
+<script src="/js/north.js?v=4150dfd3"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>
