@@ -87,27 +87,27 @@
     var north = dec ? 'winter' : 'summer', south = dec ? 'summer' : 'winter';
     var w = whenLine(turn, film);
     return [
-      { d: 20, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
-      { d: 10, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
-      { d: 11, say: dec
+      { d: 23.7, say: 'Good present to you, being of the human variety. I am Raven from the Relational River and ReBe. I greet you as the Solstice is upon us. But whatever does this mean?', show: 'hello' },
+      { d: 11.9, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
+      { d: 13.2, say: dec
         ? 'In the north, it’s the winter solstice: the longest night of the year. Near the North Pole, Sun doesn’t rise at all.'
         : 'In the north, it’s the summer solstice: the longest day of the year. Near the North Pole, Sun doesn’t set at all.', show: 'north' },
-      { d: 10, say: dec
+      { d: 11.9, say: dec
         ? 'In the south, it’s the summer solstice: the longest day. Near the South Pole, Sun doesn’t set. Wild, huh?'
         : 'In the south, it’s the winter solstice: the longest night. Near the South Pole, Sun doesn’t rise.', show: 'south' },
-      { d: 9, say: dec
+      { d: 10.1, say: dec
         ? 'After this moment, the light begins returning to the north, and easing in the south.'
         : 'After this moment, the light begins easing in the north, and returning to the south.', show: 'time', when: w },
-      { d: 11, say: 'For a few days, Sun seems to pause, rising and setting in almost the same place. That’s what solstice means: Sun standing still.', show: 'pause' },
-      { d: 15, say: dec
+      { d: 13.7, say: 'For a few days, Sun seems to pause, rising and setting in almost the same place. That’s what solstice means: Sun standing still.', show: 'pause' },
+      { d: 18.2, say: dec
         ? 'All of life keeps time with this lean. Seeds rest under northern snow, while Arctic terns feast in the long southern light. Every Being is moving with the seasons, and so are we.'
         : 'All of life keeps time with this lean. Arctic terns raise their young under the midnight sun, while seeds rest under southern frost. Every Being is moving with the seasons, and so are we.', show: 'life' },
-      { d: 14, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
-      { d: 11, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
-      { d: 13, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
-      { d: 13, say: 'And so, IRB is pleased to invite you to the Relational River, to journey through the mystery, and maybe find others to journey with along the way.', show: 'river' },
-      { d: 17, say: 'It is a place to wander at your own pace: to slow down, to meet the Beings you live among, and to find others who care and wish to be of service to mutual flourishing for all life.' },
-      { d: 13, say: 'This Solstice, the River offers a Becoming Quest ~ a few small gestures to explore as gently or as deeply as you wish. Will you join me?', show: 'invite' },
+      { d: 16.4, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
+      { d: 13.2, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
+      { d: 15.9, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
+      { d: 15.9, say: 'And so, IRB is pleased to invite you to the Relational River, to journey through the mystery, and maybe find others to journey with along the way, too.', show: 'river' },
+      { d: 20.4, say: 'It is a place to wander at your own pace: to slow down, to meet the Beings you live among, and to find others who care and wish to be of service to mutual flourishing for all life.' },
+      { d: 15.5, say: 'This Solstice, the River offers a Becoming Quest ~ a few small gestures to explore as gently or as deeply as you wish. Will you join me?', show: 'invite' },
       { d: 13, say: '', show: 'badge' }
     ].map(function (b) { b.north = north; b.south = south; return b; });
   }
@@ -120,7 +120,7 @@
   function loadGeo(film, cb) {
     if (window.RRGeo) return cb();
     var s = document.createElement('script');
-    s.src = film ? '/js/solstice-geo-50m.js' : '/js/solstice-geo.js?v=1';
+    s.src = film ? '/js/solstice-geo-50m.js' : '/js/solstice-geo.js?v=2';
     s.onload = cb;
     s.onerror = function () {
       if (film) { s.remove(); loadGeo(false, cb); } else cb();
@@ -514,19 +514,32 @@
     }
     ctx.globalAlpha = 1;
 
-    // People gathering at the turning: small lights along the edge of night
+    // People gathering at the turning: fires and candles on land, in the half of the world having its long night
     var fA = during('fires', 0);
-    if (fA > 0) {
-      var r2 = seeded(7);
-      for (var f = 0; f < 44; f++) {
-        var yy = (r2() * 2 - 1) * 0.92, xx = E.x + E.r * (0.02 + r2() * 0.12);
-        var yv = E.y + yy * E.r;
-        if (Math.abs(xx - E.x) > Math.sqrt(1 - yy * yy) * E.r) continue;
-        var fl = this.still ? 1 : 0.6 + 0.4 * Math.sin(t * 3 + f);
-        ctx.globalAlpha = fA * fl;
-        var fg = ctx.createRadialGradient(xx, yv, 0, xx, yv, E.r * 0.035);
-        fg.addColorStop(0, 'rgba(255,214,140,1)'); fg.addColorStop(1, 'rgba(255,180,90,0)');
-        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(xx, yv, E.r * 0.035, 0, 6.283); ctx.fill();
+    if (fA > 0 && path && anti && G.geoContains) {
+      if (!this.fires) {
+        var r2 = seeded(7), list = [], tries = 0;
+        while (list.length < 90 && tries < 4000) {
+          tries++;
+          var lat = (12 + r2() * 56) * (dec ? 1 : -1), lon = r2() * 360 - 180;
+          if (G.geoContains(G.land, [lon, lat])) list.push([lon, lat, r2()]);
+        }
+        this.fires = list;
+      }
+      var centre = P.invert([E.x, E.y]);
+      for (var f = 0; f < this.fires.length; f++) {
+        var fp = this.fires[f];
+        if (G.geoDistance(fp, centre) > 1.45) continue; // round the back of Earth
+        if (G.geoDistance(fp, anti) > 1.48) continue; // still in daylight
+        var xy = P(fp);
+        if (!xy) continue;
+        var appear2 = clamp((since('fires') - 0.6 - fp[2] * 3) / 0.8, 0, 1);
+        var fl = this.still ? 1 : 0.65 + 0.35 * Math.sin(t * (2.4 + fp[2] * 2) + f);
+        var fr = E.r * (0.008 + fp[2] * 0.007);
+        ctx.globalAlpha = fA * appear2 * fl;
+        var fg = ctx.createRadialGradient(xy[0], xy[1], 0, xy[0], xy[1], fr * 2.4);
+        fg.addColorStop(0, 'rgba(255,244,210,1)'); fg.addColorStop(0.25, 'rgba(255,200,110,.95)'); fg.addColorStop(1, 'rgba(255,160,70,0)');
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(xy[0], xy[1], fr * 2.4, 0, 6.283); ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
@@ -571,6 +584,8 @@
     var la = 'left';
     label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
     label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
+
+    label(dec ? 'Fires and candles through the long northern night' : 'Fires and candles through the long southern night', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
 
     // Sun standing still: sunrise along the horizon, slowing, pausing, turning back
     var pA = during('pause', 0);
@@ -794,7 +809,7 @@
     this.card.style.opacity = String(cardA);
     if (b.say && this.words) {
       var w0 = i === 0 && !this.still ? 6.3 : 0.3;
-      var rate = this.words.length / Math.max(2, b.d - w0 - 2.2); // at about the pace of reading aloud, then a breath on the whole thought
+      var rate = this.words.length / Math.max(2, b.d - w0 - 3); // an easy read-aloud pace, then a breath on the whole thought
       var shownW = this.still ? 1e9 : (local - w0) * rate;
       for (var wi = 0; wi < this.words.length; wi++) this.words[wi].style.opacity = String(clamp(shownW - wi, 0.08, 1));
     }
