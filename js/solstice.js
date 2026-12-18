@@ -87,26 +87,27 @@
     var north = dec ? 'winter' : 'summer', south = dec ? 'summer' : 'winter';
     var w = whenLine(turn, film);
     return [
-      { d: 22, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
-      { d: 11, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
+      { d: 20, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
+      { d: 10, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
       { d: 11, say: dec
         ? 'In the north, it’s the winter solstice: the longest night of the year. Near the North Pole, Sun doesn’t rise at all.'
         : 'In the north, it’s the summer solstice: the longest day of the year. Near the North Pole, Sun doesn’t set at all.', show: 'north' },
-      { d: 11, say: dec
+      { d: 10, say: dec
         ? 'In the south, it’s the summer solstice: the longest day. Near the South Pole, Sun doesn’t set. Wild, huh?'
         : 'In the south, it’s the winter solstice: the longest night. Near the South Pole, Sun doesn’t rise.', show: 'south' },
-      { d: 11, say: dec
+      { d: 9, say: dec
         ? 'After this moment, the light begins returning to the north, and easing in the south.'
         : 'After this moment, the light begins easing in the north, and returning to the south.', show: 'time', when: w },
       { d: 11, say: 'For a few days, Sun seems to pause, rising and setting in almost the same place. That’s what solstice means: Sun standing still.', show: 'pause' },
-      { d: 13, say: dec
+      { d: 15, say: dec
         ? 'All of life keeps time with this lean. Seeds rest under northern snow, while Arctic terns feast in the long southern light. Every Being is moving with the seasons, and so are we.'
         : 'All of life keeps time with this lean. Arctic terns raise their young under the midnight sun, while seeds rest under southern frost. Every Being is moving with the seasons, and so are we.', show: 'life' },
-      { d: 12, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
-      { d: 12, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
-      { d: 12, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
-      { d: 11, say: 'The Relational River is a place to wander at your own pace: to slow down, to meet the Beings who share your place, and to find others tending theirs.', show: 'river' },
-      { d: 12, say: 'This Solstice, the River offers the Becoming Quest: a few small gestures, as gentle or as deep as you like. Will you join me?', show: 'invite' },
+      { d: 14, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
+      { d: 11, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
+      { d: 13, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
+      { d: 13, say: 'And so, IRB is pleased to invite you to the Relational River, to journey through the mystery, and maybe find others to journey with along the way.', show: 'river' },
+      { d: 17, say: 'It is a place to wander at your own pace: to slow down, to meet the Beings you live among, and to find others who care and wish to be of service to mutual flourishing for all life.' },
+      { d: 13, say: 'This Solstice, the River offers a Becoming Quest ~ a few small gestures to explore as gently or as deeply as you wish. Will you join me?', show: 'invite' },
       { d: 13, say: '', show: 'badge' }
     ].map(function (b) { b.north = north; b.south = south; return b; });
   }
@@ -793,7 +794,7 @@
     this.card.style.opacity = String(cardA);
     if (b.say && this.words) {
       var w0 = i === 0 && !this.still ? 6.3 : 0.3;
-      var rate = this.words.length / ((b.d - w0) * (i === 0 ? 0.62 : 0.55)); // unhurried, with time to rest on the whole thought
+      var rate = this.words.length / Math.max(2, b.d - w0 - 2.2); // at about the pace of reading aloud, then a breath on the whole thought
       var shownW = this.still ? 1e9 : (local - w0) * rate;
       for (var wi = 0; wi < this.words.length; wi++) this.words[wi].style.opacity = String(clamp(shownW - wi, 0.08, 1));
     }
