@@ -17,14 +17,15 @@
 (function () {
   'use strict';
 
+  // [moment (UTC), which solstice, how much of Moon is lit then, 1 waxing / -1 waning] (astronomy-engine)
   var TURNS = [
-    ['2026-12-21T20:50:22Z', 'dec'], ['2027-06-21T14:10:34Z', 'jun'], ['2027-12-22T02:42:19Z', 'dec'],
-    ['2028-06-20T20:01:43Z', 'jun'], ['2028-12-21T08:20:06Z', 'dec'], ['2029-06-21T01:48:17Z', 'jun'],
-    ['2029-12-21T14:14:10Z', 'dec'], ['2030-06-21T07:31:13Z', 'jun'], ['2030-12-21T20:09:36Z', 'dec'],
-    ['2031-06-21T13:17:00Z', 'jun'], ['2031-12-22T01:55:48Z', 'dec'], ['2032-06-20T19:08:39Z', 'jun'],
-    ['2032-12-21T07:56:04Z', 'dec'], ['2033-06-21T01:00:57Z', 'jun'], ['2033-12-21T13:45:29Z', 'dec'],
-    ['2034-06-21T06:44:18Z', 'jun'], ['2034-12-21T19:34:10Z', 'dec'], ['2035-06-21T12:32:55Z', 'jun'],
-    ['2035-12-22T01:30:53Z', 'dec'], ['2036-06-20T18:31:39Z', 'jun'], ['2036-12-21T07:12:50Z', 'dec']
+    ['2026-12-21T20:50:22Z', 'dec', 0.927, 1], ['2027-06-21T14:10:34Z', 'jun', 0.941, -1], ['2027-12-22T02:42:19Z', 'dec', 0.315, -1],
+    ['2028-06-20T20:01:43Z', 'jun', 0.047, -1], ['2028-12-21T08:20:06Z', 'dec', 0.267, 1], ['2029-06-21T01:48:17Z', 'jun', 0.689, 1],
+    ['2029-12-21T14:14:10Z', 'dec', 0.996, -1], ['2030-06-21T07:31:13Z', 'jun', 0.644, -1], ['2030-12-21T20:09:36Z', 'dec', 0.121, -1],
+    ['2031-06-21T13:17:00Z', 'jun', 0.025, 1], ['2031-12-22T01:55:48Z', 'dec', 0.617, 1], ['2032-06-20T19:08:39Z', 'jun', 0.908, 1],
+    ['2032-12-21T07:56:04Z', 'dec', 0.81, -1], ['2033-06-21T01:00:57Z', 'jun', 0.38, -1], ['2033-12-21T13:45:29Z', 'dec', 0.002, -1],
+    ['2034-06-21T06:44:18Z', 'jun', 0.275, 1], ['2034-12-21T19:34:10Z', 'dec', 0.821, 1], ['2035-06-21T12:32:55Z', 'jun', 0.994, -1],
+    ['2035-12-22T01:30:53Z', 'dec', 0.461, -1], ['2036-06-20T18:31:39Z', 'jun', 0.15, -1], ['2036-12-21T07:12:50Z', 'dec', 0.123, 1]
   ];
   var HALF_DAY = 12 * 3600 * 1000;
   var TILT = 23.44;
@@ -52,14 +53,14 @@
     var best = null;
     for (var i = 0; i < TURNS.length; i++) {
       var t = Date.parse(TURNS[i][0]);
-      if (!best || Math.abs(t - now) < Math.abs(best.at - now)) best = { at: t, kind: TURNS[i][1], key: TURNS[i][0].slice(0, 7) };
+      if (!best || Math.abs(t - now) < Math.abs(best.at - now)) best = { at: t, kind: TURNS[i][1], key: TURNS[i][0].slice(0, 7), lit: TURNS[i][2], wax: TURNS[i][3] };
     }
     return best;
   }
   function nextTurn(now) {
     for (var i = 0; i < TURNS.length; i++) {
       var t = Date.parse(TURNS[i][0]);
-      if (t > now - HALF_DAY) return { at: t, kind: TURNS[i][1], key: TURNS[i][0].slice(0, 7) };
+      if (t > now - HALF_DAY) return { at: t, kind: TURNS[i][1], key: TURNS[i][0].slice(0, 7), lit: TURNS[i][2], wax: TURNS[i][3] };
     }
     return turnNear(now);
   }
@@ -86,26 +87,26 @@
     var north = dec ? 'winter' : 'summer', south = dec ? 'summer' : 'winter';
     var w = whenLine(turn, film);
     return [
-      { d: 14, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
-      { d: 9, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
-      { d: 9, say: dec
+      { d: 22, say: 'Good present to you, I’m Raven, from the Relational River and ReBe. The Solstice is upon us. You ever wonder what’s going on now? I know I do…', show: 'hello' },
+      { d: 11, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
+      { d: 11, say: dec
         ? 'In the north, it’s the winter solstice: the longest night of the year. Near the North Pole, Sun doesn’t rise at all.'
         : 'In the north, it’s the summer solstice: the longest day of the year. Near the North Pole, Sun doesn’t set at all.', show: 'north' },
-      { d: 10, say: dec
+      { d: 11, say: dec
         ? 'In the south, it’s the summer solstice: the longest day. Near the South Pole, Sun doesn’t set. Wild, huh?'
         : 'In the south, it’s the winter solstice: the longest night. Near the South Pole, Sun doesn’t rise.', show: 'south' },
-      { d: 9, say: dec
+      { d: 11, say: dec
         ? 'After this moment, the light begins returning to the north, and easing in the south.'
         : 'After this moment, the light begins easing in the north, and returning to the south.', show: 'time', when: w },
-      { d: 9, say: 'For a few days, Sun seems to pause, rising and setting in almost the same place. That’s what solstice means: Sun standing still.', show: 'pause' },
-      { d: 10, say: dec
+      { d: 11, say: 'For a few days, Sun seems to pause, rising and setting in almost the same place. That’s what solstice means: Sun standing still.', show: 'pause' },
+      { d: 13, say: dec
         ? 'All of life keeps time with this lean. Seeds rest under northern snow, while Arctic terns feast in the long southern light. Every Being is moving with the seasons, and so are we.'
         : 'All of life keeps time with this lean. Arctic terns raise their young under the midnight sun, while seeds rest under southern frost. Every Being is moving with the seasons, and so are we.', show: 'life' },
-      { d: 9, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
-      { d: 9, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
-      { d: 10, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
-      { d: 9, say: 'The Relational River is a place to wander at your own pace: to slow down, to meet the Beings who share your place, and to find others tending theirs.', show: 'river' },
-      { d: 10, say: 'This Solstice, the River offers the Becoming Quest: a few small gestures, as gentle or as deep as you like. Will you join me?', show: 'invite' },
+      { d: 12, say: 'For thousands of years, people have gathered at this turning, to keep vigil through the long night, or to celebrate the long day. We belong to this rhythm too.', show: 'fires' },
+      { d: 12, say: 'And now we can better see how these cosmic transitions transform our relationships with the rest of nature and this living world.', show: 'cosmos' },
+      { d: 12, say: 'It is all still quite a mystery, but really cool to reflect on, and remember that life is always changing and becoming anew, here and throughout the cosmos.', show: 'anew' },
+      { d: 11, say: 'The Relational River is a place to wander at your own pace: to slow down, to meet the Beings who share your place, and to find others tending theirs.', show: 'river' },
+      { d: 12, say: 'This Solstice, the River offers the Becoming Quest: a few small gestures, as gentle or as deep as you like. Will you join me?', show: 'invite' },
       { d: 13, say: '', show: 'badge' }
     ].map(function (b) { b.north = north; b.south = south; return b; });
   }
@@ -139,6 +140,7 @@
     '.rrs-fly{position:absolute;pointer-events:none;filter:drop-shadow(0 0 6px rgba(246,231,184,.9)) drop-shadow(0 0 18px rgba(200,215,255,.6))}' +
     '.rrs-fly svg{width:100%;height:auto;display:block;overflow:visible}' +
     '.rrs-corner{position:absolute}' +
+    '.rrs-shade{position:absolute;pointer-events:none;overflow:visible}' +
     '.rrs-veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#1F3A66 0%,#0E2849 45%,#060A1C 100%);opacity:0;pointer-events:none}' +
     '.rrs-stage{position:absolute;pointer-events:none}' +
     '.rrs-stage img{position:absolute;display:block}' +
@@ -191,6 +193,7 @@
     el.innerHTML =
       '<canvas aria-hidden="true"></canvas>' +
       '<img class="rrs-moon" src="' + MOON_IMG + '" alt="">' +
+      '<svg class="rrs-shade" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="rrsSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.6"/></filter><clipPath id="rrsDisc"><circle cx="50" cy="50" r="50"/></clipPath></defs><g clip-path="url(#rrsDisc)"><path fill="rgba(6,9,26,.86)" filter="url(#rrsSoft)"/></g></svg>' +
       '<img class="rrs-raven" src="' + RAVEN_IMG + '" alt="">' +
       '<div class="rrs-fly">' + RV_FLY + '</div>' +
       '<img class="rrs-corner" src="' + BADGE_IMG + '" alt="Institute of Relational Being">' +
@@ -214,6 +217,8 @@
     this.farWing = el.querySelector('.rrs-far');
     this.nearWing = el.querySelector('.rrs-near');
     this.corner = el.querySelector('.rrs-corner');
+    this.shade = el.querySelector('.rrs-shade');
+    this.shade.querySelector('path').setAttribute('d', shadePath(this.turn.lit == null ? 1 : this.turn.lit, this.turn.wax || 1));
     this.puffs = [].slice.call(el.querySelectorAll('.rrs-puff'));
     this.veil = el.querySelector('.rrs-veil');
     this.stage = el.querySelector('.rrs-stage');
@@ -355,6 +360,7 @@
     L.corner = { x: W - bd - m * 0.03, y: m * 0.03, d: bd };
     this.corner.style.cssText = 'left:' + L.corner.x + 'px;top:' + L.corner.y + 'px;width:' + bd + 'px;height:' + bd + 'px';
     this.moon.style.cssText = 'left:' + L.moon.x + 'px;top:' + L.moon.y + 'px;width:' + d + 'px;height:' + d + 'px';
+    this.shade.style.cssText = 'left:' + L.moon.x + 'px;top:' + L.moon.y + 'px;width:' + d + 'px;height:' + d + 'px';
     this.fly.style.width = rw + 'px';
     var c = L.card, cs = this.card.style;
     cs.right = c.right + 'px'; cs.width = c.width + 'px'; cs.bottom = c.bottom + 'px'; cs.left = 'auto'; cs.top = 'auto';
@@ -631,6 +637,55 @@
         ctx.shadowColor = 'rgba(150,200,255,.8)'; ctx.shadowBlur = w === 0 ? 30 : 10;
         ctx.stroke();
       }
+      // Tributaries flow in from both sides, as on RR: practices, circles and projects joining the one River
+      var span = Math.max(1, bottom - top);
+      var mainX = function (yy) { return E.x + Math.sin(yy / (H * 0.09) + 0.35 - (self3.still ? 0 : t * 0.8)) * E.r * 0.3 * (yy / span + 0.15); };
+      var self3 = this;
+      var TRIBS = [[-1, 0.26, 0.0], [1, 0.42, 1.3], [-1, 0.6, 2.1], [1, 0.76, 0.7], [-1, 0.9, 1.7]];
+      for (var tr = 0; tr < TRIBS.length; tr++) {
+        var side = TRIBS[tr][0], jy = TRIBS[tr][1] * span;
+        if (jy > span - 10) continue;
+        var g = clamp((len - jy) / (H * 0.12), 0, 1);
+        if (g <= 0) continue;
+        var J = { x: mainX(jy), y: top + jy };
+        var reach = Math.min(L.side ? W * 0.3 : W * 0.42, side < 0 ? J.x - 4 : W - J.x - 4);
+        var S = { x: J.x + side * reach, y: J.y - reach * 0.38 };
+        var C = { x: J.x + side * reach * 0.45, y: J.y - reach * 0.08 };
+        var ph0 = TRIBS[tr][2], drift = this.still ? 0 : t * 0.5;
+        var bez = (function (S, C, J, reach, ph0, drift) {
+          return function (u) {
+            var x = (1 - u) * (1 - u) * S.x + 2 * (1 - u) * u * C.x + u * u * J.x, y = (1 - u) * (1 - u) * S.y + 2 * (1 - u) * u * C.y + u * u * J.y;
+            // meander across the line of flow, calming as the stream meets the River
+            var dx = 2 * (1 - u) * (C.x - S.x) + 2 * u * (J.x - C.x), dy = 2 * (1 - u) * (C.y - S.y) + 2 * u * (J.y - C.y), dl = Math.sqrt(dx * dx + dy * dy) || 1;
+            var wob = Math.sin(u * Math.PI * 3.2 + ph0 - drift) * reach * 0.07 * (1 - u * 0.85);
+            return { x: x - dy / dl * wob, y: y + dx / dl * wob };
+          };
+        })(S, C, J, reach, ph0, drift);
+        var pts = [];
+        for (var k2 = 0; k2 <= 48; k2++) pts.push(bez(k2 / 48 * g));
+        for (var w2 = 0; w2 < 3; w2++) {
+          ctx.strokeStyle = ['rgba(150,200,255,.28)', 'rgba(207,225,228,.72)', 'rgba(246,231,184,.55)'][w2];
+          ctx.shadowColor = 'rgba(150,200,255,.7)'; ctx.shadowBlur = w2 === 0 ? 18 : 6;
+          ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+          for (var k3 = 0; k3 < pts.length - 1; k3 += 8) {
+            var grow = 0.35 + 0.65 * ((k3 + 4) / 48); // thin at the source, fuller where they join
+            ctx.lineWidth = [12, 4, 1.6][w2] * Math.max(1, E.r / 220) * grow;
+            ctx.beginPath(); ctx.moveTo(pts[k3].x, pts[k3].y);
+            for (var k4 = k3 + 1; k4 <= Math.min(k3 + 8, pts.length - 1); k4++) ctx.lineTo(pts[k4].x, pts[k4].y);
+            ctx.stroke();
+          }
+          ctx.lineCap = 'round';
+        }
+        // sparks flowing in along the tributary
+        ctx.shadowBlur = 10;
+        for (var sp2 = 0; sp2 < 4; sp2++) {
+          var uu = ((sp2 / 4 + (this.still ? 0 : t * 0.09) + tr * 0.17) % 1) * g;
+          var pp = bez(uu);
+          ctx.fillStyle = 'rgba(251,247,239,.85)';
+          ctx.beginPath(); ctx.arc(pp.x, pp.y, Math.max(1.5, E.r / 120), 0, 6.283); ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
       // a few sparks of light travelling downstream
       ctx.shadowBlur = 12;
       for (var sp = 0; sp < 14; sp++) {
@@ -681,6 +736,7 @@
 
     // ---- Moon, and Raven flying up from Earth to land on Moon ----
     this.moon.style.opacity = String(intro);
+    this.shade.style.opacity = String(intro);
     var T0 = 1.2, T1 = 5.4, TURN = 5.9, flying = !this.still && t < T1;
     var rv = L.raven;
     if (!this.still && t < TURN + 0.5) {
@@ -737,7 +793,7 @@
     this.card.style.opacity = String(cardA);
     if (b.say && this.words) {
       var w0 = i === 0 && !this.still ? 6.3 : 0.3;
-      var rate = Math.max(3.4, this.words.length / (b.d * 0.5));
+      var rate = this.words.length / ((b.d - w0) * (i === 0 ? 0.62 : 0.55)); // unhurried, with time to rest on the whole thought
       var shownW = this.still ? 1e9 : (local - w0) * rate;
       for (var wi = 0; wi < this.words.length; wi++) this.words[wi].style.opacity = String(clamp(shownW - wi, 0.08, 1));
     }
@@ -785,6 +841,18 @@
       this.fin.style.pointerEvents = finA > 0.5 ? 'auto' : 'none';
     }
   };
+
+  // The unlit part of Moon, as seen from the northern half of Earth: lit on the right while waxing.
+  // (A 100 x 100 box; the terminator is half an ellipse.)
+  function shadePath(lit, wax) {
+    var r = 50, rx = Math.abs(1 - 2 * lit) * r;
+    if (lit > 0.995) return '';
+    // dark limb on the left while waxing, on the right while waning
+    var limbSweep = wax > 0 ? 0 : 1, back;
+    if (lit >= 0.5) back = wax > 0 ? 1 : 0; // gibbous: the dark part is a crescent
+    else back = wax > 0 ? 0 : 1;            // crescent Moon: most of the disc is dark
+    return 'M50 0 A' + r + ' ' + r + ' 0 0 ' + limbSweep + ' 50 100 A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + back + ' 50 0 Z';
+  }
 
   function easeCubic(x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   // How each Being of the badge moves on their way in (from RR's Arrival)
