@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north', 'solstice')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -167,6 +167,7 @@ def convert(name, text, override=None):
         + '<script src="/js/season.js?v=' + JSV['season'] + '"></script>\n'
         + '<script src="/js/dawn-chorus.js?v=' + JSV['dawn-chorus'] + '"></script>\n'
         + '<script src="/js/north.js?v=' + JSV['north'] + '"></script>\n'
+        + '<script src="/js/solstice.js?v=' + JSV['solstice'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )
@@ -240,7 +241,7 @@ def main():
     for folder in (ROOT / 'static').iterdir():
         if (folder / 'index.html').exists():
             (OUT / folder.name).mkdir(exist_ok=True)
-            (OUT / folder.name / 'index.html').write_bytes((folder / 'index.html').read_bytes())
+            (OUT / folder.name / 'index.html').write_text((folder / 'index.html').read_text().replace('SOLSTICE_V', JSV['solstice']))
     (OUT / '404.html').write_text(NOT_FOUND)
     (OUT / '_headers').write_text(HEADERS)
     # old addresses that moved
