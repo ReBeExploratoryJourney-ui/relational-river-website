@@ -224,7 +224,7 @@ body:has(.rooms :target) .roomfloat{display:inline-flex;position:fixed;left:16px
 </section>
 
 <section id="square" class="walk deckonly" aria-labelledby="woos-title" style="scroll-margin-top: 16px">
-<div class="k gold">Meet the Woos · an evening walk</div>
+<div class="k gold">Meet the Woos · an evening wander</div>
 <h2 id="woos-title" class="h2">Lanterns along the lanes</h2>
 <p class="p" style="max-width: 780px">Each Woo keeps a lantern lit in Wooville. Follow the links to meet them in their own words, and support their work in the ways they ask.</p>
 <p class="walk-note" style="max-width: 780px">Off the ferry, four lanes wind up from a small square as the lamps come on, each gathering Woos whose work is kin. Choose the lane that calls to you, wander at your own pace, and tap a lantern to visit the Woo who keeps it.</p>
@@ -553,7 +553,7 @@ class Component extends DCLogic {
         links: [['The Eco-Cosmic Field Guide', 'https://joeculhane.iorb.earth/eco-cosmic-field-guide/'], ['Joe Culhane', 'https://joeculhane.iorb.earth'], ['The Institute of Relational Being', 'https://instituteofrelationalbeing.org']] },
       { name: 'Fiona Hiscocks', lane: 'way', kicker: 'Finding Our Way Together · online',
         lantern: 'Her lantern is a storyteller’s lamp from Wales, lit for listening to the story that wants to be told next.',
-        text: 'A systems thinker and wayfinder who walks with people in midlife and with leaders through what she calls identity disruption: “when the old story stops making sense”. She began as an engineer at IBM, where she worked alongside Dave Snowden, then spent more than 25 years guiding people and organisations through change, and has known identity disruption twice herself. She works with story, systemic constellations, somatic practice and heart coherence, offers one-to-one coaching (with a free first conversation), workshops and talks, and is writing a book. Her free Energy Workbook is a gentle place to begin. A kindred wayfinder to Sonja, a few doors along Voice and Way Alley.',
+        text: 'A systems thinker and wayfinder who accompanies people in midlife and with leaders through what she calls identity disruption: “when the old story stops making sense”. She began as an engineer at IBM, where she worked alongside Dave Snowden, then spent more than 25 years guiding people and organisations through change, and has known identity disruption twice herself. She works with story, systemic constellations, somatic practice and heart coherence, offers one-to-one coaching (with a free first conversation), workshops and talks, and is writing a book. Her free Energy Workbook is a gentle place to begin. A kindred wayfinder to Sonja, a few doors along Voice and Way Alley.',
         links: [['Fiona Hiscocks', 'https://fionahiscocks.com/about'], ['Finding Our Way Together', 'https://fionahiscocks.com/'], ['Work with Fiona', 'https://fionahiscocks.com/work-with-me']] },
       { name: 'Emily Johnsson', lane: 'way', kicker: 'Wish Tree · online',
         lantern: 'Her lantern hangs in the branches of a wish tree, among the ribbons changemakers have tied there.',
@@ -622,7 +622,7 @@ class Component extends DCLogic {
           links: w.links.map(function (l) { return { label: l[0], href: l[1] }; }) };
       }),
       houses: LANES.reduce(function (acc, ln, li) { var ws = laneWoos(ln), any = ws.some(function (o) { return lit[ids[o.i]]; }); return acc.concat(ln.spots.map(function (si, k) { var p = SPOT[si]; return houseOf(si, Math.round(p[0] * 16), Math.round((p[1] - 3) * 10), k === 0 ? any : laneDone(ln), si); })); }, []),
-      laneSigns: LANES.map(function (ln) { var n = laneWoos(ln).length, done = laneDone(ln), p = SPOT[ln.sign]; return { id: ln.id, name: ln.name, count: n + (n === 1 ? ' lantern' : ' lanterns'), left: p[0], top: p[1], cls: done ? 'hs lane lit' : 'hs lane', aria: 'Walk down ' + ln.name + ', ' + n + (n === 1 ? ' lantern' : ' lanterns') + ': ' + ln.about + (done ? ' (every lantern visited)' : '') }; }),
+      laneSigns: LANES.map(function (ln) { var n = laneWoos(ln).length, done = laneDone(ln), p = SPOT[ln.sign]; return { id: ln.id, name: ln.name, count: n + (n === 1 ? ' lantern' : ' lanterns'), left: p[0], top: p[1], cls: done ? 'hs lane lit' : 'hs lane', aria: 'Wander down ' + ln.name + ', ' + n + (n === 1 ? ' lantern' : ' lanterns') + ': ' + ln.about + (done ? ' (every lantern visited)' : '') }; }),
       lanes: LANES.map(function (ln, li) {
         var ws = laneWoos(ln), n = ws.length, pv = LANES[(li + LANES.length - 1) % LANES.length], nx = LANES[(li + 1) % LANES.length];
         var pos = ws.map(function (o, k) { var x = n === 1 ? 800 : Math.round(310 + k * (1150 / (n - 1))), y = k % 2 ? 470 : 300; return { x: x, y: y }; });
@@ -634,7 +634,7 @@ class Component extends DCLogic {
           prevId: pv.id, prevName: pv.name, nextId: nx.id, nextName: nx.name, firstId: n ? ids[ws[0].i] : 'square', firstName: n ? ws[0].w.name : 'The square' };
       }),
       walkDots: W.map(function (w, i) { return { cls: lit[ids[i]] ? 'wdot on' : 'wdot' }; }),
-      walkedLine: 'Lanterns visited: ' + walked + ' of ' + W.length + ' · lanes walked: ' + lanesWalked + ' of ' + LANES.length + (walked === W.length ? '. Every lantern glows for you tonight.' : ''),
+      walkedLine: 'Lanterns visited: ' + walked + ' of ' + W.length + ' · lanes wandered: ' + lanesWalked + ' of ' + LANES.length + (walked === W.length ? '. Every lantern glows for you tonight.' : ''),
       firstWooId: ids[0], firstWooName: W[0].name, lastWooId: ids[W.length - 1], lastWooName: W[W.length - 1].name,
       smallNextId: L.length ? 'pier' : 'deck-sign', smallNextName: L.length ? 'Lanterns on the pier' : 'Keep one foot on the deck',
       deckPrevId: L.length ? 'pier' : 'small-woo', deckPrevName: L.length ? 'Lanterns on the pier' : 'Small Woo you can do',

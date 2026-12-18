@@ -208,7 +208,7 @@ class Component extends DCLogic {
       water: ['Listening to water', 'Find a creek, a fountain or the sea, and simply listen for five minutes, noticing what changes.'],
       garden: ['Making a picture with a garden Being', 'Pick one plant, greet them, and make a picture together, at their pace.'],
       animals: ['Meeting the creatures nearby', 'Notice the birds, insects and other animals around your home this week, one at a time.'],
-      sky: ['Making with Moon', 'Step outside at dusk and notice where Moon is tonight, and how the light changes.'],
+      sky: ['Making with Moon', 'Go outside or to a window at dusk and notice where Moon is tonight, and how the light changes.'],
       park: ['A city Being', 'Every city park holds old trees and visiting birds. Choose one to return to.']
     };
     var tribs = {
@@ -224,7 +224,7 @@ class Component extends DCLogic {
       numb: ['Coming back to the senses', 'Numbness is common and kind to ourselves. Start with one breath outside, nothing more.'],
       overwhelmed: ['Grief and care, together', 'You are not alone in this. Good Grief Network and the Work That Reconnects offer circles to hold it with others.'],
       hopeful: ['Gratitude, shared', 'Share one thing that gives you hope with someone today.'],
-      rather: ['Just five minutes outside', 'No need to think about any of it today. Step outside for five minutes and notice one living thing.']
+      rather: ['Just five minutes outside', 'No need to think about any of it today. Spend five minutes outside and notice one living thing.']
     };
     var seen = {};
     var eddyCards = s.feel.map(function (k) { return eddies[k]; }).filter(function (e) { if (seen[e[0]]) { return false; } seen[e[0]] = true; return true; }).map(function (e) { var c = { water: 'Eddy · returns later too', title: e[0], text: e[1], by: 'Good Grief Network · The Work That Reconnects', href: 'LocalCurrents.dc.html', cta: 'Find a circle', bg: '#E6E2F2' }; var ab = self.aboardFor('gathered', { id: 'source:eddy:' + e[0].toLowerCase().replace(/[^a-z0-9]+/g, '-'), title: e[0], kind: 'Eddy · returns', by: 'Good Grief Network · The Work That Reconnects', href: 'LocalCurrents.dc.html' }); c.aboardOn = ab.aboardOn; c.aboardHint = ab.aboardHint; c.aboardLabel = ab.aboardLabel; c.aboard = ab.aboard; return c; });

@@ -17,7 +17,7 @@
   };
   var SEASONS = {
     winter: ['Winter', 'The year turns inward. Long nights, bare branches, seeds resting under the soil. Rest is part of the play too.', [
-      'Step outside after dark for a few minutes, and let your eyes slowly find the stars.',
+      'Go outside, or to a window, after dark for a few minutes, and let your eyes slowly find the stars.',
       'Find a bare tree and trace the shape of their branches with your eyes, the whole way to the tips.',
       'Notice who is still singing in the cold, and where the birds go to shelter.',
       'If you can, give yourself one early night this week, without apology.',

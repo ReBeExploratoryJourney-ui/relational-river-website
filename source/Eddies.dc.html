@@ -290,7 +290,7 @@ class Component extends DCLogic {
         aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard,
         kind: p.kind, title: p.title, text: p.text, meta: p.meta || '', steps: p.steps || [],
         credit: p.credit || '', hasCredit: !!p.credit, href: p.href || '', cta: p.cta || '', hasLink: !!p.href,
-        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the steps' : (p.how || 'Show me how'),
+        open: on, openAttr: on ? 'true' : 'false', toggleLabel: on ? 'Hide the practice' : (p.how || 'Show me how'),
         cls: 'torn card ' + (k % 2 ? 'tr' : 'tl'), bg: p.bg || bgs[k % bgs.length],
         toggle: function () { var o = {}; for (var x in open) { o[x] = open[x]; } o[p.id] = !on; self.setState({ open: o }); }
       };
@@ -365,7 +365,7 @@ class Component extends DCLogic {
   "steps": [
    "Complete the sentence, three times: “Something I love about being alive on Earth is…”",
    "Notice which Beings appear in your answers.",
-   "Let gratitude be the ground you stand on before turning towards harder feelings."
+   "Let gratitude be your ground before turning towards harder feelings."
   ],
   "credit": "The spiral comes from Joanna Macy and the Work That Reconnects network.",
   "href": "https://workthatreconnects.org/",
@@ -384,7 +384,7 @@ class Component extends DCLogic {
    "Choose up to three small changes you could make, and let the rest wait.",
    "Come back to the page in a few weeks, and notice which story is beginning to be told next."
   ],
-  "credit": "With gratitude to Fiona Hiscocks, a wayfinder who walks with people through identity disruption. Her free Energy Workbook goes deeper.",
+  "credit": "With gratitude to Fiona Hiscocks, a wayfinder who accompanies people through identity disruption. Her free Energy Workbook goes deeper.",
   "href": "https://fionahiscocks.com/",
   "cta": "Visit Finding Our Way Together"
  },
@@ -428,7 +428,7 @@ class Component extends DCLogic {
   "meta": "As long as you need",
   "how": "Some ways to rest",
   "steps": [
-   "Step back from news and screens for an evening.",
+   "Take a break from news and screens for an evening.",
    "Lie on the ground and feel Earth holding your weight.",
    "Let someone else carry something for a while."
   ],

@@ -88,7 +88,7 @@ THREADS = [
         'kind': 'noticed',
         'title': 'Carers of the Los Angeles watershed',
         'waters': ['local', 'channels'],
-        'text': 'TreePeople is based in Coldwater Canyon Park on Mulholland Drive in the Santa Monica Mountains, a short walk along the ridge from Laurel Canyon, and serves as Watershed Coordinator for the Santa Clara River Watershed. Friends of the Los Angeles River has led the Great LA River CleanUp for over 35 years, with the Los Angeles Conservation Corps and the Conservation Corps of Long Beach among its partners.',
+        'text': 'TreePeople is based in Coldwater Canyon Park on Mulholland Drive in the Santa Monica Mountains, a short way along the ridge from Laurel Canyon, and serves as Watershed Coordinator for the Santa Clara River Watershed. Friends of the Los Angeles River has led the Great LA River CleanUp for over 35 years, with the Los Angeles Conservation Corps and the Conservation Corps of Long Beach among its partners.',
         'how': 'Noticed by RR: both organisations publicly describe their work as caring for water across the LA basin. The FoLAR and Conservation Corps partnership is documented.',
         'orgs': [
             ['TreePeople', 'https://www.treepeople.org/home', 'Coldwater Canyon, Santa Monica Mountains'],

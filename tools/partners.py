@@ -163,7 +163,7 @@ PARTNERS = [
  {
   "name": "Deep Time Walk",
   "place": "From the UK, with walks led by volunteer facilitators around the world",
-  "text": "A guided walk of about 4.6 kilometres through 4.6 billion years of Earth’s story, so that each metre carries about a million years, and all of human history fits into the last few steps. Co-created in 2007 at Schumacher College by Dr Stephan Harding and geologist Sergio Maraschin, and offered by Deep Time Walk CIC, a small not-for-profit. Walks are led by a global community of volunteer facilitators, and an app lets you walk it yourself, anywhere.",
+  "text": "A guided walk of about 4.6 kilometres through 4.6 billion years of Earth’s story, so that each metre carries about a million years, and all of human history fits into the last few steps. Co-created in 2007 at Schumacher College by Dr Stephan Harding and geologist Sergio Maraschin, and offered by Deep Time Walk CIC, a small not-for-profit. Walks are led by a global community of volunteer facilitators, and an app lets you take the journey yourself, anywhere, at your own pace.",
   "theme": "Earth-centred learning",
   "k": "see",
   "href": "https://www.deeptimewalk.org/",
