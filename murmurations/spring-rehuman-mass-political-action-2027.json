@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "Mass Political Action",
+  "description": "Three Sunday mornings with ReHuman School, the Indigenous-led online school where Dr. Lyla June Johnston is Dean of Instruction, on how people move together to change what needs changing. Live sessions are recorded for anyone who can’t be there. ReHuman says no one is turned away for lack of funds. Sundays 7, 14 and 21 February 2027, 9 to 11am Pacific, with recordings; Online, live, with a community forum; Sliding scale from $1; suggested $15 to $30. Offered by ReHuman School. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.rehuman.earth/courses/mass-political-action",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "live online course, three sessions",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.rehuman.earth/courses/mass-political-action"
+  },
+  "expires_at": 1802044799
+}

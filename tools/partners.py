@@ -68,6 +68,16 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "ReHuman School",
+  "place": "Online, rooted on Turtle Island",
+  "text": "In their own words, “Indigenous-led online courses mobilizing humanity toward biocultural restoration”: Becoming a Regenerative Human, Indigenous Regenerative Food Systems, Native Science, Indigenous Perspectives on AI and more. Dr. Lyla June Johnston, an Indigenous musician, scholar and community organizer of Diné, Tsétsêhéstâhese and European lineages, is Dean of Instruction. “No one is turned away for lack of funds.”",
+  "theme": "Indigenous-led learning",
+  "k": "land",
+  "href": "https://www.rehuman.earth/",
+  "founder": "Hallie Sanclemente Morrison is Director; Lyla June Johnston, PhD, is Dean of Instruction",
+  "shaped": False
+ },
+ {
   "name": "Global Alliance for the Rights of Nature (GARN)",
   "place": "A network of organisations and people in over 100 countries, on six continents",
   "text": "Since 2010, a global network working for laws that recognise the rights of natural communities, rather than treating nature as property. GARN founded and holds the International Rights of Nature Tribunal, where people speak for rivers, forests, oceans and the Beings who live in them, with Indigenous Peoples’ voices and solutions given particular weight. With the Antarctic Rights Initiative, GARN works for rights for Antarctica, and its Eco Jurisprudence Monitor tracks Earth-centred laws around the world.",
