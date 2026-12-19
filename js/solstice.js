@@ -88,7 +88,7 @@
     var w = whenLine(turn, film);
     return [
       { d: 23.7, say: 'Good present to you, being of the human variety. I am Raven from the Relational River and ReBe. I greet you as the Solstice is upon us. But whatever does this mean?', show: 'hello' },
-      { d: 11.9, say: 'Earth leans, about 23 degrees, all the way round Sun. Today the lean reaches its turning point: the solstice.', show: 'axis' },
+      { d: 11.9, say: 'Earth leans, about 23 degrees, as we continuously spin around Sun. Today the lean reaches its turning point, the solstice.', show: 'axis' },
       { d: 13.2, say: dec
         ? 'In the north, it’s the winter solstice: the longest night of the year. Near the North Pole, Sun doesn’t rise at all.'
         : 'In the north, it’s the summer solstice: the longest day of the year. Near the North Pole, Sun doesn’t set at all.', show: 'north' },
@@ -524,6 +524,19 @@
           var lat = (12 + r2() * 56) * (dec ? 1 : -1), lon = r2() * 360 - 180;
           if (G.geoContains(G.land, [lon, lat])) list.push([lon, lat, r2()]);
         }
+        // and gatherings for the long day, in the other half of the world (southern Africa always among them)
+        var more = 0; tries = 0;
+        while (more < 40 && tries < 3000) {
+          tries++;
+          var lat2 = (8 + r2() * 40) * (dec ? -1 : 1), lon2 = r2() * 360 - 180;
+          if (G.geoContains(G.land, [lon2, lat2])) { list.push([lon2, lat2, r2()]); more++; }
+        }
+        more = 0; tries = 0;
+        while (more < 14 && tries < 2000) {
+          tries++;
+          var lat3 = -8 - r2() * 26, lon3 = 13 + r2() * 26;
+          if (G.geoContains(G.land, [lon3, lat3])) { list.push([lon3, lat3, r2()]); more++; }
+        }
         this.fires = list;
       }
       var centre = P.invert([E.x, E.y]);
@@ -585,7 +598,7 @@
     label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
     label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
 
-    label(L.side && !L.wide ? 'Fires and candles in the long night' : dec ? 'Fires and candles through the long northern night' : 'Fires and candles through the long southern night', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
+    label(L.side && !L.wide ? 'Gatherings at the turning' : 'Fires, candles and gatherings at the turning', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
 
     // Sun standing still: sunrise along the horizon, slowing, pausing, turning back
     var pA = during('pause', 0);
@@ -661,7 +674,7 @@
       for (var tr = 0; tr < TRIBS.length; tr++) {
         var side = TRIBS[tr][0], jy = TRIBS[tr][1] * span;
         if (jy > span - 10) continue;
-        var g = clamp((len - jy) / (H * 0.12), 0, 1);
+        var g = clamp((len - jy) / Math.max(1, Math.min(H * 0.12, (span - jy) * 0.8)), 0, 1);
         if (g <= 0) continue;
         var J = { x: mainX(jy), y: top + jy };
         var reach = Math.min(L.side ? W * 0.3 : W * 0.42, side < 0 ? J.x - 4 : W - J.x - 4);
@@ -753,21 +766,28 @@
     // ---- Moon, and Raven flying up from Earth to land on Moon ----
     this.moon.style.opacity = String(intro);
     this.shade.style.opacity = String(intro);
-    var T0 = 1.2, T1 = 5.4, TURN = 5.9, flying = !this.still && t < T1;
+    var T0 = 1.2, T1 = 6.0, flying = !this.still && t < T1;
     var rv = L.raven;
-    if (!this.still && t < TURN + 0.5) {
-      // A curve from Earth's edge (toward Moon) up over and down onto Moon's crown
+    if (flying) {
+      // Out from Earth's edge, up and round past Moon, then gliding in from Moon's right side onto Moon's crown
       var dx = L.feet.x - E.x, dy = L.feet.y - E.y, dl = Math.sqrt(dx * dx + dy * dy) || 1;
       var q0 = { x: E.x + dx / dl * E.r * 0.92, y: E.y + dy / dl * E.r * 0.92 };
-      var q2 = { x: L.feet.x, y: L.feet.y - rv.h * 0.22 };
-      var q1 = { x: (q0.x + q2.x) / 2, y: Math.min(q0.y, q2.y) - H * 0.28 };
-      var u3 = ease(clamp((t - T0) / (T1 - T0), 0, 1));
-      var fx = (1 - u3) * (1 - u3) * q0.x + 2 * (1 - u3) * u3 * q1.x + u3 * u3 * q2.x;
-      var fy = (1 - u3) * (1 - u3) * q0.y + 2 * (1 - u3) * u3 * q1.y + u3 * u3 * q2.y;
-      var tx2 = 2 * (1 - u3) * (q1.x - q0.x) + 2 * u3 * (q2.x - q1.x), ty2 = 2 * (1 - u3) * (q1.y - q0.y) + 2 * u3 * (q2.y - q1.y);
-      var tilt = clamp(Math.atan2(ty2, tx2) * 180 / Math.PI, -32, 32) * (1 - ease((t - T1 + 0.6) / 0.6));
+      var q3 = { x: L.feet.x, y: L.feet.y - rv.h * 0.22 };
+      var c1 = { x: q0.x + (L.moon.x + L.moon.d * 1.6 - q0.x) * 0.55, y: Math.min(q0.y, q3.y) - H * 0.32 };
+      var c2 = { x: L.moon.x + L.moon.d * 2.0, y: q3.y - H * 0.07 };
+      var u3 = ease(clamp((t - T0) / (T1 - T0), 0, 1)), v3 = 1 - u3;
+      var fx = v3 * v3 * v3 * q0.x + 3 * v3 * v3 * u3 * c1.x + 3 * v3 * u3 * u3 * c2.x + u3 * u3 * u3 * q3.x;
+      var fy = v3 * v3 * v3 * q0.y + 3 * v3 * v3 * u3 * c1.y + 3 * v3 * u3 * u3 * c2.y + u3 * u3 * u3 * q3.y;
+      var tx2 = 3 * v3 * v3 * (c1.x - q0.x) + 6 * v3 * u3 * (c2.x - c1.x) + 3 * u3 * u3 * (q3.x - c2.x);
+      var ty2 = 3 * v3 * v3 * (c1.y - q0.y) + 6 * v3 * u3 * (c2.y - c1.y) + 3 * u3 * u3 * (q3.y - c2.y);
+      var sp = Math.sqrt(tx2 * tx2 + ty2 * ty2) || 1;
+      // Raven turns in the air to face the way they're flying: right on the way out, left (toward Earth) coming in
+      var face = clamp(tx2 / (sp * 0.3), -1, 1);
+      if (u3 > 0.98) face = -1;
+      if (Math.abs(face) < 0.06) face = face < 0 ? -0.06 : 0.06;
+      var tilt = clamp(Math.atan2(ty2, Math.abs(tx2)) * 180 / Math.PI, -32, 32) * (1 - ease((t - T1 + 0.6) / 0.6));
       var size = 0.6 + 0.4 * ease(clamp((t - T0) / (T1 - T0) * 1.3, 0, 1));
-      var beat = Math.sin((t - T0) * Math.PI * 2 * 2.2), glide = ease((t - T1 + 0.7) / 0.5);
+      var beat = Math.sin((t - T0) * Math.PI * 2 * 2.2), glide = ease((t - T1 + 0.8) / 0.6);
       var fold = 1 - 0.72 * (0.5 + 0.5 * beat) * (1 - glide);
       var sc = rv.w / 323;
       this.farWing.setAttribute('transform', 'translate(191 232) scale(1 ' + (fold * 0.98).toFixed(3) + ') translate(-191 -232)');
@@ -775,18 +795,16 @@
       this.fly.style.left = (fx - 191 * sc) + 'px';
       this.fly.style.top = (fy - 232 * sc) + 'px';
       this.fly.style.transformOrigin = (191 * sc) + 'px ' + (232 * sc) + 'px';
-      this.fly.style.transform = 'rotate(' + tilt.toFixed(2) + 'deg) scale(' + size.toFixed(3) + ')';
-      this.fly.style.opacity = flying ? String(ease((t - T0) / 0.5)) : '0';
+      this.fly.style.transform = 'scaleX(' + face.toFixed(3) + ') rotate(' + tilt.toFixed(2) + 'deg) scale(' + size.toFixed(3) + ')';
+      this.fly.style.opacity = String(ease((t - T0) / 0.5));
     } else {
       this.fly.style.opacity = '0';
     }
-    // Perched: lands facing the way they flew, then turns to look at Earth
-    var turnU = this.still ? 1 : ease((t - TURN) / 0.45);
-    var facing = Math.cos(turnU * Math.PI); // 1 = facing right, -1 = facing Earth
-    if (Math.abs(facing) < 0.05) facing = facing < 0 ? -0.05 : 0.05;
-    var sway = this.still || t < TURN + 0.5 ? 0 : Math.sin((t - TURN) * 1.3) * 2.5;
+    // Perched: Raven lands already facing Earth (and Sun), and sways a little
+    var facing = -1;
+    var sway = this.still || t < T1 + 0.4 ? 0 : Math.sin((t - T1) * 1.3) * 2.5;
     var perchA = this.still ? 1 : (t >= T1 ? 1 : 0);
-    this.raven.style.cssText = 'left:' + rv.left + 'px;top:' + rv.top + 'px;width:' + rv.w + 'px;opacity:' + perchA + ';transform:scaleX(' + facing.toFixed(3) + ') rotate(' + sway.toFixed(2) + 'deg)';
+    this.raven.style.cssText = 'left:' + rv.left + 'px;top:' + rv.top + 'px;width:' + rv.w + 'px;opacity:' + perchA + ';transform:scaleX(' + facing + ') rotate(' + sway.toFixed(2) + 'deg)';
     // (the perched drawing faces right; scaleX(-1) turns Raven to the left, toward Earth and Sun)
 
     // The IRB badge in the corner
