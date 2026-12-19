@@ -456,6 +456,16 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Ecotone Shift",
+  "place": "Online, a free monthly guide",
+  "text": "A monthly guide by Maëlys Renaud to, in her words, “where to be at the edge of capital, systems change and the living world”: events, courses, programs and open calls (grants, fellowships, retreats), with a short note from the field. The name comes from ecology: an ecotone is where two ecosystems meet, “usually where life is densest”, and many ideas for regeneration grow where fields meet, like capital and ecology, or design and governance. Her aim is to put scattered events and calls side by side, “so the people doing this work can find them, and each other.”",
+  "theme": "Economies that work with life",
+  "k": "money",
+  "href": "https://ecotoneshift.substack.com/",
+  "founder": "Written by Maëlys Renaud",
+  "shaped": False
+ },
+ {
   "name": "Tonkin Lab",
   "place": "University of Canterbury, Christchurch, New Zealand",
   "text": "An ecology research group doing, in their own words, “biodiversity science for a changing world”. They study how rivers and the communities of life within them vary across space and time, how they resist and recover from change, and how they might look in the future, from how seasonality shapes biodiversity to forecasting how river life responds to changing flows. Their work suggests keeping a river’s floods is especially important. Jono also writes Predirections, a newsletter on climate, biodiversity and water: “predictions, redirections, adaptations”.",
