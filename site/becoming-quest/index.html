@@ -143,6 +143,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .crossed{display:flex;align-items:center;gap:12px;margin:8px 0 0;font-style:italic;overflow:hidden}
 .crossed .flyby{width:60px;height:30px;flex:0 0 auto;animation:flyby 2.4s ease-out both}
 @keyframes flyby{from{transform:translateX(-120px) translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.levels.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:12px 0 0}
+.rebejoin{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.rebeway{margin:14px 0;padding:14px 18px;border-radius:16px 12px 18px 14px;border:1px solid rgba(159,211,220,.55);background:rgba(159,211,220,.08)}
+.rebeway ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.rebeway li{line-height:1.5}
+.rebeway .where{display:block;font-size:14px;font-style:italic;opacity:.85}
 .lvl .start{display:inline-block;align-self:flex-start;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#E8C77A;color:#2F2B28;border-radius:10px;padding:2px 8px;margin-bottom:4px}
 .moonstops{list-style:none;margin:10px 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .mstop{border-left:3px solid rgba(232,199,122,.5);padding-left:12px}
@@ -207,6 +213,19 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 </sc-if>
 <sc-if value="{{justCrossed}}" hint-placeholder-val="{{ false }}"><div class="crossed" role="status"><svg class="flyby" viewBox="0 0 60 30" aria-hidden="true"><path d="M2 18 C14 6 24 6 30 16 C36 6 46 6 58 18 C46 12 38 14 30 22 C22 14 14 12 2 18 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".6" stroke-width=".8"/></svg><p>You’ve crossed in. Welcome to the quest.</p></div></sc-if>
 <h2 class="h2" style="margin-top: 8px">Choose your quest</h2>
+<div class="card ways" id="ways">
+<p class="kick">Two ways to quest</p>
+<div class="raven"><span class="who">Raven</span><p>You can quest here on the River, or with ReBe too, IRB’s new app, a portal to the present. Including ReBe makes the quest much more engaging with the world at large: it goes out the door with you, to make pictures with the Beings around you, keep the sound of a winter dawn, find Moon and Moon’s companions in the night sky, and meet who else lives where you rest. And everyone on the quest is warmly invited to be one of ReBe’s first testers.</p></div>
+<div class="levels two" role="group" aria-label="How would you like to quest?">
+<button type="button" class="lvl pick" aria-pressed="{{wayRebe}}" onClick="{{pickRebe}}"><span class="start">Most alive</span><b>With ReBe too</b><span class="small">The River and the app together: several of the quest’s experiences happen in ReBe, out in the world, wherever you are. You’ll also be helping to shape ReBe as an early tester.</span></button>
+<button type="button" class="lvl pick" aria-pressed="{{wayRiver}}" onClick="{{pickRiver}}"><b>On the River only</b><span class="small">Everything in the quest works here on the website alone. You can add ReBe any time.</span></button>
+</div>
+<sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}">
+<p class="p" style="margin-top: 12px">Wonderful. ReBe is in early testing, so you’ll be among the first to try it, and what you notice, what delights you and what confuses you, will help it grow. On an iPhone, join through Apple’s TestFlight: tap below, install TestFlight if you don’t have it, then ReBe. On Android, write to us and we’ll send you the test app. Each quest below now shows its ReBe experiences.</p>
+<div class="rebejoin"><a class="btn solid" style="text-decoration: none; display: inline-flex; align-items: center" href="https://testflight.apple.com/join/bwKDgRyZ" target="_blank" rel="noopener">Test ReBe on iPhone</a><a style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 600" href="mailto:info@instituteofrelationalbeing.org?subject=I%27d%20like%20to%20test%20ReBe%20on%20Android&amp;body=Hello!%20I%27m%20on%20the%20Becoming%20Quest%20and%20would%20like%20to%20test%20ReBe%20on%20Android.">On Android? Write to us</a></div>
+<p class="small" style="margin-top: 8px">To share what you notice: in TestFlight, make a screenshot in ReBe and tap “Share Beta Feedback”, or write to <a href="mailto:info@instituteofrelationalbeing.org?subject=ReBe%20feedback%20from%20the%20Becoming%20Quest">info@instituteofrelationalbeing.org</a>. ReBe keeps what you make on your phone unless you choose to share it.</p>
+</sc-if>
+</div>
 <div class="levels">
 <button type="button" class="lvl pick" aria-pressed="{{rippleOn}}" onClick="{{goRipple}}"><span class="start">Start here</span><b>A Ripple</b><span class="small">A small quest of three feathers: one out there, one hidden on the River, one within. Then a becoming card worth sending. About fifteen minutes, or as long as you like.</span><span class="go">{{rippleGo}}</span></button>
 <button type="button" class="lvl pick" aria-pressed="{{moonOn}}" onClick="{{goMoon}}"><b>A Moon Quest</b><span class="small">One Moon cycle, from the Full Moon on 23 December to the Full Moon on 22 January: five Moon moments, each with one small practice outside, and a glance at Moon each night.</span><span class="go">{{moonGo}}</span></button>
@@ -234,6 +253,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="card" id="ripple">
 <p class="kick">A Ripple · {{rqCount}} of 3 feathers</p>
 <div class="raven"><span class="who">Raven</span><p>Three feathers are waiting for you: one out there, one hidden somewhere on the River, and one within. Gather them in any order. When all three are yours, I’ll help you make a becoming card.</p></div>
+<sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · three more feathers, if you like</p><ul><li><b>Make a picture with the Being you found.</b> ReBe’s first invitation is a single picture made together with one Being. Make yours with the Being from Feather one. <span class="where">In ReBe: the invitation on Base</span></li><li><b>Meet who else lives with you.</b> Wherever you rest, meet one neighbor within about ten feet, by sight, by sound or from memory, and start your circle. <span class="where">In ReBe: Beings, then Who else lives with you?</span></li><li><b>Meet a newcomer.</b> A Being near you who arrived from far away, and is still becoming part of this place, like all of us. <span class="where">In ReBe: Beings, then Meet a newcomer</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
 <ol class="feathers">
 <li class="{{f1Cls}}">
 <div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather one · Out there</h3><span class="st">{{f1St}}</span></div>
@@ -290,6 +310,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="card" id="moon">
 <p class="kick">A Moon Quest · Full Moon to Full Moon</p>
 <div class="raven"><span class="who">Raven</span><p>One whole Moon cycle, from the Full Moon just after the Solstice to the first Full Moon of the new year. Five Moon moments, each with a small practice outside. In between, glance up and find Moon each night, if you can. Moon is the guide; I just keep the time.</p></div>
+<sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · Moon in your pocket</p><ul><li><b>The same five Moon moments.</b> This Moon Quest lives in ReBe too, on Moon’s page, each moment opening a day before. <span class="where">In ReBe: Moon</span></li><li><b>Making with Moon.</b> At the Full Moon and the New Moon: paper, a pen, three breaths with Moon, and an Eco-Selfie with whoever keeps you company. <span class="where">In ReBe: Moon</span></li><li><b>Find Moon’s companions.</b> Hold up your phone to the night sky to find Moon, the planets and the constellations nearby, then lower it and simply look. <span class="where">In ReBe: the cosmos, then Cosmic Companions & Constellation Viewer</span></li><li><b>Keep a winter dawn chorus.</b> Once this Moon, rise before first light and keep up to eleven minutes of who is singing. <span class="where">In ReBe: Dawn Chorus</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
 <ol class="moonstops">
 <sc-for list="{{moonStops}}" as="m" hint-placeholder-count="5"><li class="{{m.cls}}">
 <div class="fh"><span class="mdisc" style="--lit: {{m.lit}}; --dir: {{m.dir}}" aria-hidden="true"></span><h3 class="h3">{{m.name}} · {{m.title}}</h3><span class="st">{{m.when}}</span></div>
@@ -313,6 +334,8 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 
 <sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}">
 <div class="raven"><span class="who">Raven</span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
+<sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · a voyage out into the world</p><ul><li><b>A Sit Spot through the turning.</b> Choose one place and return for 30 days. Each visit adds a picture, and at the end ReBe weaves them into a timelapse of your place turning toward spring. <span class="where">In ReBe: Sit Spot</span></li><li><b>A 5-in-5.</b> Five pictures with five Beings in five minutes, woven into an Eco-Selfie collage. <span class="where">In ReBe: 5-in-5</span></li><li><b>Beings on the move, Beings budding.</b> As the Equinox nears, keep a lookout for the travelers arriving and the first buds near you. <span class="where">In ReBe: Beings, then Keep a lookout</span></li><li><b>Who else lives with you?</b> Come back to your circle of neighbors at different hours, and watch it grow through the season. <span class="where">In ReBe: Beings</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
+
 <ul class="seeds how">
 <li><b>Visit {{nwWord}} waters on the River.</b> At each one, I’ll be waiting at the bottom of the page with a question about becoming.</li>
 <li><b>Gather a seed at each:</b> a line, something you noticed outside, a Being you met.</li>
@@ -403,16 +426,18 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{flowSend}}">Let it flow</button><span class="small" role="status">{{flowNote}}</span></div>
 <p class="small" style="margin-top: 8px">Anyone can hide a line with ×, and it goes at once until IRB has looked.</p>
 </div>
+<sc-if value="{{wayNotRebe}}" hint-placeholder-val="{{ true }}">
 <div class="card rebe" id="rebe">
 <p class="kick">Quest with ReBe too</p>
 <h2 class="h2">ReBe, a portal to the present</h2>
-<p class="p">ReBe is a small app from the Institute of Relational Being for making pictures with the Beings around you: Eco-Selfies, a Sit Spot, the Dawn Chorus and Making with Moon. It is in early testing, and a few questers testing it alongside the Moon Quest would be a real gift.</p>
+<p class="p">ReBe is a small app from the Institute of Relational Being for making pictures with the Beings around you: Eco-Selfies, a Sit Spot, the Dawn Chorus and Making with Moon. It is in early testing, and every quester is warmly invited to test it. Adding ReBe brings several of the quest’s experiences out into the world with you: <button type="button" class="link" onClick="{{pickRebe}}">quest with ReBe too</button>.</p>
 <p class="p">On an iPhone, join through Apple’s TestFlight: tap below, install TestFlight if you don’t have it, then ReBe. On Android, write to us and we’ll send you the test app.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <a class="btn" style="text-decoration: none; display: inline-flex; align-items: center" href="https://testflight.apple.com/join/bwKDgRyZ" target="_blank" rel="noopener">Test ReBe on iPhone</a>
 <a style="min-height: 44px; display: inline-flex; align-items: center; font-weight: 600" href="mailto:info@instituteofrelationalbeing.org?subject=I%27d%20like%20to%20test%20ReBe%20on%20Android&amp;body=Hello!%20I%27m%20on%20the%20Becoming%20Quest%20and%20would%20like%20to%20test%20ReBe%20on%20Android.">On Android? Write to us</a>
 </div>
 </div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
@@ -453,6 +478,7 @@ class Component extends DCLogic {
       stop: '', draft: '', frame: st.piece ? (st.piece.frame || 0) : 0, weaveText: st.piece ? st.piece.t : '', woven: !!(st.piece && st.piece.t), weaveNote: '', inviteNote: '',
       wishText: '', wishName: '', share: 'private', hp: '', wishNote: '', wishSent: !!st.wished, t0: Date.now(),
       cp: Object.assign({}, st.compass || {}), cpOpen: !st.compass, cpNote: '', ideaText: '', ideaName: '', ideaNote: '', ideaSent: false,
+      way: (function () { try { return localStorage.getItem('rr.quest.way') || ''; } catch (x) { return ''; } })(),
       justCrossed: false, cpVisible: false, mdraft: {}, mnote: {}, lines: [], linesLoaded: false, linesFailed: false, flowText: '', flowNote: '' };
   }
   componentDidMount() {
@@ -588,6 +614,9 @@ class Component extends DCLogic {
       savePicture: function () { if (Q) { Q.saveCardPicture(self.cardData(), function (t) { self.setState({ cardNote: t }); }); } },
       soonLine: days <= 1 ? 'Just one more night. Raven is already stretching their wings.' : 'In ' + days + ' days, at the Solstice, Raven will open the quest. You’re warmly invited, and so is anyone you’d like to bring along.',
       copyInvite: function () { copy(LINK, 'Link copied, ready to share.', 'inviteNote'); }, inviteNote: s.inviteNote,
+      wayRebe: s.way === 'rebe' ? 'true' : 'false', wayRiver: s.way === 'river' ? 'true' : 'false', wayIsRebe: s.way === 'rebe', wayNotRebe: s.way !== 'rebe',
+      pickRebe: function () { try { localStorage.setItem('rr.quest.way', 'rebe'); } catch (x) {} self.setState({ way: 'rebe' }); setTimeout(function () { var el = document.getElementById('ways'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} } }, 60); },
+      pickRiver: function () { try { localStorage.setItem('rr.quest.way', 'river'); } catch (x) {} self.setState({ way: 'river' }); },
       rippleOn: s.tab === 'ripple' ? 'true' : 'false', voyageOn: s.tab === 'voyage' ? 'true' : 'false',
       rippleGo: n === 3 ? 'Three feathers gathered ✓' : n ? n + ' of 3 feathers · continue' : 'Begin the Ripple',
       voyageGo: began ? got.length + ' of ' + NW + ' seeds · continue' : 'Set out on the Voyage',
