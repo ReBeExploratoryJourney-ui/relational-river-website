@@ -20,7 +20,7 @@
 <script>
 (function () {
   var film = /[?&]film=1/.test(location.search);
-  RRSolstice.show({ page: true, film: film, ready: function () { window.__solsticeReady = true; } });
+  RRSolstice.show({ page: true, film: film, short: /[?&]short=1/.test(location.search), ready: function () { window.__solsticeReady = true; } });
 })();
 </script>
 </body>

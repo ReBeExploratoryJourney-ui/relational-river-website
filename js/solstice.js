@@ -82,11 +82,11 @@
   }
 
   // ---- What Raven says, a few words at a time ----
-  function beatsFor(turn, film) {
+  function beatsFor(turn, film, short) {
     var dec = turn.kind === 'dec';
     var north = dec ? 'winter' : 'summer', south = dec ? 'summer' : 'winter';
     var w = whenLine(turn, film);
-    return [
+    var all = [
       { d: 23.7, say: 'Good present to you, being of the human variety. I am Raven from the Relational River and ReBe. I greet you as the Solstice is upon us. But whatever does this mean?', show: 'hello' },
       { d: 11.9, say: 'Earth leans, about 23 degrees, as we continuously spin around Sun. Today the lean reaches its turning point, the solstice.', show: 'axis' },
       { d: 13.2, say: dec
@@ -109,7 +109,15 @@
       { d: 20.4, say: 'It is a place to wander at your own pace: to slow down, to meet the Beings you live among, and to find others who care and wish to be of service to mutual flourishing for all life.' },
       { d: 15.5, say: 'This Solstice, the River offers a Becoming Quest ~ a few small gestures to explore as gently or as deeply as you wish. Will you join me?', show: 'invite' },
       { d: 13, say: '', show: 'badge' }
-    ].map(function (b) { b.north = north; b.south = south; return b; });
+    ];
+    // The short film (about 1:15, for Reels, Stories and WhatsApp): the greeting, the lean, the gatherings and the
+    // invitation, with the River flowing in under the invitation; the same recorded words, so the timings follow them
+    if (short) {
+      var keep = { hello: 22.6, axis: 11.9, fires: 15.6, invite: 14.4, badge: 11 };
+      all = all.filter(function (b) { return keep[b.show] != null; });
+      all.forEach(function (b) { b.d = keep[b.show]; if (b.show === 'invite') b.show = 'river'; });
+    }
+    return all.map(function (b) { b.north = north; b.south = south; return b; });
   }
 
   // ---- Small helpers ----
@@ -177,7 +185,7 @@
     this.still = !this.film && reduceMotion();
     this.page = !!opts.page;
     this.turn = opts.turn;
-    this.beats = beatsFor(this.turn, this.film);
+    this.beats = beatsFor(this.turn, this.film, this.film && !!opts.short);
     this.total = 0;
     this.starts = this.beats.map(function (b) { var s = self.total; self.total += b.d; return s; });
     this.t = 0;
@@ -573,7 +581,10 @@
       ctx.textAlign = 'left';
       ctx.fillText('23.4°', E.x + (lean > 0 ? 1 : -1) * ext * 0.24 - (lean > 0 ? 0 : fsz * 2.6), E.y - ext * 1.0);
       ctx.fillStyle = 'rgba(255,236,190,.9)';
-      ctx.fillText('← Sunlight', Math.max(12, E.x - E.r * 1.95), E.y);
+      // where Earth leaves no room at the side (tall phone screens), the label sits just below Earth, to the left
+      var sunW = ctx.measureText('← Sunlight').width;
+      if (E.x - E.r * 1.06 > sunW + 24) ctx.fillText('← Sunlight', Math.max(12, E.x - E.r * 1.95), E.y);
+      else ctx.fillText('← Sunlight', 12, E.y + E.r * 1.1);
       ctx.restore();
     }
     // Labels for the two halves
@@ -1041,7 +1052,7 @@
     var turn = opts.turn || (opts.film ? turnNear(now) : nextTurn(now));
     loadGeo(!!opts.film, function () {
       // the film waits for Earth's imagery; on the website the globe shows at once and fills in when it arrives
-      var go = function () { shown = new Moment({ turn: turn, film: opts.film, page: opts.page }); if (opts.ready) opts.ready(shown); };
+      var go = function () { shown = new Moment({ turn: turn, film: opts.film, short: opts.short, page: opts.page }); if (opts.ready) opts.ready(shown); };
       if (opts.film) loadTextures(true, go); else { loadTextures(false, function () { if (shown && !shown.closed) shown.draw(); }); go(); }
     });
   }
