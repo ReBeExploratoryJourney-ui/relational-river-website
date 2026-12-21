@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .tab[aria-selected="true"]{background:#E8C77A;color:#1B1A33;border-color:#E8C77A}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(239,230,210,.18);border-radius:18px 14px 20px 16px;padding:22px 22px;margin:0 0 20px}
 .raven{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
-.raven .who{flex:0 0 auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3DC;padding-top:4px}
+.raven .who{flex:0 0 auto;width:36px;height:36px;padding-top:0;margin-top:-4px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(232,199,122,.75),0 0 10px rgba(159,211,220,.35)}.raven .who svg{width:100%;height:100%;display:block}
 .raven p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55}
 .btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
 .btn.solid{background:#EFE6D2;color:#1B1A33}
@@ -161,7 +161,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 
 <sc-if value="{{atPostcard}}" hint-placeholder-val="{{ true }}">
 <div class="card">
-<div class="raven"><span class="who">Raven</span><p>I don’t know how we get there. Nobody does, and that’s the doorway. Imagine it’s some years from now, and something went right. Write a postcard home, to someone living today. Begin with what you can see from where you are.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>I don’t know how we get there. Nobody does, and that’s the doorway. Imagine it’s some years from now, and something went right. Write a postcard home, to someone living today. Begin with what you can see from where you are.</p></div>
 <sc-if value="{{pcEditing}}" hint-placeholder-val="{{ true }}">
 <label class="small" for="pc" style="display: block; margin-bottom: 6px">Your postcard (it stays on this device)</label>
 <textarea id="pc" class="field" maxlength="900" value="{{pcText}}" onChange="{{pcType}}" placeholder="From the bridge I can see the river running clear again…"></textarea>
@@ -179,7 +179,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 
 <sc-if value="{{atVoyage}}" hint-placeholder-val="{{ false }}">
 <div class="card">
-<div class="raven"><span class="who">Raven</span><p>This map would live in your Boat for a season. Seven waters, seven questions. At each, gather a seed: a line, something you noticed outside, a Being you met. There’s no order and no hurry. When the map is full, we’ll weave a route map of your own.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>This map would live in your Boat for a season. Seven waters, seven questions. At each, gather a seed: a line, something you noticed outside, a Being you met. There’s no order and no hurry. When the map is full, we’ll weave a route map of your own.</p></div>
 <div class="map" role="group" aria-label="Your Thrutopian route map">
 <svg class="desk" viewBox="0 0 1000 600" aria-hidden="true" preserveAspectRatio="none"><path d="M100 120 C180 160 220 200 260 228 S180 380 200 432 S380 380 440 348 S560 460 620 480 S700 300 700 240 S800 120 860 96 S920 300 880 396" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path><g fill="none" stroke="#7A5A3E" stroke-width="1.5" opacity="0.5"><circle cx="70" cy="530" r="34"></circle><path d="M70 490 L70 570 M30 530 L110 530"></path></g><text x="70" y="484" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#7A5A3E">N</text></svg><svg class="mob" viewBox="0 0 600 750" aria-hidden="true" preserveAspectRatio="none"><path d="M108 60 C200 70 320 100 372 135 S180 200 132 240 S330 300 396 345 S200 410 144 450 S330 500 384 548 S200 610 144 645 S400 700 480 690" fill="none" stroke="#7A5A3E" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"></path></svg>
 <sc-for list="{{stops}}" as="s" hint-placeholder-count="7"><button type="button" class="{{s.cls}}" style="--x: {{s.x}}%; --y: {{s.y}}%; --mx: {{s.mx}}%; --my: {{s.my}}%" aria-pressed="{{s.on}}" aria-label="{{s.aria}}" onClick="{{s.open}}"><i></i><span>{{s.name}}</span></button></sc-for>
@@ -190,7 +190,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="card stopcard">
 <p class="kick">{{stopKick}}</p>
 <h3 class="h3">{{stopTitle}}</h3>
-<div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>{{stopAsk}}</p></div>
 <label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from this water</label>
 <textarea id="seed" class="field short" maxlength="400" value="{{stopSeed}}" onChange="{{seedType}}" placeholder="A line, a noticing, a Being you met…"></textarea>
 <div class="row" style="margin-top: 10px"><button type="button" class="btn solid" onClick="{{seedKeep}}">Gather this seed</button><a class="small" href="{{stopHref}}">Visit {{stopName}} on the River</a></div>
@@ -204,7 +204,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{hasSeeds}}" hint-placeholder-val="{{ false }}"><ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="2"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul></sc-if>
 <p class="small" style="margin: 0 0 8px">Choose a frame:</p>
 <div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
-<div class="raven"><span class="who">Raven</span><p>{{frameRaven}}</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>{{frameRaven}}</p></div>
 <label class="small" for="weave" style="display: block; margin-bottom: 6px">Your Thrutopian piece (you write it; I only ask questions)</label>
 <textarea id="weave" class="field" style="min-height: 180px" maxlength="6000" value="{{weaveText}}" onChange="{{weaveType}}" placeholder="Begin in a moment we would recognise today…"></textarea>
 <div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Find the treasure</button><span class="small">{{weaveNote}}</span></div>
@@ -218,7 +218,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 
 <sc-if value="{{atCrew}}" hint-placeholder-val="{{ false }}">
 <div class="card">
-<div class="raven"><span class="who">Raven</span><p>Some stories want more than one pair of hands. Anyone could raise a crew from the Harbour, where Boats moor to meet. I’d help the crew find its roles, keep a shared logbook, and remind you, gently, when the season is turning.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>Some stories want more than one pair of hands. Anyone could raise a crew from the Harbour, where Boats moor to meet. I’d help the crew find its roles, keep a shared logbook, and remind you, gently, when the season is turning.</p></div>
 <h2 class="h2">The call-out</h2>
 <div class="callout"><p class="k">A crew is forming · Thrutopian Crew Voyage</p><h3>Seeking two to five fellow travellers</h3><p style="margin: 0 0 8px; line-height: 1.55">{{crewCall}}</p><p style="margin: 0; font-size: 14px; line-height: 1.5">Begins at the Winter Solstice, and lands at the Spring Equinox. No experience needed, only curiosity. Free, and open to everyone. Thrutopia: thrutopia.life</p></div>
 <div class="row" style="margin-top: 16px"><button type="button" class="btn" onClick="{{crewCopy}}">Copy the call-out text</button><span class="small" role="status">{{crewNote}}</span></div>
@@ -244,7 +244,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 
 <sc-if value="{{atAnthology}}" hint-placeholder-val="{{ false }}">
 <div class="card">
-<div class="raven"><span class="who">Raven</span><p>At each turning of the year, the River could gather what was offered, with care, and set it out for anyone to read.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>At each turning of the year, the River could gather what was offered, with care, and set it out for anyone to read.</p></div>
 <div class="cover"><span class="s">An anthology of route maps</span><span class="t">Flowing Through</span><span class="s">Winter Solstice 2026 · gathered on the Relational River</span><span class="small" style="margin-top: 16px">in honour of Thrutopia</span></div>
 <h2 class="h2">How the anthology might work</h2>
 <ul class="seeds">
@@ -333,7 +333,7 @@ class Component extends DCLogic {
 <script src="/js/boat-sync.js?v=f3184572"></script>
 <script src="/js/boat-looks.js?v=f5591d41"></script>
 <script src="/js/wyrd.js?v=9843b366"></script>
-<script src="/js/quest.js?v=b89b84d3"></script>
+<script src="/js/quest.js?v=3ff6b6da"></script>
 <script src="/js/help-near.js?v=c1195577"></script>
 <script src="/js/companion.js?v=94db6acc"></script>
 <script src="/js/name-links.js?v=bd3edd8a"></script>
@@ -344,7 +344,7 @@ class Component extends DCLogic {
 <script src="/js/season.js?v=146930ba"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
 <script src="/js/north.js?v=4150dfd3"></script>
-<script src="/js/solstice.js?v=51135010"></script>
+<script src="/js/solstice.js?v=4a0c02bc"></script>
 <script src="/js/river-runtime.js?v=eca4869f"></script>
 </body>
 </html>

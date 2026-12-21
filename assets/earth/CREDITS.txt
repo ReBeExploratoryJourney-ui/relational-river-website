@@ -1,8 +1,7 @@
-Earth imagery for "The Solstice, seen from Moon" (js/solstice.js)
+Earth imagery for "The Solstice, seen from Moon" (js/solstice.js). All NASA imagery, public domain.
 
-day-*.jpg     NASA Blue Marble (Visible Earth, NASA Earth Observatory). Public domain.
-              Copied from the three-globe examples (github.com/vasturiano/three-globe).
-clouds-*.jpg  A fair-weather cloud layer, from github.com/turban/webgl-earth (used in the globe.gl
-              examples). Its origin isn't stated there; it is believed to come from Tom Patterson's
-              Natural Earth III cloud textures (shadedrelief.com, free for any use). To confirm, or to
-              replace with NASA's Blue Marble cloud layer (public domain). Turned into a brightness layer here.
+day-*.jpg     NASA Blue Marble (NASA Earth Observatory / Visible Earth), via the three-globe examples
+              (github.com/vasturiano/three-globe).
+clouds-*.jpg  NASA Blue Marble cloud layer, via the earth-visualization package on npm ("bundled NASA
+              imagery (public domain)"), with its faintest haze set aside.
+night-*.jpg   NASA Earth at Night (Black Marble) city lights, via the three-globe examples.

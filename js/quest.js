@@ -128,7 +128,7 @@
     var n = Object.keys(s.seeds).filter(function (q) { return s.seeds[q] && s.seeds[q].t; }).length;
     note = document.createElement('div'); note.className = 'tq-note'; note.setAttribute('role', 'dialog'); note.setAttribute('aria-modal', 'false'); note.setAttribute('aria-label', 'Raven’s question at ' + st.name);
     note.innerHTML = '<p class="k">The Becoming Quest · ' + esc(st.name) + '</p>' +
-      '<p class="s" style="margin:0">Raven, perched nearby:</p><p class="q">' + esc(qtext) + '</p>' +
+      '<p class="s" style="margin:0;width:30px;height:30px" role="img" aria-label="Raven asks">' + RAVEN + '</p><p class="q">' + esc(qtext) + '</p>' +
       '<p class="s" style="margin:-4px 0 10px"><button type="button" data-tq="depth" style="min-height:36px;padding:4px 12px;font-weight:500;font-size:14px">' + (dv === 'deep' ? 'A gentler question, please' : 'A deeper question, please') + '</button></p>' +
       '<p class="s">If you can, head outside for a few minutes first, and find a Being nearby who is also becoming: a bud, a cloud, a creek, a sky. A line is plenty. It stays on your device' + (get(BKEY) ? ', and in Your Boat' : '') + '.</p>' +
       '<label for="tq-seed" class="s" style="display:block;margin-bottom:4px">Your seed from ' + esc(st.name) + '</label>' +

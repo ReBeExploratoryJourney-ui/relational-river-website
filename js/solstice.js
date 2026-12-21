@@ -200,7 +200,7 @@
       '<img class="rrs-corner" src="' + BADGE_IMG + '" alt="Institute of Relational Being">' +
       '<div class="rrs-when" aria-hidden="true" style="opacity:0"></div>' +
       '<div class="rrs-puffs"><span class="rrs-puff"></span><span class="rrs-puff"></span><span class="rrs-puff"></span></div>' +
-      '<div class="rrs-card"><p class="rrs-who">Raven</p><p class="rrs-say" aria-live="polite"></p></div>' +
+      '<div class="rrs-card" aria-label="Raven says"><p class="rrs-say" aria-live="polite"></p></div>' +
       '<div class="rrs-veil" aria-hidden="true"></div>' +
       '<div class="rrs-stage" aria-hidden="true"></div>' +
       '<div class="rrs-fin"></div>' +
@@ -367,7 +367,6 @@
     var c = L.card, cs = this.card.style;
     cs.right = c.right + 'px'; cs.width = c.width + 'px'; cs.bottom = c.bottom + 'px'; cs.left = 'auto'; cs.top = 'auto';
     this.sayEl.style.fontSize = fs + 'px';
-    this.card.querySelector('.rrs-who').style.fontSize = Math.max(11, fs * 0.6) + 'px';
     cs.padding = (fs * 0.85) + 'px ' + (fs * 1.1) + 'px ' + (fs * 0.95) + 'px';
     var rad = fs * 1.1;
     cs.borderRadius = rad + 'px ' + rad + 'px ' + (fs * 0.35) + 'px ' + rad + 'px'; // the corner nearest Raven tucks in
@@ -937,10 +936,10 @@
   ];
 
   // ---- Earth from space: NASA Blue Marble imagery, drawn onto the turning globe pixel by pixel ----
-  var TEX = { ready: false, failed: false, day: null, clouds: null, w: 0, h: 0 };
+  var TEX = { ready: false, failed: false, day: null, clouds: null, night: null, w: 0, h: 0 };
   function loadTextures(film, done) {
     if (TEX.ready || TEX.failed) return done();
-    var k = film ? '4k' : '2k', left = 2, imgs = {};
+    var k = film ? '4k' : '2k', left = 3, imgs = {};
     function got() {
       if (--left) return;
       try {
@@ -948,11 +947,12 @@
         var x = c.getContext('2d', { willReadFrequently: true });
         x.drawImage(imgs.day, 0, 0); TEX.day = x.getImageData(0, 0, c.width, c.height).data;
         x.clearRect(0, 0, c.width, c.height); x.drawImage(imgs.clouds, 0, 0, c.width, c.height); TEX.clouds = x.getImageData(0, 0, c.width, c.height).data;
+        x.clearRect(0, 0, c.width, c.height); x.drawImage(imgs.night, 0, 0, c.width, c.height); TEX.night = x.getImageData(0, 0, c.width, c.height).data;
         TEX.w = c.width; TEX.h = c.height; TEX.ready = true;
       } catch (e) { TEX.failed = true; }
       done();
     }
-    ['day', 'clouds'].forEach(function (n) {
+    ['day', 'clouds', 'night'].forEach(function (n) {
       var im = new Image(); imgs[n] = im;
       im.onload = got; im.onerror = function () { TEX.failed = true; got(); };
       im.src = '/assets/earth/' + n + '-' + k + '.jpg';
@@ -983,7 +983,7 @@
       return [Math.cos(phi) * Math.cos(lam), Math.cos(phi) * Math.sin(lam), Math.sin(phi)];
     }
     var cx = toGeo(1, 0, 0), cy = toGeo(0, 1, 0), cz = toGeo(0, 0, 1);
-    var N = this.eN, In = this.eIn, out = this.eImg.data, day = TEX.day, cl = TEX.clouds, TW = TEX.w, TH = TEX.h;
+    var N = this.eN, In = this.eIn, out = this.eImg.data, day = TEX.day, cl = TEX.clouds, nl = TEX.night, TW = TEX.w, TH = TEX.h;
     var drift = this.still ? 0 : t * 0.0009; // clouds drift a little on their own
     var TWO = 2 * Math.PI, n2 = S * S;
     for (var i = 0; i < n2; i++) {
@@ -1000,11 +1000,13 @@
       var sh = 0.55 + 0.45 * Math.max(0, lit); // gentle shading toward the edge of the day side
       var c = cl[ci] / 255 * 0.92;
       var r0 = day[ti] * (1 - c) + 255 * c, g0 = day[ti + 1] * (1 - c) + 255 * c, b0 = day[ti + 2] * (1 - c) + 255 * c;
-      var dayK = d * sh, nightK = (1 - d) * 0.07;
+      var dayK = d * sh, nightK = (1 - d) * 0.13; // the night side softly visible, as in moonlight
       var rim = 1 - vz; rim = rim * rim * rim; // a thin blue haze where we look through more air
-      out[o] = Math.min(255, r0 * (dayK + nightK) + 60 * rim * d);
-      out[o + 1] = Math.min(255, g0 * (dayK + nightK) + 110 * rim * d);
-      out[o + 2] = Math.min(255, b0 * (dayK + nightK) + 200 * rim * d + 10 * (1 - d));
+      // just the essence of city lights on the night side, dimmed where clouds pass over them
+      var city = (1 - d) * nl[ti] / 255 * (1 - c * 0.8) * 110;
+      out[o] = Math.min(255, r0 * (dayK + nightK) + 60 * rim * d + city);
+      out[o + 1] = Math.min(255, g0 * (dayK + nightK) + 110 * rim * d + city * 0.78);
+      out[o + 2] = Math.min(255, b0 * (dayK + nightK) * 1.08 + 200 * rim * d + 14 * (1 - d) + city * 0.45);
       out[o + 3] = 255;
     }
     this.eCtx.putImageData(this.eImg, 0, 0);

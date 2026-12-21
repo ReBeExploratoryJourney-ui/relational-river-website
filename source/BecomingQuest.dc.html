@@ -33,7 +33,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 .tab[aria-selected="true"]{background:#E8C77A;color:#1B1A33;border-color:#E8C77A}
 .card{background:rgba(255,255,255,.05);border:1px solid rgba(239,230,210,.18);border-radius:18px 14px 20px 16px;padding:22px 22px;margin:0 0 20px}
 .raven{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
-.raven .who{flex:0 0 auto;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9FD3DC;padding-top:4px}
+.raven .who{flex:0 0 auto;width:36px;height:36px;padding-top:0;margin-top:-4px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(232,199,122,.75),0 0 10px rgba(159,211,220,.35)}.raven .who svg{width:100%;height:100%;display:block}
 .raven p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.55}
 .btn{min-height:44px;padding:10px 18px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}
 .btn.solid{background:#EFE6D2;color:#1B1A33}
@@ -199,7 +199,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{showThreshold}}" hint-placeholder-val="{{ true }}">
 <div class="card threshold" id="threshold">
 <p class="kick">Before you choose · crossing in</p>
-<div class="raven"><span class="who">Raven</span><p>Every quest begins at a threshold. If you can, go outside or to a window as the light changes. Notice what you are leaving behind for a while, and take one slow breath. When you are ready, cross in.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>Every quest begins at a threshold. If you can, go outside or to a window as the light changes. Notice what you are leaving behind for a while, and take one slow breath. When you are ready, cross in.</p></div>
 <div class="row"><button type="button" class="btn solid" onClick="{{crossIn}}">I’m crossing in</button><button type="button" class="link" onClick="{{crossIn}}">Skip this</button></div>
 </div>
 </sc-if>
@@ -207,7 +207,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <h2 class="h2" style="margin-top: 8px">Choose your quest</h2>
 <div class="card ways" id="ways">
 <p class="kick">Two ways to quest</p>
-<div class="raven"><span class="who">Raven</span><p>You can quest here on the River, or with ReBe too, IRB’s new app, a portal to the present. Including ReBe makes the quest much more engaging with the world at large: it goes out the door with you, to make pictures with the Beings around you, keep the sound of a winter dawn, find Moon and Moon’s companions in the night sky, and meet who else lives where you rest. And everyone on the quest is warmly invited to be one of ReBe’s first testers.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>You can quest here on the River, or with ReBe too, IRB’s new app, a portal to the present. Including ReBe makes the quest much more engaging with the world at large: it goes out the door with you, to make pictures with the Beings around you, keep the sound of a winter dawn, find Moon and Moon’s companions in the night sky, and meet who else lives where you rest. And everyone on the quest is warmly invited to be one of ReBe’s first testers.</p></div>
 <div class="levels two" role="group" aria-label="How would you like to quest?">
 <button type="button" class="lvl pick" aria-pressed="{{wayRebe}}" onClick="{{pickRebe}}"><span class="start">Most alive</span><b>With ReBe too</b><span class="small">The River and the app together: several of the quest’s experiences happen in ReBe, out in the world, wherever you are. You’ll also be helping to shape ReBe as an early tester.</span></button>
 <button type="button" class="lvl pick" aria-pressed="{{wayRiver}}" onClick="{{pickRiver}}"><b>On the River only</b><span class="small">Everything in the quest works here on the website alone. You can add ReBe any time.</span></button>
@@ -229,12 +229,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <div class="card compass" id="compass">
 <p class="kick">Raven’s compass · optional</p>
 <sc-if value="{{cpAsking}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>Before you choose, a few questions, so I can suggest a way in that suits you. There are no right answers, and you can skip this.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>Before you choose, a few questions, so I can suggest a way in that suits you. There are no right answers, and you can skip this.</p></div>
 <sc-for list="{{cpQs}}" as="cq" hint-placeholder-count="5"><div class="cq"><p class="small cql">{{cq.q}}</p><div class="chips" role="group" aria-label="{{cq.q}}"><sc-for list="{{cq.opts}}" as="co" hint-placeholder-count="3"><button type="button" class="chip" aria-pressed="{{co.on}}" onClick="{{co.pick}}">{{co.label}}</button></sc-for></div></div></sc-for>
 <div class="row"><button type="button" class="btn solid" onClick="{{cpDone}}">Show me a way in</button><button type="button" class="link" onClick="{{cpSkip}}">Skip this</button><span class="small" role="status">{{cpNote}}</span></div>
 </sc-if>
 <sc-if value="{{cpShown}}" hint-placeholder-val="{{ false }}">
-<div class="raven"><span class="who">Raven</span><p>{{cpSays}}</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>{{cpSays}}</p></div>
 <ul class="seeds"><sc-for list="{{cpLines}}" as="cl" hint-placeholder-count="2"><li>{{cl.t}}</li></sc-for></ul>
 <div class="row"><button type="button" class="btn solid" onClick="{{cpGo}}">{{cpGoLabel}}</button><button type="button" class="link" onClick="{{cpAgain}}">Ask me again</button></div>
 </sc-if>
@@ -244,13 +244,13 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{atRipple}}" hint-placeholder-val="{{ true }}">
 <div class="card" id="ripple">
 <p class="kick">A Ripple · {{rqCount}} of 3 feathers</p>
-<div class="raven"><span class="who">Raven</span><p>Three feathers are waiting for you: one out there, one hidden somewhere on the River, and one within. Gather them in any order. When all three are yours, I’ll help you make a becoming card.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>Three feathers are waiting for you: one out there, one hidden somewhere on the River, and one within. Gather them in any order. When all three are yours, I’ll help you make a becoming card.</p></div>
 <sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · three more feathers, if you like</p><ul><li><b>Make a picture with the Being you found.</b> ReBe’s first invitation is a single picture made together with one Being. Make yours with the Being from Feather one. <span class="where">In ReBe: the invitation on Base</span></li><li><b>Meet who else lives with you.</b> Wherever you rest, meet one neighbor within about ten feet, by sight, by sound or from memory, and start your circle. <span class="where">In ReBe: Beings, then Who else lives with you?</span></li><li><b>Meet a newcomer.</b> A Being near you who arrived from far away, and is still becoming part of this place, like all of us. <span class="where">In ReBe: Beings, then Meet a newcomer</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
 <ol class="feathers">
 <li class="{{f1Cls}}">
 <div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather one · Out there</h3><span class="st">{{f1St}}</span></div>
 <sc-if value="{{f1Open}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>Go outside, or to the nearest window, or close your eyes and remember a place you love. Find a Being who is becoming something: a bud, a cloud, a puddle drying, a bird growing up. Stay with them a little while.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>Go outside, or to the nearest window, or close your eyes and remember a place you love. Find a Being who is becoming something: a bud, a cloud, a puddle drying, a bird growing up. Stay with them a little while.</p></div>
 <label class="small" for="rqWho" style="display: block; margin-bottom: 6px">Who did you find?</label>
 <input id="rqWho" class="field one" maxlength="120" value="{{rqWho}}" onChange="{{rqWhoType}}" placeholder="the old oak by the bus stop">
 <label class="small" for="rqWhat" style="display: block; margin: 10px 0 6px">What are they becoming?</label>
@@ -262,7 +262,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <li class="{{f2Cls}}">
 <div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather two · On the River</h3><span class="st">{{f2St}}</span></div>
 <sc-if value="{{f2Open}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>A riddle: “I am never the same two nights running, yet I keep faith with every tide. Find my water on the River, and look closely. I left a feather there.”</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>A riddle: “I am never the same two nights running, yet I keep faith with every tide. Find my water on the River, and look closely. I left a feather there.”</p></div>
 <div class="row"><button type="button" class="btn" onClick="{{hint1}}">A hint, please</button><button type="button" class="btn" onClick="{{hint2}}">Show me the way</button></div>
 <sc-if value="{{showHint1}}" hint-placeholder-val="{{ false }}"><p class="p hint">Look up, toward whoever pulls the tides.</p></sc-if>
 <sc-if value="{{showHint2}}" hint-placeholder-val="{{ false }}"><p class="p hint">It’s Moon. <a href="/moon">Go to Moon’s page</a>, and look for something glinting at the edge of the page. Tap it when you find it.</p></sc-if>
@@ -272,7 +272,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <li class="{{f3Cls}}">
 <div class="fh"><span class="fi" aria-hidden="true"></span><h3 class="h3">Feather three · Within</h3><span class="st">{{f3St}}</span></div>
 <sc-if value="{{f3Open}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>And you? Finish this, in a word or a page.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>And you? Finish this, in a word or a page.</p></div>
 <label class="small" for="rp" style="display: block; margin-bottom: 6px">This turning of the year, I am becoming…</label>
 <textarea id="rp" class="field" maxlength="1200" autocapitalize="none" value="{{rpText}}" onChange="{{rpType}}" placeholder="…a little slower, like the creek in winter"></textarea>
 <div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{f3Keep}}">Gather this feather</button><span class="small" role="status">{{f3Note}}</span></div>
@@ -301,7 +301,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{atMoon}}" hint-placeholder-val="{{ false }}">
 <div class="card" id="moon">
 <p class="kick">A Moon Quest · Full Moon to Full Moon</p>
-<div class="raven"><span class="who">Raven</span><p>One whole Moon cycle, from the Full Moon just after the Solstice to the first Full Moon of the new year. Five Moon moments, each with a small practice outside. In between, glance up and find Moon each night, if you can. Moon is the guide; I just keep the time.</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>One whole Moon cycle, from the Full Moon just after the Solstice to the first Full Moon of the new year. Five Moon moments, each with a small practice outside. In between, glance up and find Moon each night, if you can. Moon is the guide; I just keep the time.</p></div>
 <sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · Moon in your pocket</p><ul><li><b>The same five Moon moments.</b> This Moon Quest lives in ReBe too, on Moon’s page, each moment opening a day before. <span class="where">In ReBe: Moon</span></li><li><b>Making with Moon.</b> At the Full Moon and the New Moon: paper, a pen, three breaths with Moon, and an Eco-Selfie with whoever keeps you company. <span class="where">In ReBe: Moon</span></li><li><b>Find Moon’s companions.</b> Hold up your phone to the night sky to find Moon, the planets and the constellations nearby, then lower it and simply look. <span class="where">In ReBe: the cosmos, then Cosmic Companions & Constellation Viewer</span></li><li><b>Keep a winter dawn chorus.</b> Once this Moon, rise before first light and keep up to eleven minutes of who is singing. <span class="where">In ReBe: Dawn Chorus</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
 <ol class="moonstops">
 <sc-for list="{{moonStops}}" as="m" hint-placeholder-count="5"><li class="{{m.cls}}">
@@ -325,7 +325,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <ol class="stepper" aria-label="Your Voyage, stage by stage"><sc-for list="{{steps}}" as="p" hint-placeholder-count="4"><li class="{{p.cls}}" aria-current="{{p.cur}}"><span class="n">{{p.n}}</span><span>{{p.label}}</span></li></sc-for></ol>
 
 <sc-if value="{{notBegun}}" hint-placeholder-val="{{ true }}">
-<div class="raven"><span class="who">Raven</span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>The Voyage is a longer quest. Here is how it goes:</p></div>
 <sc-if value="{{wayIsRebe}}" hint-placeholder-val="{{ false }}"><div class="rebeway"><p class="kick">With ReBe · a voyage out into the world</p><ul><li><b>A Sit Spot through the turning.</b> Choose one place and return for 30 days. Each visit adds a picture, and at the end ReBe weaves them into a timelapse of your place turning toward spring. <span class="where">In ReBe: Sit Spot</span></li><li><b>A 5-in-5.</b> Five pictures with five Beings in five minutes, woven into an Eco-Selfie collage. <span class="where">In ReBe: 5-in-5</span></li><li><b>Beings on the move, Beings budding.</b> As the Equinox nears, keep a lookout for the travelers arriving and the first buds near you. <span class="where">In ReBe: Beings, then Keep a lookout</span></li><li><b>Who else lives with you?</b> Come back to your circle of neighbors at different hours, and watch it grow through the season. <span class="where">In ReBe: Beings</span></li></ul><p class="small" style="margin: 8px 0 0">Not testing ReBe yet? <a href="#ways">Join here</a>.</p></div></sc-if>
 
 <ul class="seeds how">
@@ -360,7 +360,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <sc-if value="{{hasStop}}" hint-placeholder-val="{{ false }}">
 <div class="card stopcard">
 <p class="kick">The Becoming Quest · {{stopName}}</p>
-<div class="raven"><span class="who">Raven</span><p>{{stopAsk}}</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>{{stopAsk}}</p></div>
 <p style="margin: -4px 0 10px"><button type="button" class="link" onClick="{{flipDepth}}">{{depthLabel}}</button></p>
 <p class="small" style="margin: 0 0 10px">If you can, visit {{stopName}} first, or head outside for a few minutes and find a Being nearby who is also becoming.</p>
 <label class="small" for="seed" style="display: block; margin-bottom: 6px">Your seed from {{stopName}}</label>
@@ -377,7 +377,7 @@ a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{
 <ul class="seeds"><sc-for list="{{seedList}}" as="d" hint-placeholder-count="3"><li><b>{{d.name}}:</b> {{d.text}}</li></sc-for></ul>
 <p class="small" style="margin: 0 0 8px">Choose a way to weave it:</p>
 <div class="frames"><sc-for list="{{frames}}" as="f" hint-placeholder-count="3"><button type="button" class="frame" aria-pressed="{{f.on}}" onClick="{{f.pick}}"><b>{{f.title}}</b> · {{f.text}}</button></sc-for></div>
-<div class="raven"><span class="who">Raven</span><p>{{frameRaven}}</p></div>
+<div class="raven"><span class="who" role="img" aria-label="Raven says"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#232B47"/><path d="M30.3 7.4 L26.8 6.7 L23.1 6.0 L20.2 7.7 L16.3 12.5 L12.9 17.4 L10.5 21.0 L9.5 26.0 L12.2 34.0 L14.8 32.3 L17.7 29.9 L18.9 28.9 L20.4 25.1 L21.2 25.0 L26.2 20.0 L26.8 16.2 L27.5 11.7 L27.8 8.6 L30.5 7.9 Z" fill="#0E1024" stroke="#8C9BE0" stroke-opacity=".55" stroke-width=".6"/><circle cx="25.0" cy="7.7" r="1.1" fill="#E8C77A"/></svg></span><p>{{frameRaven}}</p></div>
 <label class="small" for="weave" style="display: block; margin-bottom: 6px">Your treasure (you write it; I only ask questions)</label>
 <textarea id="weave" class="field" style="min-height: 180px" maxlength="8000" value="{{weaveText}}" onChange="{{weaveType}}" placeholder="Dear one, who I am becoming…"></textarea>
 <div class="row" style="margin-top: 12px"><button type="button" class="btn solid" onClick="{{weaveDone}}">Keep my treasure</button><span class="small">{{weaveNote}}</span></div>
