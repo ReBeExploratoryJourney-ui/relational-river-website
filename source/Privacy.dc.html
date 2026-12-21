@@ -56,6 +56,9 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .care{background:#E6E2F2;padding:32px 40px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
 .field{font-family:Jost,sans-serif;font-size:16px;line-height:1.5;padding:12px 14px;box-sizing:border-box;width:100%;border:1.5px solid #8C8178;border-radius:12px 16px 12px 18px;background:#FFFFFF;color:#2F2B28}
 .pv{background:#FBF7EF;color:#2F2B28;padding:34px 40px;display:flex;flex-direction:column;gap:10px}
+.pv,.pvplain{min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){.pv{padding:28px 22px}main{padding-left:16px!important;padding-right:16px!important}}
+html,body{overflow-x:clip}
 .pv h2,.pvplain h2{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:26px;letter-spacing:-0.01em}
 .pv p,.pv li,.pvplain p,.pvplain li{margin:0;font-size:17px;line-height:1.6}
 .pv ul,.pvplain ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}

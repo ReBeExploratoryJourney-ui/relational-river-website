@@ -182,7 +182,10 @@ def convert(name, text, override=None):
     return out_file, page
 
 
-HEADERS = '''/murmurations/*
+HEADERS = '''/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/murmurations/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=300
 /wyrdos-bay/*
@@ -244,6 +247,17 @@ def main():
             (OUT / folder.name / 'index.html').write_text((folder / 'index.html').read_text().replace('SOLSTICE_V', JSV['solstice']))
     (OUT / '404.html').write_text(NOT_FOUND)
     (OUT / '_headers').write_text(HEADERS)
+    # robots.txt and a sitemap, listing only pages that welcome search engines (while every page carries
+    # noindex in HEAD, the sitemap stays empty; it fills by itself if that line is ever removed)
+    quiet = set(re.findall(r'^/([a-z0-9-]+)/\*\n  X-Robots-Tag', HEADERS, re.M))
+    urls = sorted({v[1] for v in PAGES.values()} | {'/' + k for k in INLETS} | {'/' + f.name for f in (ROOT / 'static').iterdir() if (f / 'index.html').exists()})
+    def listed(u):
+        f = OUT / 'index.html' if u == '/' else OUT / u.strip('/') / 'index.html'
+        return f.exists() and u.strip('/').split('/')[0] not in quiet and 'name="robots" content="noindex' not in f.read_text()
+    urls = [u for u in urls if listed(u)]
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>https://relationalriver.org' + (u if u != '/' else '/') + '</loc></url>\n' for u in urls) + '</urlset>\n')
+    # (the quiet places aren't named here, so robots.txt never points anyone toward them; their pages say noindex)
+    (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: https://relationalriver.org/sitemap.xml\n')
     # old addresses that moved
     for old, new in REDIRECTS.items():
         folder = OUT / old

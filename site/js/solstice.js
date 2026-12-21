@@ -923,6 +923,9 @@
     try { q = location.search || ''; } catch (e) {}
     if (/[?&]solstice=1/.test(q)) return show();
     if (/^\/solstice\/?$/.test(location.pathname)) return;
+    // Someone arriving at a particular place (a becoming card, a group quest, a room, a sign-in from ReBe)
+    // goes straight there; the Solstice moment waits for a plain arrival.
+    if ((location.hash || '').length > 1) return;
     var now = Date.now(), turn = turnNear(now);
     if (Math.abs(now - turn.at) > HALF_DAY) return;
     try {
