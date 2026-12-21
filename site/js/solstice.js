@@ -351,9 +351,10 @@
       var cr = W - L.raven.left + fs * 0.3;
       L.card = { right: cr, width: W - cr - m * 0.04, bottom: H - L.head.y + fs * 2.2 };
       var cardTop = L.head.y - fs * 2.2 - this.tallestThought(W - cr - m * 0.04, fs) - fs * 0.6;
-      var topM = this.film ? m * 0.04 : 60;
-      var r = Math.min(W * 0.4, (cardTop - topM) / 2.2);
-      L.earth = { x: Math.min(W * 0.45, W - r * 1.2), y: topM + (cardTop - topM) / 2, r: r };
+      // room above Earth for the lean's axis line and its 23.4° label, so nothing is cut off at the top
+      var topM = this.film ? m * 0.09 : 70;
+      var r = Math.min(W * 0.38, (cardTop - topM) / 2.75);
+      L.earth = { x: Math.min(W * 0.45, W - r * 1.2), y: Math.max(topM + r * 1.42, topM + (cardTop - topM) / 2), r: r };
       L.when = { x: m * 0.05, y: this.film ? m * 0.05 : 66, size: Math.max(20, m * 0.045) };
       gap = 0;
     }
@@ -652,7 +653,8 @@
     // The Relational River: a ribbon of light flowing down from Earth
     if (riverIn > 0) {
       ctx.save();
-      var top = E.y + E.r * 0.98, bottom = L.side ? H + 20 : Math.max(top + 40, (this.card.offsetTop || H) - 16);
+      // the River flows all the way down and off the screen, faintly behind Raven's words
+      var top = E.y + E.r * 0.98, bottom = H + 20, labelSpan = L.side ? bottom - top : Math.max(40, (this.card.offsetTop || H) - 16 - top);
       var len = (bottom - top) * ease(since('river') / 4);
       ctx.lineCap = 'round';
       for (var w = 0; w < 3; w++) {
@@ -727,7 +729,7 @@
       ctx.globalAlpha = ease((since('river') - 2) / 2);
       ctx.fillStyle = '#F6E7B8'; ctx.textAlign = L.side ? 'left' : 'right';
       ctx.font = '700 ' + (fsz * 1.25) + 'px "Averia Serif Libre", Georgia, serif';
-      ctx.fillText('The Relational River', L.side ? E.x + E.r * 0.35 : W - Math.min(W, H) * 0.05, top + Math.min(len, (bottom - top)) * 0.5);
+      ctx.fillText('The Relational River', L.side ? E.x + E.r * 0.35 : W - Math.min(W, H) * 0.05, top + Math.min(len, labelSpan) * 0.5);
       ctx.restore();
     }
 
