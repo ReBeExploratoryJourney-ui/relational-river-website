@@ -91,13 +91,17 @@ for f in (ROOT / 'assets').iterdir():
 
 HEAD = '''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>{title}</title>
+{robots}<title>{title}</title>
 <meta name="description" content="{desc}">
+<link rel="canonical" href="https://relationalriver.org{url}">
+<meta property="og:site_name" content="Relational River">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://relationalriver.org{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{og}">
 <meta name="twitter:card" content="{card}">
+{jsonld}
 <link rel="icon" href="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png">
 <meta name="theme-color" content="#0E2849">
 '''
@@ -115,10 +119,131 @@ NOT_FOUND = '''<!doctype html>
 
 
 REDIRECTS = {'my-river': '/boat', 'wyrd-bay': '/wyrdos-bay'}
+
+# Places that stay out of search engines (Wyrdos Bay and other quiet or private pages). Each also gets an
+# X-Robots-Tag header in HEADERS below, and none is named in robots.txt or the sitemap.
+QUIET = {'/wyrdos-bay', '/wyrd-bay', '/scroll', '/thrutopia-preview', '/relational-tech-lab', '/quest-builder', '/boat', '/signature', '/my-river'}
+
+# Search titles: plain words for what each water holds, with the River's own name kept. The page itself
+# keeps its poetic heading; only the browser tab and search results read these.
+SEARCH_TITLES = {
+    '/': 'Relational River · a free guide to sustainability, regeneration and caring for the living world',
+    '/flow': 'Welcome to the Relational River · sustainability, regeneration and ecology, from source to ocean',
+    '/source': 'Where to begin with sustainability and regeneration · the Source · Relational River',
+    '/watershed': 'Sustainability and regeneration, from Indigenous land care to regenerative agriculture and Doughnut Economics · the Watershed · Relational River',
+    '/watershed-guide': 'A sustainability lesson for teachers: from sustainable to regenerative · the Watershed · Relational River',
+    '/capital-journey': 'Regenerative economics and finance: money as part of the living world · Relational River',
+    '/canal': 'Regenerative business and leadership, one lock at a time · the Canal · Relational River',
+    '/well': 'Resourcing regenerative projects with money, time, skills and care · the Well · Relational River',
+    '/ocean': 'Regenerative projects and organisations around the world · the Ocean · Relational River',
+    '/lakes': 'Circles, fellowships and retreats for regeneration and ecological living · Relational River',
+    '/springs': 'Regenerative courses, cohorts and gatherings opening soon · the Springs · Relational River',
+    '/streams': 'Small daily nature practices: Sit Spots, dawn chorus, keeping cool · the Streams · Relational River',
+    '/local-currents': 'Find regenerative and ecological groups near you, by bioregion · Relational River',
+    '/groundwater': 'How the regenerative movement connects: a living web · Groundwater · Relational River',
+    '/tributaries': 'Films, podcasts and readings on regeneration, ecology and energy · Relational River',
+    '/channels': 'Ways to act for the living world, from small to large · Relational River',
+    '/ways-of-seeing': 'Systems thinking, three horizons, emergence and ecological design · Ways of seeing · Relational River',
+    '/islands': 'Islands of coherence: resilient, regenerative communities · Relational River',
+    '/swimming-hole': 'The polycrisis, the metacrisis and the planetary boundaries · the Swimming Hole · Relational River',
+    '/canyon': 'Holocene, Anthropocene, Symbiocene: naming our time · the Canyon · Relational River',
+    '/driftline': 'Native, invasive or newcomer? Who belongs here, in a changing climate · the Driftline · Relational River',
+    '/riparian': 'Rights of Nature, rivers as Beings, and kinship with the living world · the Riparian · Relational River',
+    '/delta': 'Environmental and climate justice, mutual aid and solidarity · the Delta · Relational River',
+    '/estuary': 'Regeneration in workplaces, schools and councils · the Estuary · Relational River',
+    '/eddies': 'Ecological grief, climate feelings and gratitude · the Eddies · Relational River',
+    '/confluences': 'Platforms and protocols for regenerative collaboration · Confluences · Relational River',
+    '/harbour': 'Meet people working for regeneration · the Harbour · Relational River',
+    '/waterfall': 'Offer an idea for regeneration · the Waterfall · Relational River',
+    '/ways-in': 'Ways into ecology and regeneration from wherever you are · Relational River',
+    '/moon': 'Moon tonight: phases, rhythms and lunar practices · Relational River',
+    '/becoming-quest': 'The Becoming Quest: a free Solstice nature quest · Relational River',
+    '/work-with-irb': 'Talks and workshops on sustainability, regeneration and relational ecology · Work with IRB',
+    '/hylo': 'Regenerative circles gathering on Hylo · Relational River',
+}
+
+SEARCH_DESCS = {
+    '/': 'A free, open guide from the Institute of Relational Being to sustainability, regeneration, regenerative agriculture and economics, ecological design and caring for the living world, at your own pace.',
+    '/flow': 'Follow the Relational River from source to ocean: small nature practices, courses and circles on sustainability and regeneration, regenerative economics, ecological justice and projects around the world.',
+    '/watershed': 'Sustainability and where it flows: Indigenous care for land, the first foresters, Emerson, Thoreau, Leopold, Carson and Brundtland, holistic science, regenerative agriculture, Doughnut Economics and relationship. With a free lesson for classes.',
+    '/capital-journey': 'A journey into regenerative economics and finance: five shifts in how we see capital, and money as part of the living world.',
+    '/ways-of-seeing': 'Short lessons on systems thinking, the three horizons, emergence, philosophy as practice and learning on the land, for ecological design and regeneration.',
+}
+
 REDIRECT = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url={url}"><link rel="canonical" href="{url}"><title>Relational River</title>
 <script>location.replace("{url}" + location.hash)</script></head><body><p><a href="{url}">This part of the River has moved.</a></p></body></html>
 '''
+
+
+def jsonld(url, title, desc):
+    import json
+    irb = {'@type': 'Organization', '@id': 'https://instituteofrelationalbeing.org/#irb', 'name': 'Institute of Relational Being',
+           'url': 'https://instituteofrelationalbeing.org', 'logo': 'https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png',
+           'email': 'info@instituteofrelationalbeing.org'}
+    graph = [irb, {'@type': 'WebPage', 'url': 'https://relationalriver.org' + url, 'name': title, 'description': desc,
+                   'isPartOf': {'@id': 'https://relationalriver.org/#site'}, 'publisher': {'@id': irb['@id']}, 'inLanguage': 'en'}]
+    if url == '/':
+        graph.append({'@type': 'WebSite', '@id': 'https://relationalriver.org/#site', 'name': 'Relational River', 'alternateName': 'RR',
+                      'url': 'https://relationalriver.org/', 'description': desc, 'publisher': {'@id': irb['@id']}, 'inLanguage': 'en',
+                      'about': ['Sustainability', 'Regeneration', 'Regenerative agriculture', 'Regenerative economics', 'Ecological design',
+                                'Rights of Nature', 'Environmental justice', 'Nature connection practices']})
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}).replace('</', '<\\/') + '</script>\n'
+
+
+def waters_list():
+    # The River's waters, each with plain words for what it holds, for readers and search engines on the first pages.
+    items = ''.join('<li><a href="' + u + '">' + html_escape(t.split(' · ')[0]) + '</a></li>' for u, t in SEARCH_TITLES.items() if u not in ('/', '/flow') and u not in QUIET)
+    return '<div style="color:#EDEDED;font-family:sans-serif;padding:0 24px 24px;max-width:760px"><h2>The waters of the Relational River</h2><ul>' + items + '</ul></div>'
+
+
+def readable(body, title, desc, quiet):
+    # The words of the page, plainly, for anyone reading without JavaScript (and for search engines that don't run it):
+    # headings, paragraphs, list items and links from the page's own template, with the live bindings left out.
+    from html.parser import HTMLParser
+    if quiet:
+        return '<p>The Relational River needs JavaScript turned on to flow.</p>'
+    class P(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.out = []; self.cur = None; self.buf = []; self.skip = 0; self.href = None; self.stack = []
+        def handle_starttag(self, tag, a):
+            a = dict(a)
+            cls = a.get('class') or ''
+            if tag in ('script', 'style', 'svg', 'sc-for', 'sc-if', 'button', 'textarea', 'select', 'nav', 'header', 'footer') or (tag == 'div' and ('vmenu' in cls or 'vgroup' in cls)):
+                self.skip += 1; self.stack.append(tag); return
+            if self.cur and tag in ('span', 'br', 'div', 'small', 'b', 'em', 'strong', 'i'):
+                self.buf.append(' ')
+            if tag in ('h1', 'h2', 'h3', 'p', 'li') and not self.skip:
+                self.cur = tag; self.buf = []
+            if tag == 'a' and not self.skip:
+                h = a.get('href') or ''
+                self.href = h if h and '{{' not in h and not h.startswith('#') and not h.startswith('javascript') else None
+                if self.href and self.cur is None:
+                    self.cur = 'a'; self.buf = []
+        def handle_endtag(self, tag):
+            if self.stack and tag == self.stack[-1]:
+                self.stack.pop(); self.skip = max(0, self.skip - 1); return
+            if self.cur and tag in ('span', 'div'):
+                self.buf.append(' ')
+            if tag == self.cur:
+                t = re.sub(r'\s+([,.;:!?])', r'\1', re.sub(r'\s+', ' ', ''.join(self.buf))).strip()
+                if t and '{{' not in t and len(t) > 2:
+                    if self.cur == 'a':
+                        self.out.append('<p><a href="' + html_escape(self.href or '') + '">' + html_escape(t) + '</a></p>')
+                    else:
+                        self.out.append('<' + self.cur + '>' + html_escape(t) + '</' + self.cur + '>')
+                self.cur = None
+        def handle_data(self, d):
+            if self.cur and not self.skip:
+                self.buf.append(d)
+    pp = P(); pp.feed(body)
+    seen, parts = set(), []
+    for x in pp.out:
+        if x not in seen:
+            seen.add(x); parts.append(x)
+    head = '' if any(x.startswith('<h1>') for x in parts) else '<h1>' + html_escape(title) + '</h1>'
+    return ('<div style="color:#EDEDED;font-family:sans-serif;line-height:1.5;padding:24px;max-width:760px">' + head + '<p>' + html_escape(desc) + '</p>'
+            + ''.join(parts) + '<p><em>The Relational River flows best with JavaScript turned on.</em></p></div>')
 
 
 def convert(name, text, override=None):
@@ -137,6 +262,8 @@ def convert(name, text, override=None):
             og, card = 'https://relationalriver.org/og/' + pc.name + '?v=2', 'summary_large_image'
         title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
         title = title.replace('Relational River: ', 'Relational River · ').strip()
+        title = SEARCH_TITLES.get(url, title)
+        desc = SEARCH_DESCS.get(url, desc)
     helmet = re.search(r'<helmet>(.*?)</helmet>', text, re.S)
     helmet_html = helmet.group(1).strip() if helmet else ''
     body = re.search(r'<x-dc>(.*?)</x-dc>', text, re.S).group(1)
@@ -146,11 +273,13 @@ def convert(name, text, override=None):
     script_html = script.group(1) if script else ''
     page = (
         '<!doctype html>\n<html lang="en">\n<head>\n'
-        + HEAD.format(title=html_escape(title), desc=html_escape(desc), og=og, card=card)
+        + HEAD.format(title=html_escape(title), desc=html_escape(desc), og=og, card=card, url=url,
+                      robots='<meta name="robots" content="noindex">\n' if url in QUIET else '',
+                      jsonld='' if url in QUIET else jsonld(url, title, desc))
         + helmet_html + '\n'
         + '<style>body{background:#0E2849}</style>\n'
         + '</head>\n<body>\n'
-        + '<noscript><p style="color:#EDEDED;font-family:sans-serif;padding:24px">The Relational River needs JavaScript turned on to flow.</p></noscript>\n'
+        + '<noscript>' + readable(body, title, desc, url in QUIET) + (waters_list() if url in ('/', '/flow') else '') + '</noscript>\n'
         + '<template id="rr-template">' + body + '</template>\n'
         + script_html + '\n'
         + '<script src="/js/boat-sync.js?v=' + JSV['boat-sync'] + '"></script>\n'
@@ -257,6 +386,10 @@ def main():
     urls = [u for u in urls if listed(u)]
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join('  <url><loc>https://relationalriver.org' + (u if u != '/' else '/') + '</loc></url>\n' for u in urls) + '</urlset>\n')
     # (the quiet places aren't named here, so robots.txt never points anyone toward them; their pages say noindex)
+    # llms.txt: a plain map of the River for AI assistants and search tools that read it
+    (OUT / 'llms.txt').write_text('# Relational River\n\n> ' + SEARCH_DESCS['/'] + '\n\nOffered by the Institute of Relational Being (https://instituteofrelationalbeing.org). Free, at your own pace, no account needed.\n\n## Waters\n\n'
+        + ''.join('- [' + t.split(' · ')[0] + '](https://relationalriver.org' + u + ')\n' for u, t in SEARCH_TITLES.items() if u != '/' and u not in QUIET)
+        + '\n## Companion app\n\n- ReBe, a portal to the present: making pictures with the Beings around you. Testing on iPhone through TestFlight: https://testflight.apple.com/join/bwKDgRyZ\n')
     (OUT / 'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: https://relationalriver.org/sitemap.xml\n')
     # old addresses that moved
     for old, new in REDIRECTS.items():
