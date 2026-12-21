@@ -376,6 +376,9 @@ def main():
             (OUT / folder.name / 'index.html').write_text((folder / 'index.html').read_text().replace('SOLSTICE_V', JSV['solstice']))
     (OUT / '404.html').write_text(NOT_FOUND)
     (OUT / '_headers').write_text(HEADERS)
+    # files that must sit at the site's root (e.g. Google Search Console's verification file; keep it there)
+    for f in (ROOT / 'rootfiles').iterdir():
+        (OUT / f.name).write_bytes(f.read_bytes())
     # robots.txt and a sitemap, listing only pages that welcome search engines (while every page carries
     # noindex in HEAD, the sitemap stays empty; it fills by itself if that line is ever removed)
     quiet = set(re.findall(r'^/([a-z0-9-]+)/\*\n  X-Robots-Tag', HEADERS, re.M))
