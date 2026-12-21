@@ -28,6 +28,8 @@
     ['2035-12-22T01:30:53Z', 'dec', 0.461, -1], ['2036-06-20T18:31:39Z', 'jun', 0.15, -1], ['2036-12-21T07:12:50Z', 'dec', 0.123, 1]
   ];
   var HALF_DAY = 12 * 3600 * 1000;
+  var FILM_TURN = '2026-12'; // the turning the recorded film was made for (js/solstice-film.js)
+  var FILM_V = '1';
   var TILT = 23.44;
   var MOON_IMG = '/assets/65d5e771747b3670dcaa271a5a85ddc8.png';
   var RAVEN_IMG = '/assets/raven-perched.svg';
@@ -245,7 +247,8 @@
     [this.disc, this.whole].forEach(function (im) { im.style.cssText = 'left:0;top:0;width:100%;height:100%;opacity:0'; self.stage.appendChild(im); });
     this.fin.innerHTML = this.film
       ? '<p class="rrs-url">relationalriver.org/becoming-quest</p><p class="rrs-irb">Institute of Relational Being</p>'
-      : '<div class="rrs-gos"><a class="rrs-go" href="/becoming-quest">Join the Becoming Quest</a><a class="rrs-go soft" href="/flow">Wander the River</a></div>';
+      : '<div class="rrs-gos"><a class="rrs-go" href="/becoming-quest">Join the Becoming Quest</a><a class="rrs-go soft" href="/flow">Wander the River</a>' +
+        (this.turn.key === FILM_TURN ? '<a class="rrs-go soft" href="/solstice-film">Watch the film, with Raven’s voice</a>' : '') + '</div>';
     this.fin.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { document.documentElement.style.overflow = self.prevOverflow || ''; }); });
     var dots = el.querySelector('.rrs-dots');
     this.dots = this.beats.map(function (b, i) {
@@ -1062,11 +1065,25 @@
     var q = '';
     try { q = location.search || ''; } catch (e) {}
     if (/[?&]solstice=1/.test(q)) return show();
-    if (/^\/solstice\/?$/.test(location.pathname)) return;
+    if (/^\/solstice(-film)?\/?$/.test(location.pathname)) return;
     // Someone arriving at a particular place (a becoming card, a group quest, a room, a sign-in from ReBe)
     // goes straight there; the Solstice moment waits for a plain arrival.
     if ((location.hash || '').length > 1) return;
     var now = Date.now(), turn = turnNear(now);
+    // On the day of the December 2026 Solstice (from half a day before the turning until a day and a half after,
+    // so the whole of 21 and 22 December in the Americas), the River's welcome is the film, with Raven's voice
+    // and the music, once per visitor; it plays only when they choose.
+    if (turn.key === FILM_TURN && now > turn.at - HALF_DAY && now < turn.at + 3 * HALF_DAY) {
+      try {
+        if (localStorage.getItem('rr-solstice-film-' + turn.key)) return;
+        localStorage.setItem('rr-solstice-film-' + turn.key, '1');
+      } catch (e) { /* without storage, it shows once per page load */ }
+      var fs = document.createElement('script');
+      fs.src = '/js/solstice-film.js?v=' + FILM_V;
+      fs.onload = function () { if (window.RRSolsticeFilm) window.RRSolsticeFilm.open(); };
+      document.head.appendChild(fs);
+      return;
+    }
     if (Math.abs(now - turn.at) > HALF_DAY) return;
     try {
       if (localStorage.getItem(seenKey(turn))) return;
