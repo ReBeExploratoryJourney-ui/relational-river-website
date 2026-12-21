@@ -599,7 +599,7 @@
     }
     var labelX = L.wide ? E.x + E.r * 1.18 : Math.min(W, H) * 0.05 + fsz * 0.45;
     var la = 'left';
-    if (!tallLabel(dec ? 'North: longest night' : 'North: longest day', true, dec ? '#C9D6FF' : '#F6D27A', nA)) label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
+    if (!tallLabel(dec ? 'North: longest night' : 'North: longest day', true, dec ? '#C9D6FF' : '#F6D27A', nA)) label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 1.08, dec ? '#C9D6FF' : '#F6D27A', nA, la);
     if (!tallLabel(dec ? 'South: longest day' : 'South: longest night', false, dec ? '#F6D27A' : '#C9D6FF', sA)) label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
 
     if (!tallLabel('Fires, candles and gatherings at the turning', dec, '#F6C86A', during('fires', 0)))
@@ -647,7 +647,7 @@
       drawTern(ctx, bxp, byp, bs, flap, Math.atan2(hy, hx));
       ctx.fillStyle = '#FBF7EF'; ctx.textAlign = 'right';
       ctx.textAlign = 'center'; ctx.fillText('Arctic tern', bxp, byp - bs * 0.95);
-      if (!tallLabel(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', true, '#C9D6FF', 1)) label(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', labelX, E.y - E.r * 0.8, '#C9D6FF', 1, la);
+      if (!tallLabel(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', true, '#C9D6FF', 1)) label(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', labelX, E.y - E.r * 1.08, '#C9D6FF', 1, la);
       if (!tallLabel(dec ? 'Long light, the sea in bloom' : 'Seeds resting under frost', false, '#F6D27A', 1)) label(dec ? 'Long light, the sea in bloom' : 'Seeds resting under frost', labelX, E.y + E.r * 0.8, '#F6D27A', 1, la);
       ctx.restore();
     }
