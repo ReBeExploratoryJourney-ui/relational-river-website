@@ -353,7 +353,7 @@
       var cardTop = L.head.y - fs * 2.2 - this.tallestThought(W - cr - m * 0.04, fs) - fs * 0.6;
       // room above Earth for the lean's axis line and its 23.4° label, so nothing is cut off at the top
       var topM = this.film ? m * 0.09 : 70;
-      var r = Math.min(W * 0.38, (cardTop - topM) / 2.75);
+      var r = Math.min(W * 0.38, (cardTop - topM) / 2.55);
       L.earth = { x: Math.min(W * 0.45, W - r * 1.2), y: Math.max(topM + r * 1.42, topM + (cardTop - topM) / 2), r: r };
       L.when = { x: m * 0.05, y: this.film ? m * 0.05 : 66, size: Math.max(20, m * 0.045) };
       gap = 0;
@@ -474,31 +474,19 @@
 
     ctx.save();
     ctx.beginPath(); ctx.arc(E.x, E.y, E.r, 0, 6.283); ctx.clip();
-    var sea = ctx.createRadialGradient(E.x - E.r * 0.4, E.y - E.r * 0.3, E.r * 0.1, E.x, E.y, E.r);
-    sea.addColorStop(0, '#3C7FC0'); sea.addColorStop(1, '#173E78');
-    ctx.fillStyle = sea; ctx.fillRect(E.x - E.r, E.y - E.r, E.r * 2, E.r * 2);
-    if (path) {
-      ctx.beginPath(); path(G.geoGraticule10()); ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1; ctx.stroke();
-      ctx.beginPath(); path(G.land); ctx.fillStyle = '#6E9A5B'; ctx.fill();
-      ctx.strokeStyle = 'rgba(30,50,30,.35)'; ctx.lineWidth = 0.7; ctx.stroke();
-      // Ice at the poles
-      ctx.beginPath(); path(G.geoCircle().center([0, 90]).radius(8)()); ctx.fillStyle = 'rgba(240,246,255,.75)'; ctx.fill();
-      ctx.beginPath(); path(G.geoCircle().center([0, -90]).radius(18)()); ctx.fillStyle = 'rgba(240,246,255,.8)'; ctx.fill();
-    }
-    // Night: the half turned away from Sun, with a soft edge
-    if (path && anti) {
-      for (var nr = 81; nr <= 99; nr += 1) {
-        ctx.beginPath(); path(G.geoCircle().center(anti).radius(nr).precision(2)());
-        ctx.fillStyle = 'rgba(4,8,26,.068)'; ctx.fill();
-      }
+    var shot = this.earthShot(spin, view, E.r, t);
+    if (shot) {
+      // Earth as seen from space: NASA's Blue Marble, with clouds, lit by Sun from the left
+      ctx.drawImage(shot, E.x - E.r, E.y - E.r, E.r * 2, E.r * 2);
     } else {
+      var sea = ctx.createRadialGradient(E.x - E.r * 0.4, E.y - E.r * 0.3, E.r * 0.1, E.x, E.y, E.r);
+      sea.addColorStop(0, '#3C7FC0'); sea.addColorStop(1, '#173E78');
+      ctx.fillStyle = sea; ctx.fillRect(E.x - E.r, E.y - E.r, E.r * 2, E.r * 2);
+      if (path) { ctx.beginPath(); path(G.land); ctx.fillStyle = '#6E9A5B'; ctx.fill(); }
       var night = ctx.createLinearGradient(E.x - E.r * 0.06, 0, E.x + E.r * 0.14, 0);
       night.addColorStop(0, 'rgba(4,8,26,0)'); night.addColorStop(1, 'rgba(4,8,26,.8)');
       ctx.fillStyle = night; ctx.fillRect(E.x - E.r, E.y - E.r, E.r * 2, E.r * 2);
     }
-    var day = ctx.createRadialGradient(E.x - E.r * 0.55, E.y, 0, E.x - E.r * 0.55, E.y, E.r * 0.9);
-    day.addColorStop(0, 'rgba(255,240,200,.18)'); day.addColorStop(1, 'rgba(255,240,200,0)');
-    ctx.fillStyle = day; ctx.fillRect(E.x - E.r, E.y - E.r, E.r * 2, E.r * 2);
 
     // The polar circles: the long night and the long day
     if (path && nA > 0) {
@@ -538,6 +526,11 @@
           var lat3 = -8 - r2() * 26, lon3 = 13 + r2() * 26;
           if (G.geoContains(G.land, [lon3, lat3])) { list.push([lon3, lat3, r2()]); more++; }
         }
+        // and where people live across the north of Africa, each place with a light or two
+        if (dec) PEOPLED.forEach(function (pl) {
+          list.push([pl[0], pl[1], r2()]);
+          if (r2() < 0.6) list.push([pl[0] + (r2() - 0.5) * 1.4, pl[1] + (r2() - 0.5) * 1.0, r2()]);
+        });
         this.fires = list;
       }
       var centre = P.invert([E.x, E.y]);
@@ -570,6 +563,8 @@
       ctx.save();
       ctx.globalAlpha = axA;
       var ext = E.r * 1.28;
+      // the axis and the upright reference show beyond Earth's edge, never drawn across Earth's face
+      ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.moveTo(E.x + E.r * 1.01, E.y); ctx.arc(E.x, E.y, E.r * 1.01, 0, 6.283); ctx.clip('evenodd');
       ctx.setLineDash([6, 8]); ctx.strokeStyle = 'rgba(220,227,245,.55)'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(E.x, E.y - ext); ctx.lineTo(E.x, E.y + ext); ctx.stroke();
       ctx.setLineDash([]); ctx.strokeStyle = '#F6E7B8'; ctx.lineWidth = 2.5;
@@ -594,12 +589,21 @@
       }
       ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.fillText(text, x, y); ctx.globalAlpha = 1;
     }
+    // on tall screens, a label sits centred just above Earth (north) or just below (south), clear of Earth's face
+    function tallLabel(text, north, color, alpha) {
+      if (L.wide) return false; // wide screens keep their labels beside Earth; square and tall ones go above and below
+      var tw = ctx.measureText(text).width;
+      if (north && axA > 0.05) label(text, fsz, L.side ? E.y - E.r * 1.16 - fsz * 0.4 : E.y - E.r * 0.95, color, alpha, 'left'); // clear of the 23.4° label above Earth
+      else label(text, clamp(E.x - tw / 2, fsz, W - tw - fsz), north ? E.y - E.r * 1.16 - fsz * 0.4 : E.y + E.r * 1.16 + fsz * 0.4, color, alpha, 'left');
+      return true;
+    }
     var labelX = L.wide ? E.x + E.r * 1.18 : Math.min(W, H) * 0.05 + fsz * 0.45;
     var la = 'left';
-    label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
-    label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
+    if (!tallLabel(dec ? 'North: longest night' : 'North: longest day', true, dec ? '#C9D6FF' : '#F6D27A', nA)) label(dec ? 'North: longest night' : 'North: longest day', labelX, E.y - E.r * 0.95, dec ? '#C9D6FF' : '#F6D27A', nA, la);
+    if (!tallLabel(dec ? 'South: longest day' : 'South: longest night', false, dec ? '#F6D27A' : '#C9D6FF', sA)) label(dec ? 'South: longest day' : 'South: longest night', labelX, E.y + E.r * 0.95, dec ? '#F6D27A' : '#C9D6FF', sA, la);
 
-    label(L.side && !L.wide ? 'Gatherings at the turning' : 'Fires, candles and gatherings at the turning', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
+    if (!tallLabel('Fires, candles and gatherings at the turning', dec, '#F6C86A', during('fires', 0)))
+      label(L.side && !L.wide ? 'Gatherings at the turning' : 'Fires, candles and gatherings at the turning', Math.min(W, H) * 0.04 + fsz * 0.45, dec ? E.y - E.r * 1.04 : E.y + E.r * 1.04, '#F6C86A', during('fires', 0), la);
 
     // Sun standing still: sunrise along the horizon, slowing, pausing, turning back
     var pA = during('pause', 0);
@@ -629,24 +633,22 @@
     if (lA > 0) {
       ctx.save(); ctx.globalAlpha = lA;
       var ls = since('life');
-      var p0 = { x: E.x + Math.sin(lean) * E.r * 0.95, y: E.y - E.r * 1.05 };
-      var p2 = { x: E.x - Math.sin(lean) * E.r * 0.95, y: E.y + E.r * 1.05 };
-      var p1 = { x: E.x - E.r * 1.75, y: E.y };
-      ctx.setLineDash([3, 9]); ctx.strokeStyle = 'rgba(251,247,239,.85)'; ctx.lineWidth = 3;
+      // the tern's long way from pole to pole, round Earth's sunlit edge and never across Earth's face
+      var R2 = Math.max(E.r * 1.06, Math.min(E.r * 1.35, E.x - fsz * 1.5));
       var dir = dec ? 1 : -1; // December: terns are in the far south; June: in the far north
-      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.quadraticCurveTo(p1.x, p1.y, p2.x, p2.y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.setLineDash([3, 9]); ctx.strokeStyle = 'rgba(251,247,239,.85)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(E.x, E.y, R2, -Math.PI * 0.55, Math.PI * 0.55, true); ctx.stroke(); ctx.setLineDash([]);
       var u2 = clamp(ls / 7, 0, 1); u2 = ease(u2); if (dir < 0) u2 = 1 - u2;
-      var bxp = (1 - u2) * (1 - u2) * p0.x + 2 * (1 - u2) * u2 * p1.x + u2 * u2 * p2.x;
-      var byp = (1 - u2) * (1 - u2) * p0.y + 2 * (1 - u2) * u2 * p1.y + u2 * u2 * p2.y;
-      var flap = this.still ? 0.5 : Math.sin(t * 9) * 0.5 + 0.5, bs = Math.max(14, E.r * 0.11);
-      ctx.strokeStyle = '#FBF7EF'; ctx.lineWidth = Math.max(3, bs * 0.16); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(bxp - bs, byp - bs * (0.2 + 0.5 * flap)); ctx.quadraticCurveTo(bxp - bs * 0.4, byp - bs * 0.1, bxp, byp);
-      ctx.quadraticCurveTo(bxp + bs * 0.4, byp - bs * 0.1, bxp + bs, byp - bs * (0.2 + 0.5 * flap)); ctx.stroke();
+      var at = function (u) { var g = -Math.PI * 0.55 - u * Math.PI * 0.9; return { x: E.x + Math.cos(g) * R2, y: E.y + Math.sin(g) * R2 }; };
+      var bp = at(u2), bxp = bp.x, byp = bp.y;
+      var flap = this.still ? 0.5 : Math.sin(t * 7) * 0.5 + 0.5, bs = Math.max(28, E.r * 0.2);
+      // heading along the path
+      var np = at(clamp(u2 + (dir > 0 ? 0.01 : -0.01), 0, 1)), hx = np.x - bxp, hy = np.y - byp;
+      drawTern(ctx, bxp, byp, bs, flap, Math.atan2(hy, hx));
       ctx.fillStyle = '#FBF7EF'; ctx.textAlign = 'right';
-      var tx = Math.max(fsz * 7, p1.x + E.r * 0.25);
-      ctx.fillText('Arctic tern', tx, E.y + (dec ? E.r * 0.5 : -E.r * 0.5));
-      label(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', labelX, E.y - E.r * 0.8, '#C9D6FF', 1, la);
-      label(dec ? 'Long light, the sea in bloom' : 'Seeds resting under frost', labelX, E.y + E.r * 0.8, '#F6D27A', 1, la);
+      ctx.textAlign = 'center'; ctx.fillText('Arctic tern', bxp, byp - bs * 0.95);
+      if (!tallLabel(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', true, '#C9D6FF', 1)) label(dec ? 'Seeds resting under snow' : 'Midnight sun, young terns', labelX, E.y - E.r * 0.8, '#C9D6FF', 1, la);
+      if (!tallLabel(dec ? 'Long light, the sea in bloom' : 'Seeds resting under frost', false, '#F6D27A', 1)) label(dec ? 'Long light, the sea in bloom' : 'Seeds resting under frost', labelX, E.y + E.r * 0.8, '#F6D27A', 1, la);
       ctx.restore();
     }
 
@@ -890,6 +892,125 @@
     return 'M50 0 A' + r + ' ' + r + ' 0 0 ' + limbSweep + ' 50 100 A' + rx.toFixed(2) + ' ' + r + ' 0 0 ' + back + ' 50 0 Z';
   }
 
+  // An Arctic tern in flight, seen from above: slender white body, black cap, red bill, long pointed
+  // grey wings with dark tips, and the deeply forked tail. size is the half-wingspan; heading in radians.
+  function drawTern(ctx, x, y, size, flap, heading) {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(heading); // the bird faces +x
+    var s = size, w = 0.55 + 0.45 * flap; // wings sweep from raised (seen shorter) to fully spread
+    ctx.shadowColor = 'rgba(255,255,255,.35)'; ctx.shadowBlur = s * 0.25;
+    // wings
+    ctx.fillStyle = '#D9DEE6'; ctx.strokeStyle = 'rgba(40,46,60,.55)'; ctx.lineWidth = Math.max(1, s * 0.03);
+    [1, -1].forEach(function (side) {
+      ctx.beginPath();
+      ctx.moveTo(s * 0.12, 0);
+      ctx.quadraticCurveTo(s * 0.05, side * s * 0.55 * w, -s * 0.45, side * s * 1.0 * w);
+      ctx.quadraticCurveTo(-s * 0.28, side * s * 0.5 * w, -s * 0.16, side * s * 0.06);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // dark trailing tips
+      ctx.beginPath();
+      ctx.moveTo(-s * 0.32, side * s * 0.78 * w); ctx.lineTo(-s * 0.45, side * s * 1.0 * w); ctx.lineTo(-s * 0.36, side * s * 0.66 * w);
+      ctx.fillStyle = '#5B6372'; ctx.fill(); ctx.fillStyle = '#D9DEE6';
+    });
+    ctx.shadowBlur = 0;
+    // forked tail streamers
+    ctx.fillStyle = '#F4F6F8';
+    ctx.beginPath(); ctx.moveTo(-s * 0.3, -s * 0.05); ctx.lineTo(-s * 0.78, -s * 0.2); ctx.lineTo(-s * 0.42, 0); ctx.lineTo(-s * 0.78, s * 0.2); ctx.lineTo(-s * 0.3, s * 0.05); ctx.closePath(); ctx.fill();
+    // body
+    ctx.beginPath(); ctx.ellipse(-s * 0.05, 0, s * 0.32, s * 0.075, 0, 0, 6.283); ctx.fillStyle = '#FBFCFD'; ctx.fill();
+    // black cap
+    ctx.beginPath(); ctx.ellipse(s * 0.24, 0, s * 0.09, s * 0.06, 0, 0, 6.283); ctx.fillStyle = '#16181D'; ctx.fill();
+    // red bill
+    ctx.beginPath(); ctx.moveTo(s * 0.31, -s * 0.022); ctx.lineTo(s * 0.46, 0); ctx.lineTo(s * 0.31, s * 0.022); ctx.closePath(); ctx.fillStyle = '#D8442F'; ctx.fill();
+    ctx.restore();
+  }
+
+  // Places where many people live across North Africa, the Sahel and the Horn (approximate [lon, lat]),
+  // so lights gather where people do, not by chance alone.
+  var PEOPLED = [
+    [31.2, 30.0], [29.9, 31.2], [31.4, 31.0], [32.3, 31.3], [31.0, 29.1], [30.8, 28.1], [31.2, 27.2], [32.6, 25.7], [32.9, 24.1], [30.5, 25.4], [25.5, 29.2],
+    [32.5, 15.6], [33.0, 13.2], [30.2, 13.2], [37.2, 19.6], [36.4, 15.5], [38.9, 15.3], [38.7, 9.0], [39.5, 13.5], [43.1, 11.6], [44.1, 9.6], [45.0, 10.4], [42.6, 14.8],
+    [-7.6, 33.6], [-6.8, 34.0], [-8.0, 31.6], [-5.0, 34.0], [-5.8, 35.8], [-9.6, 30.4], [-2.0, 34.7], [3.06, 36.75], [-0.64, 35.7], [6.6, 36.4], [5.4, 36.2], [7.8, 36.9],
+    [10.2, 36.8], [10.8, 34.7], [10.6, 35.8], [13.2, 32.9], [15.1, 32.4], [20.1, 32.1], [3.7, 32.5], [5.5, 22.8], [14.4, 27.0], [-1.4, 28.0],
+    [-15.98, 18.08], [-17.4, 14.7], [-16.2, 14.2], [-8.0, 12.6], [-5.5, 13.4], [-3.0, 16.8], [-0.05, 16.3], [2.1, 13.5], [8.0, 13.8], [7.99, 16.97], [-1.5, 12.4], [-4.3, 11.2],
+    [8.5, 12.0], [7.4, 10.5], [13.2, 11.8], [15.0, 12.1], [19.0, 12.2], [7.5, 9.1], [-13.7, 9.5], [-11.9, 13.5], [-5.7, 9.5]
+  ];
+
+  // ---- Earth from space: NASA Blue Marble imagery, drawn onto the turning globe pixel by pixel ----
+  var TEX = { ready: false, failed: false, day: null, clouds: null, w: 0, h: 0 };
+  function loadTextures(film, done) {
+    if (TEX.ready || TEX.failed) return done();
+    var k = film ? '4k' : '2k', left = 2, imgs = {};
+    function got() {
+      if (--left) return;
+      try {
+        var c = document.createElement('canvas'); c.width = imgs.day.naturalWidth; c.height = imgs.day.naturalHeight;
+        var x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(imgs.day, 0, 0); TEX.day = x.getImageData(0, 0, c.width, c.height).data;
+        x.clearRect(0, 0, c.width, c.height); x.drawImage(imgs.clouds, 0, 0, c.width, c.height); TEX.clouds = x.getImageData(0, 0, c.width, c.height).data;
+        TEX.w = c.width; TEX.h = c.height; TEX.ready = true;
+      } catch (e) { TEX.failed = true; }
+      done();
+    }
+    ['day', 'clouds'].forEach(function (n) {
+      var im = new Image(); imgs[n] = im;
+      im.onload = got; im.onerror = function () { TEX.failed = true; got(); };
+      im.src = '/assets/earth/' + n + '-' + k + '.jpg';
+    });
+  }
+
+  Moment.prototype.earthShot = function (spin, view, r, t) {
+    if (!TEX.ready) return null;
+    var dpr = this.film ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    var S = Math.max(64, Math.min(this.film ? 1400 : 560, Math.round(r * 2 * dpr)));
+    if (!this.eShot || this.eShot.width !== S) {
+      this.eShot = document.createElement('canvas'); this.eShot.width = this.eShot.height = S;
+      this.eCtx = this.eShot.getContext('2d'); this.eImg = this.eCtx.createImageData(S, S);
+      // each pixel's direction on the sphere, as seen from here (x right, y up, z toward us)
+      var n = S * S, R = S / 2; this.eN = new Float32Array(n * 3); this.eIn = new Uint8Array(n);
+      for (var py = 0; py < S; py++) for (var px = 0; px < S; px++) {
+        var i = py * S + px, x = (px + 0.5 - R) / R, y = -(py + 0.5 - R) / R, q = x * x + y * y;
+        if (q <= 1) { this.eIn[i] = 1; this.eN[i * 3] = x; this.eN[i * 3 + 1] = y; this.eN[i * 3 + 2] = Math.sqrt(1 - q); }
+      }
+    }
+    // The rotation from what we see to longitude and latitude, the same as the globe's outlines (d3 orthographic)
+    var rad = Math.PI / 180, lean = (this.turn.kind === 'dec' ? -TILT : TILT) * rad, dphi = view * rad, dl = spin * rad;
+    var cf = Math.cos(dphi), sf = Math.sin(dphi), cg = Math.cos(lean), sg = Math.sin(lean);
+    function toGeo(vx, vy, vz) {
+      var lp = Math.atan2(vx, vz), pp = Math.asin(Math.max(-1, Math.min(1, vy)));
+      var cp = Math.cos(pp), x = Math.cos(lp) * cp, y = Math.sin(lp) * cp, z = Math.sin(pp), k = z * cg - y * sg;
+      var lam = Math.atan2(y * cg + z * sg, x * cf + k * sf) - dl, phi = Math.asin(Math.max(-1, Math.min(1, k * cf - x * sf)));
+      return [Math.cos(phi) * Math.cos(lam), Math.cos(phi) * Math.sin(lam), Math.sin(phi)];
+    }
+    var cx = toGeo(1, 0, 0), cy = toGeo(0, 1, 0), cz = toGeo(0, 0, 1);
+    var N = this.eN, In = this.eIn, out = this.eImg.data, day = TEX.day, cl = TEX.clouds, TW = TEX.w, TH = TEX.h;
+    var drift = this.still ? 0 : t * 0.0009; // clouds drift a little on their own
+    var TWO = 2 * Math.PI, n2 = S * S;
+    for (var i = 0; i < n2; i++) {
+      var o = i * 4;
+      if (!In[i]) { out[o + 3] = 0; continue; }
+      var vx = N[i * 3], vy = N[i * 3 + 1], vz = N[i * 3 + 2];
+      var gx = cx[0] * vx + cy[0] * vy + cz[0] * vz, gy = cx[1] * vx + cy[1] * vy + cz[1] * vz, gz = cx[2] * vx + cy[2] * vy + cz[2] * vz;
+      var lon = Math.atan2(gy, gx), lat = Math.asin(gz > 1 ? 1 : gz < -1 ? -1 : gz);
+      var u = (lon / TWO + 0.5), v = (0.5 - lat / Math.PI);
+      var tx = ((u * TW) | 0) % TW, ty = Math.min(TH - 1, (v * TH) | 0), ti = (ty * TW + tx) * 4;
+      var cu = (((u + drift) % 1) * TW) | 0, ci = (ty * TW + cu) * 4;
+      // Sun is far off to the left: daylight follows -x, with a soft twilight edge
+      var lit = -vx, d = lit < -0.12 ? 0 : lit > 0.18 ? 1 : (lit + 0.12) / 0.3; d = d * d * (3 - 2 * d);
+      var sh = 0.55 + 0.45 * Math.max(0, lit); // gentle shading toward the edge of the day side
+      var c = cl[ci] / 255 * 0.92;
+      var r0 = day[ti] * (1 - c) + 255 * c, g0 = day[ti + 1] * (1 - c) + 255 * c, b0 = day[ti + 2] * (1 - c) + 255 * c;
+      var dayK = d * sh, nightK = (1 - d) * 0.07;
+      var rim = 1 - vz; rim = rim * rim * rim; // a thin blue haze where we look through more air
+      out[o] = Math.min(255, r0 * (dayK + nightK) + 60 * rim * d);
+      out[o + 1] = Math.min(255, g0 * (dayK + nightK) + 110 * rim * d);
+      out[o + 2] = Math.min(255, b0 * (dayK + nightK) + 200 * rim * d + 10 * (1 - d));
+      out[o + 3] = 255;
+    }
+    this.eCtx.putImageData(this.eImg, 0, 0);
+    return this.eShot;
+  };
+
   function easeCubic(x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   // How each Being of the badge moves on their way in (from RR's Arrival)
   function motion(kind, t, i) {
@@ -916,7 +1037,11 @@
     opts = opts || {};
     var now = Date.now();
     var turn = opts.turn || (opts.film ? turnNear(now) : nextTurn(now));
-    loadGeo(!!opts.film, function () { shown = new Moment({ turn: turn, film: opts.film, page: opts.page }); if (opts.ready) opts.ready(shown); });
+    loadGeo(!!opts.film, function () {
+      // the film waits for Earth's imagery; on the website the globe shows at once and fills in when it arrives
+      var go = function () { shown = new Moment({ turn: turn, film: opts.film, page: opts.page }); if (opts.ready) opts.ready(shown); };
+      if (opts.film) loadTextures(true, go); else { loadTextures(false, function () { if (shown && !shown.closed) shown.draw(); }); go(); }
+    });
   }
 
   function seenKey(turn) { return 'rr-solstice-' + turn.key; }
@@ -941,6 +1066,7 @@
     show: show,
     seek: function (t) { if (shown) shown.seek(t); },
     total: function () { return shown ? shown.total : 0; },
+    earthReady: function () { return TEX.ready || TEX.failed; },
     turns: TURNS
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maybeShow); else maybeShow();
