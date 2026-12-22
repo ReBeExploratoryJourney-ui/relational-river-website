@@ -21,7 +21,7 @@ Joe asked (15 December 2026) that every issue carry a picture for the River Illu
 2. Run `python3 tools/lighthouse.py && python3 build.py`, then `node substack/covers/illumination.js YYYY-MM-DD`. It photographs `site/vessel/` on a computer and a phone (hiding floating buttons), sets them beside the Lighthouse, the organisation's name, the `cardLine` and relationalriver.org/vessel, and writes `substack/covers/YYYY-MM-DD-illumination.png`.
 3. Look at it. The ship and the sail must be clearly visible on the laptop screen, nothing cut off at the frame's edge, and the name readable (very long names may need a smaller title in the script). Send it to Joe with the cover and put it under the Illumination heading in the Doc.
 
-Raven, wherever Raven appears in a weekly image, is RR's own Raven: use `substack/covers/raven-perched.svg` (the guide Raven's perched pose, traced from Joe's own photograph of Raven in December 2026; the source files and the script that made the guide Raven are in `docs/raven/`), never a newly drawn bird.
+Raven, wherever Raven appears in a weekly image, is RR's own Raven: use `substack/covers/raven-perched.svg` (the guide Raven's perched pose, traced from Joe's own photograph of Raven in December 2026; the source files and the script that made the guide Raven are in `docs/raven/`), never a newly drawn bird. Joe asked (22 December 2026) that Raven always face the image's main Being (Earth, Moon, a tree, the week's feature): the guide Raven faces right as drawn, so mirror the picture (for example `transform="translate(…) scale(-1,1)"` on the `<image>`) when the main Being is to Raven's left.
 
 ## The weekly cover
 
