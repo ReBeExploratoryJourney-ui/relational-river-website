@@ -18,6 +18,16 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PARTNERS = [
  {
+  "name": "Enspiral",
+  "place": "Aotearoa New Zealand, with Enspiral Europe and members around the world",
+  "text": "In their own words, “a network of groups and people, a DIY collective of social enterprises, ventures, and individuals”, with one social mission: “more people working on stuff that matters.” Since 2010, Enspiral has experimented with sharing ownership, power, money and care: Loomio, the worker-owned co-operative whose tool helps groups decide together, was prototyped there, and Cobudget helps groups spend shared money together. Their co-written book, Better Work Together, and their open Handbook of agreements share what they have learned, including what didn’t work.",
+  "theme": "Systems and new economies",
+  "k": "money",
+  "href": "https://www.enspiral.com",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Green School Bali",
   "place": "Bali, Indonesia, with sister Green Schools in New Zealand and South Africa",
   "text": "A school in Bali, opened in 2008 by John and Cynthia Hardy, where, in their words, “learning and nature thrive together”. Their mission is “to create a global community of learners, making our world sustainable”, and their campus also gathers educators, young changemakers and lifelong learners from around the world.",

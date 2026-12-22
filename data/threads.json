@@ -1803,6 +1803,59 @@
      "https://opencollective.com/repatterning-collective/updates/co-creation-with-the-more-than-human-sandbox"
     ]
    ]
+  },
+  {
+   "id": "sharing-power",
+   "kind": "documented",
+   "title": "Platforms that share power with the people who make them",
+   "waters": [
+    "ocean",
+    "groundwater",
+    "confluences"
+   ],
+   "regions": [
+    "world"
+   ],
+   "themes": [
+    "money"
+   ],
+   "text": "Some of the tools people use to find each other and decide together are owned and governed by the people who make and use them. Loomio, born in Wellington out of Occupy and prototyped in the Enspiral network, is “a worker-owned software co-operative”; when Loomio raised investment in 2016, they used shares that give investors no say in running the co-operative. Hylo, maintained by Terran Collective, is “open source, non-profit, and community-governed”. And the Enspiral Foundation is a charitable company owned by its stewards, funded by contributions that each person chooses for themselves. A 2017 Institute for the Future guide, Designing positive platforms, gathers such practices into five principles: inclusion, participation, autonomy, recognising the value people bring, and caring for their welfare.",
+   "how": "Documented on each organisation’s own pages, and in Better Work Together and Designing positive platforms, which Joe shared with RR.",
+   "orgs": [
+    [
+     "Enspiral",
+     "https://www.enspiral.com",
+     "Aotearoa New Zealand and worldwide"
+    ],
+    [
+     "Loomio",
+     "https://www.loomio.com/about",
+     "Wellington, Aotearoa New Zealand"
+    ],
+    [
+     "Hylo",
+     "https://www.hylo.com/",
+     "Worldwide"
+    ]
+   ],
+   "sources": [
+    [
+     "About Loomio",
+     "https://www.loomio.com/about"
+    ],
+    [
+     "Loomio: how we raised ethical investment (2016)",
+     "https://www.loomio.com/blog/2016/04/28/how-loomio-raised-ethical-investment-and-made-our-social-mission-even-stronger"
+    ],
+    [
+     "Enspiral Foundation, in the Enspiral Handbook",
+     "https://handbook.enspiral.com/foundation/index.html"
+    ],
+    [
+     "Hylo: about",
+     "https://hylo.com/about"
+    ]
+   ]
   }
  ]
 }
