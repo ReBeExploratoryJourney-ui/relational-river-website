@@ -18,7 +18,7 @@ W, H = 1200, 630
 def T(ls, x, y, size, lh, fill, family, weight='normal', style='normal', anchor='start', ls_=0, op=1):
     return ''.join(f'<text x="{x}" y="{y + i*lh}" font-family="{family}" font-size="{size}" font-weight="{weight}" font-style="{style}" fill="{fill}" fill-opacity="{op}" text-anchor="{anchor}" letter-spacing="{ls_}">{escape(l)}</text>' for i, l in enumerate(ls))
 
-def C(t):  # the river's centre line, left to right, meandering down a little
+def C(t):  # the river's center line, left to right, meandering down a little
     x = -40 + t * (W + 80)
     y = 452 + 46 * math.sin(2 * math.pi * (t * 1.35 + 0.15)) + 40 * t
     return x, y
@@ -94,7 +94,7 @@ CARDS = {
     'boat': ('Your Boat', 'Your own private space on the River, for the practices, places and people you want to come back to.'),
     'local-currents': ('Local currents', 'Groups and circles already tending the place you live.'),
     'ocean': ('The Ocean', 'Place-based projects and wellsprings around the world.'),
-    'hylo': ('Gathering on Hylo', 'Where the River’s circles meet, talk and organise.'),
+    'hylo': ('Gathering on Hylo', 'Where the River’s circles meet, talk and organize.'),
     'waterfall': ('The Waterfall', 'Offer an idea to the falls and see which streams it might feed.'),
     'channels': ('Channels', 'Ways to help, from small to large.'),
     'tributaries': ('Tributaries', 'Films, talks and readings that help these times make sense.'),
@@ -103,7 +103,7 @@ CARDS = {
     'swimming-hole': ('The Swimming Hole', 'Swim at your own depth with the polycrisis and the metacrisis.'),
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
     'watershed': ('The Watershed', 'Sustainability, and where it flows: from the seventh generation to regeneration and relationship.'),
-    'driftline': ('The Driftline', 'Who belongs here? Native, invasive and naturalised Beings, and the most travelled species of all.'),
+    'driftline': ('The Driftline', 'Who belongs here? Native, invasive and naturalized Beings, and the most traveled species of all.'),
     'streams': ('Streams', 'Small practices for ordinary days, like sitting with a tree or listening to water.'),
     'lakes': ('Lakes', 'Circles, fellowships and retreats where people slow down together.'),
     'eddies': ('Eddies', 'Places to pause and rest, for grief, gratitude and turning points.'),

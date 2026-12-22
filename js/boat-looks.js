@@ -36,10 +36,10 @@
     { id: 'coracle', name: 'Coracle', line: 'A round woven bowl, turning slowly. It goes where it goes, and that is the point.',
       art: '<path d="M10 28 C 10 42, 54 42, 54 28 Z" fill="#8C6E4E"' + S + '/><path d="M14 31 L50 31 M12 35 L52 35 M22 28 L24 39 M32 28 L32 40 M42 28 L40 39" stroke="#5A4632" stroke-width="1"/><path d="M10 28 C 20 25, 44 25, 54 28" fill="none"' + S + '/><path d="M44 30 L50 6" stroke="' + INK + '" stroke-width="2" stroke-linecap="round"/><path d="M49 5 C 53 4, 54 10, 51 13 C 48 13, 47 9, 49 5 Z" fill="#C9A27A"' + S + '/>',
       a: { m: [50, 6], b: [54, 29], h: [32, 34], s: [24, 33] } },
-    { id: 'moon', name: 'Moon barque', line: 'A silver crescent hull and a sail the colour of the night between stars.',
+    { id: 'moon', name: 'Moon barque', line: 'A silver crescent hull and a sail the color of the night between stars.',
       art: '<path d="M4 26 C 12 42, 52 42, 60 26 C 50 36, 14 36, 4 26 Z" fill="#D7DCE8"' + S + '/>' + mast(32, 4, 30) + '<path d="M34 6 C 46 12, 52 22, 54 28 L34 28 Z" fill="#2E3A7A"' + S + '/><path d="M30 10 C 22 16, 18 22, 16 28 L30 28 Z" fill="#B9A7E8"' + S + '/><g fill="#F5EEE1"><circle cx="40" cy="14" r="0.9"/><circle cx="46" cy="21" r="1.1"/><circle cx="38" cy="23" r="0.8"/></g>',
       a: { m: [32, 4], b: [59, 27], h: [32, 35], s: [43, 18] } },
-    { id: 'lantern', name: 'Lantern sloop', line: 'A ribbed coral sail and a lantern at the stern, for travelling after dusk.',
+    { id: 'lantern', name: 'Lantern sloop', line: 'A ribbed coral sail and a lantern at the stern, for traveling after dusk.',
       art: '<path d="M6 29 C 12 39, 52 39, 58 27 L52 27 L8 29 Z" fill="#8E4A3A"' + S + '/>' + mast(26, 4, 30) + '<path d="M26 6 L46 9 L48 28 L26 28 Z" fill="#F0A07A"' + S + '/><path d="M26 11 L46.5 13 M26 16 L47 17.5 M26 21 L47.5 22.5" stroke="' + INK + '" stroke-width="1"/><path d="M12 22 L12 25" stroke="' + INK + '" stroke-width="1"/><circle cx="12" cy="27" r="5" fill="#FFD98A" opacity="0.3"/><circle cx="12" cy="27" r="2.4" fill="#FFD98A" stroke="' + INK + '" stroke-width="0.8"/>',
       a: { m: [26, 4], b: [57, 28], h: [32, 34], s: [37, 17] } },
     { id: 'shell', name: 'Shell boat', line: 'A cockle shell with a petal for a sail. Small enough to notice everything.',
@@ -64,8 +64,8 @@
     { id: 'star', name: 'A guiding star', how: 'rises once five Beings, places or people shine in your constellation' },
     { id: 'ripples', name: 'A wake of ripples', how: 'trails behind once your Boat has visited seven waters of the River' },
     { id: 'garland', name: 'A green garland', how: 'woven after seven notes from time spent with the living world' },
-    { id: 'braid', name: 'A kinship braid', how: 'trails from the bow once you have travelled all six bends of the Kinship Current, in the Riparian' },
-    { id: 'spiral', name: 'A wyrd spiral', how: 'carried back from beyond the fog. Those who have travelled there will recognise it', secret: true }
+    { id: 'braid', name: 'A kinship braid', how: 'trails from the bow once you have traveled all six bends of the Kinship Current, in the Riparian' },
+    { id: 'spiral', name: 'A wyrd spiral', how: 'carried back from beyond the fog. Those who have traveled there will recognize it', secret: true }
   ];
 
   function keepsakesFor(b) {

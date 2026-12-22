@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Name links: people and organisations mentioned in RR's words, linked to their own work.
+"""Name links: people and organizations mentioned in RR's words, linked to their own work.
 
 Gathers names and links from the wellsprings (tools/partners.py) and Groundwater threads
-(tools/threads.py), adds the people and organisations listed in CURATED below, and writes
+(tools/threads.py), adds the people and organizations listed in CURATED below, and writes
 the list into js/name-links.js. On every page, the first mention of each name in running
 text becomes a link that opens in a new tab.
 
     python3 tools/names.py
 
 Add a name: put [ways the name appears, link] in CURATED. Prefer a person's or
-organisation's own website; otherwise the work of theirs RR already points to.
+organization's own website; otherwise the work of theirs RR already points to.
 Names RR explains as River words (Hylo, for example) are left out on purpose.
 """
 import json
@@ -90,7 +90,7 @@ CURATED = [
     [['Patrick Mazza'], 'https://theraven.substack.com/'],
     [['Sam Lee'], 'https://samleesong.co.uk/'],
     [['Alana Hyde Bloom'], 'https://www.alanahydebloom.com/'],
-    # Organisations and places with their own sites
+    # Organizations and places with their own sites
     [['Institute of Relational Being'], 'https://instituteofrelationalbeing.org'],
     [['Singing with Nightingales'], 'https://www.singingwithnightingales.co.uk/'],
     [['Buckminster Fuller Institute'], 'https://www.bfi.org/programs/bfi-design-lab/the-biofi-project/'],

@@ -38,4 +38,4 @@ The weekly gathering run starts here. Add or remove sources freely.
 ## Notes
 - Prefer offerings with a clear closing or start date within the next four months.
 - Include free, by-donation and paid offerings.
-- Indigenous-led offerings: link to the organisers' own site and use their own words for what they are.
+- Indigenous-led offerings: link to the organizers' own site and use their own words for what they are.

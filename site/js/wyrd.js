@@ -296,7 +296,7 @@
     setTimeout(function () { try { el.querySelector('[data-wy-close]').focus({ preventScroll: true }); } catch (e) {} }, 40);
     var answer = function () {
       if (accepts(input.value)) {
-        reply.textContent = 'Well done, fellow traveller. Prepare to venture to a Bay that is, uh… a little Wyrd…';
+        reply.textContent = 'Well done, fellow traveler. Prepare to venture to a Bay that is, uh… a little Wyrd…';
         go.textContent = 'Go through'; go.onclick = through; input.disabled = true; clearTimeout(timer); toggle.style.display = 'none'; hint.textContent = ''; try { go.focus(); } catch (e) {}
         return;
       }

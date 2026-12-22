@@ -1,4 +1,4 @@
-/* Name links: people and organisations named in RR's words, linked to their own work.
+/* Name links: people and organizations named in RR's words, linked to their own work.
    The first mention of each name on a page becomes a link that opens in a new tab.
    The list is gathered by tools/names.py from the wellsprings, the Groundwater threads
    and a hand-kept list. Nothing here is sent anywhere. */

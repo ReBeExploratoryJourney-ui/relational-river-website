@@ -9,7 +9,7 @@
     current: ['Suggest a current', 'Which platform or network, and how does it help people find each other?', 'Thank you. RR has passed this to the Institute of Relational Being.', true],
     canal: ['Suggest a canal', 'Which guided path or teacher, and why might it belong in the Canal?', 'Thank you. RR has passed this to the Institute of Relational Being.', true],
     tributary: ['Suggest a tributary', 'Which film, talk or reading, and why does it help?', 'Thank you. RR has passed this to the Institute of Relational Being.', true],
-    wellspring: ['Suggest a wellspring', 'Which organisation, and what is their work?', 'Thank you. RR has passed this to the Institute of Relational Being.', true],
+    wellspring: ['Suggest a wellspring', 'Which organization, and what is their work?', 'Thank you. RR has passed this to the Institute of Relational Being.', true],
     entry: ['Shape your entry', 'Which entry, and what would you like changed or removed?', 'Thank you. The Institute of Relational Being will make the change, or write back if anything is unclear.', true],
     care: ['A question or concern', 'What does not sit right, or what would you like to know?', 'Thank you for telling RR. The Institute of Relational Being will read this carefully.', false],
     word: ['Suggest a River word', 'Which word lost you, or which one is missing?', 'Thank you. Plain words help everyone find their way in.', false],

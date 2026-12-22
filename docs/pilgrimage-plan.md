@@ -18,7 +18,7 @@ The third level of the Becoming Quest (relationalriver.org/becoming-quest), open
 - Optional: let crews offer their story or promise to RR afterwards.
 
 ## Fits with what exists
-- js/quest.js (RiverQuest: state, Boat sync via join(), stops, compass, depth); source/BecomingQuest.dc.html (tabs ripple/voyage; .soonlvl card for the Pilgrimage); Boat page sanitises quest fields (add any new ones there).
+- js/quest.js (RiverQuest: state, Boat sync via join(), stops, compass, depth); source/BecomingQuest.dc.html (tabs ripple/voyage; .soonlvl card for the Pilgrimage); Boat page sanitizes quest fields (add any new ones there).
 - Raven's compass: crews (with: few/crew) are told the Pilgrimage opens at the Equinox.
 - Keep RR voice rules (RR not "it", Raven is the only "I", "Your Boat", "collaborators", nobody "knows the way"). Never mention Wyrdos Bay.
 

@@ -10,7 +10,7 @@ Each week (the scheduled Springs run does this):
   1. Move the current VESSEL into PAST (newest first), keeping only name, short, href,
      week, issue and issueHref.
   2. Replace VESSEL with this week's Illumination, written in RR's voice, every claim and
-     link checked on the organisation's own pages. Logo only if the organisation offers
+     link checked on the organization's own pages. Logo only if the organization offers
      one publicly (or Joe provides it): save it in assets/ named by its md5 and refer to
      it as /_blob/<md5>; otherwise leave 'logo' empty and the sail shows 'short'.
      Give it a short 'cardLine' too (one line in RR's voice for the Substack illumination picture,
@@ -65,7 +65,7 @@ VESSEL = {
         },
         {
             'title': 'Hylo on the River',
-            'text': 'RR’s own page for the circles that meet and organise on Hylo.',
+            'text': 'RR’s own page for the circles that meet and organize on Hylo.',
             'href': 'Hylo.dc.html',
             'cta': 'See Hylo on the River',
         },

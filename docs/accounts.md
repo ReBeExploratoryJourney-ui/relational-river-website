@@ -32,7 +32,7 @@ Neither ever requires the other.
 3. **Sign in / Providers → Email:** Email OTP expiration 600 seconds (10 minutes); OTP length 6.
 4. **URL configuration:** Site URL `https://relationalriver.org`.
 
-Until custom SMTP is on, Supabase's built-in email only reaches the organisation's own team addresses,
+Until custom SMTP is on, Supabase's built-in email only reaches the organization's own team addresses,
 a few times an hour: enough for Jyo to test, not for collaborators.
 
 ## Sign in with Hylo
@@ -41,5 +41,5 @@ The Boat's sign-in also offers **Continue with Hylo** (with Hylo's logo, used wi
 It goes through the `hylo-auth` Supabase function (its source lives in the ReBe repo, `supabase/functions/hylo-auth`),
 which alone holds Hylo's client secret (`HYLO_CLIENT_SECRET`, a function secret). Hylo sends the collaborator back to
 `/boat/#token_hash=…`; `js/boat-sync.js` exchanges that one-time token at `POST /auth/v1/verify` (type `magiclink`)
-and keeps the session exactly like an email code. Messages from Hylo (cancelled, no email, and so on) show in the sign-in box.
+and keeps the session exactly like an email code. Messages from Hylo (canceled, no email, and so on) show in the sign-in box.
 Redirect URL registered with Hylo: `https://xejsnwvqzijexnungonw.supabase.co/functions/v1/hylo-auth/callback`.

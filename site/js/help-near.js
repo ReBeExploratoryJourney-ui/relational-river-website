@@ -11,12 +11,12 @@
     US: {
       name: 'United States', emergency: '911',
       talk: [['988 Suicide & Crisis Lifeline', 'Call or text 988, free, any time, for anyone in emotional distress.', 'https://988lifeline.org', '988']],
-      basics: [['211', 'Call or text 211, free, to reach local help with shelter, warming centres, food, rent and bills. They know what is near you.', 'https://www.211.org', '211'],
+      basics: [['211', 'Call or text 211, free, to reach local help with shelter, warming centers, food, rent and bills. They know what is near you.', 'https://www.211.org', '211'],
         ['findhelp.org', 'Search by ZIP code for free and low-cost food, housing, transport and more.', 'https://www.findhelp.org'],
         ['Feeding America', 'Find your nearest food bank and free food distributions by ZIP code.', 'https://www.feedingamerica.org/find-your-local-foodbank']],
       money: [['National Foundation for Credit Counseling', 'Nonprofit credit counsellors, many free or low-cost.', 'https://www.nfcc.org'],
         ['211', 'Local help with rent, utility bills and emergency costs.', 'https://www.211.org', '211']],
-      health: [['Find a Health Center', 'Community health centres care for people with or without insurance, on a sliding scale by income.', 'https://findahealthcenter.hrsa.gov'],
+      health: [['Find a Health Center', 'Community health centers care for people with or without insurance, on a sliding scale by income.', 'https://findahealthcenter.hrsa.gov'],
         ['Free and charitable clinics', 'Search by ZIP code for free clinics near you.', 'https://nafcclinics.org/find-clinic/']]
     },
     CA: {
@@ -73,7 +73,7 @@
       name: 'Spain', emergency: '112',
       talk: [['Línea 024', 'Call 024, free and confidential, any time, if you are struggling.', 'https://www.sanidad.gob.es/linea024/home.htm', '024']],
       basics: [['Servicios sociales de tu ayuntamiento', 'Your town hall’s social services can help with emergency housing, food and income support.', ''],
-        ['Cáritas', 'Support with food, housing and more through local parishes and centres.', 'https://www.caritas.es']],
+        ['Cáritas', 'Support with food, housing and more through local parishes and centers.', 'https://www.caritas.es']],
       money: [],
       health: []
     },
@@ -162,9 +162,9 @@
     needs.forEach(function (n) {
       var rows = c && c[n] ? c[n].map(item) : [];
       if (n === 'talk') { rows.push({ name: 'More free helplines in ' + name, text: 'Find A Helpline lists helplines checked with the services themselves, by phone, text or chat.', href: FAH(cc), tel: '', callLabel: '' }); }
-      if (!rows.length && n === 'basics') { rows.push({ name: 'Local help', text: 'Town or city councils, social services, food banks, places of worship, libraries and community centres can often point you to shelter, food and warmth nearby. Mutual aid groups may be close by too.', href: '', tel: '', callLabel: '' }); }
-      if (!rows.length && n === 'money') { rows.push({ name: 'Free money advice', text: 'Many places have free, nonprofit or government money and debt advice. Your local council, social services or a community advice centre can usually point you to it. Be wary of anyone asking for large fees upfront.', href: '', tel: '', callLabel: '' }); }
-      if (!rows.length && n === 'health') { rows.push({ name: 'Low-cost care', text: 'Public clinics, community health centres and some charities offer free or low-cost care. A local helpline or social services can help you find one.', href: '', tel: '', callLabel: '' }); }
+      if (!rows.length && n === 'basics') { rows.push({ name: 'Local help', text: 'Town or city councils, social services, food banks, places of worship, libraries and community centers can often point you to shelter, food and warmth nearby. Mutual aid groups may be close by too.', href: '', tel: '', callLabel: '' }); }
+      if (!rows.length && n === 'money') { rows.push({ name: 'Free money advice', text: 'Many places have free, nonprofit or government money and debt advice. Your local council, social services or a community advice center can usually point you to it. Be wary of anyone asking for large fees upfront.', href: '', tel: '', callLabel: '' }); }
+      if (!rows.length && n === 'health') { rows.push({ name: 'Low-cost care', text: 'Public clinics, community health centers and some charities offer free or low-cost care. A local helpline or social services can help you find one.', href: '', tel: '', callLabel: '' }); }
       groups.push({ title: TITLES[n], items: rows });
     });
     var emergency = c ? 'If you or someone else is in danger right now, call ' + c.emergency + '.' : 'If you or someone else is in danger right now, call your local emergency number. In the European Union and many other places, 112 works from any mobile phone.';

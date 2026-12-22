@@ -15,9 +15,9 @@
     ['ecotone', 'Ecotone', 'place', 'A living edge where two communities of life meet and blend: a riverbank, a shoreline, a wetland, the edge of a wood. From old Greek words for home (oikos) and stretching (tonos). Ecotones often hold more kinds of life than either side, and dusk and dawn are ecotones in time.', ['ecotones', 'ecotone', 'Ecotones', 'Ecotone']],
     ['watershed', 'Watershed', 'place', 'All the land whose rain and snow drains into the same river, lake or sea. On RR, the Watershed is also a journey through the story of sustainability, into relationship.', ['watersheds', 'watershed', 'Watershed']],
     ['sit-spot', 'Sit Spot', 'place', 'One outdoor place you return to often, even a bench or a window, to sit quietly and get to know who lives there.', ['Sit Spots', 'Sit Spot', 'sit spot']],
-    ['wellspring', 'Wellspring', 'people', 'RR’s word for an organisation whose work feeds the River: a group RR celebrates and points to, without any formal partnership.', ['wellsprings', 'wellspring', 'Wellsprings', 'Wellspring']],
-    ['mutual-aid', 'Mutual aid', 'people', 'Neighbours meeting each other’s needs directly, as equals, rather than as charity.', ['mutual aid', 'Mutual aid', 'Mutual Aid']],
-    ['hylo', 'Hylo', 'people', 'A free, open-source website where communities gather, talk and organise. RR’s circles meet there.', ['Hylo']],
+    ['wellspring', 'Wellspring', 'people', 'RR’s word for an organization whose work feeds the River: a group RR celebrates and points to, without any formal partnership.', ['wellsprings', 'wellspring', 'Wellsprings', 'Wellspring']],
+    ['mutual-aid', 'Mutual aid', 'people', 'Neighbors meeting each other’s needs directly, as equals, rather than as charity.', ['mutual aid', 'Mutual aid', 'Mutual Aid']],
+    ['hylo', 'Hylo', 'people', 'A free, open-source website where communities gather, talk and organize. RR’s circles meet there.', ['Hylo']],
     ['regenerative', 'Regenerative', 'ideas', 'Going beyond doing less harm, toward helping places, living systems and communities heal and grow healthier over time.', ['regenerative', 'Regenerative', 'regeneration', 'Regeneration']],
     ['relational', 'Relational', 'ideas', 'About relationships: seeing yourself as part of a web of connections with people, places and the rest of nature, rather than separate from them.', ['relational']],
     ['relational-id', 'Relational ID', 'ideas', 'A reflection from the Institute of Relational Being on who is in your “we”: the Beings, places and people you belong with.', ['Relational ID']],
@@ -29,7 +29,7 @@
     ['sovereignty', 'Indigenous sovereignty', 'ideas', 'The inherent right of Indigenous nations and peoples to govern themselves, their lands and their ways of life.', ['sovereignty']],
     ['infinite-game', 'Infinite game', 'ideas', 'From James P. Carse: a game played not to win, but to keep the play going and to welcome more players in. Its rules can change, and it has no end. Culture, love and life are infinite games; RR tries to be one too.', ['infinite games', 'infinite game', 'Infinite games', 'Infinite game']],
     ['more-than-human', 'More-than-human', 'ideas', 'All of life, humans included: other animals, plants, fungi, rivers, forests, the whole web of life. The philosopher David Abram helped bring the phrase into use, so that humans are seen as woven into life rather than above it.', ['more-than-human', 'More-than-human', 'more than human', 'More than human']],
-    ['rights-of-nature', 'Rights of Nature', 'ideas', 'Laws that recognise rivers, forests, whales and other Beings as having rights of their own, rather than being only property. Ecuador wrote them into its constitution in 2008.', ['rights of Nature', 'rights of nature', 'Rights of Nature', 'Rights of nature']],
+    ['rights-of-nature', 'Rights of Nature', 'ideas', 'Laws that recognize rivers, forests, whales and other Beings as having rights of their own, rather than being only property. Ecuador wrote them into its constitution in 2008.', ['rights of Nature', 'rights of nature', 'Rights of Nature', 'Rights of nature']],
     ['reciprocity', 'Reciprocity', 'ideas', 'Giving back for what you receive, so that life keeps flowing between you and others. The word comes from a Latin root for moving back and forth.', ['reciprocity', 'Reciprocity']],
     ['holocene', 'Holocene', 'time', 'The official name of the geological epoch we live in: the last 11,700 years or so, since the end of the last ice age.', ['Holocene']],
     ['anthropocene', 'Anthropocene', 'time', 'A suggested name for this time, meaning the age of humans, because human activity now shapes the whole Earth. Geologists have not made it official.', ['Anthropocene']],
@@ -53,7 +53,7 @@
     ['metacrisis', 'Metacrisis', 'time', 'The crisis within and between all the other crises: roots in how we see, value and relate to reality, one another and the rest of life.', ['metacrisis', 'Metacrisis', 'meta-crisis']],
     ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
     ['canyon', 'The Canyon', 'waters', 'A journey through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
-    ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalised Beings, and the most travelled species of all, us.', ['the Driftline']]
+    ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalized Beings, and the most traveled species of all, us.', ['the Driftline']]
   ];
   var GROUPS = [['everyday', 'Everyday River words'], ['place', 'Place'], ['people', 'People and gathering'], ['ideas', 'Ideas'], ['time', 'Names for this time'], ['waters', 'The waters of the River']];
   var BY = {}; W.forEach(function (w) { BY[w[0]] = w; });

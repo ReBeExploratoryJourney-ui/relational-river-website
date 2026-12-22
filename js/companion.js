@@ -1,5 +1,5 @@
 /*
- * Your Boat, travelling with you.
+ * Your Boat, traveling with you.
  *
  * A small companion in the corner of each water: your own Boat (its look and keepsakes),
  * where you are on the River, and a short menu for the way back to your Boat or the whole

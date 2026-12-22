@@ -36,7 +36,7 @@
   var BADGE_IMG = '/assets/e60ba6b780b37c0e60f2bc53fb539523.png'; // the whole IRB badge
   var DISC_IMG = '/assets/04ec7331e1b2a5f8a98ee1510202f446.png'; // the badge's pale disc
   // The Beings of the IRB badge, as on RR's Arrival: picture, where they sit (percent of the badge: left, top,
-  // width, height), how they move, and where they begin (vmin from the centre) and their first turn.
+  // width, height), how they move, and where they begin (vmin from the center) and their first turn.
   var PIECES = [['f1306e7aa133e9a61d69a54e12e71be2', 16.16, 44.02, 26.9, 21.95, 'hop', -54, 4, -50], ['362b22c8177ebe50caacc98fe94e7294', 24.32, 16.06, 25.23, 28.85, 'slither', -52, -28, 0], ['de0e6db01dcc637a79ac9adbc2616088', 44.63, 40.63, 38.91, 41.8, 'fly', 30, 32, -8], ['bfb801c7bcdb6319b211c26434b9704b', 37.08, 19.45, 32.07, 33.76, 'walk', -2, -30, 8], ['84edbc1175d6e4202b1fc72d7aa976de', 51.82, 43.67, 20.77, 21.25, 'scuttle', 24, 4, 15], ['33636c63326920830fef8e925497408a', 25.43, 64.79, 19.6, 16.35, 'flutter', -46, 32, 25], ['eeead7f46a92c9d910b7b58d5f958678', 39.21, 49.95, 13.37, 25.9, 'swim', -16, 30, -20], ['b8a597606357285d9080ba5eb07446db', 52.18, 28.72, 28.17, 21.67, 'twinkle', 54, -28, -12], ['74e70889cead732eaeba6f453f39d988', 62.21, 23.4, 9.02, 8.78, 'sway', 34, -30, 20], ['1b8f843f3a941492fccce87512e04698', 72.29, 45.14, 6.84, 4.2, 'drip', 46, -8, 0], ['f19331838f0c8a20ee03030935c65e67', 34.14, 55.07, 7.4, 10.92, 'breathe', -27, 10, -10], ['69c69f8ffdbb055a0821f3edabeff0c3', 78.37, 44.28, 2.68, 2.68, 'drip', 60, 8, 0], ['acd144c01a20d0b08f15d24252aac5bd', 73.91, 50.2, 5.17, 3.85, 'drip', 58, 26, 0], ['91736144c59d0f0e5cbfe9c138d46968', 18.64, 17.12, 21.83, 25.33, 'twinkle', -26, -40, 10], ['6c6184a515e10944631a5b072e489b40', 52.53, 16.21, 4.51, 4.75, 'twinkle', 18, -40, 0], ['4fb34e992bd74958194ebf01261e4e65', 21.83, 41.79, 26.24, 28.17, 'twinkle', -38, -14, -15], ['5f7da01e4ef9deb955da5590c43c4de5', 52.13, 64.39, 21.53, 11.01, 'twinkle', 6, 40, 12]];
   // Raven in flight, drawn from Joe's photograph in three layers (far wing, body, near wing), as in ReBe.
   // Both wings meet the body along y 232 and beat by folding toward that line. Raven faces right.
@@ -543,10 +543,10 @@
         });
         this.fires = list;
       }
-      var centre = P.invert([E.x, E.y]);
+      var center = P.invert([E.x, E.y]);
       for (var f = 0; f < this.fires.length; f++) {
         var fp = this.fires[f];
-        if (G.geoDistance(fp, centre) > 1.45) continue; // round the back of Earth
+        if (G.geoDistance(fp, center) > 1.45) continue; // round the back of Earth
         if (G.geoDistance(fp, anti) > 1.48) continue; // still in daylight
         var xy = P(fp);
         if (!xy) continue;
@@ -602,7 +602,7 @@
       }
       ctx.fillStyle = color; ctx.textAlign = align || 'left'; ctx.fillText(text, x, y); ctx.globalAlpha = 1;
     }
-    // on tall screens, a label sits centred just above Earth (north) or just below (south), clear of Earth's face
+    // on tall screens, a label sits centered just above Earth (north) or just below (south), clear of Earth's face
     function tallLabel(text, north, color, alpha) {
       if (L.wide) return false; // wide screens keep their labels beside Earth; square and tall ones go above and below
       var tw = ctx.measureText(text).width;
@@ -732,7 +732,7 @@
         }
         ctx.shadowBlur = 0;
       }
-      // a few sparks of light travelling downstream
+      // a few sparks of light traveling downstream
       ctx.shadowBlur = 12;
       for (var sp = 0; sp < 14; sp++) {
         var yy3 = ((sp / 14 + (this.still ? 0 : t * 0.05)) % 1) * len;
@@ -906,7 +906,7 @@
   }
 
   // An Arctic tern in flight, seen from above: slender white body, black cap, red bill, long pointed
-  // grey wings with dark tips, and the deeply forked tail. size is the half-wingspan; heading in radians.
+  // gray wings with dark tips, and the deeply forked tail. size is the half-wingspan; heading in radians.
   function drawTern(ctx, x, y, size, flap, heading) {
     ctx.save();
     ctx.translate(x, y); ctx.rotate(heading); // the bird faces +x

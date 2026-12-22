@@ -35,10 +35,10 @@
       'Find shade under a tree on a hot day, and thank them for it.',
       'Leave a shallow dish of water out for birds and insects.',
       'Eat one meal outdoors this week, and notice who joins you.',
-      'Check on a neighbour when the heat rises.'
+      'Check on a neighbor when the heat rises.'
     ]],
     autumn: ['Autumn', 'Harvest and letting go. Leaves fall, seeds scatter, the light softens.', [
-      'Gather a few fallen leaves, and notice how many colours one tree holds.',
+      'Gather a few fallen leaves, and notice how many colors one tree holds.',
       'Find seeds on the move: on the wind, in fur, in a bird’s beak.',
       'Share something you have plenty of with someone who has less.',
       'Notice what you are ready to let fall this season.',

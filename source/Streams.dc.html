@@ -84,7 +84,7 @@ html.rr-dawn .dc-only{display:inline-flex!important}
 <nav class="vnav" aria-label="Main">
 <div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a><a href="Words.dc.html"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
 <div class="vgroup"><button class="vbtn here">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a><a href="Canyon.dc.html"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a><a href="Watershed.dc.html"><b>The Watershed</b><span>sustainability, and where it flows next</span></a><a href="Driftline.dc.html"><b>The Driftline</b><span>who belongs here? native, invasive and us</span></a><a href="SwimmingHole.dc.html"><b>The Swimming Hole</b><span>swim with the polycrisis and metacrisis</span></a></div></div>
-<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Wooville.dc.html"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organise</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a><a href="WorkWithIRB.dc.html"><b>Work with IRB</b><span>talks, workshops and gatherings</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Wooville.dc.html"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organize</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a><a href="WorkWithIRB.dc.html"><b>Work with IRB</b><span>talks, workshops and gatherings</span></a></div></div>
 <div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
 <a href="Boat.dc.html" class="vmine">Your Boat</a>
 </nav>
@@ -137,7 +137,7 @@ html.rr-dawn .dc-only{display:inline-flex!important}
 </article>
 <article class="torn tr card" style="background: #CFE1E4">
 <div class="k">Lakes</div>
-<h3 class="h3">Practise in good company</h3>
+<h3 class="h3">Practice in good company</h3>
 <p class="p">Circles and gatherings where people share these practices and slow down together.</p>
 <a href="Lakes.dc.html" class="lnk">Find a lake</a>
 </article>
@@ -181,7 +181,7 @@ class Component extends DCLogic {
     var self = this, open = this.state.open || {}, bgs = ['#DCE6D2', '#FBF7EF', '#CFE1E4', '#F2D3BC', '#E6E2F2', '#F5EEE1'];
     return list.map(function (p, k) {
       var on = !!open[p.id];
-      var ab = self.aboardFor('tending', { id: 'stream:' + p.id, title: p.title, kind: p.kind, href: 'Streams.dc.html', cta: 'How to practise' });
+      var ab = self.aboardFor('tending', { id: 'stream:' + p.id, title: p.title, kind: p.kind, href: 'Streams.dc.html', cta: 'How to practice' });
       return {
         aboardOn: ab.aboardOn, aboardHint: ab.aboardHint, aboardLabel: ab.aboardLabel, aboard: ab.aboard,
         kind: p.kind, title: p.title, text: p.text, meta: p.meta || '', steps: p.steps || [],
@@ -233,7 +233,7 @@ class Component extends DCLogic {
   ],
   "credit": "A practice from the Institute of Relational Being: pictures made with Beings, not of them. At Myoho Valley, IRB’s partner and living lab in central Portugal, people make pictures together with the valley’s Beings before meetings, so they have a place in decisions.",
   "href": "https://www.inaturalist.org/",
-  "cta": "Learn your neighbours’ names on iNaturalist"
+  "cta": "Learn your neighbors’ names on iNaturalist"
  },
  {
   "id": "water",
@@ -247,7 +247,7 @@ class Component extends DCLogic {
    "Find water you can hear, even a tap or a kettle.",
    "Close your eyes if that is comfortable, and listen for three slow breaths.",
    "Notice the many sounds within the one sound.",
-   "Remember that this water has travelled through clouds, soil and other Beings to reach you."
+   "Remember that this water has traveled through clouds, soil and other Beings to reach you."
   ]
  },
  {
@@ -351,7 +351,7 @@ class Component extends DCLogic {
   "title": "Watch the sky move",
   "time": "short",
   "where": "any",
-  "text": "Clouds are water travelling. Lying on the grass or looking from a window, five minutes of sky is enough to slow a whole afternoon.",
+  "text": "Clouds are water traveling. Lying on the grass or looking from a window, five minutes of sky is enough to slow a whole afternoon.",
   "meta": "Five minutes · outside or at a window",
   "steps": [
    "Find a patch of sky.",
@@ -369,8 +369,8 @@ class Component extends DCLogic {
   "meta": "An hour or more · outside",
   "steps": [
    "Look at a map and find the nearest creek or river, even one that now runs underground.",
-   "Go along or towards them, in whatever way you move, noticing where the water goes.",
-   "Learn the name of the First Peoples of this land, from their own websites or organisations.",
+   "Go along or toward them, in whatever way you move, noticing where the water goes.",
+   "Learn the name of the First Peoples of this land, from their own websites or organizations.",
    "Finish by sitting beside the water for a few minutes."
   ],
   "href": "LocalCurrents.dc.html",
@@ -382,11 +382,11 @@ class Component extends DCLogic {
   "title": "Journey through deep time",
   "time": "long",
   "where": "out",
-  "text": "Travel 4.6 kilometres through 4.6 billion years of the living Earth’s story, each metre a million years. Humans appear only in the last few metres, and that changes how the whole journey feels.",
+  "text": "Travel 4.6 kilometers through 4.6 billion years of the living Earth’s story, each meter a million years. Humans appear only in the last few meters, and that changes how the whole journey feels.",
   "meta": "About an hour and a half · outside",
   "steps": [
    "Find a walk near you on the Deep Time Walk website, led by a trained facilitator, or download the free Deep Time Walk app and take the journey yourself, at your own pace.",
-   "Find a route of about 4.6 kilometres: a park loop, a beach, a trail, or any path that suits how you move.",
+   "Find a route of about 4.6 kilometers: a park loop, a beach, a trail, or any path that suits how you move.",
    "Go at an easy pace, in whatever way you move, and let the story of the Earth unfold around you, from the first rocks to the first forests.",
    "At the end, sit for a few minutes with how short a time humans have been here, and how much came before us."
   ],

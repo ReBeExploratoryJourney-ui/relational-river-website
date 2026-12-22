@@ -343,26 +343,26 @@
     } },
     campus: { name: 'University or college', who: 'students and staff in higher education', q: {
       source: ['What first drew you to what you study? What is still stirring in that beginning?', 'Trace your discipline back to its sources. What assumptions about people and the rest of nature flow from there?'],
-      springs: ['Where on or near campus is something of a kinder future already surfacing?', 'Which older or marginalised knowledges are resurfacing in your field, and how is your field receiving them?'],
+      springs: ['Where on or near campus is something of a kinder future already surfacing?', 'Which older or marginalized knowledges are resurfacing in your field, and how is your field receiving them?'],
       groundwater: ['Which unseen relationships hold up your learning: people, places, Beings?', 'What would your field look like if it measured success by the health of relationships rather than output?'],
       lakes: ['Who helps you think more clearly, and whose thinking are you helping?', 'Where does your learning community hold disagreement well, and where does it break down?'],
       ocean: ['What larger becoming is your study part of?', 'How might your work feed a regenerative culture beyond the university, rather than only within it?'],
       well: ['What could you set down to make room for real curiosity this term?', 'Which habits of your discipline might need composting for something more relational to grow?'],
       moon: ['What rhythm of study and rest feels true to you?', 'How might your work keep time with the seasons and with the communities it serves?']
     } },
-    team: { name: 'Workplace team', who: 'colleagues in a business or organisation', q: {
-      source: ['What first drew you to this work? What is still alive in that beginning?', 'What is the source of value in your organisation, and what does it draw on that it doesn’t yet thank?'],
+    team: { name: 'Workplace team', who: 'colleagues in a business or organization', q: {
+      source: ['What first drew you to this work? What is still alive in that beginning?', 'What is the source of value in your organization, and what does it draw on that it doesn’t yet thank?'],
       springs: ['Where in your work is something of a kinder way of working already bubbling up?', 'Which quiet practices in your team deserve to surface and spread?'],
       groundwater: ['Which colleagues, places or Beings quietly hold your work up?', 'Which relationships, in your team, your supply chain or your place, carry more than their share? How could you tend them?'],
       lakes: ['When does your team feel most like itself?', 'Where are you holding a real tension as a team, and what could it teach you about belonging?'],
-      ocean: ['What larger becoming is your work part of?', 'How could your organisation belong to its place and the wider living world, without taking it over?'],
-      well: ['What could you set down to make room for what matters most?', 'Which old story about growth or success is your organisation ready to compost?'],
-      moon: ['What rhythm of work and rest would help you flourish?', 'How might your organisation keep time with the living world, its seasons, cycles and limits?']
+      ocean: ['What larger becoming is your work part of?', 'How could your organization belong to its place and the wider living world, without taking it over?'],
+      well: ['What could you set down to make room for what matters most?', 'Which old story about growth or success is your organization ready to compost?'],
+      moon: ['What rhythm of work and rest would help you flourish?', 'How might your organization keep time with the living world, its seasons, cycles and limits?']
     } },
     faith: { name: 'Faith community or retreat', who: 'a congregation, sangha, circle or retreat group', q: {
       source: ['Where does your sense of the sacred first begin to flow?', 'Which roots of your tradition speak most of belonging to the living world? Which have been neglected?'],
       springs: ['Where is grace, or wonder, surfacing in your life this season?', 'Which old teachings are rising again in your community, and how are you receiving them?'],
-      groundwater: ['Who quietly sustains your spiritual life, among people and the rest of creation?', 'What unseen relationships hold your community together? How do you honour them?'],
+      groundwater: ['Who quietly sustains your spiritual life, among people and the rest of creation?', 'What unseen relationships hold your community together? How do you honor them?'],
       lakes: ['Who helps you become more fully yourself?', 'Where is your community holding difference or grief together, and what is it teaching you?'],
       ocean: ['What larger mystery do you feel part of?', 'How might your community belong to its place and its watershed as part of its practice?'],
       well: ['What might you lay down, to make room for what is being born?', 'What would your tradition invite you to release, so that something more alive can grow?'],
@@ -371,7 +371,7 @@
     council: { name: 'Council or community', who: 'councillors, officers and residents', q: {
       source: ['Where does your local river or water begin? Have you ever visited it?', 'What are the sources your community depends on, water, food, care, and who looks after them?'],
       springs: ['Where in your place is something hopeful already springing up?', 'Which community efforts deserve more support, recognition or room to grow?'],
-      groundwater: ['Which quiet relationships keep your place well?', 'What would change if your decisions counted the health of rivers, soils and neighbours as real outcomes?'],
+      groundwater: ['Which quiet relationships keep your place well?', 'What would change if your decisions counted the health of rivers, soils and neighbors as real outcomes?'],
       lakes: ['Who gathers in your place, and who is missing from the circle?', 'Where are people in your place holding real disagreement, and what helps them still belong together?'],
       ocean: ['How does your place flow into larger places, downstream and beyond?', 'What responsibilities does your community carry to the places downstream, and to the generations to come?'],
       well: ['What could your community set down, to make room for what’s needed now?', 'Which old ways of deciding might need to change for the living world to have a voice?'],
