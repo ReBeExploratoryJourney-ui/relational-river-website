@@ -120,7 +120,7 @@
   #cover{position:relative;width:1456px;height:816px;overflow:hidden;background:#070A1E}
   #cover img.earth{position:absolute;left:-120px;top:0;width:1456px;height:816px}
   .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,10,30,0) 40%,rgba(7,10,30,.85) 62%,#070A1E 75%)}
-  svg.moon{position:absolute;right:-60px;bottom:-250px}
+  svg.moon{position:absolute;right:-80px;bottom:-270px}
   .txt{position:absolute;left:820px;top:120px;width:560px;color:#F5EEE1}
   .k{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:#E9C46A}
   .t{font:700 56px/1.04 'Averia Serif Libre',serif;margin:14px 0 18px}
@@ -136,11 +136,11 @@
 <div id="cover">
   <img class="earth" src="2026-12-22-solstice-earth.jpg" alt="">
   <div class="fade"></div>
-  <svg class="moon" width="460" height="560" viewBox="0 0 460 560">
-    <defs><radialGradient id="mg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#EDE6D2"/><stop offset="1" stop-color="#A9A493"/></radialGradient></defs>
-    <circle cx="230" cy="330" r="220" fill="url(#mg)"/>
-    <g fill="#8F8A7A" opacity=".45" transform="translate(0,100)"><circle cx="150" cy="120" r="26"/><circle cx="260" cy="90" r="14"/><circle cx="320" cy="170" r="34"/><circle cx="110" cy="210" r="12"/></g>
-    <image href="raven-perched.svg" x="120" y="0" width="118" height="127"/>
+  <svg class="moon" width="500" height="600" viewBox="-20 -20 500 600">
+    <defs><radialGradient id="mglow" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#F3EBD8" stop-opacity=".35"/><stop offset="1" stop-color="#F3EBD8" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="230" cy="330" r="250" fill="url(#mglow)"/>
+    <image href="../../assets/65d5e771747b3670dcaa271a5a85ddc8.png" x="10" y="110" width="440" height="440"/>
+    <image href="raven-perched.svg" x="120" y="0" width="118" height="127" transform="translate(392,6) scale(-1,1)"/>
   </svg>
   <div class="txt">
     <div class="k">New in the River</div>
