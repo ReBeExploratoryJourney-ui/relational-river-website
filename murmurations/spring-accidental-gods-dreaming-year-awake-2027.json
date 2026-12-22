@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Dreaming Your Year Awake",
+  "description": "An online afternoon at the turning of the year, held by Accidental Gods, the home of Manda Scott’s Thrutopia work. Alone and in small groups, you look back over the year, look ahead, notice what already resources you, and take a meditative journey toward a “future memory” of a year you would love to live into. No experience needed, and the recording comes to everyone who books. Sunday 3 January 2027, 16:00 to 20:00 in the UK and Ireland (8am to 12 noon Pacific), with breaks; recorded for everyone who books; Online; £60, or £35 for anyone on a low income or unwaged. Offered by Accidental Gods, with Manda Scott. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://accidentalgods.life/dreaming-your-year-awake/",
+  "tags": [
+    "relational river spring",
+    "ways of seeing",
+    "learning",
+    "four-hour online gathering",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://accidentalgods.life/dreaming-your-year-awake/"
+  },
+  "expires_at": 1799020799
+}

@@ -1,17 +1,15 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
     "https://relationalriver.org/murmurations/spring-dtw-winter-2026.json",
-    "https://relationalriver.org/murmurations/spring-cofundeco-fundshare-8.json",
     "https://relationalriver.org/murmurations/spring-rp-transition-2027-01.json",
     "https://relationalriver.org/murmurations/spring-care-motika-acupoint-poetics-2027.json",
     "https://relationalriver.org/murmurations/spring-bwl-hope-2027.json",
     "https://relationalriver.org/murmurations/spring-winters-whispers.json",
     "https://relationalriver.org/murmurations/spring-rehuman-mass-political-action-2027.json",
-    "https://relationalriver.org/murmurations/spring-prosocial-solstice-meditation-2026.json",
     "https://relationalriver.org/murmurations/spring-reith-2026-macfarlane.json",
     "https://relationalriver.org/murmurations/spring-singing-with-nightingales-2027.json",
     "https://relationalriver.org/murmurations/spring-trp-vancouver.json",
@@ -44,6 +42,11 @@
     "https://relationalriver.org/murmurations/spring-plant-initiative-leopold-2027-01.json",
     "https://relationalriver.org/murmurations/spring-nature-institute-thinking-like-a-plant-2027.json",
     "https://relationalriver.org/murmurations/spring-parayma-resource-retreat-2027.json",
-    "https://relationalriver.org/murmurations/spring-green-school-regeneration27.json"
+    "https://relationalriver.org/murmurations/spring-green-school-regeneration27.json",
+    "https://relationalriver.org/murmurations/spring-accidental-gods-dreaming-year-awake-2027.json",
+    "https://relationalriver.org/murmurations/spring-orfc-2027-online.json",
+    "https://relationalriver.org/murmurations/spring-gbbc-2027.json",
+    "https://relationalriver.org/murmurations/spring-gaia-rewilding-our-lives-2027.json",
+    "https://relationalriver.org/murmurations/spring-gaia-humaning-101-2027.json"
   ]
 }

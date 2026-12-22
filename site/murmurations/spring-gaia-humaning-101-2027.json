@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Humaning 101: What it Means to be Human in the Metacrisis",
+  "description": "A seven-week online course with Samantha Sweetwater, author of True Human, asking what it means to be human as familiar ways of living come apart. Each week holds one question, such as “How will I live in community as kin?”, through teaching, embodied practice and shared inquiry. Room to stay with not knowing, together. Begins Monday 1 March 2027, for seven weeks, with 90-minute live sessions on Thursdays at 10am Pacific (18:00 in the UK and Ireland); Online; £300 (low income), £350 (regular) or £400 (abundant); a few scholarships, apply by 23 February. Offered by Gaia Education, with Samantha Sweetwater. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.gaiaeducation.org/humaning-101",
+  "tags": [
+    "relational river spring",
+    "ways of seeing",
+    "learning",
+    "seven-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.gaiaeducation.org/humaning-101"
+  },
+  "expires_at": 1803945599
+}

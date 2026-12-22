@@ -1,51 +1,59 @@
 {
  "vessel": {
-  "week": "2026-12-15",
-  "issue": 4,
+  "week": "2026-12-22",
+  "issue": 5,
   "issueHref": "",
-  "name": "Global Alliance for the Rights of Nature (GARN)",
-  "short": "GARN",
-  "host": "A worldwide network, since 2010",
-  "cardLine": "Speaking for rivers, forests, oceans and the Beings who live in them, and, this month, for Antarctica.",
-  "logo": "/_blob/640cf813f3a9605601a3665a303aa9f3",
-  "logoAlt": "GARN, Global Alliance for the Rights of Nature",
-  "href": "https://www.garn.org/",
-  "lead": "GARN is, in their own words, “a network of organizations and individuals committed to the implementation of legal systems” that respect and enforce the Rights of Nature. GARN founded and holds the International Rights of Nature Tribunal, where people speak for rivers, forests, oceans and the Beings who live in them.",
+  "name": "Hylo",
+  "short": "Hylo",
+  "host": "Stewarded by Terran Collective",
+  "cardLine": "Social coordination for a thriving planet: open source, community-governed, and home to IRB’s own group.",
+  "logo": "/_blob/74c5a9c3f43c382db201f0f4c3cf55dd",
+  "logoAlt": "Hylo",
+  "href": "https://www.hylo.com/",
+  "lead": "Hylo is, in their own words, “the prosocial coordination platform for purpose-driven groups”: a place “where people get organized, stay connected, and grow together.” Maintained by Terran Collective, Hylo is “open source, non-profit, and community-governed”, and their agreements say Hylo’s development “is guided by its purpose, not profit.” Many of the groups RR meets along the River gather there, and so does the Institute of Relational Being.",
   "highlights": [
    {
-    "title": "Antarctica’s day in court",
-    "text": "In Cape Town, during Antarctica Week, the 7th International Rights of Nature Tribunal heard the Antarctica Case, with witnesses speaking for whales. On 2 December 2026 the Tribunal found “sufficient evidence to speak of ecocide”, called for a moratorium on krill fishing and endorsed the Antarctica Declaration.",
-    "href": "https://www.rightsofnaturetribunal.org/antarctica-tribunal-2026/",
-    "cta": "Read about the hearing"
+    "title": "IRB’s own group on Hylo",
+    "text": "Where collaborators meet, share springs and wonder together. Anyone is welcome.",
+    "href": "https://www.hylo.com/groups/institute-of-relational-being",
+    "cta": "Join IRB’s group"
    },
    {
-    "title": "The Universal Declaration for the Rights of Mother Earth",
-    "text": "The declaration the Tribunal draws on, which the Antarctica Declaration now stands beside.",
-    "href": "https://www.garn.org/universal-declaration-for-the-rights-of-mother-earth/",
-    "cta": "Read the declaration"
+    "title": "Built for the places you live",
+    "text": "Hylo’s map lets a group see itself spatially, “find what’s near you”, and Hylo hopes to “support the development of thriving and resilient bioregions”.",
+    "href": "https://hylozoic.gitbook.io/hylo/about/bioregional-vision",
+    "cta": "Read Hylo’s bioregional vision"
    },
    {
-    "title": "Rights of Nature 101",
-    "text": "GARN’s training for anyone new to the Rights of Nature, the idea that rivers, forests and other Beings can hold rights in law.",
-    "href": "https://www.garn.org/ron-101/",
-    "cta": "Begin with RoN 101"
+    "title": "A commons, tended together",
+    "text": "Hylo’s agreements ask everyone to “contribute, don’t just consume”, with “no black-box algorithms”: “This is a commons, and it gets better when everyone tends it.”",
+    "href": "https://hylo.com/agreements",
+    "cta": "Read Hylo’s agreements"
    },
    {
-    "title": "Conversations with Mother Nature",
-    "text": "GARN’s podcast, for listening while you are out and about, with recorded webinars on their YouTube channel too.",
-    "href": "https://www.garn.org/conversations-with-mother-nature/",
-    "cta": "Listen to the podcast"
+    "title": "Start a group of your own",
+    "text": "Groups, events with RSVPs, offers and requests, projects and chat, on the web and on iPhone and Android. Free to start.",
+    "href": "https://hylo.com/about",
+    "cta": "Learn about Hylo"
    },
    {
-    "title": "Antarctica’s case, in the Groundwater",
-    "text": "RR’s thread on the hearing, and on two friends of IRB who were there: Alessandro Mazzi, a witness for whales, and Georgina Campbell, who helped produce the festival.",
-    "href": "Groundwater.dc.html#thread-antarctica-tribunal",
-    "cta": "Follow the thread"
+    "title": "Hylo on the River",
+    "text": "RR’s own page for the circles that meet and organise on Hylo.",
+    "href": "Hylo.dc.html",
+    "cta": "See Hylo on the River"
    }
   ],
-  "question": "If the whales, or the river nearest you, could speak in a human court, what might they ask of us?"
+  "question": "Who near you is already tending the place you live, and how might you find each other?"
  },
  "past": [
+  {
+   "name": "Global Alliance for the Rights of Nature (GARN)",
+   "short": "GARN",
+   "href": "https://www.garn.org/",
+   "week": "2026-12-15",
+   "issue": 4,
+   "issueHref": ""
+  },
   {
    "name": "More-Than-Human Life (MOTH) Program",
    "short": "MOTH",

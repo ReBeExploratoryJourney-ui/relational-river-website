@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "receive-donate"
+  ],
+  "title": "The Great Backyard Bird Count 2027",
+  "description": "For four days each February, people around the world spend a little time with the Birds near them and share who they met. You can take part for as little as fifteen minutes, wherever you are, beginner or long-time birder, and add your list online. A gentle reason to stop, look up and listen, and to meet the feathered neighbours who were there all along. Friday 12 to Monday 15 February 2027, for as little as 15 minutes on any of the four days; Wherever you are in the world: a park, a street, a window, a bus stop; Free, for anyone, anywhere. Offered by The Cornell Lab of Ornithology, National Audubon Society and Birds Canada. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.birdcount.org/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "a worldwide bird count anyone can join"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.birdcount.org/"
+  },
+  "expires_at": 1802476799
+}
