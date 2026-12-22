@@ -104,6 +104,7 @@ CARDS = {
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
     'watershed': ('The Watershed', 'Sustainability, and where it flows: from the seventh generation to regeneration and relationship.'),
     'driftline': ('The Driftline', 'Who belongs here? Native, invasive and naturalized Beings, and the most traveled species of all.'),
+    'retting-pond': ('The Retting Pond', 'Who are you wearing? The Beings and hands in our clothes, and clothing grown close to home.'),
     'streams': ('Streams', 'Small practices for ordinary days, like sitting with a tree or listening to water.'),
     'lakes': ('Lakes', 'Circles, fellowships and retreats where people slow down together.'),
     'eddies': ('Eddies', 'Places to pause and rest, for grief, gratitude and turning points.'),

@@ -18,6 +18,46 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PARTNERS = [
  {
+  "name": "Liflad",
+  "place": "South Devon, England",
+  "text": "In their own words, “a not-for-profit Design Lab developing strategy and practice to enable meaningful livelihoods rooted in nature and community”, founded by Zoe Gilbertson, a designer, ecologist and Schumacher College graduate. Liflad helps flax and linen return to the UK: Devon Grows Flax, with Transition Town Totnes, invites people of all ages to grow flax and turn it into cloth; the UK Bast Fibre Network connects growers of flax, hemp and nettle; and Common Cloth Works grows flax, natural dyes and linen on a small South Devon farm.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://www.liflad.co.uk/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "Fibershed",
+  "place": "Northern California, with affiliates around the world",
+  "text": "In their own words, “a non-profit organization that develops regional fiber systems that build ecosystem and community health”: linking clothing to the local fields where it grows, rebuilding regional manufacturing, and sharing soil-to-soil fiber and dye systems. Fibershed affiliates now gather fiber communities in many regions, including Southern California and the South West of England.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://fibershed.org/mission-vision/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "Southern California Fibershed",
+  "place": "From San Luis Obispo to San Diego, including Los Angeles",
+  "text": "A Fibershed affiliate since 2019, bringing together textile artists, designers, fiber farmers, processing mills, suppliers and retailers across Southern California, with resources and events for the region’s fiber community.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://fibershed.org/affiliate/southern-california-fibershed/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "Fashion Act Now",
+  "place": "United Kingdom",
+  "text": "A grassroots, people-powered group “demanding and enabling a radical de-fashion future”. Their OurCommon.Market is a not-for-profit gathering space that makes community clothing projects visible: clothes swaps, visible mending and upcycling workshops.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://www.ourcommon.market/about",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Enspiral",
   "place": "Aotearoa New Zealand, with Enspiral Europe and members around the world",
   "text": "In their own words, “a network of groups and people, a DIY collective of social enterprises, ventures, and individuals”, with one social mission: “more people working on stuff that matters.” Since 2010, Enspiral has experimented with sharing ownership, power, money and care: Loomio, the worker-owned co-operative whose tool helps groups decide together, was prototyped there, and Cobudget helps groups spend shared money together. Their co-written book, Better Work Together, and their open Handbook of agreements share what they have learned, including what didn’t work.",

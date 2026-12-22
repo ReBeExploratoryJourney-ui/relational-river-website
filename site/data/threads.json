@@ -1856,6 +1856,61 @@
      "https://hylo.com/about"
     ]
    ]
+  },
+  {
+   "id": "fibersheds",
+   "kind": "documented",
+   "title": "Fibersheds on two shores: clothing grown close to home",
+   "waters": [
+    "ocean",
+    "groundwater",
+    "local"
+   ],
+   "regions": [
+    "world",
+    "la"
+   ],
+   "themes": [
+    "land"
+   ],
+   "text": "Fibershed, rooted in Northern California, develops “regional fiber systems that build ecosystem and community health”, and its affiliates now gather fiber communities in many regions. Southern California Fibershed links textile artists, fiber farmers and mills from San Luis Obispo to San Diego, including Los Angeles. In the South West of England, South West England Fibreshed gathers growers and makers, and Zoe Gilbertson’s Liflad helps flax and linen return to Devon, through Devon Grows Flax and the UK Bast Fibre Network. Zoe’s Churchill Fellowship research took her to fiber projects in Europe and North America, including fibershed allies in Canada and the US.",
+   "how": "Documented on Fibershed’s affiliate pages, Liflad’s own pages and the Churchill Fellowship’s profile of Zoe Gilbertson.",
+   "orgs": [
+    [
+     "Fibershed",
+     "https://fibershed.org/mission-vision/",
+     "Northern California and worldwide"
+    ],
+    [
+     "Southern California Fibershed",
+     "https://fibershed.org/affiliate/southern-california-fibershed/",
+     "Southern California"
+    ],
+    [
+     "South West England Fibreshed",
+     "https://fibershed.org/affiliate/south-west-england-fibreshed/",
+     "South West England"
+    ],
+    [
+     "Liflad",
+     "https://www.liflad.co.uk/",
+     "South Devon, England"
+    ]
+   ],
+   "sources": [
+    [
+     "Fibershed: mission and vision",
+     "https://fibershed.org/mission-vision/"
+    ],
+    [
+     "Churchill Fellowship: Zoe Gilbertson",
+     "https://churchillfellowship.org/ideas-experts/fellows-directory/zoe-gilbertson/"
+    ],
+    [
+     "Resilience.org: Zoe Gilbertson on bioregional fibersheds",
+     "https://www.resilience.org/stories/2024-11-14/zoe-gilbertson-on-bioregional-fibersheds-new-fashion-commons/"
+    ]
+   ]
   }
  ]
 }

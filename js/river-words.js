@@ -53,7 +53,9 @@
     ['metacrisis', 'Metacrisis', 'time', 'The crisis within and between all the other crises: roots in how we see, value and relate to reality, one another and the rest of life.', ['metacrisis', 'Metacrisis', 'meta-crisis']],
     ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
     ['canyon', 'The Canyon', 'waters', 'A journey through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
-    ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalized Beings, and the most traveled species of all, us.', ['the Driftline']]
+    ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalized Beings, and the most traveled species of all, us.', ['the Driftline']],
+    ['retting-pond', 'The Retting Pond', 'waters', 'A still pond on the River where flax softens into fiber, and a journey into what we wear: the Beings and hands in our clothes, and clothing grown close to home.', ['the Retting Pond']],
+    ['fibershed', 'Fibershed', 'place', 'Like a watershed, a region whose soils, plants, animals and people can clothe one another, from soil back to soil.', ['fibershed', 'fibersheds', 'Fibershed']]
   ];
   var GROUPS = [['everyday', 'Everyday River words'], ['place', 'Place'], ['people', 'People and gathering'], ['ideas', 'Ideas'], ['time', 'Names for this time'], ['waters', 'The waters of the River']];
   var BY = {}; W.forEach(function (w) { BY[w[0]] = w; });
@@ -74,7 +76,7 @@
     if (off() || /^\/river-words/.test(location.pathname)) { return; }
     var used = {}, count = { n: 0 }, here = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\/+$/, '');
     // a water's own page doesn't explain its own name
-    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
+    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/retting-pond': 'retting-pond', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
     if (SELF[here]) { used[SELF[here]] = 1; }
     walk(vnodes, used, count);
   }
