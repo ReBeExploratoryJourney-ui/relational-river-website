@@ -5,3 +5,5 @@ Read this before drafting. Follow what applies, then delete the notes you used (
 ## Issue 6 (Tuesday 29 December 2026): River Illumination ~ Liflad, with Zoe Gilbertson
 
 Joe asked (22 December 2026) to illuminate Zoe Gilbertson, a fellow Schumacher College graduate and a friend and colleague of IRB, and her not-for-profit design lab Liflad (https://www.liflad.co.uk/): Devon Grows Flax with Transition Town Totnes, the UK Bast Fibre Network, and Common Cloth Works in South Devon. Make Liflad this issue's River Illumination and the Lighthouse's illuminated vessel. Lead "New in the River" with the Retting Pond (relationalriver.org/retting-pond), RR's new journey into what we wear, from soil back to soil, with its fibersheds thread in Groundwater (#thread-fibersheds). Check every claim on Liflad's own pages, as always. Use a logo on the sail only if Liflad publishes one on its own site.
+
+- Consider illuminating Sabina Santovetti and the MatriCulture School (SHE-EDE, Narni, Italy; a SHE-EDE in Portugal, May 2027). Added to the Lakes and the Ocean on 22 Dec 2026.
