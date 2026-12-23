@@ -28,6 +28,16 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "Acadiana Fibershed · Acadian Brown Cotton",
+  "place": "Lafayette and 22 parishes of southwest Louisiana",
+  "text": "A Fibershed affiliate that is, in its own words, “dedicated to preserving the Acadian Brown Cotton heirloom seed”, a naturally brown cotton long grown, spun and woven by Acadian families. In 2017 only two people were known to hold the seed. Founded by Sharon Donnan, the group now banks seed (sharing some with the Cade Farm Seed Bank at the University of Louisiana at Lafayette), works with farmers committed to growing responsibly, and is developing a supply chain “that will support a sustainable fashion industry” close to home.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://www.acadianbrowncotton.com",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Bioregion0",
   "place": "The Sierra Nevada de Santa Marta, Colombia",
   "text": "In its own words, “a planetary prototype for bioregional regeneration”, grown from the International Regenerative Alliance and centered on the Sierra Nevada de Santa Marta. The Arhuaco, Kogui, Wiwa and Kankuamo peoples hold, in the project’s words, “full authority over territory, knowledge and decisions”, and bioregional organizers work in service of that: ancestral governance, storytelling, finance that does not extract, ecological regeneration and technology the peoples themselves govern. “We are not organizing the Mountain. The Mountain is organizing us.” Shared by Tijn Tjoelker, Daughter of The Mountain and Peace With Nature Studios.",

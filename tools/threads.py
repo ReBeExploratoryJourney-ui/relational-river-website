@@ -765,6 +765,7 @@ THREADS = [
             ['Fibershed', 'https://fibershed.org/mission-vision/', 'Northern California and worldwide'],
             ['Southern California Fibershed', 'https://fibershed.org/affiliate/southern-california-fibershed/', 'Southern California'],
             ['South West England Fibreshed', 'https://fibershed.org/affiliate/south-west-england-fibreshed/', 'South West England'],
+            ['Acadiana Fibershed', 'https://fibershed.org/affiliate/acadiana-fibershed/', 'Southwest Louisiana'],
             ['Liflad', 'https://www.liflad.co.uk/', 'South Devon, England'],
         ],
         'sources': [
