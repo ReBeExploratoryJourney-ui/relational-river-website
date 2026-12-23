@@ -92,6 +92,7 @@ div:has(> .desc){display:flow-root}
 <sc-if value="{{fromInlet}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 4px; width: 100%; font-family: 'Averia Serif Libre', Georgia, serif; font-style: italic; font-size: 19px; color: #E8C77A">{{inletLine}}</p></sc-if>
 <a href="{{nextHref}}" class="go tornbtn flowbtn"><span class="tap">tap here to</span><span>{{nextLabel}}</span></a>
 <sc-if value="{{fromInlet}}" hint-placeholder-val="{{ false }}"><a href="Welcome.dc.html" class="pill" style="text-decoration: none; display: inline-flex; align-items: center">Or follow the whole River</a></sc-if>
+<sc-if value="{{questFlowing}}" hint-placeholder-val="{{ false }}"><a href="BecomingQuest.dc.html" class="pill" style="text-decoration: none; display: inline-flex; align-items: center">{{questLabel}}</a></sc-if>
 <button class="pill" onClick="{{replay}}">Watch the arrival again</button>
 <a href="Privacy.dc.html" style="font-size: 14px; color: #C9CCD6; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="AI.dc.html" style="font-size: 14px; color: #C9CCD6; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a>
 </div>
@@ -218,6 +219,7 @@ class Component extends DCLogic {
       inletLine: this.inlet ? 'You crossed in from ' + String(this.inlet.kicker || 'an inlet').replace(/, \d{4}$/, '') + '. Your practice, ' + (this.inlet.practice || 'a small practice') + ', is waiting for you.' : '',
       nextHref: this.inlet ? '/' + this.inlet.slug + '?landed=1' : 'Welcome.dc.html',
       nextLabel: this.inlet ? 'Continue to your practice' : 'Follow the flow',
+      questFlowing: !!(window.RiverQuest && window.RiverQuest.open()) && !this.inlet, questLabel: (window.RiverQuest && window.RiverQuest.begun()) ? 'Your Becoming Quest' : 'A quest is flowing: the Becoming Quest',
       skip: function () { self.stop(); self.setState({ t: 14.2, phase: 6 }); },
       replay: function () { self.start(); }
     };

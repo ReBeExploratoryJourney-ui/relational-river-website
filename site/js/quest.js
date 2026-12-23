@@ -114,6 +114,7 @@
       '.tq-note button{min-height:44px;padding:8px 16px;border-radius:14px 18px 12px 16px;border:1.5px solid #EFE6D2;background:transparent;color:#EFE6D2;font-family:Jost,sans-serif;font-weight:600;font-size:15px;cursor:pointer}' +
       '.tq-note button.solid{background:#EFE6D2;color:#14163A}' +
       '.tq-note a{color:#E8C77A}' +
+      '.tq-what{margin:2px 0 10px;padding:8px 12px;border:1px dashed rgba(232,199,122,.45);border-radius:12px 16px 10px 14px}.tq-what summary{cursor:pointer;font-size:14px;font-weight:600;color:#E8C77A;min-height:28px}' +
       '@media (max-width:560px){.tq-pill{bottom:84px}}' +
       '@media print{.tq-pill,.tq-note{display:none}}';
     document.head.appendChild(st);
@@ -128,6 +129,8 @@
     var n = Object.keys(s.seeds).filter(function (q) { return s.seeds[q] && s.seeds[q].t; }).length;
     note = document.createElement('div'); note.className = 'tq-note'; note.setAttribute('role', 'dialog'); note.setAttribute('aria-modal', 'false'); note.setAttribute('aria-label', 'Raven’s question at ' + st.name);
     note.innerHTML = '<p class="k">The Becoming Quest · ' + esc(st.name) + '</p>' +
+      // For anyone who meets Raven's question before knowing the quest: what this is, in a few plain lines (open until a first seed is gathered).
+      '<details class="tq-what"' + (n ? '' : ' open') + '><summary>What is the Becoming Quest?</summary><p class="s" style="margin:6px 0 0">A seasonal quest on the Relational River, flowing until the Spring Equinox on 20 March. On its Voyage, Raven leaves one question at each of seven waters, and this is the question at ' + esc(st.name) + '. Whatever you write is a seed, kept on your own device. Gather all seven and a treasure of your own waits on your route map. Free, no account, and you can stop any time. <a href="/becoming-quest">See the whole quest</a></p></details>' +
       '<p class="s" style="margin:0;width:30px;height:30px" role="img" aria-label="Raven asks">' + RAVEN + '</p><p class="q">' + esc(qtext) + '</p>' +
       '<p class="s" style="margin:-4px 0 10px"><button type="button" data-tq="depth" style="min-height:36px;padding:4px 12px;font-weight:500;font-size:14px">' + (dv === 'deep' ? 'A gentler question, please' : 'A deeper question, please') + '</button></p>' +
       '<p class="s">If you can, head outside for a few minutes first, and find a Being nearby who is also becoming: a bud, a cloud, a creek, a sky. A line is plenty. It stays on your device' + (get(BKEY) ? ', and in Your Boat' : '') + '.</p>' +
