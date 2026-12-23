@@ -66,6 +66,7 @@
       if (w.arrived && !s.arrived) { s.arrived = w.arrived; }
       if (w.stirred && !s.stirred) { s.stirred = w.stirred; }
       if (w.sought && !s.sought) { s.sought = w.sought; }
+      ['quests', 'carried'].forEach(function (g) { var from = obj(w[g]); s[g] = obj(s[g]); Object.keys(from).forEach(function (k) { if (!s[g][k]) { s[g][k] = from[k]; } }); });
       (Array.isArray(b.wake) ? b.wake : []).forEach(function (e) { var k = e && WAKE[e.w]; if (k && !s.drift[k]) { s.drift[k] = String(e.at || today()).slice(0, 10); } });
     }
     return s;
@@ -77,6 +78,7 @@
     ORDER.forEach(function (k) { if (s.drift[k] && !nd[k]) { nd[k] = s.drift[k]; changed = true; } if (s.frags[k] && !nf[k]) { nf[k] = s.frags[k]; changed = true; } });
     if (s.stirred && !w.stirred) { w.stirred = s.stirred; changed = true; }
     if (s.sought && !w.sought) { w.sought = s.sought; changed = true; }
+    ['quests', 'carried'].forEach(function (g) { var mine = obj(s[g]), theirs = obj(w[g]); Object.keys(mine).forEach(function (k) { if (!theirs[k]) { theirs[k] = mine[k]; changed = true; } }); w[g] = theirs; });
     if (!changed) { return; }
     w.drift = nd; w.frags = nf; b.wyrd = w; b.dirty = true; put(BKEY, b);
     // Quietly, without the Boat companion's pulse: this path is meant to stay hushed.
@@ -335,6 +337,43 @@
     btn.addEventListener('click', function () { shown = Math.min(4, shown + 1); var st = state(); st.help = obj(st.help); st.help[target] = shown; save(st); draw(); });
   }
 
-  window.RiverWyrd = { arrived: arrived, atMist: atMist, markArrived: markArrived, still: still };
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', signs); } else { signs(); }
+  // ---- for the Bay itself: the saying, the day of arriving, and quests that unfold over time ----
+  function saying() { return ORDER.map(function (k) { return FRAG[k]; }); }
+  function arrivedOn() { return state().arrived || ''; }
+  function questStarted(id) { return obj(state().quests)[id] || ''; }
+  function questStart(id) { var s = state(); s.quests = obj(s.quests); if (!s.quests[id]) { s.quests[id] = new Date().toISOString(); save(s); } return s.quests[id]; }
+  function carried(id) { return !!obj(state().carried)[id]; }
+  function carry(id) { var s = state(); s.carried = obj(s.carried); if (!s.carried[id]) { s.carried[id] = today(); save(s); } }
+
+  // Two quests are not kept in the Bay. They rest where newcomers are met, and only those who have found
+  // the way ever see them. Nothing is counted: a quest is simply carried back, or left where it lies.
+  var RESTING = {
+    '/newcomer': ['ask-newcomer', 'Ask the newcomer what no one can answer', 'Bring a question you are living to an AI, and then to a tree, a river or the night sky. Listen for what each gives back, and what each cannot.'],
+    '/driftline': ['rename-stranger', 'Find a truer word for a stranger', 'Choose a Being near you whom people call a weed, a pest or an alien, and keep company with them for a season, until a truer word arrives.']
+  };
+  function resting() {
+    var r = RESTING[here()]; if (!r || !arrived()) { return; }
+    addCss();
+    var btn = document.createElement('button');
+    btn.className = 'wy-sign' + (carried(r[0]) ? ' kept' : ''); btn.type = 'button';
+    btn.setAttribute('aria-label', 'A faint sign: a quest for the Bay rests here'); btn.innerHTML = GLYPH;
+    btn.addEventListener('click', function () {
+      var has = carried(r[0]);
+      var n = openNote('<div class="wy-k">A quest for the Bay rests here</div><div class="wy-f">' + esc(r[1]) + '</div><p>' + esc(r[2]) + '</p>' +
+        '<div class="wy-row">' + (has ? '<a class="wy-go" style="text-decoration:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box" href="/wyrdos-bay#quests">It waits for you in the Bay</a>' : '<button class="wy-go" data-wy-carry>Carry it back to the Bay</button>') + '<button class="wy-soft" data-wy-close>Leave it resting</button></div>', 'A quest for the Bay');
+      var c = n.querySelector('[data-wy-carry]');
+      if (c) { c.addEventListener('click', function () { carry(r[0]); btn.classList.add('kept'); closeNote(); stirWords('You carry a quest. It will be waiting in Wyrdos Bay.'); }); }
+    });
+    setTimeout(function () { document.body.appendChild(btn); placeSign(btn, 0.5); setTimeout(function () { btn.classList.add('here'); }, 60); }, 6000);
+    setInterval(function () { placeSign(btn, 0.5); }, 2500);
+  }
+  function stirWords(words) {
+    var el = document.createElement('div'); el.className = 'wy-stir'; el.setAttribute('role', 'status'); el.textContent = words;
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('on'); }, 200); setTimeout(function () { el.classList.remove('on'); }, 7000); setTimeout(function () { el.remove(); }, 9000);
+  }
+
+  window.RiverWyrd = { arrived: arrived, atMist: atMist, markArrived: markArrived, still: still, saying: saying, arrivedOn: arrivedOn, questStarted: questStarted, questStart: questStart, carried: carried, carry: carry };
+  var begin = function () { signs(); resting(); };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', begin); } else { begin(); }
 })();

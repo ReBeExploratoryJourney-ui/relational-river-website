@@ -67,6 +67,16 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .sfoot a{min-height:44px;display:inline-flex;align-items:center}
 @media (max-width: 600px){.seal{width:128px;height:128px}.rolledpaper{height:62px}.rto{right:calc(50% + 72px);max-width:calc(50% - 84px);font-size:16px}.paper{padding:30px 22px 28px}.sh1{font-size:32px}.roller{width:calc(100% + 16px)}}
 @media (prefers-reduced-motion: reduce){.paper,.clues li{animation:none}.seal{transition:none}}
+.paperbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;font-size:15px;font-style:italic;color:#C9CCD6}
+.paperaddr{margin:6px 0 0;text-align:center;font-family:'Averia Serif Libre',Georgia,serif;font-size:18px}
+.paperaddr b{font-family:Jost,sans-serif;font-weight:600;letter-spacing:.02em}
+@media print{
+.sroot{background:#FFFFFF !important;color:#2F2B28 !important;min-height:0}
+.shead,.roller,.noprint,.crow,.sgo,.skick{display:none !important}
+.smain{max-width:none;padding:0}
+.paper{animation:none !important;max-height:none !important;box-shadow:none !important;background:#FFFFFF !important;padding:12mm 14mm !important;overflow:visible !important}
+.clues li{animation:none !important;break-inside:avoid}
+}
 </style>
 <style>body{background:#0E2849}</style>
 </head>
@@ -77,6 +87,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div class="sroot">
 <header class="shead"><a href="/flow" class="slogo"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 44px; height: 44px; display: block">Relational River</a></header>
 <main class="smain">
+<sc-if value="{{paper}}" hint-placeholder-val="{{ false }}"><div class="paperbar noprint"><button class="cbtn" onClick="{{printIt}}">Print this scroll</button><span>Then roll it, tie it with a thread, and hand it to someone.</span></div></sc-if>
 <p class="skick">{{kicker}}</p>
 
 <sc-if value="{{sealed}}" hint-placeholder-val="{{ true }}">
@@ -107,6 +118,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <sc-if value="{{hasHint}}" hint-placeholder-val="{{ false }}"><p class="swhisper"><span>{{whisperLabel}}</span> {{hint}}</p></sc-if>
 <p class="sp send">That is all a scroll can tell you. The rest is yours to find, and the finding is the point.</p>
 </sc-if>
+<sc-if value="{{paper}}" hint-placeholder-val="{{ false }}"><p class="paperaddr">To begin, open <b>relationalriver.org/scroll#s=paper</b> and wander from there.</p></sc-if>
 <div class="sgo"><a href="/flow" class="sbtn">{{goLabel}}</a></div>
 <p class="sfine">Whatever you find, go outside sometimes. The Relational River (RR) is only a map. The waters are out there.</p>
 </article>
@@ -133,7 +145,12 @@ class Component extends DCLogic {
     try { if (document.referrer && new URL(document.referrer).origin === location.origin) { known = true; } } catch (x) {}
     try { if (localStorage.getItem('rr.here') || localStorage.getItem('rr.boat.v1')) { known = true; } var tr = JSON.parse(localStorage.getItem('rr.trail') || '[]'); if (Array.isArray(tr) && tr.some(function (e) { return e && e.path && e.path !== '/scroll'; })) { known = true; } } catch (x) {}
     this.known = known;
-    this.state = { opened: false, shown: 0, to: str(data.t, 40), from: str(data.f, 40), note: str(data.n, 300), hint: str(data.h, 200) };
+    // A scroll may carry a lantern mark, so its holder can later let the sender know they found the way (their choice).
+    try { if (typeof data.k === 'string' && /^[a-f0-9]{24}$/.test(data.k)) { localStorage.setItem('rr.wyrd.scrollk', data.k); } } catch (x) {}
+    // A paper scroll: opened, every clue showing, ready to print and hand to someone.
+    var paper = /[#&]paper=1/.test(window.location.hash || '');
+    this.paper = paper;
+    this.state = { opened: paper, shown: paper ? 99 : 0, to: str(data.t, 40), from: str(data.f, 40), note: str(data.n, 300), hint: str(data.h, 200) };
   }
   renderVals() {
     var self = this, s = this.state;
@@ -158,15 +175,16 @@ class Component extends DCLogic {
       unfoldLabel: s.shown === 0 ? 'Unfold the first clue' : 'Unfold the next clue',
       unfold: function () { self.setState({ shown: Math.min(CLUES.length, self.state.shown + 1) }); },
       showAll: function () { self.setState({ shown: CLUES.length }); },
+      paper: this.paper, printIt: function () { try { window.print(); } catch (x) {} },
       newcomer: !this.known, goLabel: this.known ? 'Back to the River' : 'Enter the River',
       hasHint: !!s.hint, hint: s.hint, whisperLabel: s.from ? 'A whisper from ' + s.from + ':' : 'A whisper:'
     };
   }
 }
 </script>
-<script src="/js/boat-sync.js?v=7e6c1fde"></script>
+<script src="/js/boat-sync.js?v=e5801f11"></script>
 <script src="/js/boat-looks.js?v=d595f319"></script>
-<script src="/js/wyrd.js?v=3ef8407a"></script>
+<script src="/js/wyrd.js?v=e4c36c68"></script>
 <script src="/js/quest.js?v=4569a87b"></script>
 <script src="/js/help-near.js?v=9326f8f3"></script>
 <script src="/js/companion.js?v=f08e52ee"></script>

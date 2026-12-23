@@ -93,6 +93,8 @@
       if (early(wa.arrived, wb.arrived)) { out.wyrd.arrived = early(wa.arrived, wb.arrived); }
       if (early(wa.stirred, wb.stirred)) { out.wyrd.stirred = early(wa.stirred, wb.stirred); }
       if (early(wa.sought, wb.sought)) { out.wyrd.sought = early(wa.sought, wb.sought); }
+      if (wa.quests || wb.quests) { out.wyrd.quests = both(wa.quests, wb.quests); }
+      if (wa.carried || wb.carried) { out.wyrd.carried = both(wa.carried, wb.carried); }
     }
     if (b.kin || out.kin) {
       var ka = out.kin || {}, kb = b.kin || {}, uni = function (x, y, key) { var m = {}; (x || []).concat(y || []).forEach(function (e) { if (e) { m[key(e)] = e; } }); return Object.keys(m).map(function (q) { return m[q]; }); };
@@ -228,6 +230,11 @@
     wyrdList: function () {
       return call('/rest/v1/wyrd_moorings?select=' + RB.WYRD_COLS + '&order=updated_at.desc&limit=300');
     },
+    // Bottles and lanterns: no account, no name. Each goes through one narrow function on the server.
+    wyrdBottleCast: function (q) { return call('/rest/v1/rpc/wyrd_bottle_cast', { method: 'POST', body: { q: String(q || '').slice(0, 160) } }); },
+    wyrdBottleConcern: function (id) { return call('/rest/v1/rpc/wyrd_bottle_concern', { method: 'POST', body: { b: id } }); },
+    wyrdLanternLight: function (t) { return call('/rest/v1/rpc/wyrd_lantern_light', { method: 'POST', body: { t: t } }); },
+    wyrdLanternsLit: function (ts) { return call('/rest/v1/rpc/wyrd_lanterns_lit', { method: 'POST', body: { ts: ts } }); },
     wyrdReport: function (ownerId, reason) {
       return call('/rest/v1/wyrd_reports', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: { owner_id: ownerId, reason: String(reason || '').slice(0, 500) || null } });
     },

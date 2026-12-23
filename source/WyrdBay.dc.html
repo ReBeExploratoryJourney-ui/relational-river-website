@@ -128,9 +128,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.bayroot.night{background:linear-gradient(180deg,#020208 0%,#0A0C26 32%,#0C1B30 72%,#060D1A 100%)}
+.arrive{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tideline{margin:0;font-size:17px;line-height:1.5;color:#C9D6E0;font-style:italic}
+.arrmoon{margin:0;font-size:16px;line-height:1.5;color:#E8C77A}
+.saying{margin:6px 0 0;padding:18px 22px;border-left:2px solid #E8C77A;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:19px;line-height:1.6;max-width:680px}
+.saying span{display:block}
+.doors{display:flex;flex-wrap:wrap;gap:10px}
+.lightnote{margin:0;font-size:15px;font-style:italic;color:#C9D6E0;line-height:1.5}
+.beacon{margin:0;padding:16px 20px;border:1px solid rgba(232,199,122,.5);border-radius:16px 22px 14px 20px;background:rgba(232,199,122,.08);display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:760px}
+.beacon p{margin:0;font-size:16px;line-height:1.55}
+.darkpane{position:relative;height:340px;border-radius:22px 30px 18px 26px;background:#04040D;overflow:hidden;touch-action:none;border:1px solid rgba(159,211,220,.18);--lx:-999px;--ly:-999px}
+.darkglow{position:absolute;width:300px;height:300px;left:calc(var(--lx) - 150px);top:calc(var(--ly) - 150px);background:radial-gradient(circle,rgba(232,199,122,.26),rgba(232,199,122,0) 68%);pointer-events:none}
+.darkwords{position:absolute;inset:0;-webkit-mask-image:radial-gradient(circle 130px at var(--lx) var(--ly),#000 30%,transparent 100%);mask-image:radial-gradient(circle 130px at var(--lx) var(--ly),#000 30%,transparent 100%)}
+.darkwords p{position:absolute;margin:0;max-width:46%;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:17px;line-height:1.4;color:#F5E3B0}
+.dark.lit .darkwords{-webkit-mask-image:none;mask-image:none}
+.dark.lit .darkglow{display:none}
+.dark{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.dark .darkpane{width:100%}
+.btq{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:22px;line-height:1.4}
+.bottlegot{padding:14px 18px;background:rgba(255,253,248,.6);border-radius:14px 18px 12px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.poolitem{font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.5}
+.cavebox{padding:30px 28px;border-radius:26px 34px 22px 30px;background:#04040D;border:1px solid rgba(232,199,122,.3);display:flex;flex-direction:column;gap:14px;align-items:flex-start;max-width:760px}
+.riddle{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:26px;line-height:1.35;color:#F5E3B0}
+.echo{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:22px;color:#C9D6E0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.dfield{font-family:Jost,sans-serif;font-size:16px;padding:11px 13px;box-sizing:border-box;width:100%;max-width:460px;border-radius:12px 16px 10px 14px;border:1.5px solid rgba(239,230,210,.5);background:rgba(255,255,255,.06);color:#EFE6D2}
+@media (max-width: 700px){.darkpane{height:500px}.darkwords p{font-size:15px;max-width:47%}.riddle{font-size:22px}}
 </style>
 </helmet>
-<div class="bayroot">
+<div class="bayroot {{nightCls}}">
 <sc-if value="{{veiled}}" hint-placeholder-val="{{ false }}">
 <main class="fogpage">
 <svg class="fogsvg" viewBox="0 0 400 200" aria-hidden="true"><defs><radialGradient id="fogG" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#DCE4EC" stop-opacity="0.55"></stop><stop offset="1" stop-color="#DCE4EC" stop-opacity="0"></stop></radialGradient></defs><ellipse cx="160" cy="110" rx="160" ry="60" fill="url(#fogG)"></ellipse><ellipse cx="250" cy="90" rx="140" ry="50" fill="url(#fogG)"></ellipse></svg>
@@ -210,13 +236,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <p class="note">Nothing here knows the way. That is rather the point.</p>
 </div>
 
-<nav class="baynav" aria-label="In the Bay"><a href="#quests">Quests</a><a href="#flotsam">Flotsam</a><a href="#moorings">Moorings</a><a href="#scrolls">Send a scroll</a><a href="#lantern">The lantern test</a></nav>
+<section class="arrive" aria-label="The Bay just now">
+<p class="tideline" role="status">{{tideLine}}</p>
+<sc-if value="{{hasArrival}}" hint-placeholder-val="{{ false }}"><p class="arrmoon">{{arrivalLine}}</p></sc-if>
+<button class="dchip" aria-expanded="{{sayAttr}}" onClick="{{sayToggle}}">{{sayLabel}}</button>
+<sc-if value="{{sayOpen}}" hint-placeholder-val="{{ false }}"><blockquote class="saying"><sc-for list="{{saying}}" as="ln" hint-placeholder-count="5"><span>{{ln}}</span></sc-for></blockquote></sc-if>
+</section>
 
+<sc-if value="{{lanLit}}" hint-placeholder-val="{{ false }}"><div class="beacon" role="status"><p>A lantern is lit across the water. Someone you sent a scroll to has found the way.</p></div></sc-if>
+<sc-if value="{{lanRecv}}" hint-placeholder-val="{{ false }}"><div class="beacon"><p>You came by a scroll. Would you like to light a lantern for the one who sent it? They will learn only that someone they invited has found the way, never who.</p><div style="display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center"><button class="dchip on" onClick="{{lanLight}}">{{lanLightLabel}}</button><button class="seek" onClick="{{lanSkip}}">Not now</button></div><sc-if value="{{lanMsg}}" hint-placeholder-val="{{ false }}"><p role="status">{{lanMsg}}</p></sc-if></div></sc-if>
+<sc-if value="{{lanDone}}" hint-placeholder-val="{{ false }}"><div class="beacon" role="status"><p>Your lantern is lit. Somewhere, the one who sent your scroll may see it.</p></div></sc-if>
+
+<sc-if value="{{hasDusk}}" hint-placeholder-val="{{ false }}"><section class="beacon" aria-label="A shared dusk"><div class="kick">{{duskKick}}</div><p>{{duskText}}</p><p style="font-style: italic; color: #C9D6E0">{{duskAfter}}</p></section></sc-if>
+
+<nav class="doors" aria-label="In the Bay"><sc-for list="{{doors}}" as="d" hint-placeholder-count="8"><button class="{{d.cls}}" aria-pressed="{{d.on}}" onClick="{{d.pick}}">{{d.label}}</button></sc-for></nav>
+<sc-if value="{{doorNote}}" hint-placeholder-val="{{ false }}"><p class="lightnote" role="status">{{doorNote}}</p></sc-if>
+
+<sc-if value="{{vShore}}" hint-placeholder-val="{{ true }}">
 <section class="torn tl wordcard" style="background: #D9D3EA">
 <div class="k">A word about a crowded word</div>
 <p class="p">“Liminal” has been carried into many rooms lately. In the Bay we try to use it with care, remembering where it came from: the <i>limen</i>, the threshold, in the rites of passage that Arnold van Gennep described, and the betwixt-and-between time that Victor Turner explored. A threshold is not a brand. It is where you are not yet who you will be.</p>
 </section>
 
+<section id="darkwater" class="{{darkCls}}" aria-label="The dark water">
+<div class="k gold">The dark water</div>
+<p class="lightnote">{{darkHint}}</p>
+<div class="darkpane" id="darkpane"><div class="darkglow" aria-hidden="true"></div><div class="darkwords"><sc-for list="{{whispers}}" as="w" hint-placeholder-count="6"><p style="left: {{w.x}}%; top: {{w.y}}%">{{w.t}}</p></sc-for></div></div>
+<button class="dchip" aria-pressed="{{darkLitAttr}}" onClick="{{darkToggle}}">{{darkToggleLabel}}</button>
+</section>
+
+<section id="bottle" class="torn tr wordcard" style="background: #CFE1E4">
+<div class="k">A question in a bottle</div>
+<h2 class="h2" style="font-size: 28px">Leave a question, receive a question</h2>
+<p class="p">Cast one question you are living onto the tide, never an answer. In return, the tide brings you a question that someone left before you.</p>
+<sc-if value="{{btHas}}" hint-placeholder-val="{{ false }}"><div class="bottlegot"><div class="minor">{{btFrom}}</div><p class="btq">{{btQuestion}}</p><sc-if value="{{btCanConcern}}" hint-placeholder-val="{{ false }}"><button class="hreport" onClick="{{btConcern}}">{{btConcernLabel}}</button></sc-if></div></sc-if>
+<sc-if value="{{btCanCast}}" hint-placeholder-val="{{ true }}">
+<div class="fld"><label class="alabel" for="btQ">Your question (end with a question mark)</label><input id="btQ" class="field" type="text" maxlength="160" value="{{btDraft}}" onChange="{{btType}}" placeholder="What would you ask whoever arrives after you?"></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center"><button class="go tornbtn" style="background: #F5EEE1" onClick="{{btCast}}">{{btCastLabel}}</button></div>
+</sc-if>
+<sc-if value="{{btWait}}" hint-placeholder-val="{{ false }}"><p class="p" style="font-style: italic">The tide carries one bottle a day. Yours is on the water now, drifting toward someone.</p></sc-if>
+<sc-if value="{{btMsg}}" hint-placeholder-val="{{ false }}"><p class="p" role="status">{{btMsg}}</p></sc-if>
+<p class="p" style="font-size: 14px">A bottle carries only your question: no name and no account. Please leave out names and anything private. The Bay’s keepers can read every bottle, and three concerns set one aside until a keeper has looked.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{vQuests}}" hint-placeholder-val="{{ false }}">
 <section id="quests" style="display: flex; flex-direction: column; gap: 18px">
 <div class="k gold">Quests</div>
 <h2 class="bh2">Take up a quest</h2>
@@ -228,14 +292,40 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <h3 class="h3">{{q.title}}</h3>
 <p class="p">{{q.text}}</p>
 <button class="toggle" aria-expanded="{{q.openAttr}}" onClick="{{q.toggle}}">{{q.toggleLabel}}</button>
-<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><ol class="steps"><sc-for list="{{q.steps}}" as="st" hint-placeholder-count="3"><li>{{st}}</li></sc-for></ol></sc-if>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ false }}"><ol class="steps"><sc-for list="{{q.steps}}" as="st" hint-placeholder-count="3"><li>{{st}}</li></sc-for></ol>
+<sc-if value="{{q.more}}" hint-placeholder-val="{{ false }}"><p class="minor">{{q.moreNote}}</p></sc-if>
+<sc-if value="{{q.canBegin}}" hint-placeholder-val="{{ false }}"><button class="chip on" style="align-self: flex-start" onClick="{{q.begin}}">Begin this quest</button></sc-if>
+<sc-if value="{{q.more}}" hint-placeholder-val="{{ false }}"><button class="seek" onClick="{{q.all}}">Show every part now</button></sc-if></sc-if>
 <sc-if value="{{q.hasSeekers}}" hint-placeholder-val="{{ false }}"><button class="seek" onClick="{{q.seeSeekers}}">{{q.seekLabel}}</button></sc-if>
 <sc-if value="{{q.hasHint}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; font-style: italic; line-height: 1.45">{{q.aboardHint}}</p></sc-if><button class="aboard" aria-pressed="{{q.aboardOn}}" onClick="{{q.aboard}}">{{q.aboardLabel}}</button>
 </article>
 </sc-for>
 </div>
+<sc-if value="{{qDarkNote}}" hint-placeholder-val="{{ false }}"><p class="lightnote">{{qDarkNote}}</p></sc-if>
+<sc-if value="{{qRestNote}}" hint-placeholder-val="{{ false }}"><p class="lightnote">{{qRestNote}}</p></sc-if>
 </section>
+</sc-if>
 
+<sc-if value="{{vNeighbors}}" hint-placeholder-val="{{ false }}">
+<section id="neighbors" style="display: flex; flex-direction: column; gap: 18px">
+<div class="k gold">Wyrd neighbors</div>
+<h2 class="bh2">Who else lives at the edge</h2>
+<p class="lede">The Bay is not only for people. These Beings live between the categories we like to keep tidy, and every one of them is real. Open one to meet them.</p>
+<div class="qgrid">
+<sc-for list="{{neighbors}}" as="n" hint-placeholder-count="6">
+<article class="torn {{n.tilt}} qcard" style="background: {{n.bg}}">
+<div class="k">{{n.kind}}</div>
+<h3 class="h3">{{n.name}}</h3>
+<p class="p" style="font-style: italic">{{n.hook}}</p>
+<button class="toggle" aria-expanded="{{n.openAttr}}" onClick="{{n.toggle}}">{{n.toggleLabel}}</button>
+<sc-if value="{{n.open}}" hint-placeholder-val="{{ false }}"><p class="p">{{n.text}}</p><p class="poolitem" style="margin: 0">{{n.ask}}</p><a class="lnk" href="{{n.href}}" target="_blank" rel="noopener">{{n.src}}</a></sc-if>
+</article>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{vFlotsam}}" hint-placeholder-val="{{ false }}">
 <section id="flotsam" style="display: flex; flex-direction: column; gap: 18px">
 <div class="k gold">Flotsam</div>
 <h2 class="bh2">What the tide brought in</h2>
@@ -267,7 +357,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </ul>
 <p class="p">Know of something that would pass? <button type="button" data-offer="bay" style="font: inherit; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; color: inherit">Leave it with the tide</button>, and it will be carried quietly to the keepers of the Bay.</p>
 </section>
+</sc-if>
 
+<sc-if value="{{vMoorings}}" hint-placeholder-val="{{ false }}">
 <section id="moorings" style="display: flex; flex-direction: column; gap: 18px">
 <div class="k gold">Moorings</div>
 <h2 class="bh2">Wyrd Workers moored here</h2>
@@ -327,7 +419,39 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 </ul>
 </section>
 </section>
+</sc-if>
 
+<sc-if value="{{vPool}}" hint-placeholder-val="{{ false }}">
+<section id="pool" style="display: flex; flex-direction: column; gap: 18px">
+<div class="k gold">The tide pool</div>
+<h2 class="bh2">What low tide uncovers</h2>
+<p class="lede">The water has drawn back, and for a few hours the pool can be seen. Three things rest in it today. Take one question with you, and leave the pool as you found it.</p>
+<div class="qgrid">
+<sc-for list="{{pool}}" as="o" hint-placeholder-count="3">
+<article class="torn {{o.tilt}} qcard" style="background: {{o.bg}}"><div class="k">{{o.kind}}</div><h3 class="h3">{{o.name}}</h3><p class="p">{{o.text}}</p><p class="poolitem" style="margin: 0">{{o.ask}}</p></article>
+</sc-for>
+</div>
+<p class="lightnote">{{poolNote}}</p>
+</section>
+</sc-if>
+
+<sc-if value="{{vCave}}" hint-placeholder-val="{{ false }}">
+<section id="cave" style="display: flex; flex-direction: column; gap: 18px">
+<div class="k gold">The cave</div>
+<h2 class="bh2">A riddle for this Moon</h2>
+<p class="lede">The cave opens only at the threshold hours, around dawn and dusk. It keeps one riddle for each turning of Moon. None of them has an answer. Carry this one until the next.</p>
+<div class="cavebox">
+<p class="riddle">{{riddle}}</p>
+<label class="alabel" for="caveIn">Call something into the cave</label>
+<input id="caveIn" class="dfield" type="text" maxlength="80" onChange="{{caveType}}" placeholder="A word, a name, a question">
+<button class="dchip" onClick="{{caveCall}}">Call</button>
+<sc-if value="{{hasEcho}}" hint-placeholder-val="{{ false }}"><p class="echo" role="status"><span>{{echo1}}</span><span style="opacity: .6">{{echo2}}</span><span style="opacity: .3">{{echo3}}</span></p></sc-if>
+<p class="lightnote">Nothing you call is kept. The cave only ever gives back the last of what it is given.</p>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{vScrolls}}" hint-placeholder-val="{{ false }}">
 <section id="scrolls" class="torn tr scrollcard" style="background: #EDE3CC">
 <div class="k">Scrolls</div>
 <h2 class="h2" style="font-size: 28px">Send a scroll</h2>
@@ -337,6 +461,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <div class="fld"><label class="alabel" for="scFrom">From (optional)</label><input id="scFrom" class="field" type="text" maxlength="40" value="{{scFrom}}" onChange="{{scTypeFrom}}" placeholder="Your name, or how they know you"></div>
 <div class="fld"><label class="alabel" for="scNote">A few words for them (optional)</label><textarea id="scNote" class="field" rows="3" maxlength="300" value="{{scNote}}" onChange="{{scTypeNote}}" placeholder="I thought of you when I found this…"></textarea></div>
 <div class="fld"><label class="alabel" for="scHint">A whispered hint of your own (optional)</label><input id="scHint" class="field" type="text" maxlength="200" value="{{scHint}}" onChange="{{scTypeHint}}" placeholder="It appears after all the clues. Nudge, but leave the finding to them."></div>
+<button type="button" class="agree" role="checkbox" aria-checked="{{scLanOn}}" onClick="{{scLanToggle}}"><span class="abox" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10.5 L8.5 15 L16 6" fill="none" stroke="#FBF7EF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Let them light a lantern for me when they find the way</span></button>
+<p class="p" style="font-size: 14px">If you choose this, the scroll carries a random mark, kept in this browser. Should they arrive and choose to light a lantern, the Bay will tell you that someone you invited found the way. It never says who.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center"><button class="go tornbtn" style="background: #F5EEE1" onClick="{{scSeal}}">{{scSealLabel}}</button></div>
 <sc-if value="{{scReady}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
@@ -347,11 +473,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <button class="chip" onClick="{{scCopy}}">{{scCopyLabel}}</button>
 <a href="{{scMail}}" class="lnk">Send by email</a>
 <a href="{{scLink}}" class="lnk" target="_blank" rel="noopener">See it as they will</a>
+<a href="{{scPaper}}" class="lnk" target="_blank" rel="noopener">Print a paper scroll</a>
 </div>
 <p class="p" style="font-size: 15px; font-style: italic">Each scroll you seal is your own. Make as many as you like, for as many people as you like.</p>
 </div>
 </sc-if>
 </section>
+</sc-if>
 
 <p class="note" style="font-size: 17px">The way here stays open for you. Arriving was remembered only in this browser and inside your Boat. When you are ready, the mist will bring you back.</p>
 </main>
@@ -367,7 +495,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var open = !!(window.RiverWyrd && window.RiverWyrd.arrived());
-    this.state = { open: open, scene: '', sc: { to: '', from: '', note: '', hint: '', link: '', copied: false }, qOpen: {}, show: 'all', quest: '', list: null, problem: '', reporting: '', reasons: {}, reported: {},
+    this.state = { open: open, scene: '', sc: { to: '', from: '', note: '', hint: '', link: '', copied: false, lantern: false, k: '' }, qOpen: {}, qAll: {}, nOpen: {}, view: 'shore', doorNote: '', sayOpen: false, darkLit: false, echo: '', tick: 0, lan: { recv: '', lit: false, done: false, busy: false, msg: '' }, bt: { draft: '', busy: false, msg: '' }, show: 'all', quest: '', list: null, problem: '', reporting: '', reasons: {}, reported: {},
       m: { loaded: false, loading: false, card: null, name: '', thr: '', openTo: 'either', quest: '', hylo: '', agree: false, busy: false, msg: '' } };
   }
   componentDidMount() {
@@ -379,7 +507,44 @@ class Component extends DCLogic {
     if (through) { this.setState({ scene: 'pre' }); setTimeout(function () { self.crossing(); }, 30); }
     if (rb && rb.wyrdList) { rb.wyrdList().then(function (rows) { self.setState({ list: Array.isArray(rows) ? rows : [] }); }, function (e) { self.setState({ list: [], problem: e.message }); }); }
     else { this.setState({ list: [] }); }
-    if (location.hash) { setTimeout(function () { var t = document.getElementById(location.hash.slice(1)); if (t && !through) { t.scrollIntoView(); } }, 400); }
+    // Arriving by an address that names a part of the Bay opens that part.
+    var VIEW = { quests: 'quests', flotsam: 'flotsam', lantern: 'flotsam', moorings: 'moorings', scrolls: 'scrolls', neighbors: 'neighbors', bottle: 'shore', darkwater: 'shore' };
+    var hv = VIEW[(location.hash || '').slice(1)];
+    if (hv) { this.setState({ view: hv }); setTimeout(function () { var t = document.getElementById(location.hash.slice(1)); if (t && !through) { t.scrollIntoView(); } }, 400); }
+    if (through) { this.setState({ sayOpen: true }); }
+    // The Bay keeps time: its tide, Moon and threshold hours are looked at again each minute.
+    this.clock = setInterval(function () { self.setState({ tick: Date.now() }); }, 60000);
+    // The lantern: a touch or a pointer is a small light on the dark water.
+    this.lantern = function (e) {
+      var pane = document.getElementById('darkpane'); if (!pane) { return; }
+      var r = pane.getBoundingClientRect(), p = e.touches && e.touches[0] ? e.touches[0] : e;
+      if (p.clientY < r.top - 40 || p.clientY > r.bottom + 40) { return; }
+      pane.style.setProperty('--lx', (p.clientX - r.left) + 'px'); pane.style.setProperty('--ly', (p.clientY - r.top) + 'px');
+    };
+    document.addEventListener('pointermove', this.lantern, { passive: true }); document.addEventListener('pointerdown', this.lantern, { passive: true }); document.addEventListener('touchmove', this.lantern, { passive: true });
+    // Lanterns: one to light for whoever sent your scroll, and any lit for scrolls you sent.
+    try {
+      var k = localStorage.getItem('rr.wyrd.scrollk') || '', lit = localStorage.getItem('rr.wyrd.scrolllit') || '';
+      if (/^[a-f0-9]{24}$/.test(k) && lit !== k && lit !== 'skip:' + k) { this.setState({ lan: { recv: k, lit: false, done: false, busy: false, msg: '' } }); }
+      var sent = JSON.parse(localStorage.getItem('rr.wyrd.sent') || '[]');
+      if (Array.isArray(sent) && sent.length && rb && rb.wyrdLanternsLit) { rb.wyrdLanternsLit(sent.slice(-60)).then(function (rows) { if (Array.isArray(rows) && rows.length) { var l = {}; for (var x in self.state.lan) { l[x] = self.state.lan[x]; } l.lit = true; self.setState({ lan: l }); } }, function () {}); }
+    } catch (x) {}
+  }
+  componentWillUnmount() { try { clearInterval(this.clock); document.removeEventListener('pointermove', this.lantern); document.removeEventListener('pointerdown', this.lantern); document.removeEventListener('touchmove', this.lantern); } catch (x) {} }
+
+  // ---- the Bay's own time: Moon, a tide that turns with her, and the threshold hours ----
+  bayTime() {
+    var now = new Date(), ms = now.getTime(), local = ms - now.getTimezoneOffset() * 60000;
+    var syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14) / 86400000, days = ms / 86400000 - ref;
+    var age = (days % syn + syn) % syn, lun = Math.floor(days / syn);
+    var name = function (a) { return a < 1.4 || a > 28.1 ? 'new' : a < 6.4 ? 'waxing crescent' : a < 8.4 ? 'first quarter' : a < 13.8 ? 'waxing gibbous' : a < 15.8 ? 'full' : a < 21.1 ? 'waning gibbous' : a < 23.1 ? 'last quarter' : 'waning crescent'; };
+    // The Bay's tide belongs to no real shore: it turns about every twelve hours and twenty-five minutes, as tides do, by your own clock.
+    var T = 12.4206, ph = ((local / 3600000) % T) / T, h = Math.cos(2 * Math.PI * ph), LOW = 0.6;
+    var edge = Math.acos(-LOW) / (2 * Math.PI), untilLow = ph < edge ? (edge - ph) * T : ph > 1 - edge ? (1 - ph + edge) * T : 0;
+    var hr = now.getHours();
+    return { age: age, lunation: lun, moon: name(age), nameOf: function (d) { var a = ((d.getTime() / 86400000 - ref) % syn + syn) % syn; return name(a); },
+      dark: age < 1.5 || age > 28.03, low: h < -LOW, high: h > LOW, rising: Math.sin(2 * Math.PI * ph) < 0, untilLow: untilLow,
+      threshold: hr >= 5 && hr < 8 ? 'dawn' : hr >= 17 && hr < 20 ? 'dusk' : '', night: hr >= 20 || hr < 5, now: now };
   }
 
   // ---- the crossing: your Boat sails into the mist, the fog takes it, and the Bay is revealed ----
@@ -478,7 +643,7 @@ class Component extends DCLogic {
 
   renderVals() {
     var self = this, s = this.state;
-    if (!s.open) { return { veiled: true, open: false }; }
+    if (!s.open) { return { veiled: true, open: false, nightCls: '' }; }
     var MODE = { alone: 'Alone', together: 'Together', either: 'Alone or together' };
     var Q = [
       { id: 'anomaly', mode: 'alone', title: 'Follow an anomaly', text: 'Notice something that does not fit: in your work, a place you know well, a conversation that went strangely. Resist fixing it. Follow it instead.', steps: ['Name the anomaly in a sentence, without explaining it.', 'For a week, notice when and where it shows up again, and what it seems to interrupt.', 'At the week’s end, ask what pattern it revealed by not fitting.'] },
@@ -490,17 +655,36 @@ class Component extends DCLogic {
       { id: 'wyrd-log', mode: 'alone', title: 'Keep a wyrd log for one cycle of Moon', text: 'From one new Moon to the next, note synchronicities, odd timings and small surprises, without explaining them away.', steps: ['Begin on a new Moon. You can find the next one on the Moon page.', 'Each day, note anything uncanny, strangely timed or quietly delightful.', 'At the next new Moon, read it all back and see what the month was weaving.'] },
       { id: 'story-being', mode: 'alone', title: 'Trade a story with a Being', text: 'Tell a tree, river, boulder or bird a story you are living. Then stay long enough to receive one back, in whatever form it comes.', steps: ['Go to a Being you already feel some kinship with.', 'Tell them, aloud or silently, what you are in the middle of.', 'Sit and listen with your whole body. Note what you receive, even if it is only a feeling or a change in the wind.'] }
     ];
-    var QTITLE = {}; Q.forEach(function (q) { QTITLE[q.id] = q.title; });
+    // Two quests are not kept here: they rest where newcomers are met, and appear once carried back.
+    var W = window.RiverWyrd || {}, bay = this.bayTime();
+    var REST = [
+      { id: 'ask-newcomer', mode: 'either', title: 'Ask the newcomer what no one can answer', text: 'Carried back from Meeting the Newcomer. Bring a question you are living to an AI, and then to a tree, a river or the night sky. Listen for what each gives back, and what each cannot.', steps: ['Choose a question you are living that has no right answer.', 'Ask an AI. Then ask a tree, a river or the night sky the same question, and give each the same patience.', 'Note what each gave you: words, silence, a feeling, nothing at all.', 'Tell one person what you noticed about the difference.'] },
+      { id: 'rename-stranger', mode: 'alone', title: 'Find a truer word for a stranger', text: 'Carried back from the Driftline. Choose a Being near you whom people call a weed, a pest or an alien, and keep company with them for a season.', steps: ['Choose your stranger, and learn the names people already use for them.', 'Visit them through one turning of Moon. Notice who else visits: who eats, shelters or rests there.', 'Let a truer word arrive. Do not hurry it.', 'Offer the word to someone, or keep it between the two of you.'] }
+    ];
+    var resting = 0;
+    REST.forEach(function (q) { if (W.carried && W.carried(q.id)) { Q.push(q); } else { resting += 1; } });
+    var QTITLE = {}; Q.concat(REST).forEach(function (q) { QTITLE[q.id] = q.title; });
     var list = s.list || [];
     var seekers = {}; list.forEach(function (h) { if (h.quest && h.open_to !== 'alone') { seekers[h.quest] = (seekers[h.quest] || 0) + 1; } });
     var BGQ = ['#D9D3EA', '#CFE1E4', '#EDE3CC', '#DCE6D2', '#F2D3BC', '#E6E2F2'];
-    var quests = Q.map(function (q, i) {
+    // In the dark of Moon the Bay is hushed, and quests for company rest until Moon returns.
+    var QUARTER = 7.3826 * 86400000;
+    var quests = Q.filter(function (q) { return !(bay.dark && q.mode === 'together'); }).map(function (q, i) {
       var open = !!s.qOpen[q.id], ab = self.aboardFor('tending', { id: 'wyrd:' + q.id, title: q.title, kind: 'Quest · Wyrdos Bay', href: 'WyrdBay.dc.html#quests', cta: 'Return to the quest' });
       var n = seekers[q.id] || 0;
-      return { tilt: i % 2 ? 'tr' : 'tl', bg: BGQ[i % BGQ.length], mode: MODE[q.mode], title: q.title, text: q.text, steps: q.steps, open: open, openAttr: open ? 'true' : 'false', toggleLabel: open ? 'Fold the quest away' : 'The quest',
+      // A quest unfolds: one part to begin, then another at each quarter of Moon. Anyone may open every part at once.
+      var began = W.questStarted ? W.questStarted(q.id) : '', stowed = ab.aboardOn === 'true', every = !!s.qAll[q.id] || (stowed && !began);
+      var since = began ? Date.now() - new Date(began).getTime() : 0;
+      var parts = every ? q.steps.length : began ? Math.min(q.steps.length, 1 + Math.floor(since / QUARTER)) : 1;
+      var more = parts < q.steps.length, wait = began ? Math.max(1, Math.ceil((QUARTER - (since % QUARTER)) / 86400000)) : 0;
+      return { tilt: i % 2 ? 'tr' : 'tl', bg: BGQ[i % BGQ.length], mode: MODE[q.mode], title: q.title, text: q.text, steps: q.steps.slice(0, parts), open: open,
+        more: more, canBegin: more && !began,
+        moreNote: !more ? '' : began ? 'The next part opens at the next quarter of Moon, in about ' + (wait === 1 ? 'a day' : wait + ' days') + '.' : 'This is the first part. Begin the quest, and another part opens at each quarter of Moon, about a week apart.',
+        begin: function () { if (W.questStart) { W.questStart(q.id); } self.setState({ tick: Date.now() }); },
+        all: function () { var o = {}; for (var k in self.state.qAll) { o[k] = 1; } o[q.id] = 1; self.setState({ qAll: o }); }, openAttr: open ? 'true' : 'false', toggleLabel: open ? 'Fold the quest away' : 'The quest',
         toggle: function () { var o = {}; for (var k in self.state.qOpen) { o[k] = self.state.qOpen[k]; } o[q.id] = !open; self.setState({ qOpen: o }); },
         hasSeekers: n > 0, seekLabel: n === 1 ? 'One Wyrd Worker seeks companions for this' : n + ' Wyrd Workers seek companions for this',
-        seeSeekers: function () { self.setState({ quest: q.id, show: 'all' }); setTimeout(function () { var t = document.getElementById('moorings'); if (t) { t.scrollIntoView({ behavior: window.RiverWyrd && window.RiverWyrd.still() ? 'auto' : 'smooth' }); } }, 50); },
+        seeSeekers: function () { self.setState({ quest: q.id, show: 'all', view: 'moorings' }); setTimeout(function () { var t = document.getElementById('moorings'); if (t) { t.scrollIntoView({ behavior: window.RiverWyrd && window.RiverWyrd.still() ? 'auto' : 'smooth' }); } }, 50); },
         hasHint: !!ab.aboardHint, aboardHint: ab.aboardHint, aboardOn: ab.aboardOn, aboardLabel: ab.aboardLabel, aboard: ab.aboard };
     });
     var F = [
@@ -528,7 +712,9 @@ class Component extends DCLogic {
     var okHylo = function (u) { return typeof u === 'string' && /^https:\/\/(www\.)?hylo\.com\//.test(u) ? u : ''; };
     var BGM = ['#E6E2F2', '#CFE1E4', '#EDE3CC', '#DCE6D2'];
     var out = {
-      veiled: false, open: true, sceneCls: s.scene, quests: quests, flotsam: flotsam,
+      veiled: false, open: true, sceneCls: s.scene, quests: quests, flotsam: flotsam, nightCls: bay.night ? 'night' : '',
+      qDarkNote: bay.dark ? 'It is the dark of Moon, and the Bay is hushed. Quests for company rest until Moon returns, in a day or two.' : '',
+      qRestNote: resting ? (resting === 2 ? 'Two more quests are' : 'One more quest is') + ' not kept in the Bay. ' + (resting === 2 ? 'They rest' : 'That one rests') + ' elsewhere on the River, where newcomers are met, for those who have found the way here.' : '',
       mFilters: [['all', 'All moorings'], ['companions', 'Seeking companions'], ['alone', 'Questing alone']].map(function (f) { var on = s.show === f[0]; return { label: f[1], on: on ? 'true' : 'false', cls: on ? 'dchip on' : 'dchip', pick: function () { self.setState({ show: f[0] }); } }; }),
       mQuestNote: s.quest ? 'Showing those who would welcome company on “' + (QTITLE[s.quest] || s.quest) + '”.' : '', mClearQuest: function () { self.setState({ quest: '' }); },
       mLoading: s.list === null, mProblem: s.problem, mEmpty: s.list !== null && !s.problem && shown.length === 0,
@@ -544,6 +730,107 @@ class Component extends DCLogic {
           send: function () { window.RiverBoat.wyrdReport(id, self.state.reasons[id] || '').then(function () { var r = {}; for (var k in self.state.reported) { r[k] = 1; } r[id] = 1; self.setState({ reported: r, reporting: '' }); }, function (e) { self.setState({ problem: e.message }); }); } };
       })
     };
+    // ---- the Bay just now: tide, Moon, the day you arrived ----
+    var tide = bay.low ? 'The tide is low' : bay.high ? 'The tide is high' : bay.rising ? 'The tide is coming in' : 'The tide is going out';
+    out.tideLine = tide + ', under a ' + bay.moon + ' Moon.' + (bay.threshold ? ' It is ' + bay.threshold + ', a threshold hour.' : bay.night ? ' It is night, and the Bay is dark.' : '');
+    var on = W.arrivedOn ? W.arrivedOn() : '', am = /^(\d{4})-(\d{2})-(\d{2})$/.exec(on);
+    out.hasArrival = !!am;
+    if (am) { var ad = new Date(+am[1], +am[2] - 1, +am[3], 12); var an = bay.nameOf(ad); out.arrivalLine = 'You first arrived under a ' + an + ' Moon, on ' + ad.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) + '.'; }
+    out.saying = W.saying ? W.saying() : []; out.sayOpen = s.sayOpen && out.saying.length > 0; out.sayAttr = out.sayOpen ? 'true' : 'false';
+    out.sayLabel = s.sayOpen ? 'Fold the saying away' : 'The saying you gathered';
+    out.sayToggle = function () { self.setState({ sayOpen: !self.state.sayOpen }); };
+
+    // ---- doors: one part of the Bay at a time, opening in place ----
+    var DOORS = [['shore', 'The shore'], ['quests', 'Quests'], ['neighbors', 'Wyrd neighbors'], ['flotsam', 'Flotsam'], ['moorings', 'Moorings'], ['scrolls', 'Scrolls'], ['pool', 'The tide pool'], ['cave', 'The cave']];
+    var hours = Math.max(1, Math.round(bay.untilLow));
+    var shut = { pool: bay.low ? '' : 'The tide pool is under water. Low tide returns in about ' + (hours === 1 ? 'an hour' : hours + ' hours') + '.', cave: bay.threshold ? '' : 'The cave mouth is in shadow. It opens around dawn and dusk.' };
+    var view = shut[s.view] ? 'shore' : s.view;
+    out.doors = DOORS.map(function (d) { var on = view === d[0], closed = !!shut[d[0]]; return { label: d[1] + (closed ? ' (closed)' : ''), on: on ? 'true' : 'false', cls: on ? 'dchip on' : 'dchip', pick: function () { if (closed) { self.setState({ doorNote: shut[d[0]] }); } else { self.setState({ view: d[0], doorNote: '' }); } } }; });
+    out.doorNote = s.doorNote;
+    out.vShore = view === 'shore'; out.vQuests = view === 'quests'; out.vNeighbors = view === 'neighbors'; out.vFlotsam = view === 'flotsam'; out.vMoorings = view === 'moorings'; out.vScrolls = view === 'scrolls'; out.vPool = view === 'pool'; out.vCave = view === 'cave';
+
+    // ---- the dark water: words that only a lantern finds ----
+    var WH = ['Not every door is a way out. Some are a way further in.', 'What you are seeking is also, slowly, turning toward you.', 'The edge is where two worlds feed each other.', 'Hold the question the way a tide pool holds the sea.', 'You do not have to understand someone to greet them.', '“Wyrd bið ful aræd.” A line from The Wanderer, a thousand years old. People still argue over what it means.'];
+    var SPOTS = [[5, 6], [50, 17], [8, 34], [48, 46], [6, 62], [40, 74]];
+    out.whispers = WH.map(function (t, i) { return { t: t, x: SPOTS[i][0], y: SPOTS[i][1] }; });
+    out.darkCls = 'dark' + (s.darkLit ? ' lit' : '');
+    out.darkHint = s.darkLit ? 'The lantern is raised, and the water gives up its words.' : bay.night ? 'Night has come to the Bay. Move a finger or a pointer over the dark water: it is your lantern.' : 'Something is written on this water. Move a finger or a pointer across: it is your lantern. The words are easier to find after nightfall.';
+    out.darkLitAttr = s.darkLit ? 'true' : 'false'; out.darkToggleLabel = s.darkLit ? 'Lower the lantern' : 'Raise the lantern for me';
+    out.darkToggle = function () { self.setState({ darkLit: !self.state.darkLit }); };
+
+    // ---- wyrd neighbors: real Beings who live between our categories ----
+    var N = [
+      { id: 'octopus', kind: 'Mollusk · the sea', name: 'Octopus', hook: 'Who thinks with their arms.', text: 'A common octopus has around 500 million neurons, and about two-thirds of them are in the arms rather than the head, so each arm can taste, touch and decide a good deal for themselves. Three hearts move blue, copper-based blood.', ask: 'Where in your body do you know things before your head does?', src: 'Natural History Museum, London', href: 'https://www.nhm.ac.uk/discover/octopuses-keep-surprising-us-here-are-eight-examples-how.html' },
+      { id: 'slime', kind: 'Slime mold · the forest floor', name: 'Physarum, the many-headed slime', hook: 'One cell, no brain, and a gift for finding the way.', text: 'Physarum polycephalum is one enormous cell with no brain and no nerves, who can find the shortest way through a maze. Given oat flakes laid out like the towns around Tokyo, a slime mold grew a network much like the Tokyo rail system. Their own slime trail works as a memory of where they have already been.', ask: 'What do you know how to do, without knowing how you know?', src: 'NOVA, PBS', href: 'https://www.pbs.org/wgbh/nova/article/slime-mold-smart-brainless-cognition' },
+      { id: 'lichen', kind: 'A partnership · rock, bark and tundra', name: 'Lichen', hook: 'Who is never only one.', text: 'A lichen was long understood as two Beings living as one: a fungus and an alga or a cyanobacterium. In 2016, Toby Spribille and colleagues reported in the journal Science a third partner hidden in plain sight, a yeast, in lichens from six continents.', ask: 'Who is part of your “I” that you have not noticed yet?', src: 'NASA Astrobiology', href: 'https://astrobiology.nasa.gov/news/lichen-redefined-as-a-symbiosis-of-three/' },
+      { id: 'eel', kind: 'Fish · river and ocean', name: 'European eel', hook: 'Whose beginning no one has seen.', text: 'European eels are thought to begin life in the Sargasso Sea, a journey of up to 10,000 kilometers from Europe’s rivers. For about a century no adult eel or egg had been found there to confirm it. In 2022, tagged eels were followed to the Sargasso for the first time. Their spawning has still never been witnessed, and they are critically endangered.', ask: 'What in your life is real, and has never been seen?', src: 'UK Environment Agency', href: 'https://www.gov.uk/government/news/ancient-mystery-of-european-eel-migration-unravelled-to-help-combat-decline-of-critically-endangered-species' },
+      { id: 'sparkle', kind: 'Plankton · the night sea', name: 'The glowing ones', hook: 'Who answer touch with light.', text: 'Some single-celled sea dwellers called dinoflagellates flash blue when the water presses on them, so a wave, an oar or a swimming hand is written in light. In 2020, researchers at the University of Cambridge showed that the brightness depends on how far, and how fast, the cell is pressed.', ask: 'What lights up in you only when you are disturbed?', src: 'University of Cambridge', href: 'https://www.cam.ac.uk/research/news/flashes-bright-when-squeezed-tight-how-single-celled-organisms-light-up-the-oceans' },
+      { id: 'tardigrade', kind: 'Water bear · moss and puddles', name: 'Tardigrade', hook: 'Who can wait.', text: 'The largest tardigrades are just over a millimeter long. They can go without Water for about ten years. In 2007, around 3,000 of them rode outside a spacecraft for twelve days in open space, and became the first animals known to survive it.', ask: 'What in you is only waiting for Water?', src: 'European Space Agency', href: 'https://www.esa.int/Our_Activities/Human_Spaceflight/Research/Tiny_animals_survive_exposure_to_space' }
+    ];
+    out.neighbors = N.map(function (n, i) { var open = !!s.nOpen[n.id]; return { tilt: i % 2 ? 'tl' : 'tr', bg: BGQ[(i + 2) % BGQ.length], kind: n.kind, name: n.name, hook: n.hook, text: n.text, ask: n.ask, src: 'Source: ' + n.src, href: n.href, open: open, openAttr: open ? 'true' : 'false', toggleLabel: open ? 'Fold away' : 'Meet them',
+      toggle: function () { var o = {}; for (var k in self.state.nOpen) { o[k] = self.state.nOpen[k]; } o[n.id] = !open; self.setState({ nOpen: o }); } }; });
+
+    // ---- the tide pool (low tide) and the cave (dawn and dusk) ----
+    var POOL = [
+      ['A stone with a hole', 'Hag stone', 'Water wore a way clean through. In many old stories, a stone like this is something to look through.', 'Look through any small gap today: between fingers, leaves or fence boards. What does the smaller frame let you see?'],
+      ['An empty egg case', 'Mermaid’s purse', 'The leathery case a skate or a small shark grew inside, before swimming off. They wash up on beaches around the world.', 'What once kept you safe, that you have now outgrown?'],
+      ['Glass, softened', 'Sea glass', 'Broken once, then tumbled for years until every edge went smooth.', 'What in you has the sea been working on?'],
+      ['A spiral', 'Whelk shell', 'Built a little wider with every turn, by someone who never once saw the whole.', 'What are you building that you cannot see the shape of yet?'],
+      ['A feather', 'Left by a gull', 'Dropped without a thought, and still made well enough to fly.', 'What do you let go of without noticing?'],
+      ['Driftwood', 'A branch from far upriver', 'A tree somewhere inland let this go. The River and the sea have carried it the rest of the way.', 'What has carried you here, that you never thanked?']
+    ];
+    var first = ((bay.lunation % 3) + 3) % 3 * 2 % POOL.length;
+    out.pool = [0, 1, 2].map(function (k) { var o = POOL[(first + k) % POOL.length]; return { kind: o[0], name: o[1], text: o[2], ask: o[3], tilt: k % 2 ? 'tr' : 'tl', bg: BGQ[(k + 1) % BGQ.length] }; });
+    out.poolNote = 'The Bay’s tide belongs to no real shore. It turns about every twelve hours and twenty-five minutes, as tides do, and the pool holds different things with each Moon.';
+    var RIDDLES = ['Where does the River begin: the spring, the rain, or the sea the rain rose from?', 'When the tide goes out, where is the shore?', 'Who were you before anyone told you your name?', 'If a path is made by going, who made the first one?', 'What does the seed know that the tree has forgotten?', 'Which is the door: the wall with a gap, or the gap with a wall around?', 'When you met the fog, who was meeting whom?', 'What is the weight of a promise not yet made?', 'Where does your breath become the wind?', 'What are you a threshold for?', 'What would you carry, if you could not name what you carried?', 'Whose turn is it to listen?'];
+    out.riddle = RIDDLES[((bay.lunation % 12) + 12) % 12];
+    out.caveType = function (e) { self.caveDraft = e && e.target ? e.target.value : ''; };
+    out.caveCall = function () { var w = String(self.caveDraft || (document.getElementById('caveIn') || {}).value || '').trim().split(/\s+/).pop() || ''; self.setState({ echo: w.slice(0, 40) }); };
+    out.hasEcho = !!s.echo; out.echo1 = s.echo; out.echo2 = s.echo.toLowerCase(); out.echo3 = s.echo.toLowerCase() + '…';
+
+    // ---- a shared dusk, for a few days around each solstice and equinox ----
+    var TURN = [[2, 20, 'The equinox', 'Day and night are almost equal everywhere on Earth. At your own dusk, face west for a few slow breaths and watch the light change hands.'], [5, 21, 'The solstice', 'In the north this is the longest light, in the south the longest dark. At your own dusk, go to a doorway or a window and stay for as long as one slow drink, warm or cool.'], [8, 22, 'The equinox', 'Day and night are almost equal everywhere on Earth. At your own dusk, face west for a few slow breaths and watch the light change hands.'], [11, 21, 'The solstice', 'In the north this is the longest dark, in the south the longest light. At your own dusk, go to a doorway or a window and stay for as long as one slow drink, warm or cool.']];
+    var turn = null; TURN.forEach(function (t) { var d = new Date(bay.now.getFullYear(), t[0], t[1], 12); if (Math.abs(bay.now.getTime() - d.getTime()) <= 3.5 * 86400000) { turn = t; } });
+    out.hasDusk = !!turn; out.duskKick = turn ? 'A shared dusk · ' + turn[2] : ''; out.duskText = turn ? turn[3] : '';
+    out.duskAfter = 'Others who have found the Bay are invited to do the same at their own dusk, all the way round the Earth. Nobody is counted.';
+
+    // ---- lanterns ----
+    var lan = s.lan, lanSet = function (patch) { var n = {}; for (var k in self.state.lan) { n[k] = self.state.lan[k]; } for (var k2 in patch) { n[k2] = patch[k2]; } self.setState({ lan: n }); };
+    out.lanLit = !!lan.lit; out.lanRecv = !!lan.recv && !lan.done; out.lanDone = !!lan.done; out.lanMsg = lan.msg;
+    out.lanLightLabel = lan.busy ? 'Lighting…' : 'Light a lantern';
+    out.lanLight = function () {
+      var l = self.state.lan; if (l.busy || !l.recv || !window.RiverBoat || !window.RiverBoat.wyrdLanternLight) { return; }
+      lanSet({ busy: true, msg: '' });
+      window.RiverBoat.wyrdLanternLight(l.recv).then(function () { try { localStorage.setItem('rr.wyrd.scrolllit', l.recv); } catch (x) {} lanSet({ busy: false, done: true }); }, function (e) { lanSet({ busy: false, msg: e.message }); });
+    };
+    out.lanSkip = function () { try { localStorage.setItem('rr.wyrd.scrolllit', 'skip:' + self.state.lan.recv); } catch (x) {} lanSet({ recv: '' }); };
+
+    // ---- a question in a bottle ----
+    var bt = s.bt, btSet = function (patch) { var n = {}; for (var k in self.state.bt) { n[k] = self.state.bt[k]; } for (var k2 in patch) { n[k2] = patch[k2]; } self.setState({ bt: n }); };
+    var kept = null; try { kept = JSON.parse(localStorage.getItem('rr.wyrd.bottle') || 'null'); } catch (x) {}
+    var dayNow = bay.now.getFullYear() + '-' + ('0' + (bay.now.getMonth() + 1)).slice(-2) + '-' + ('0' + bay.now.getDate()).slice(-2);
+    var castToday = !!(kept && kept.at === dayNow), got = kept && kept.got && typeof kept.got.q === 'string' ? kept.got : null;
+    out.btHas = !!got; out.btQuestion = got ? got.q : ''; out.btFrom = got ? (got.keepers ? 'The tide brought you this, left by the Bay’s keepers:' : 'The tide brought you this, from someone who arrived before you:') : '';
+    out.btCanConcern = !!got && !got.keepers; out.btConcernLabel = kept && kept.concerned ? 'Concern sent' : 'Raise a concern about this bottle';
+    out.btConcern = function () { if (!got || (kept && kept.concerned) || !window.RiverBoat) { return; } window.RiverBoat.wyrdBottleConcern(got.id).then(function () { kept.concerned = true; try { localStorage.setItem('rr.wyrd.bottle', JSON.stringify(kept)); } catch (x) {} btSet({ msg: 'Thank you. The Bay’s keepers will take a look.' }); }, function (e) { btSet({ msg: e.message }); }); };
+    out.btCanCast = !castToday; out.btWait = castToday; out.btDraft = bt.draft; out.btMsg = bt.msg;
+    out.btType = function (e) { self.state.bt.draft = e && e.target ? e.target.value : ''; };
+    out.btCastLabel = bt.busy ? 'Casting…' : 'Cast the bottle';
+    out.btCast = function () {
+      var c = self.state.bt; if (c.busy) { return; }
+      var q = String(c.draft || '').replace(/\s+/g, ' ').trim();
+      if (q.length < 8) { btSet({ msg: 'A bottle needs a question of at least a few words.' }); return; }
+      if (!/\?$/.test(q)) { btSet({ msg: 'Bottles carry questions only. Please end yours with a question mark.' }); return; }
+      if (/(https?:\/\/|www\.|@|\d{5,})/i.test(q)) { btSet({ msg: 'Please leave out links, addresses and long numbers. A bottle carries only a question.' }); return; }
+      if (!window.RiverBoat || !window.RiverBoat.wyrdBottleCast) { btSet({ msg: 'The tide could not be reached just now. Please try again in a moment.' }); return; }
+      btSet({ busy: true, msg: '' });
+      window.RiverBoat.wyrdBottleCast(q.slice(0, 160)).then(function (rows) {
+        var r = Array.isArray(rows) && rows[0] ? rows[0] : null;
+        try { localStorage.setItem('rr.wyrd.bottle', JSON.stringify({ at: dayNow, got: r ? { id: r.id, q: String(r.question || '').slice(0, 200), keepers: !!r.from_keepers } : null })); } catch (x) {}
+        btSet({ busy: false, draft: '', msg: r ? 'Your bottle is on the water. One washes in for you.' : 'Your bottle is on the water. No other has washed in yet.' });
+      }, function (e) { btSet({ busy: false, msg: /tide is full/i.test(e.message || '') ? 'The tide is full for now. Try again in a little while.' : 'The tide could not carry that just now. Please try again in a moment.' }); });
+    };
+
     var rb = window.RiverBoat, b = this.boatRead(), acct = !!(rb && rb.signedIn());
     var m = s.m, mSet = function (patch) { var n = {}; for (var k in self.state.m) { n[k] = self.state.m[k]; } for (var k2 in patch) { n[k2] = patch[k2]; } self.setState({ m: n }); };
     if (acct && b && !m.loaded && !m.loading && rb.wyrdMine) {
@@ -597,12 +884,20 @@ class Component extends DCLogic {
       var c = self.state.sc, d = {};
       var to = (c.to || '').trim().slice(0, 40), f = (c.from || '').trim().slice(0, 40), n = (c.note || '').trim().slice(0, 300), h = (c.hint || '').trim().slice(0, 200);
       if (to) { d.t = to; } if (f) { d.f = f; } if (n) { d.n = n; } if (h) { d.h = h; }
+      // The lantern mark: random, kept only in this browser, and never tied to a name.
+      var k = '';
+      if (c.lantern) {
+        k = c.k; if (!k) { var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a); k = Array.prototype.map.call(a, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+        d.k = k;
+        try { var sent = JSON.parse(localStorage.getItem('rr.wyrd.sent') || '[]'); if (!Array.isArray(sent)) { sent = []; } if (sent.indexOf(k) < 0) { sent.push(k); } localStorage.setItem('rr.wyrd.sent', JSON.stringify(sent.slice(-60))); } catch (x) {}
+      }
       var link = location.origin + '/scroll';
-      if (to || f || n || h) { var b64 = window.btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); link += '#s=' + b64; }
-      scSet({ link: link, copied: false });
+      if (to || f || n || h || k) { var b64 = window.btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); link += '#s=' + b64; }
+      scSet({ link: link, copied: false, k: k });
       setTimeout(function () { var el = document.getElementById('scLink'); if (el) { try { el.focus(); el.select(); } catch (x) {} } }, 60);
     };
-    out.scReady = !!sc.link; out.scLink = sc.link;
+    out.scReady = !!sc.link; out.scLink = sc.link; out.scPaper = sc.link ? sc.link + (sc.link.indexOf('#') < 0 ? '#paper=1' : '&paper=1') : '#';
+    out.scLanOn = sc.lantern ? 'true' : 'false'; out.scLanToggle = function () { scSet({ lantern: !self.state.sc.lantern }); };
     out.scCanShare = !!(navigator && navigator.share);
     out.scShare = function () { try { navigator.share({ title: 'A scroll for you', text: scText, url: self.state.sc.link }).catch(function (err) { if (!err || err.name !== 'AbortError') { out.scCopy(); } }); } catch (x) { out.scCopy(); } };
     out.scCopyLabel = sc.copied ? 'Copied' : 'Copy the link';
