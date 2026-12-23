@@ -707,6 +707,20 @@ THREADS = [
         ],
     },
     {
+        'id': 'law-that-breathes', 'kind': 'documented',
+        'title': 'A law that breathes',
+        'waters': ['ocean', 'groundwater', 'estuary', 'riparian'], 'regions': ['world'], 'themes': ['see', 'water', 'land'],
+        'text': '“Imagine a law that breathes,” writes Sophie Chao, introducing Jenny García Ruales’s book on the Kichwa People of Sarayaku and their Living Forest. The Gaia Foundation’s Earth Jurisprudence update of December 2026 gathers signs of such law taking root in many places at once. Eleven councils in England have adopted the River Avon Bioregional Charter, described as “a community-led alternative to the legal personhood models used elsewhere in the world.” An interspecies council has met beside the Spree in Berlin, and a river assembly in Slovenia. A court in Ecuador applied the Rights of Nature to stop the felling of 267 trees, a ruling that may still be appealed. And Belize, Palau, Colombia and the Dominican Republic have joined the For Nature Coalition of States, begun by Panama, Tonga and Vanuatu.',
+        'how': 'Documented: these threads are gathered in the Gaia Foundation’s own update, which links to each source. RR has drawn them together here and has not spoken with the people involved.',
+        'orgs': [
+            ['The Gaia Foundation: Earth Jurisprudence', 'https://gaiafoundation.org/', 'Brighton, England, and worldwide'],
+            ['Kichwa People of Sarayaku: Kawsak Sacha', 'https://sarayaku.org/en/declaracion-kawsak-sacha-selva-viviente-ser-vivo-y-consiente-sujeto-de-derecho/', 'Ecuadorian Amazon'],
+        ],
+        'sources': [
+            ['The Gaia Foundation: Imagining a Law that Breathes, an Earth Jurisprudence update (21 December 2026)', 'https://gaiafoundation.org/imagining-a-law-that-breathes-an-earth-jurisprudence-update/'],
+        ],
+    },
+    {
         'id': 'field-dialogues', 'kind': 'documented',
         'title': 'Snapshots from a living field: listening with the more-than-human',
         'waters': ['ocean', 'groundwater', 'tributaries'], 'regions': ['world'], 'themes': ['see', 'water'],

@@ -9,3 +9,5 @@ Joe asked (22 December 2026) to illuminate Zoe Gilbertson, a fellow Schumacher C
 - Consider illuminating Sabina Santovetti and the MatriCulture School (SHE-EDE, Narni, Italy; a SHE-EDE in Portugal, May 2027). Added to the Lakes and the Ocean on 22 Dec 2026.
 
 - New in the River for Issue 6: Meeting the Newcomer (/newcomer), a six-stretch journey for meeting AI with curiosity, honesty and care, with Joe’s own words in stretch 3 and words from Claude in stretch 6. Went live 23 Dec 2026.
+
+- From Joe, 23 Dec: Bioregion0 (Sierra Nevada de Santa Marta; Joe is reaching out to Tijn Tjoelker) and the Gaia Foundation are now wellsprings, with a Groundwater thread, A law that breathes. Consider either for a coming illumination, and the EU Citizens’ Initiative for ecosystems as rights-holders (rightsfornature.eu) as a spring once its dates are checked on its own page.
