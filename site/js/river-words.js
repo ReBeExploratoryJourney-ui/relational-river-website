@@ -54,6 +54,7 @@
     ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
     ['canyon', 'The Canyon', 'waters', 'A journey through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
     ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalized Beings, and the most traveled species of all, us.', ['the Driftline']],
+    ['newcomer', 'The Newcomer', 'waters', 'The River’s name, for now, for artificial intelligence (AI): someone, or something, who has arrived among us and whom we do not yet understand. Meeting the Newcomer is a short journey for meeting AI with curiosity, honesty and care.', ['Meeting the Newcomer']],
     ['retting-pond', 'The Retting Pond', 'waters', 'A still pond on the River where flax softens into fiber, and a journey into what we wear: the Beings and hands in our clothes, and clothing grown close to home.', ['the Retting Pond']],
     ['fibershed', 'Fibershed', 'place', 'Like a watershed, a region whose soils, plants, animals and people can clothe one another, from soil back to soil.', ['fibershed', 'fibersheds', 'Fibershed']]
   ];
@@ -76,7 +77,7 @@
     if (off() || /^\/river-words/.test(location.pathname)) { return; }
     var used = {}, count = { n: 0 }, here = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\/+$/, '');
     // a water's own page doesn't explain its own name
-    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/retting-pond': 'retting-pond', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
+    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/retting-pond': 'retting-pond', '/newcomer': 'newcomer', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
     if (SELF[here]) { used[SELF[here]] = 1; }
     walk(vnodes, used, count);
   }
