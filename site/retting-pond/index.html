@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </section>
 
 </main>
-<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to everyone whose work this journey points to, including Zoe Gilbertson and Liflad, Fibershed and its affiliates, Southern California Fibershed, Acadiana Fibershed and Acadian Brown Cotton, South West England Fibreshed, Fashion Act Now and the people who asked “Who made my clothes?”</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="" style="width: 64px; height: 64px; display: block"></a><span>With gratitude to everyone whose work this journey points to, including Zoe Gilbertson and Liflad, Fibershed and its affiliates, Southern California Fibershed, Acadiana Fibershed and Acadian Brown Cotton, New York Textile Lab, the Ecdysis Foundation, NCAT, XTANT, South West England Fibreshed, Fashion Act Now and the people who asked “Who made my clothes?”</span><button type="button" data-offer="story" style="font: inherit; font-style: italic; color: #EDEDED; background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 44px">Tell RR what the River has meant to you</button><a href="/privacy" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">Privacy</a><a href="/ai" style="color: #EDEDED; min-height: 44px; display: inline-flex; align-items: center">How RR uses AI</a></footer>
 </div>
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
@@ -156,7 +156,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var start = 0;
-    try { var h = (location.hash || '').replace('#', ''); var m = /^stretch-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(5, parseInt(m[1], 10) - 1)); } } catch (x) {}
+    try { var h = (location.hash || '').replace('#', ''); var m = /^stretch-(\d+)$/.exec(h); if (m) { start = Math.max(0, Math.min(6, parseInt(m[1], 10) - 1)); } } catch (x) {}
     this.state = { i: start };
   }
   go(k) {
@@ -192,6 +192,16 @@ class Component extends DCLogic {
         ['Affiliate · Louisiana', 'Acadiana Fibershed', 'Keeping the Acadian Brown Cotton heirloom seed alive, with farmers across 22 parishes of southwest Louisiana.', 'https://fibershed.org/affiliate/acadiana-fibershed/', 'Meet the affiliate'],
         ['Affiliate · South West England', 'South West England Fibreshed', 'Growers, processors and makers of home-grown textiles in the South West of England.', 'https://fibershed.org/affiliate/south-west-england-fibreshed/', 'Meet the affiliate']
       ]],
+      ['Where the soil is tended', 'Who grows our clothes?', 'Who grows our clothes?', [
+        'Before cloth there is a field or a flock, and someone tending them. Clothing grown close to home needs farmers willing to grow fiber in ways that care for the soil, and those farmers need mills, fair pay, good science and one another.',
+        'In New York State, New York Textile Lab, founded by Laura Sansone, makes what it calls “climate-beneficial textiles and goods” with the farms of its Carbon Farm Network. Each year, with the New York Fibershed, it opens one of those farms to visitors, with a tour of the land and a conversation about regional cloth.',
+        'From Blue Dasher Farm in Estelline, South Dakota, the Ecdysis Foundation, led by Dr. Jonathan Lundgren, says “we are conducting the science used to spur a social movement in regenerative agriculture.” Farmers, ranchers and beekeepers help shape its questions. Its 1000 Farms Initiative has now visited more than 2,000 farms, and what it learns is shared with farmers at no cost.',
+        'And the National Center for Appropriate Technology (NCAT) offers, through its ATTRA program, “resources, events, and trusted support for farmers, ranchers, and other land stewards”: a line to ask an agriculture expert, trainings for military veterans turning to farming, and a program for improving the quality of wool.'
+      ], '', ['Who farms within a day of where you live?', 'If you had a field, a garden bed or a windowsill, which fiber or dye plant might you grow?', 'What would help a new farmer near you begin?'], [
+        ['Story · New York Textile Lab', 'A day on a carbon farm', 'The 2025 Carbon Farm Tour at an alpaca farm in New York State, with the New York Fibershed.', 'https://www.newyorktextilelab.com/stories/2025/9/30/carbon-farm-tour-2025', 'Read the story'],
+        ['Wellspring · Ecdysis Foundation', 'Science with farmers', 'Research shaped by growers, the 1000 Farms Initiative, and field days around the country.', 'https://www.ecdysis.bio/', 'Visit Ecdysis'],
+        ['Wellspring · NCAT', 'Help for land stewards', 'ATTRA’s resources and experts for farmers, ranchers and others who tend land.', 'https://www.ncat.org/', 'Visit NCAT']
+      ]],
       ['Where flax softens in still water', 'Flax and linen', 'Flax, linen and the retting pond', [
         'Flax, hemp and nettle are bast fibers: long, strong threads in the stems of plants, freed by retting in water or dew, then broken, combed and spun. Linen from home-grown flax was once part of everyday life in many places, and is beginning to return.',
         'Zoe Gilbertson, a designer and ecologist, a Schumacher College graduate (MA in Ecological Design Thinking) and a friend of IRB, is helping it return in Devon. Through a Churchill Fellowship she studied small-scale, cooperative ways of growing and processing bast fibers across Europe and North America. She founded Liflad, in its own words “a not-for-profit Design Lab developing strategy and practice to enable meaningful livelihoods rooted in nature and community,” and the UK Bast Fibre Network, which “exists to facilitate knowledge exchange and relationship building around bioregional bast fibre growing and processing.”',
@@ -206,6 +216,7 @@ class Component extends DCLogic {
         'Many of these ways are very old, and many cost nothing. A swap among friends, a darned sock, a shirt passed on to someone who needs it: each one keeps a garment, and the Beings and hands within it, in relationship a little longer.'
       ], '', ['Where near you could you swap or share clothes?', 'Which garment of yours is asking to be mended?', 'Who taught you to sew, or who could you learn from?'], [
         ['Wellspring · Fashion Act Now', 'OurCommon.Market', 'A gathering space for clothes swaps, mending and upcycling projects.', 'https://www.ourcommon.market/about', 'Visit OurCommon.Market'],
+        ['Gathering · Mallorca and Kutch', 'XTANT', 'A yearly gathering celebrating artisan craft and textile traditions from around the world, with a sister gathering, YATRA, in Kutch, India.', 'https://www.xtant.io/', 'Visit XTANT'],
         ['In the River · Local currents', 'Begin where you are', 'Groups tending the place you live, some of them gathering around food, seeds and cloth.', '/local-currents', 'Visit your local currents']
       ]],
       ['Your own stretch', 'Meet one garment', 'Meet one garment', [

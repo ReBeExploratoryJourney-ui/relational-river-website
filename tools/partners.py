@@ -38,6 +38,46 @@ PARTNERS = [
   "shaped": False
  },
  {
+  "name": "New York Textile Lab",
+  "place": "Yorktown Heights, New York",
+  "text": "Founded by Laura Sansone, a designer and teacher, New York Textile Lab makes what it calls “climate-beneficial textiles and goods” with the farms of its Carbon Farm Network, which grow fiber in New York State in ways that build soil. Each year, with the New York Fibershed, it opens one of those farms to visitors.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://www.newyorktextilelab.com/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "Ecdysis Foundation",
+  "place": "Blue Dasher Farm, Estelline, South Dakota",
+  "text": "In its own words, “conducting the science used to spur a social movement in regenerative agriculture.” Led by Dr. Jonathan Lundgren from a working regenerative farm, Ecdysis does research that farmers, ranchers and beekeepers help shape, and shares what it learns with farmers at no cost. Its 1000 Farms Initiative has visited more than 2,000 farms across North America and beyond.",
+  "theme": "Farming with the living world",
+  "k": "land",
+  "href": "https://www.ecdysis.bio/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "National Center for Appropriate Technology (NCAT)",
+  "place": "United States",
+  "text": "“A trusted partner in the field.” Through its ATTRA program, NCAT offers “resources, events, and trusted support for farmers, ranchers, and other land stewards”, with a line to ask an agriculture expert. Its work also includes Armed to Farm trainings for military veterans, Soil for Water, a Wool Quality Improvement Program, and programs for Latinos and women in agriculture.",
+  "theme": "Farming with the living world",
+  "k": "land",
+  "href": "https://www.ncat.org/",
+  "founder": "",
+  "shaped": False
+ },
+ {
+  "name": "XTANT",
+  "place": "Mallorca, Spain, and Kutch, India",
+  "text": "A yearly gathering that is, in its own words, “committed as we are to celebrating the diversity and local character of artisan craft”, bringing textile artisans and craft traditions from around the world together in Mallorca each spring. Its sister gathering, YATRA, holds its first edition in Bhuj, Kutch, from 29 January to 1 February 2027.",
+  "theme": "Clothing and fiber",
+  "k": "land",
+  "href": "https://www.xtant.io/",
+  "founder": "",
+  "shaped": False
+ },
+ {
   "name": "Bioregion0",
   "place": "The Sierra Nevada de Santa Marta, Colombia",
   "text": "In its own words, “a planetary prototype for bioregional regeneration”, grown from the International Regenerative Alliance and centered on the Sierra Nevada de Santa Marta. The Arhuaco, Kogui, Wiwa and Kankuamo peoples hold, in the project’s words, “full authority over territory, knowledge and decisions”, and bioregional organizers work in service of that: ancestral governance, storytelling, finance that does not extract, ecological regeneration and technology the peoples themselves govern. “We are not organizing the Mountain. The Mountain is organizing us.” Shared by Tijn Tjoelker, Daughter of The Mountain and Peace With Nature Studios.",
