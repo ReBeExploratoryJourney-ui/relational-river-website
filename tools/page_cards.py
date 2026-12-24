@@ -103,6 +103,7 @@ CARDS = {
     'swimming-hole': ('The Swimming Hole', 'Swim at your own depth with the polycrisis and the metacrisis.'),
     'canyon': ('The Canyon', 'The names people have given this time, from the Anthropocene to the Symbiocene.'),
     'watershed': ('The Watershed', 'Sustainability, and where it flows: from the seventh generation to regeneration and relationship.'),
+    'radio': ('The ‘I don’t know’ Radio Show', 'Talk and songs from the Institute of Relational Being, live and to listen again.'),
     'newcomer': ('Meeting the Newcomer', 'Who is arriving? Meeting AI with curiosity, honesty and care, neither worship nor panic.'),
     'driftline': ('The Driftline', 'Who belongs here? Native, invasive and naturalized Beings, and the most traveled species of all.'),
     'retting-pond': ('The Retting Pond', 'Who are you wearing? The Beings and hands in our clothes, and clothing grown close to home.'),

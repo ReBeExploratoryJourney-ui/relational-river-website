@@ -15,3 +15,5 @@ Joe asked (22 December 2026) to illuminate Zoe Gilbertson, a fellow Schumacher C
 - Sustainable fashion, from Joe (23 Dec): Acadiana Fibershed and Acadian Brown Cotton (Sharon Gordon Donnan, a friend and colleague of Joe) are now in the Retting Pond and the Ocean. Sharon sent five links to organizations they work with (share.google short links that could not be opened from here); ask Joe for the full addresses, then weave them in.
 
 - Sharon Gordon Donnan’s links (23 Dec), now woven in: New York Textile Lab, Ecdysis Foundation, NCAT and XTANT are wellsprings; the Retting Pond has a new stretch, Who grows our clothes? Consider YATRA 2027 (XTANT’s sister gathering, Bhuj, Kutch, 29 Jan to 1 Feb 2027) as a spring once its page is checked for how to join and what it costs.
+
+- From Joe (24 Dec): the ‘I don’t know’ Radio Show now has its own page on the River (/radio). Joe is thinking of going live on Tuesday mornings, shortly after the Springs go out; once that is settled, consider a line in each issue pointing to the show.
