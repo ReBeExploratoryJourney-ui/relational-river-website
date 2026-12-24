@@ -17,3 +17,5 @@ Joe asked (22 December 2026) to illuminate Zoe Gilbertson, a fellow Schumacher C
 - Sharon Gordon Donnan’s links (23 Dec), now woven in: New York Textile Lab, Ecdysis Foundation, NCAT and XTANT are wellsprings; the Retting Pond has a new stretch, Who grows our clothes? Consider YATRA 2027 (XTANT’s sister gathering, Bhuj, Kutch, 29 Jan to 1 Feb 2027) as a spring once its page is checked for how to join and what it costs.
 
 - From Joe (24 Dec): the ‘I don’t know’ Radio Show now has its own page on the River (/radio). Joe is thinking of going live on Tuesday mornings, shortly after the Springs go out; once that is settled, consider a line in each issue pointing to the show.
+
+- Dr Jason Fox (24 Dec): the Bay now thanks him for the words wyrd work and liminal agents, his Flotsam card names his School of Fox Wizardry (free podcast and museletter, paid membership and courses), and three quests note they are kin to his work. Possible spring: the Rogue Wizard Academy, first cohort 1 April 2027, once its page gives price and how to apply. Possible illumination once Joe has sent Jason a scroll.
