@@ -107,6 +107,23 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .spr:hover .spr-tip,.spr:focus-visible .spr-tip{display:flex}
 .spr-t{font-weight:600}
 .spr-d{font-size:13px;font-style:italic}
+.fizz{position:absolute;left:37.5%;top:52%;width:0;height:0;z-index:1;pointer-events:none}
+.fizz i{position:absolute;left:var(--o);top:0;width:var(--s);height:var(--s);border-radius:50%;border:1.5px solid rgba(207,225,228,.7);background:rgba(207,225,228,.12);opacity:0;animation:fizz var(--t) ease-in infinite;animation-delay:var(--w)}
+@keyframes fizz{0%{transform:translate(0,26px) scale(.4);opacity:0}15%{opacity:.85}70%{opacity:.6}100%{transform:translate(var(--sway),-96px) scale(1.15);opacity:0}}
+.spr-m{font-size:13px}
+.spr-pop{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#7A4B26;display:none}
+.spr.swell{z-index:5}
+.spr.swell .spr-b{transform:scale(1.42)}
+.spr.swell .spr-tip{display:flex}
+.spr.swell .spr-pop{display:block}
+.spr.pop .spr-b{animation:sprpop .34s ease-out forwards}
+.spr.pop .spr-tip{display:none!important}
+@keyframes sprpop{0%{transform:scale(1.1)}55%{transform:scale(1.6);opacity:.85}100%{transform:scale(2);opacity:0}}
+.drop{position:absolute;width:9px;height:9px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px rgba(245,238,225,.5);z-index:7;pointer-events:none;animation:drop .5s ease-out forwards}
+@keyframes drop{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@media (max-width: 700px){.fizz{display:none}.spr-pop{display:none!important}.pool-stage.few .spr:nth-of-type(n+9){display:none}}
+.morebtn{display:none}
+@media (max-width: 700px){.morebtn{display:inline-flex;align-self:flex-start}}
 .pool-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;color:#C9CCD6}
 .pool-legend i{display:inline-block;width:14px;height:14px;border-radius:52% 48% 55% 45%;margin-right:6px;vertical-align:-2px}
 .listtog{font-family:Jost,sans-serif;font-size:15px;font-weight:600;color:#EDEDED;background:transparent;border:1.5px solid #9FD3DC;border-radius:10px 14px 10px 12px;padding:8px 16px;min-height:44px;cursor:pointer}
@@ -185,7 +202,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <section id="pool" class="pool" aria-label="The spring-fed pool">
 <sc-if value="{{sceneOn}}" hint-placeholder-val="{{ true }}">
 <div class="pool-k">The spring-fed pool · choose a spring</div>
-<div class="pool-stage" data-rw-off data-nl-off>
+<div class="{{stageCls}}" data-rw-off data-nl-off>
 <svg class="art" viewBox="0 0 1600 1000" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
 <defs>
 <radialGradient id="pwater" cx="0.45" cy="0.42" r="0.65"><stop offset="0" stop-color="#3C8A96"></stop><stop offset="0.6" stop-color="#22606F"></stop><stop offset="1" stop-color="#174A5B"></stop></radialGradient>
@@ -209,10 +226,12 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <text font-family="'Averia Serif Libre', Georgia, serif" font-style="italic" font-size="30" fill="#E8C77A" opacity="0.9"><textPath href="#soonpath" startOffset="6%">Closing soonest, drifting downstream →</textPath></text>
 <text x="40" y="975" font-family="'Averia Serif Libre', Georgia, serif" font-style="italic" font-size="26" fill="#C9CCD6" opacity="0.8">← open longer, round the far, still side of the pool</text>
 </svg>
-<sc-for list="{{scene}}" as="b" hint-placeholder-count="12"><a href="#{{b.anchor}}" class="{{b.cls}}" style="left: {{b.x}}%; top: {{b.y}}%; --sz: {{b.sz}}px; --c: {{b.c}}; --k: {{b.k}}" aria-label="{{b.aria}}" data-spring="{{b.id}}"><span class="spr-b" aria-hidden="true"><span class="{{b.ncls}}">{{b.n}}</span><span class="spr-u">{{b.u}}</span></span><span class="spr-tip" aria-hidden="true"><span class="spr-t">{{b.title}}</span><span class="spr-d">{{b.left}}</span></span></a></sc-for>
+<div class="fizz" aria-hidden="true"><i style="--o: -34px; --s: 9px; --t: 5.2s; --w: -0.3s; --sway: -10px"></i><i style="--o: -12px; --s: 13px; --t: 6.4s; --w: -2.1s; --sway: 8px"></i><i style="--o: 10px; --s: 8px; --t: 4.6s; --w: -3.4s; --sway: -6px"></i><i style="--o: 28px; --s: 11px; --t: 5.8s; --w: -1.2s; --sway: 12px"></i><i style="--o: -24px; --s: 7px; --t: 4.2s; --w: -4.0s; --sway: 6px"></i><i style="--o: 2px; --s: 15px; --t: 7.0s; --w: -5.5s; --sway: -12px"></i><i style="--o: 40px; --s: 8px; --t: 5.0s; --w: -2.8s; --sway: -8px"></i><i style="--o: -44px; --s: 10px; --t: 6.0s; --w: -4.8s; --sway: 10px"></i><i style="--o: 18px; --s: 6px; --t: 3.9s; --w: -0.9s; --sway: 4px"></i></div>
+<sc-for list="{{scene}}" as="b" hint-placeholder-count="12"><a href="#{{b.anchor}}" class="{{b.cls}}" style="left: {{b.x}}%; top: {{b.y}}%; --sz: {{b.sz}}px; --c: {{b.c}}; --k: {{b.k}}" aria-label="{{b.aria}}" data-spring="{{b.id}}"><span class="spr-b" aria-hidden="true"><span class="{{b.ncls}}">{{b.n}}</span><span class="spr-u">{{b.u}}</span></span><span class="spr-tip" aria-hidden="true"><span class="spr-t">{{b.title}}</span><span class="spr-m">{{b.more}}</span><span class="spr-d">{{b.left}}</span><span class="spr-pop">Pop to open</span></span></a></sc-for>
 </div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ false }}"><button type="button" class="listtog morebtn" onClick="{{showMore}}">{{moreLabel}}</button></sc-if>
 <div class="pool-legend" aria-hidden="true"><sc-for list="{{legend}}" as="l" hint-placeholder-count="4"><span><i style="background: {{l.c}}"></i>{{l.label}}</span></sc-for><span>· the number is days left to join</span></div>
-<p class="pool-note">Each spring is an offering bubbling up around the pool. Those closing soonest have drifted toward the outflow and down the stream, the very soonest furthest along; the further round the pool you go, the longer a spring stays open. Choose one to open its card. From any card, “Back to the pool” returns you here, and “The River” takes you out onto the whole River.</p>
+<p class="pool-note">Each spring is an offering bubbling up around the pool. Those closing soonest have drifted toward the outflow and down the stream, the very soonest furthest along; the further round the pool you go, the longer a spring stays open. Now and then one swells to say a little more. Pop one to open its card. From any card, “Back to the pool” returns you here, and “The River” takes you out onto the whole River.</p>
 </sc-if>
 <sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
 <article id="{{o.anchor}}" class="{{o.cls}}" style="background: {{o.bg}}">
@@ -347,8 +366,36 @@ class Component extends DCLogic {
     this.onKey = function (e) { if (e.key === 'Escape' && self.state.open && !self.state.list) { location.hash = 'pool'; } };
     document.addEventListener('keydown', this.onKey);
     if (location.hash && /^#spring-/.test(location.hash)) { this.after(function () { self.bringIntoView(self.hashId, true); }); }
+    // Now and then one spring swells and says a little more about itself, then settles. Never while someone is
+    // already among the bubbles, never with Reduce Motion, and not in the phone's list.
+    this.swell = setInterval(function () {
+      var stage = document.querySelector('.pool-stage'); if (!stage || self.still() || document.hidden || window.innerWidth <= 700) { return; }
+      if (stage.matches(':hover') || stage.contains(document.activeElement)) { return; }
+      var all = stage.querySelectorAll('.spr'); if (!all.length) { return; }
+      var was = stage.querySelector('.spr.swell'); if (was) { was.classList.remove('swell'); }
+      var pick = all[Math.floor(Math.random() * all.length)]; pick.classList.add('swell');
+      setTimeout(function () { pick.classList.remove('swell'); }, 4400);
+    }, 6800);
+    // A bubble pops as it opens: a small burst of droplets, then its card.
+    this.onPop = function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('.pool-stage .spr') : null;
+      if (!a || self.still() || window.innerWidth <= 700 || e.metaKey || e.ctrlKey || e.shiftKey) { return; }
+      e.preventDefault(); if (a.classList.contains('pop')) { return; }
+      var stage = a.parentNode, r = a.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - sr.left, cy = r.top + r.height / 2 - sr.top, c = a.style.getPropertyValue('--c') || '#CFE1E4';
+      a.classList.remove('swell'); a.classList.add('pop');
+      for (var k = 0; k < 9; k++) {
+        var d = document.createElement('i'), ang = (k / 9) * Math.PI * 2 + 0.3, far = 38 + (k % 3) * 14;
+        d.className = 'drop'; d.style.left = cx + 'px'; d.style.top = cy + 'px';
+        d.style.setProperty('--c', c); d.style.setProperty('--dx', Math.round(Math.cos(ang) * far) + 'px'); d.style.setProperty('--dy', Math.round(Math.sin(ang) * far) + 'px');
+        stage.appendChild(d); (function (el) { setTimeout(function () { el.remove(); }, 560); })(d);
+      }
+      var to = (a.getAttribute('href') || '').replace(/^#/, '');
+      setTimeout(function () { if (to) { location.hash = to; } }, 330);
+    };
+    document.addEventListener('click', this.onPop);
   }
-  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); document.removeEventListener('keydown', this.onKey); document.removeEventListener('click', this.onPop); clearInterval(this.swell); }
   after(fn) { setTimeout(fn, 30); }
   still() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   bringIntoView(anchor, focus) {
@@ -456,7 +503,7 @@ class Component extends DCLogic {
       var d = o.days, xy = pos[k] || [600, 520], x = Math.max(3, Math.min(97, xy[0] / 16)), y = Math.max(5, Math.min(95, xy[1] / 10)), c = sCards[k];
       var sz = szOf(d);
       var aboarded = c.aboardOn === 'true';
-      return { id: o.s.id, anchor: c.anchor, x: x.toFixed(2), y: y.toFixed(2), sz: sz, c: TC[o.s.theme] || '#9FD3DC', k: k, title: o.s.title, left: c.left,
+      return { id: o.s.id, anchor: c.anchor, x: x.toFixed(2), y: y.toFixed(2), sz: sz, c: TC[o.s.theme] || '#9FD3DC', k: k, title: o.s.title, left: c.left, more: [c.kind, c.host ? 'with ' + c.host : '', ({ free: 'Free', gift: 'By donation' })[o.s.cost] || ''].filter(Boolean).join(' · '),
         n: d === 0 ? 'today' : String(d), ncls: d === 0 ? 'spr-n tdy' : 'spr-n', u: d === 0 ? '' : (d === 1 ? 'day' : 'days'),
         cls: 'spr' + (y < 24 ? ' below' : '') + (x < 22 ? ' atl' : (x > 78 ? ' atr' : '')) + (aboarded ? ' aboarded' : ''),
         aria: o.s.title + '. ' + c.left + (aboarded ? '. Aboard your Boat' : '') };
@@ -483,6 +530,7 @@ class Component extends DCLogic {
       countLine: list.length === open.length ? (list.length + (list.length === 1 ? ' spring' : ' springs') + ' bubbling up now') : (list.length + ' of ' + open.length + ' springs, with these stepping stones'),
       listOn: inList ? 'true' : 'false', listLabel: inList ? 'Back to the pool picture' : 'See them all as a list',
       toggleList: function () { var going = !self.state.list; self.setState({ list: going }); if (!going && self.state.open) { self.after(function () { self.bringIntoView('spring-' + self.state.open, true); }); } },
+      stageCls: 'pool-stage' + (st.allSprings ? '' : ' few'), hasMore: !st.allSprings && list.length > 8, moreLabel: 'Show the other ' + (list.length - 8) + ' springs, open longer', showMore: function () { self.setState({ allSprings: true }); },
       scene: scene, sceneOn: !inList && !oc && list.length > 0, hasOpen: !!oc, o: oc || {},
       none: list.length === 0,
       springs: sCards,

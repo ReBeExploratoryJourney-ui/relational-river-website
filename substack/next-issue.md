@@ -19,3 +19,5 @@ Joe asked (22 December 2026) to illuminate Zoe Gilbertson, a fellow Schumacher C
 - From Joe (24 Dec): the ‘I don’t know’ Radio Show now has its own page on the River (/radio). Joe is thinking of going live on Tuesday mornings, shortly after the Springs go out; once that is settled, consider a line in each issue pointing to the show.
 
 - Dr Jason Fox (24 Dec): the Bay now thanks him for the words wyrd work and liminal agents, his Flotsam card names his School of Fox Wizardry (free podcast and museletter, paid membership and courses), and three quests note they are kin to his work. Possible spring: the Rogue Wizard Academy, first cohort 1 April 2027, once its page gives price and how to apply. Possible illumination once Joe has sent Jason a scroll.
+
+- New on the River (24 Dec), for a coming issue: the spyglass (a folding telescope beside the menu: look for anything, the lens glides over the River map, Raven suggests where to go, or offers to send word by pigeon), and the Springs pool now bubbles, swells and pops.

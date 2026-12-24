@@ -469,6 +469,7 @@ const KINDS = {
   pour: 'Would like to pour into the Well', story: 'What the River has meant to someone', woo: 'A Woo for Wooville',
   becoming: 'A wish for the River’s becoming (from the Becoming Quest)',
   quest: 'An idea for the River’s quests (from the Becoming Quest)',
+  pigeon: 'Word by pigeon: something sought with the spyglass and not found',
 };
 const SHARE = { private: 'No, just for IRB to read', anon: 'Yes, IRB may share it without their name', named: 'Yes, IRB may share it with their name' };
 const MAIL_TO = 'info@instituteofrelationalbeing.org';

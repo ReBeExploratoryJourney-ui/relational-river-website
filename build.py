@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north', 'solstice')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north', 'solstice', 'spyglass')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -303,6 +303,7 @@ def convert(name, text, override=None):
         + '<script src="/js/dawn-chorus.js?v=' + JSV['dawn-chorus'] + '"></script>\n'
         + '<script src="/js/north.js?v=' + JSV['north'] + '"></script>\n'
         + '<script src="/js/solstice.js?v=' + JSV['solstice'] + '"></script>\n'
+        + '<script src="/js/spyglass.js?v=' + JSV['spyglass'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )
@@ -348,6 +349,11 @@ def main():
     murm = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(murm)
     murm.main()
+    # The spyglass's list of what can be found (see tools/spyglass.py)
+    spec = importlib.util.spec_from_file_location('spyglass', ROOT / 'tools' / 'spyglass.py')
+    spy = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(spy)
+    spy.main(PAGES, QUIET)
     for name in PAGES:
         text = (SRC / (name + '.dc.html')).read_text()
         out_file, page = convert(name, text)
