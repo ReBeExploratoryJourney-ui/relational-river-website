@@ -93,7 +93,7 @@ def main(pages=None, quiet=None):
     for s in springs:
         things.append({'n': s['title'], 'k': 'A spring', 'by': s.get('host', ''), 'u': '/springs?spring=' + s['id'], 'p': '/springs', 'x': ' '.join(words(s.get('text', '') + ' ' + s.get('kind', '')))})
     for p in json.loads((ROOT / 'data' / 'partners.json').read_text())['partners']:
-        things.append({'n': p['name'], 'k': 'A wellspring', 'by': p.get('place', ''), 'u': '/ocean', 'p': '/ocean', 'x': ' '.join(words(p.get('text', '') + ' ' + p.get('theme', '')))})
+        things.append({'n': p['name'], 'k': 'A wellspring', 'by': p.get('place', ''), 'u': '/ocean#isle-' + re.sub(r'^-|-$', '', re.sub(r'[^a-z0-9]+', '-', p['name'].lower()))[:60], 'p': '/ocean', 'x': ' '.join(words(p.get('text', '') + ' ' + p.get('theme', '')))})
     for t in json.loads((ROOT / 'data' / 'threads.json').read_text())['threads']:
         things.append({'n': t['title'], 'k': 'A thread', 'by': ', '.join(o[0] for o in t.get('orgs', [])[:3]), 'u': '/groundwater#thread-' + t['id'], 'p': '/groundwater', 'x': ' '.join(words(t.get('text', '')))})
     rw = (ROOT / 'js' / 'river-words.js').read_text()

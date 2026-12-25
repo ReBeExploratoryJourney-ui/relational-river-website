@@ -28,6 +28,7 @@
   var HKEY = 'rr.here', TKEY = 'rr.companion.tucked';
   // The order the River flows in, from the Source to Moon.
   var ORDER = ['/source', '/springs', '/streams', '/riparian', '/tributaries', '/canyon', '/watershed', '/driftline', '/retting-pond', '/newcomer', '/swimming-hole', '/eddies', '/lakes', '/islands', '/waterfall', '/local-currents', '/channels', '/estuary', '/delta', '/confluences', '/harbour', '/ocean', '/groundwater', '/well', '/moon'];
+  window.RiverMap = { NODE: NODE, ORDER: ORDER };
   // Where each kind of keeping lives in your Boat.
   var SHELF = { tending: ['among the practices you are tending', 'tending'], gathered: ['among what you have gathered', 'gathered'], kinship: ['among your kin', 'kinship'], constellation: ['in your constellation', 'constellation'], offerings: ['among your offerings to the Well', 'offerings'], began: ['with your beginnings at the Source', 'began'] };
   // On the inlets the Boat waits as a small icon in the corner, so it never sits over the questions.
@@ -148,6 +149,7 @@
       '<a href="/boat"><b>Open your Boat</b></a>',
       (b.wake && b.wake.length ? '<a href="/flow?voyage=1">Launch your Boat on the River</a>' : ''),
       '<a href="/flow">See the whole River</a>',
+      '<button type="button" data-rc="drift">Let the current take me</button>',
       questLink(),
       wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to go next? Ask Raven</a>',
@@ -158,6 +160,7 @@
       mini(null),
       '<a href="/boat"><b>Build your Boat</b></a>',
       '<a href="/flow">See the whole River</a>',
+      '<button type="button" data-rc="drift">Let the current take me</button>',
       questLink(),
       wyrdBack(),
       '<a class="rc-quiet" href="/flow?raven=find">Not sure where to begin? Ask Raven</a>',
@@ -165,6 +168,7 @@
     ];
     menu.innerHTML = items.join('');
     var bk = menu.querySelector('[data-rc="back"]'); if (bk && pv) { bk.addEventListener('click', function () { trailGo(pv); }); }
+    var dr = menu.querySelector('[data-rc="drift"]'); if (dr) { dr.addEventListener('click', function () { close(); if (window.RiverPlay) { window.RiverPlay.drift(); } else { location.href = '/flow'; } }); }
     var t = menu.querySelector('[data-rc="tuck"]');
     if (t) { t.addEventListener('click', function () { setTucked(!tucked()); close(); render(); }); }
   }

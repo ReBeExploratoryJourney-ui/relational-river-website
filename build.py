@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SRC = ROOT / 'source'
 # Short fingerprints for the shared scripts, so browsers fetch fresh copies whenever they change
-JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north', 'solstice', 'spyglass')}
+JSV = {n: hashlib.sha1((ROOT / 'js' / (n + '.js')).read_bytes()).hexdigest()[:8] for n in ('boat-sync', 'boat-looks', 'wyrd', 'companion', 'help-near', 'river-words', 'name-links', 'offer', 'pulse', 'schools', 'season', 'quest', 'dawn-chorus', 'north', 'solstice', 'spyglass', 'river-play')}
 OUT = ROOT / 'site'
 
 # mockup file -> (output file, clean URL, page description)
@@ -304,6 +304,7 @@ def convert(name, text, override=None):
         + '<script src="/js/north.js?v=' + JSV['north'] + '"></script>\n'
         + '<script src="/js/solstice.js?v=' + JSV['solstice'] + '"></script>\n'
         + '<script src="/js/spyglass.js?v=' + JSV['spyglass'] + '"></script>\n'
+        + '<script src="/js/river-play.js?v=' + JSV['river-play'] + '"></script>\n'
         + '<script src="/js/river-runtime.js?v=' + hashlib.sha1((ROOT / 'js' / 'river-runtime.js').read_bytes()).hexdigest()[:8] + '"></script>\n'
         + '</body>\n</html>\n'
     )
