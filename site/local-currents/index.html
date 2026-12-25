@@ -521,7 +521,7 @@ class Component extends DCLogic {
     var hgCards = hlist.map(function (g, i) { return { tilt: i % 2 ? 'tr' : 'tl', name: g.name, where: [g.where, g.km !== null && g.km !== undefined ? (g.km < 2 ? 'right here' : 'about ' + g.km + ' km away') : ''].filter(Boolean).join(' · '), about: g.about, hasAbout: !!g.about, avatar: g.avatar, hasAvatar: !!g.avatar, noAvatar: !g.avatar, initial: (g.name || '?').charAt(0).toUpperCase(), members: g.members ? g.members + (g.members === 1 ? ' member' : ' members') : '', url: g.url, label: 'Visit ' + g.name + ' on Hylo (opens in a new tab)' }; });
     // Schools of fish (js/schools.js): kindred threads and nearby groups swim together in small schools.
     var RS = window.RiverSchools;
-    var thSchools = RS ? RS.view(self, 't:' + r + ':', threadCards, thMine, { min: 8, name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } }) : null;
+    var thSchools = RS ? RS.view(self, 't:' + r + ':', threadCards, thMine, { min: 4, name: function (x) { return x.title; }, prior: function (x) { return x.themes; }, text: function (x) { return x.text + ' ' + x.orgs.map(function (o) { return o[0]; }).join(' '); } }) : null;
     var hgSchools = RS ? RS.view(self, 'h:' + r + ':', hgCards, hlist, { name: function (g) { return g.name; }, text: function (g) { return g.about || ''; }, one: ' group', many: ' groups' }) : null;
     // The map: each group is a small light along the waterways. Places on the sketch are chosen in turn, never from real locations.
     var SLOTS = [[26.0, 26.7, 0], [54.9, 22.5, 0], [31.3, 82.4, 0], [76.1, 34.7, 1], [74.4, 72.9, 1], [13.8, 42.1, 0], [88.3, 55.1, 1], [46.1, 56.6, 0]];

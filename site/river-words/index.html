@@ -58,6 +58,15 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 }
 /* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
 .torn,.torn.tall{-webkit-mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;mask-image:url(/assets/09ceeae36cf3c1b66d92f6027bd916aa.png),url(/assets/19506af6ec26f2d77dc8f8be13783a4e.png),url(/assets/c670d821c61bd5632427dd25511aefc5.png),url(/assets/c6f17e04b860c11da92369e1279f3e80.png),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+.wchips{display:flex;flex-wrap:wrap;gap:8px}
+.wchip{font-family:Jost,sans-serif;font-size:16px;color:#2F2B28;background:rgba(255,255,255,.55);border:1.5px solid rgba(47,43,40,.4);border-radius:18px 22px 16px 20px;padding:8px 14px;min-height:44px;cursor:pointer;transition:transform .2s}
+.wchip:hover{transform:translateY(-2px) rotate(-1deg)}
+.wchip.on{background:#2B4A5E;color:#FBF7EF;border-color:#2B4A5E}
+.wchip:focus-visible{outline:2px dashed #2B4A5E;outline-offset:2px}
+.wmean{margin:4px 0 0;font-size:17px;line-height:1.55;padding:12px 14px;background:rgba(255,255,255,.6);border-radius:14px 18px 12px 16px;animation:wmean-in .4s ease both}
+.wmean b{display:block;font-family:'Averia Serif Libre',Georgia,serif;font-size:19px}
+.wall{font-family:Jost,sans-serif;font-size:15px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:0}
+@keyframes wmean-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
 .wcard{background:#FBF7EF;color:#2F2B28;padding:30px 32px;display:flex;flex-direction:column;gap:14px}
 .wcard dl{margin:0;display:flex;flex-direction:column;gap:14px}
@@ -91,10 +100,11 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase">River words</div>
 <h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 52px; letter-spacing: -0.03em; line-height: 1.04">What these words mean, in plain language</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55">The Relational River (RR) uses some words in its own way, and borrows others from ecology and philosophy. Here is what each one means, in a sentence. Wherever one of these words first appears on a page, a dotted underline lets you tap it for the meaning.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><button class="pillbtn" onClick="{{toggle}}" aria-pressed="{{offPressed}}">{{toggleLabel}}</button><sc-if value="{{note}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px; font-style: italic; color: #C9CCD6">{{note}}</span></sc-if></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center"><button class="pillbtn" onClick="{{toggle}}" aria-pressed="{{offPressed}}">{{toggleLabel}}</button><sc-if value="{{note}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 15px; font-style: italic; color: #C9CCD6">{{note}}</span></sc-if><button type="button" class="wall" onClick="{{toggleAll}}">{{allLabel}}</button></div>
+<p style="margin: 0; font-size: 16px; font-style: italic; color: #E8C77A">{{hint}}</p>
 </div>
 <div class="wgrid">
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="6"><section class="wcard torn {{g.tilt}}" aria-labelledby="{{g.hid}}"><h2 id="{{g.hid}}" style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 24px">{{g.name}}</h2><dl><sc-for list="{{g.words}}" as="w" hint-placeholder-count="5"><div><dt id="{{w.key}}">{{w.name}}</dt><dd>{{w.text}}</dd></div></sc-for></dl></section></sc-for>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="6"><section class="wcard torn {{g.tilt}}" aria-labelledby="{{g.hid}}"><h2 id="{{g.hid}}" style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 800; font-size: 24px">{{g.name}}</h2><sc-if value="{{g.chips}}" hint-placeholder-val="{{ true }}"><div class="wchips"><sc-for list="{{g.words}}" as="w" hint-placeholder-count="5"><button type="button" id="{{w.key}}" class="{{w.cls}}" aria-expanded="{{w.on}}" onClick="{{w.pick}}">{{w.name}}</button></sc-for></div><sc-if value="{{g.has}}" hint-placeholder-val="{{ false }}"><p class="wmean" role="status"><b>{{g.selName}}</b>{{g.selText}}</p></sc-if></sc-if><sc-if value="{{g.listed}}" hint-placeholder-val="{{ false }}"><dl><sc-for list="{{g.words}}" as="w" hint-placeholder-count="5"><div><dt id="{{w.key}}">{{w.name}}</dt><dd>{{w.text}}</dd></div></sc-for></dl></sc-if></section></sc-for>
 </div>
 <section class="torn tl" style="background: #CFE1E4; padding: 30px 38px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; color: #2F2B28">
 <p style="margin: 0; font-size: 17px; line-height: 1.55; max-width: 720px">Found a word that lost you, or one that is missing here? RR would love to know, so the River can be clearer for everyone.</p>
@@ -106,7 +116,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 </template>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2200}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); var RW = window.RiverWords; this.state = { off: !!(RW && RW.isOff()), note: '' }; }
+  constructor(props) { super(props); var RW = window.RiverWords; this.state = { off: !!(RW && RW.isOff()), note: '', word: (location.hash || '').slice(1) || '', all: false }; }
   componentDidMount() {
     var h = (location.hash || '').slice(1);
     if (h) { setTimeout(function () { var el = document.getElementById(h); if (el && el.scrollIntoView) { el.scrollIntoView({ block: 'center' }); } }, 120); }
@@ -115,8 +125,13 @@ class Component extends DCLogic {
     var self = this, RW = window.RiverWords || { list: [], groups: [] }, s = this.state;
     return {
       groups: RW.groups.map(function (g, k) {
-        return { name: g[1], hid: 'g-' + g[0], tilt: k % 2 ? 'tr' : 'tl', words: RW.list.filter(function (w) { return w[2] === g[0]; }).map(function (w) { return { key: w[0], name: w[1], text: w[3] }; }) };
+        var sel = null, words = RW.list.filter(function (w) { return w[2] === g[0]; }).map(function (w) {
+          var on = s.word === w[0]; if (on) { sel = w; }
+          return { key: w[0], name: w[1], text: w[3], on: on ? 'true' : 'false', cls: on ? 'wchip on' : 'wchip', pick: function () { self.setState({ word: on ? '' : w[0] }); } };
+        });
+        return { name: g[1], hid: 'g-' + g[0], tilt: k % 2 ? 'tr' : 'tl', words: words, chips: !s.all, listed: !!s.all, has: !!sel && !s.all, selName: sel ? sel[1] : '', selText: sel ? sel[3] : '' };
       }),
+      hint: s.all ? '' : 'Tap a word to hear what RR means by it.', allLabel: s.all ? 'Show words to tap' : 'Show every meaning', toggleAll: function () { self.setState({ all: !self.state.all }); },
       toggleLabel: s.off ? 'Turn the dotted words back on' : 'Turn off the dotted words',
       offPressed: s.off ? 'true' : 'false', note: s.note,
       toggle: function () { var v = !self.state.off; if (RW.setOff) { RW.setOff(v); } self.setState({ off: v, note: v ? 'The dotted words are off on every page. You can turn them back on here.' : 'The dotted words are back on.' }); }

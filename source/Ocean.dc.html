@@ -93,6 +93,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .arch-l{position:absolute;transform:translate(-50%,-50%);font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:17px;color:#4A3A28;white-space:nowrap;letter-spacing:.06em;pointer-events:none;text-shadow:0 0 6px #EFE4CC,0 0 3px #EFE4CC;margin:0;font-weight:400}
 .arch-l span{font-family:Jost,sans-serif;font-style:normal;font-size:12px;letter-spacing:.08em;margin-left:6px;opacity:.8}
 .arch.far .arch-l{opacity:.35}
+.arch-b{all:unset;pointer-events:none}
 .isle{position:absolute;transform:translate(-50%,-50%);width:var(--sz);height:var(--sz);min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:#2F2B28;z-index:2}
 .isle:hover,.isle:focus-visible{z-index:6;color:#2F2B28}
 .isle-b{width:100%;height:100%;background:var(--c);border:2px solid #5A4632;border-radius:58% 42% 63% 37% / 45% 60% 40% 55%;box-shadow:0 0 0 5px rgba(90,70,50,.12),0 0 0 9px rgba(47,110,124,.10);transition:transform .25s;display:flex;align-items:center;justify-content:center;font-family:'Averia Serif Libre',Georgia,serif;font-weight:800;font-size:15px;color:#3B2F22}
@@ -141,6 +142,12 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .iopen h2{font-size:24px!important}
 .arch{display:flex;flex-direction:column;gap:8px}
 .arch.far{display:none}
+.arch-b{pointer-events:auto;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;box-sizing:border-box;min-height:48px;padding:8px 14px;background:rgba(251,247,239,.55);border:1.5px solid rgba(90,70,50,.35);border-radius:16px 20px 14px 18px}
+.arch-b::after{content:'+';font-family:Jost,sans-serif;font-style:normal;font-size:22px;line-height:1}
+.arch.unf .arch-b::after{content:'–'}
+.arch-b:focus-visible{outline:2px dashed #2F6E7C;outline-offset:2px}
+.arch-b span{margin-left:auto}
+.arch:not(.unf) .isle:not(.harbour){display:none}
 .arch-l{position:static!important;transform:none;font-size:19px;white-space:normal;text-shadow:none}
 .isle{position:static!important;transform:none;width:auto;height:auto;justify-content:flex-start;gap:12px;background:#FBF7EF;border-radius:14px 18px 12px 16px;padding:8px 12px 8px 10px;box-shadow:0 3px 10px rgba(60,40,20,.2)}
 .isle-b{flex:0 0 34px;width:34px;height:34px;box-shadow:none}
@@ -204,7 +211,7 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 <rect x="14" y="14" width="1572" height="972" fill="none" stroke="#5A4632" stroke-opacity="0.55" stroke-width="3"></rect>
 <rect x="26" y="26" width="1548" height="948" fill="none" stroke="#5A4632" stroke-opacity="0.35" stroke-width="10" stroke-dasharray="40 40"></rect>
 </svg>
-<sc-for list="{{archs}}" as="r" hint-placeholder-count="7"><div class="{{r.cls}}" role="group" aria-label="{{r.aria}}"><p class="arch-l" style="left: {{r.lx}}%; top: {{r.ly}}%">{{r.label}}<span>{{r.count}}</span></p><sc-for list="{{r.isles}}" as="i" hint-placeholder-count="4"><a href="#{{i.anchor}}" class="{{i.cls}}" style="left: {{i.x}}%; top: {{i.y}}%; --sz: {{i.sz}}px; --c: {{i.c}}" aria-label="{{i.aria}}" data-isle="{{i.anchor}}"><span class="isle-b" aria-hidden="true">{{i.mark}}</span><span class="isle-tip" aria-hidden="true"><span class="isle-t">{{i.name}}</span><span class="isle-d">{{i.place}}</span></span></a></sc-for></div></sc-for>
+<sc-for list="{{archs}}" as="r" hint-placeholder-count="7"><div class="{{r.cls}}" role="group" aria-label="{{r.aria}}"><p class="arch-l" style="left: {{r.lx}}%; top: {{r.ly}}%"><button type="button" class="arch-b" aria-expanded="{{r.open}}" onClick="{{r.toggle}}">{{r.label}}<span>{{r.count}}</span></button></p><sc-for list="{{r.isles}}" as="i" hint-placeholder-count="4"><a href="#{{i.anchor}}" class="{{i.cls}}" style="left: {{i.x}}%; top: {{i.y}}%; --sz: {{i.sz}}px; --c: {{i.c}}" aria-label="{{i.aria}}" data-isle="{{i.anchor}}"><span class="isle-b" aria-hidden="true">{{i.mark}}</span><span class="isle-tip" aria-hidden="true"><span class="isle-t">{{i.name}}</span><span class="isle-d">{{i.place}}</span></span></a></sc-for></div></sc-for>
 <sc-if value="{{harbourOn}}" hint-placeholder-val="{{ true }}"><div class="arch" role="group" aria-label="Harbour"><p class="arch-l" style="left: 50%; top: 9%">A harbour<span>Hylo</span></p><a href="#hylo" class="isle harbour" style="left: 50%; top: 15.5%; --sz: 48px; --c: #F5EEE1" aria-label="Networks gathering on Hylo: where the conversation lives"><span class="isle-b" aria-hidden="true">⚓</span><span class="isle-tip" aria-hidden="true"><span class="isle-t">Networks gathering on Hylo</span><span class="isle-d">Where the conversation lives</span></span></a></div></sc-if>
 </div>
 <div class="chart-legend" aria-hidden="true"><span><svg width="48" height="16"><rect width="48" height="16" rx="5" fill="#E6D7B5"></rect><path d="M5 8 L43 8" stroke="#2F6E7C" stroke-width="3" stroke-dasharray="3 7" stroke-linecap="round"></path></svg>a current RR has noticed between wellsprings</span><span><svg width="48" height="16"><rect width="48" height="16" rx="5" fill="#E6D7B5"></rect><path d="M5 8 L43 8" stroke="#7A4E2E" stroke-width="3" stroke-dasharray="10 6" stroke-linecap="round"></path></svg>a documented connection</span><span><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1 C 13 2, 15 6, 14 10 C 13 14, 5 15, 2 11 C 0 7, 3 1, 8 1 Z" fill="#E8C77A" stroke="#F5EEE1" stroke-width="1.5"></path></svg>gold rim: aboard your Boat</span></div>
@@ -487,7 +494,8 @@ class Component extends DCLogic {
     var archs = groups.map(function (g) {
       var on = t === 'all' || g.k === t, mine = all.filter(function (q) { return q.g === g; });
       var top = Math.min.apply(null, mine.map(function (q) { return q.y; })), cx = mine.reduce(function (s, q) { return s + q.x; }, 0) / mine.length;
-      return { cls: on ? 'arch' : 'arch far', label: g.label, count: g.members.length + (g.members.length === 1 ? ' island' : ' islands'), aria: g.label + ', ' + g.members.length + (g.members.length === 1 ? ' wellspring' : ' wellsprings'),
+      var unf = t !== 'all' || !!(self.state.archOpen || {})[g.k];
+      return { cls: (on ? 'arch' : 'arch far') + (unf ? ' unf' : ''), open: unf ? 'true' : 'false', toggle: function () { var o = Object.assign({}, self.state.archOpen || {}); o[g.k] = !o[g.k]; self.setState({ archOpen: o }); }, label: g.label, count: g.members.length + (g.members.length === 1 ? ' island' : ' islands'), aria: g.label + ', ' + g.members.length + (g.members.length === 1 ? ' wellspring' : ' wellsprings'),
         lx: Math.max(9, Math.min(91, cx / 16)).toFixed(2), ly: Math.max(4, (top - 52) / 10).toFixed(2),
         isles: !on ? [] : mine.map(function (q) {
           var x = q.x / 16, y = q.y / 10, ab = self.boatHas('gathered', 'project:' + q.p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 60));

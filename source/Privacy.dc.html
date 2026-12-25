@@ -56,6 +56,24 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .care{background:#E6E2F2;padding:32px 40px;display:flex;flex-direction:column;gap:10px;color:#2F2B28}
 .field{font-family:Jost,sans-serif;font-size:16px;line-height:1.5;padding:12px 14px;box-sizing:border-box;width:100%;border:1.5px solid #8C8178;border-radius:12px 16px 12px 18px;background:#FFFFFF;color:#2F2B28}
 .pv{background:#FBF7EF;color:#2F2B28;padding:34px 40px;display:flex;flex-direction:column;gap:10px}
+.pvq{padding:0!important;gap:0!important;display:block!important}
+.pvq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 32px;min-height:44px}
+.pvq>summary::-webkit-details-marker,.pvsub>summary::-webkit-details-marker{display:none}
+.pvq>summary::after,.pvsub>summary::after{content:'+';font-family:Jost,sans-serif;font-size:28px;line-height:1;flex:0 0 auto}
+.pvq[open]>summary::after,.pvsub[open]>summary::after{content:'–'}
+.pvq>summary:focus-visible,.pvsub>summary:focus-visible{outline:2px dashed #2B4A5E;outline-offset:-6px}
+.pvq h2{font-size:22px!important}
+.pvin{display:flex;flex-direction:column;gap:10px;padding:0 32px 30px}
+.pvin .pvtable{border:1px dashed #C9BFB2}
+.pvsub{border-top:1px dashed #C9BFB2}
+.pvsub>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-weight:600;font-size:17px}
+.pvsub>summary::after{font-size:22px}
+.pvsub>p{padding-bottom:12px}
+.pvtools{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-bottom:-10px}
+.pvtools p{margin:0;font-style:italic;font-size:17px}
+.pvall{font-family:Jost,sans-serif;font-size:15px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:0}
+main{gap:16px!important}
+@media (max-width:600px){.pvq>summary{padding:16px 20px}.pvin{padding:0 20px 24px}.pvq h2{font-size:20px!important}}
 .pv,.pvplain{min-width:0;overflow-wrap:anywhere}
 @media (max-width:600px){.pv{padding:28px 22px}main{padding-left:16px!important;padding-right:16px!important}}
 html,body{overflow-x:clip}
@@ -110,14 +128,19 @@ code{font-size:15px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px
 <p style="margin: 0; font-size: 15px; font-style: italic; color: #C9CCD6">Last updated 24 November 2026, as IRB accounts open. This notice is being reviewed before the River fully opens.</p>
 </div>
 
-<section class="torn tl pv">
-<h2>Who looks after your information</h2>
+<div class="pvtools"><p>A dozen plain questions. Open the ones you care about.</p><button type="button" class="pvall" onClick="{{toggleAll}}">{{allLabel}}</button></div>
+
+<details class="pvq torn tl pv">
+<summary><h2>Who looks after my information?</h2></summary>
+<div class="pvin">
 <p>RR is offered by the Institute of Relational Being (IRB), [legal name and registered address, once the company is formed]. IRB is the “controller” of the information described here: we decide why and how it is used, and we are responsible for it.</p>
 <p>Write to us any time at <a href="mailto:privacy@relationalriver.org">privacy@relationalriver.org</a>. Our representative in the European Union, for people there who would rather write to someone in the EU, is [to be appointed].</p>
-</section>
+</div>
+</details>
 
-<section class="pvplain">
-<h2>What is kept, why, and for how long</h2>
+<details class="pvq torn tr pv">
+<summary><h2>What is kept, why, and for how long?</h2></summary>
+<div class="pvin">
 <div class="pvtable" role="region" aria-label="What is kept, why and for how long" tabindex="0">
 <table>
 <thead><tr><th scope="col">When you…</th><th scope="col">What is used</th><th scope="col">Why, and the lawful basis</th><th scope="col">How long</th></tr></thead>
@@ -134,37 +157,43 @@ code{font-size:15px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px
 </div>
 <p>Photos of the Beings of a watershed come from iNaturalist, but our own server fetches them on your behalf, so your browser does not contact iNaturalist. Our fonts are kept on our own server too, so no request goes to Google.</p>
 <p>When you follow a link to another site, such as Hylo, Substack or an organization’s own page, that site’s privacy notice applies from then on.</p>
-</section>
+</div>
+</details>
 
-<section class="torn tr pv" id="boat">
-<h2>Your Boat</h2>
+<details class="pvq torn tl pv" id="boat">
+<summary><h2>What about my Boat?</h2></summary>
+<div class="pvin">
 <p>Your Boat is your own vessel on the River: a private place for where you began, the practices you tend and what you gather along the way. It is entirely optional, and there is nothing in the River you need a Boat to use.</p>
-<p><strong>Kept on your device.</strong> When you build a Boat on this device, everything in it stays in your browser on that device. Nothing is sent to the Institute of Relational Being, and nobody else can see it. You can download a copy at any time, restore from a copy, or sink your Boat, which deletes everything in it from your device straight away.</p>
-<p><strong>Your Boat’s wake.</strong> Once you have a Boat, it remembers which waters of the River you visit, one mark per water each day, so that “Launch your Boat” can sail them with you and reflect on your journey. The wake lives inside your Boat, wherever your Boat is kept, and goes nowhere else. It records only which waters you visited and on which day. Alongside it, your Boat keeps a logbook of the films, talks, readings and offerings you open from the River: just each one’s title, link, kind and the water it came from, so you can find it again and your Boat can remember it with you. Nothing about what you do on other websites is ever seen. You can pause both, let go of single items, or clear them at any time from the Boat page.</p>
-<p><strong>Hylo and films.</strong> Public groups and gatherings from Hylo are read by RR’s own server and shown from relationalriver.org, so your browser does not contact Hylo until you choose to open a link there. Film stills are served the same way. A film only plays from YouTube (using its privacy-enhanced mode) once you press play.</p>
-<p><strong>Keys to your Well offerings.</strong> When you pour into the Well and have a Boat, the private key to your offering is kept inside your Boat (and with your IRB account, if your Boat is kept there), so you can open or withdraw it without saving a link. You can let go of a key from your Boat at any time. The offering itself stays in the Well until you withdraw it.</p>
-<p><strong>Quieter paths.</strong> Some of RR’s quieter paths remember whether you have chosen to seek that path, which waters you have drifted through and small things you have found along the way, so that a path can open over time. This is kept in your browser, and, if you keep a Boat, inside your Boat too, so it can follow you between devices. It is never shown to anyone else, and if you choose to leave a card somewhere you find, only the words you write on it are shown.</p>
-<p><strong>The Harbour.</strong> If you keep your Boat with an IRB account, you can choose to moor it in the Harbour, a public page for collaborators open to connecting. Only what you write on your Harbour card is shown there: a name, what you are working on, how others could join in, and, if you add them, a rough place, a few themes and a link to your Hylo profile. Nothing else from your Boat is shared. Anyone can raise a concern about a card; concerns are seen only by the Institute of Relational Being’s stewards, and a card with several concerns in a week rests out of view until a steward looks at it. You can update your card or leave the Harbour at any time, and leaving removes it straight away. Sinking your Boat or deleting your account removes your card too.</p>
-<p><strong>The Becoming Quest.</strong> What you write on the quest (your becoming card, the seeds you gather and your treasure) is kept on your own device, and in Your Boat if you have one, so it can travel with you when you are signed in. Nobody else can read it. If you choose to send a wish for the River’s becoming at the end, that wish (and your name, if you add it) goes to the Institute of Relational Being, and is shared only in the way you choose.</p>
-<p><strong>Quiet thanks.</strong> If you are signed in, you can send a moored Boat quiet thanks, once a week. The account home records which account sent it, so that it stays once a week and you can see whom you have thanked this week, but the Boat’s keeper only ever learns the weeks in which thanks arrived: never who sent it, and never how many. No tally is shown anywhere. Thanks are removed when either account is deleted or the Boat leaves the Harbour.</p>
-<p><strong>The Kinship Current, without a Boat.</strong> If you travel the Kinship Current in the Riparian without a Boat, what you keep (your kin companion’s name, the bends you have traveled and your words) stays in your own browser’s storage on this device. It is never sent to us. If you later build a Boat on the same device, it is carried aboard.</p>
-<p><strong>People and offerings shared in the River.</strong> RR does its best to share every person, organization and offering in the River from a place of mutual care, reciprocity and flourishing, describing each from their own public words and linking to them. The ceremonies, stories and teachings of Indigenous peoples belong to their keepers, and RR shares them only where their keepers invite it. Anyone, or any offering, can be changed or removed on request: by the person themselves, by a key representative of their organization, or by a community whose knowledge an offering draws on. Write to info@instituteofrelationalbeing.org, or use any “let RR know” button, and RR will act on it promptly.</p>
-<p><strong>What the River has meant to you.</strong> If you tell RR what the River has meant to you, your words go to the Institute of Relational Being like any other offering to the River. You choose whether IRB may share them: not at all (the choice already made for you), without your name, or with the name you give. If you say yes, IRB may quote your words on the River or in its reports and funding proposals, exactly as you wrote them or gently shortened, never changed in meaning. You can change your mind at any time by writing to info@instituteofrelationalbeing.org, and IRB will stop using them.</p>
-<p><strong>Counting visits.</strong> To know roughly how many people the River reaches, for example when IRB applies for charitable funding, RR counts a visit when a page has stayed open and in view for twenty seconds and someone has scrolled, tapped or typed, so most automated visitors are left out. Each count records only the page, the day, the country Cloudflare reports for the connection, and a broad kind of where the visit came from, such as a search engine, a newsletter or another page of RR. No cookie is set, nothing is stored in your browser, and your IP address is never kept, so no count can be traced back to you. Only daily totals are kept, so RR can see how the River grows over the years.</p>
-<p><strong>Ways in.</strong> When you follow one of the ways in, such as the El Niño questions, your answers stay in your browser and are never sent to us. RR counts only how many journeys begin and how many arrive at the end, for each way in and each day. No cookie is set, and nothing that could identify you, such as your IP address, is stored with the count. You can see the totals at relationalriver.org/api/inlet/counts.</p>
-<p><strong>Lunar journal reminders.</strong> If you ask for a nightly reminder for your lunar journal, RR makes a small calendar file on your device for you to add to your own calendar. It is not sent to us, we cannot see it, and you stop it by deleting the event in your calendar.</p>
-<p><strong>Dawn chorus, shared.</strong> The Streams page asks the Institute’s account home (run by Supabase, on servers in Ireland, in the European Union) for the dawn choruses ReBe collaborators have chosen to share, and plays them from there. Your browser asks directly, so, like any website, Supabase sees your connection to answer it, and keeps only its own short-lived service logs. RR stores nothing about you, and no cookie is set. If you tap “I hear a voice”, only that morning’s identifier is sent, so the morning can rest out of view until someone from IRB has listened.</p>
-<p><strong>Kept with your IRB account.</strong> If you choose, your Boat can be kept with an Institute of Relational Being account, so it sails with you from device to device. You sign in with a one-time code sent to your email, with no password. We hold your email address and what you put in your Boat, in the Institute’s account home run by Supabase on servers in Ireland, in the European Union. The database itself lets each collaborator reach only their own Boat. Nobody at the Institute looks inside Boats: the only people who could, through Supabase’s tools, are the Institute’s account stewards, and only if you ask us for help or the law requires it. Your Boat is never sold, shared or used to train AI.</p>
+<details class="pvsub"><summary>Kept on your device</summary><p><strong>Kept on your device.</strong> When you build a Boat on this device, everything in it stays in your browser on that device. Nothing is sent to the Institute of Relational Being, and nobody else can see it. You can download a copy at any time, restore from a copy, or sink your Boat, which deletes everything in it from your device straight away.</p></details>
+<details class="pvsub"><summary>Your Boat’s wake</summary><p><strong>Your Boat’s wake.</strong> Once you have a Boat, it remembers which waters of the River you visit, one mark per water each day, so that “Launch your Boat” can sail them with you and reflect on your journey. The wake lives inside your Boat, wherever your Boat is kept, and goes nowhere else. It records only which waters you visited and on which day. Alongside it, your Boat keeps a logbook of the films, talks, readings and offerings you open from the River: just each one’s title, link, kind and the water it came from, so you can find it again and your Boat can remember it with you. Nothing about what you do on other websites is ever seen. You can pause both, let go of single items, or clear them at any time from the Boat page.</p></details>
+<details class="pvsub"><summary>Hylo and films</summary><p><strong>Hylo and films.</strong> Public groups and gatherings from Hylo are read by RR’s own server and shown from relationalriver.org, so your browser does not contact Hylo until you choose to open a link there. Film stills are served the same way. A film only plays from YouTube (using its privacy-enhanced mode) once you press play.</p></details>
+<details class="pvsub"><summary>Keys to your Well offerings</summary><p><strong>Keys to your Well offerings.</strong> When you pour into the Well and have a Boat, the private key to your offering is kept inside your Boat (and with your IRB account, if your Boat is kept there), so you can open or withdraw it without saving a link. You can let go of a key from your Boat at any time. The offering itself stays in the Well until you withdraw it.</p></details>
+<details class="pvsub"><summary>Quieter paths</summary><p><strong>Quieter paths.</strong> Some of RR’s quieter paths remember whether you have chosen to seek that path, which waters you have drifted through and small things you have found along the way, so that a path can open over time. This is kept in your browser, and, if you keep a Boat, inside your Boat too, so it can follow you between devices. It is never shown to anyone else, and if you choose to leave a card somewhere you find, only the words you write on it are shown.</p></details>
+<details class="pvsub"><summary>The Harbour</summary><p><strong>The Harbour.</strong> If you keep your Boat with an IRB account, you can choose to moor it in the Harbour, a public page for collaborators open to connecting. Only what you write on your Harbour card is shown there: a name, what you are working on, how others could join in, and, if you add them, a rough place, a few themes and a link to your Hylo profile. Nothing else from your Boat is shared. Anyone can raise a concern about a card; concerns are seen only by the Institute of Relational Being’s stewards, and a card with several concerns in a week rests out of view until a steward looks at it. You can update your card or leave the Harbour at any time, and leaving removes it straight away. Sinking your Boat or deleting your account removes your card too.</p></details>
+<details class="pvsub"><summary>The Becoming Quest</summary><p><strong>The Becoming Quest.</strong> What you write on the quest (your becoming card, the seeds you gather and your treasure) is kept on your own device, and in Your Boat if you have one, so it can travel with you when you are signed in. Nobody else can read it. If you choose to send a wish for the River’s becoming at the end, that wish (and your name, if you add it) goes to the Institute of Relational Being, and is shared only in the way you choose.</p></details>
+<details class="pvsub"><summary>Quiet thanks</summary><p><strong>Quiet thanks.</strong> If you are signed in, you can send a moored Boat quiet thanks, once a week. The account home records which account sent it, so that it stays once a week and you can see whom you have thanked this week, but the Boat’s keeper only ever learns the weeks in which thanks arrived: never who sent it, and never how many. No tally is shown anywhere. Thanks are removed when either account is deleted or the Boat leaves the Harbour.</p></details>
+<details class="pvsub"><summary>The Kinship Current, without a Boat</summary><p><strong>The Kinship Current, without a Boat.</strong> If you travel the Kinship Current in the Riparian without a Boat, what you keep (your kin companion’s name, the bends you have traveled and your words) stays in your own browser’s storage on this device. It is never sent to us. If you later build a Boat on the same device, it is carried aboard.</p></details>
+<details class="pvsub"><summary>People and offerings shared in the River</summary><p><strong>People and offerings shared in the River.</strong> RR does its best to share every person, organization and offering in the River from a place of mutual care, reciprocity and flourishing, describing each from their own public words and linking to them. The ceremonies, stories and teachings of Indigenous peoples belong to their keepers, and RR shares them only where their keepers invite it. Anyone, or any offering, can be changed or removed on request: by the person themselves, by a key representative of their organization, or by a community whose knowledge an offering draws on. Write to info@instituteofrelationalbeing.org, or use any “let RR know” button, and RR will act on it promptly.</p></details>
+<details class="pvsub"><summary>What the River has meant to you</summary><p><strong>What the River has meant to you.</strong> If you tell RR what the River has meant to you, your words go to the Institute of Relational Being like any other offering to the River. You choose whether IRB may share them: not at all (the choice already made for you), without your name, or with the name you give. If you say yes, IRB may quote your words on the River or in its reports and funding proposals, exactly as you wrote them or gently shortened, never changed in meaning. You can change your mind at any time by writing to info@instituteofrelationalbeing.org, and IRB will stop using them.</p></details>
+<details class="pvsub"><summary>Counting visits</summary><p><strong>Counting visits.</strong> To know roughly how many people the River reaches, for example when IRB applies for charitable funding, RR counts a visit when a page has stayed open and in view for twenty seconds and someone has scrolled, tapped or typed, so most automated visitors are left out. Each count records only the page, the day, the country Cloudflare reports for the connection, and a broad kind of where the visit came from, such as a search engine, a newsletter or another page of RR. No cookie is set, nothing is stored in your browser, and your IP address is never kept, so no count can be traced back to you. Only daily totals are kept, so RR can see how the River grows over the years.</p></details>
+<details class="pvsub"><summary>Ways in</summary><p><strong>Ways in.</strong> When you follow one of the ways in, such as the El Niño questions, your answers stay in your browser and are never sent to us. RR counts only how many journeys begin and how many arrive at the end, for each way in and each day. No cookie is set, and nothing that could identify you, such as your IP address, is stored with the count. You can see the totals at relationalriver.org/api/inlet/counts.</p></details>
+<details class="pvsub"><summary>Lunar journal reminders</summary><p><strong>Lunar journal reminders.</strong> If you ask for a nightly reminder for your lunar journal, RR makes a small calendar file on your device for you to add to your own calendar. It is not sent to us, we cannot see it, and you stop it by deleting the event in your calendar.</p></details>
+<details class="pvsub"><summary>Dawn chorus, shared</summary><p><strong>Dawn chorus, shared.</strong> The Streams page asks the Institute’s account home (run by Supabase, on servers in Ireland, in the European Union) for the dawn choruses ReBe collaborators have chosen to share, and plays them from there. Your browser asks directly, so, like any website, Supabase sees your connection to answer it, and keeps only its own short-lived service logs. RR stores nothing about you, and no cookie is set. If you tap “I hear a voice”, only that morning’s identifier is sent, so the morning can rest out of view until someone from IRB has listened.</p></details>
+<details class="pvsub"><summary>Kept with your IRB account</summary><p><strong>Kept with your IRB account.</strong> If you choose, your Boat can be kept with an Institute of Relational Being account, so it sails with you from device to device. You sign in with a one-time code sent to your email, with no password. We hold your email address and what you put in your Boat, in the Institute’s account home run by Supabase on servers in Ireland, in the European Union. The database itself lets each collaborator reach only their own Boat. Nobody at the Institute looks inside Boats: the only people who could, through Supabase’s tools, are the Institute’s account stewards, and only if you ask us for help or the law requires it. Your Boat is never sold, shared or used to train AI.</p></details>
 <p>A copy of your Boat also stays on the device you use, so it opens quickly, until you sign out. You can download everything at any time. Sinking your Boat deletes it from your account and that device, and your account stays open. Deleting your IRB account removes your account and everything kept with it, including anything in ReBe, straight away; any copies in routine backups expire automatically. The same account can open ReBe, the Institute’s app, if you would like it to, and you never need one to use the other.</p>
-</section>
+</div>
+</details>
 
-<section class="pvplain">
-<h2>AI and your information</h2>
+<details class="pvq torn tr pv">
+<summary><h2>Is my information used with AI?</h2></summary>
+<div class="pvin">
 <p>Your information in RR is never used to train AI models, and nothing you write in the waterfall or pour into the Well is sent to an AI. To learn where AI does help tend RR, and the care we take, see <a href="AI.dc.html">How RR uses AI</a>.</p>
-</section>
+</div>
+</details>
 
-<section class="torn tr pv">
-<h2>Who it is shared with</h2>
+<details class="pvq torn tl pv">
+<summary><h2>Who is it shared with?</h2></summary>
+<div class="pvin">
 <p>We never sell your information, never use it for advertising, and never share it for anyone else’s marketing.</p>
 <ul>
 <li><b>Cloudflare, Inc.</b> hosts the website and the Well’s database, as our processor under its Data Processing Addendum, and may only use the information to provide that service.</li>
@@ -174,21 +203,27 @@ code{font-size:15px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px
 <li><b>River stewards,</b> a few trusted people who help tend the Well, under a duty of confidentiality.</li>
 <li><b>Authorities,</b> only if the law truly requires it.</li>
 </ul>
-</section>
+</div>
+</details>
 
-<section class="pvplain">
-<h2>Information traveling beyond Europe</h2>
+<details class="pvq torn tr pv">
+<summary><h2>Does my information travel beyond Europe?</h2></summary>
+<div class="pvin">
 <p>IRB and Cloudflare are based in the United States, so information may be handled there. Cloudflare is certified under the EU-U.S. Data Privacy Framework and its UK extension, and its Data Processing Addendum also includes the European Commission’s Standard Contractual Clauses, so your information keeps the protection GDPR requires.</p>
 <p>IRB accounts and Boats are stored in the European Union. Supabase’s support and operations teams may reach them from the United States or Singapore, and Resend, which sends the sign-in codes, is based in the United States. Both protect these transfers with the European Commission’s Standard Contractual Clauses, as part of their Data Processing Addendums.</p>
-</section>
+</div>
+</details>
 
-<section class="torn tl pv">
-<h2>Cookies and your browser</h2>
+<details class="pvq torn tl pv">
+<summary><h2>Are there cookies?</h2></summary>
+<div class="pvin">
 <p>RR uses no cookies for tracking, analytics or advertising, and stores nothing in your browser unless you ask RR to, so there is no cookie banner to click through. If you build a Boat on this device, its contents are kept in your browser’s local storage, only there, and only until you sink it. Cloudflare may set one strictly necessary security cookie, <code>__cf_bm</code>, which helps tell people from automated bots, is not used to track you, and expires after 30 minutes of inactivity. If this ever changes, we will ask you first.</p>
-</section>
+</div>
+</details>
 
-<section class="pvplain">
-<h2>Your rights</h2>
+<details class="pvq torn tr pv">
+<summary><h2>What are my rights?</h2></summary>
+<div class="pvin">
 <p>Under GDPR you have the right to:</p>
 <ul>
 <li><b>see</b> what we hold about you, and receive a copy;</li>
@@ -200,21 +235,36 @@ code{font-size:15px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px
 </ul>
 <p>Your offering in the Well comes with a private link where you can read it, download a copy and withdraw it yourself, straight away. For anything else, write to <a href="mailto:privacy@relationalriver.org">privacy@relationalriver.org</a>. It is free, and we will answer within one month. We may ask a question to make sure a request really comes from you.</p>
 <p>RR may suggest people for a project, but RR never makes decisions about you alone: nothing happens without your yes.</p>
-</section>
+</div>
+</details>
 
-<section class="torn tr pv">
-<h2>If you have a concern</h2>
+<details class="pvq torn tl pv">
+<summary><h2>What if I have a concern?</h2></summary>
+<div class="pvin">
 <p>Please tell us first, and we will do our best to put it right. You can also complain to a data protection authority, in the country where you live or work, or where you think something went wrong. In Ireland, that is the <a href="https://www.dataprotection.ie/">Data Protection Commission</a>; in the UK, the <a href="https://ico.org.uk/">Information Commissioner’s Office</a>. The <a href="https://www.edpb.europa.eu/about-edpb/about-edpb/members_en">European Data Protection Board</a> lists the authority for every EU country.</p>
-</section>
+</div>
+</details>
 
-<section class="pvplain">
-<h2>Young people</h2>
+<details class="pvq torn tr pv">
+<summary><h2>What about young people?</h2></summary>
+<div class="pvin">
 <p>Anyone may visit the River. The Well is for people aged 16 and over, and we do not knowingly keep information about anyone younger. If you think a young person has poured in an offering, please write to us and we will delete it.</p>
-<h2>Keeping it safe</h2>
+</div>
+</details>
+
+<details class="pvq torn tl pv">
+<summary><h2>How is it kept safe?</h2></summary>
+<div class="pvin">
 <p>The site is only served over a secure connection. Each private link is stored only in scrambled form, so even we cannot rebuild it, and only stewards who need to can read offerings. If something ever went wrong in a way that put your information at risk, we would tell the relevant authority within 72 hours, and tell you directly if the risk to you were high.</p>
-<h2>Changes</h2>
+</div>
+</details>
+
+<details class="pvq torn tr pv">
+<summary><h2>What if this notice changes?</h2></summary>
+<div class="pvin">
 <p>If this notice changes, we will update the date above. If a change affects what you agreed to, we will ask you again before it applies to you.</p>
-</section>
+</div>
+</details>
 
 <p class="note">We try to tend your information the way we hope to tend the places we love: gently, honestly, and only taking what is needed.</p>
 </main>
@@ -224,7 +274,21 @@ code{font-size:15px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:5px
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3200}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(props) { super(props); this.state = { all: false }; }
+  componentDidMount() {
+    var self = this;
+    function each(fn) { Array.prototype.forEach.call(document.querySelectorAll('details.pvq, details.pvsub'), fn); }
+    this.openAll = function (on) { each(function (d) { d.open = on; }); };
+    // A link to a part of the notice (such as #boat) opens that part.
+    function byHash() { var id = (location.hash || '').slice(1), el = id && document.getElementById(id); if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } }
+    setTimeout(byHash, 60); window.addEventListener('hashchange', byHash);
+    // Printing shows the whole notice.
+    window.addEventListener('beforeprint', function () { self.openAll(true); });
+  }
+  renderVals() {
+    var self = this, all = this.state.all;
+    return { allLabel: all ? 'Fold the notice away' : 'Open the whole notice', toggleAll: function () { self.setState({ all: !all }); setTimeout(function () { if (self.openAll) { self.openAll(!all); } }, 40); } };
+  }
 }
 </script>
 </body>

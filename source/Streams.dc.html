@@ -39,6 +39,24 @@ a:focus-visible,button:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3
 .vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
 .vmine.here{background:rgba(159,211,220,0.18)}
 
+.dip{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.dip p{margin:0;font-family:'Averia Serif Libre',Georgia,serif;font-style:italic;font-size:18px;line-height:1.4;color:#E8C77A;flex:1 1 240px}
+.dipbtn{font-family:Jost,sans-serif;font-size:16px;font-weight:600;color:#2F2B28;background:#E8C77A;border:0;border-radius:22px 26px 20px 24px;padding:10px 20px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}
+.dipbtn i{width:15px;height:11px;border-radius:55% 45% 50% 50% / 60% 55% 45% 40%;background:#5A6B73;display:block}
+.dipbtn:hover i{animation:dip-skip .6s ease}
+.dipall{font-family:Jost,sans-serif;font-size:15px;color:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer;padding:0 4px}
+.cards.one{grid-template-columns:minmax(0,620px);position:relative}
+.cards.ra>*{animation:dip-rise-a .8s cubic-bezier(.2,.8,.2,1) both}
+.cards.rb>*{animation:dip-rise-b .8s cubic-bezier(.2,.8,.2,1) both}
+.cards.one::before{content:"";position:absolute;left:50%;bottom:-6px;width:60%;height:26px;border-radius:50%;border:2px solid rgba(159,211,220,.6);transform:translateX(-50%) scale(.2);opacity:0;pointer-events:none}
+.cards.ra::before{animation:dip-ring-a 1.1s ease-out}
+.cards.rb::before{animation:dip-ring-b 1.1s ease-out}
+@keyframes dip-rise-a{from{opacity:0;transform:translateY(46px) rotate(-2deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes dip-rise-b{from{opacity:0;transform:translateY(46px) rotate(2deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes dip-ring-a{0%{opacity:.9;transform:translateX(-50%) scale(.2)}100%{opacity:0;transform:translateX(-50%) scale(1.5)}}
+@keyframes dip-ring-b{0%{opacity:.9;transform:translateX(-50%) scale(.2)}100%{opacity:0;transform:translateX(-50%) scale(1.5)}}
+@keyframes dip-skip{0%,100%{transform:none}40%{transform:translate(3px,-6px) rotate(-12deg)}}
+@media (prefers-reduced-motion:reduce){.cards.ra>*,.cards.rb>*,.cards.one::before,.dipbtn:hover i{animation:none!important}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;align-items:start}
 .card{padding:36px 32px 30px;display:flex;flex-direction:column;gap:8px;color:#2F2B28}
 .k{font-size:13px;letter-spacing:0.08em;text-transform:uppercase}
@@ -106,7 +124,9 @@ html.rr-dawn .dc-only{display:inline-flex!important}
 </div>
 </div>
 <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><p class="p" style="color: #EDEDED; font-size: 17px">Nothing quite fits that combination yet. Try another, or simply go outside for a moment.</p></sc-if>
-<div class="cards">
+<sc-if value="{{dipOn}}" hint-placeholder-val="{{ true }}"><div class="dip"><p>{{dipLine}}</p><button type="button" class="dipbtn" onClick="{{dipAgain}}"><i aria-hidden="true"></i>Draw another</button><button type="button" class="dipall" onClick="{{dipAll}}">{{dipAllLabel}}</button></div></sc-if>
+<sc-if value="{{allOn}}" hint-placeholder-val="{{ false }}"><div class="dip"><button type="button" class="dipall" onClick="{{dipOne}}">Show one at a time</button></div></sc-if>
+<div class="{{cardsCls}}" aria-live="polite">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="4">
 <article class="{{it.cls}}" style="background: {{it.bg}}">
 <div class="k">{{it.kind}}</div>
@@ -175,11 +195,24 @@ class Component extends DCLogic {
     var self = this, on = this.boatHas(list, item.id), tend = list === 'tending';
     return { aboardOn: on ? 'true' : 'false', aboardHint: tend && !on ? 'Once you have tried this, you can stow it in your Boat and keep tending it there.' : '', aboardLabel: on ? (tend ? 'Stowed in your Boat' : 'Aboard your Boat') : (tend ? 'Stow this in your Boat' : 'Bring aboard'), aboard: function () { self.boatToggle(list, item); } };
   }
-  constructor(props) { super(props); this.state = { time: 'any', where: 'any', open: {} }; }
+  constructor(props) { super(props); this.state = { time: 'any', where: 'any', open: {}, dip: Math.floor(Math.random() * 997) }; }
 
+  dipPick(list) {
+    var s = this.state, n = list.length; this._dipN = n; this._dipK = null;
+    if (s.all || n < 2) { return list; }
+    var k = (((s.dip || 0) % n) + n) % n; this._dipK = k; return [list[k]];
+  }
+  dipVals(water) {
+    var self = this, s = this.state, n = this._dipN || 0, one = !s.all && n > 1;
+    return { dipOn: one, allOn: !!s.all && n > 1, cardsCls: 'cards' + (one ? ' one ' + ((s.dip || 0) % 2 ? 'ra' : 'rb') : ''),
+      dipLine: 'One, drawn from the ' + water + ' for you.', dipAllLabel: 'See all ' + n,
+      dipAgain: function () { var o = {}; self.setState({ dip: (self.state.dip || 0) + 1, open: o }); },
+      dipAll: function () { self.setState({ all: true }); }, dipOne: function () { self.setState({ all: false }); } };
+  }
   practiceVals(list) {
     var self = this, open = this.state.open || {}, bgs = ['#DCE6D2', '#FBF7EF', '#CFE1E4', '#F2D3BC', '#E6E2F2', '#F5EEE1'];
-    return list.map(function (p, k) {
+    var base = this._dipK || 0;
+    return list.map(function (p, k0) { var k = k0 + base;
       var on = !!open[p.id];
       var ab = self.aboardFor('tending', { id: 'stream:' + p.id, title: p.title, kind: p.kind, href: 'Streams.dc.html', cta: 'How to practice' });
       return {
@@ -416,11 +449,11 @@ class Component extends DCLogic {
  }
 ];
     var list = P.filter(function (p) { return (s.time === 'any' || p.time === s.time) && (s.where === 'any' || p.where === s.where || p.where === 'any'); });
-    return {
+    return Object.assign({
       timeChips: this.chipVals([['any', 'Any time'], ['short', 'A few minutes'], ['mid', 'Ten to twenty minutes'], ['long', 'An hour or more']], 'time'),
       whereChips: this.chipVals([['any', 'Anywhere'], ['out', 'Outside'], ['in', 'Indoors']], 'where'),
-      items: this.practiceVals(list), none: list.length === 0
-    };
+      items: this.practiceVals(this.dipPick(list)), none: list.length === 0
+    }, this.dipVals('stream'));
   }
 }
 </script>
