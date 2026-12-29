@@ -51,6 +51,10 @@
     ['wooville', 'Wooville', 'waters', 'A small town across the water, reached by ferry from the Harbour, where mystical and magical offerings live. “Woo” is said there with reverence and play, never as a put-down.', ['Wooville']],
     ['polycrisis', 'Polycrisis', 'time', 'When crises in many systems, such as climate, food, money and health, become tangled together and make each other worse. A word first offered by Edgar Morin and Anne Brigitte Kern in 1999.', ['polycrisis', 'Polycrisis']],
     ['metacrisis', 'Metacrisis', 'time', 'The crisis within and between all the other crises: roots in how we see, value and relate to reality, one another and the rest of life.', ['metacrisis', 'Metacrisis', 'meta-crisis']],
+    ['overshoot', 'Overshoot', 'time', 'When Earth warms past 1.5°C for a while and then cools back down. The way back leans on Ocean, forests and soils continuing to take up carbon and heat. Met in the Swimming Hole.', ['overshoot', 'Overshoot']],
+    ['corridor-of-life', 'Corridor of Life', 'time', 'Johan Rockström’s name for the narrow band of temperature, within about one degree Celsius, that Earth has kept through the ten thousand years or so in which farming, cities and writing grew up.', ['Corridor of Life']],
+    ['social-contract', 'Social contract', 'people', 'The web of agreements, spoken and unspoken, that lets strangers share water, roads, food, law and trust.', ['social contracts', 'social contract']],
+    ['oxbow', 'The Oxbow', 'waters', 'A bend the river has left behind, now still water full of life. On RR, a quiet place for speaking plainly and gently about death and dying.', ['the Oxbow']],
     ['swimming-hole', 'The Swimming Hole', 'waters', 'A deep, still pool on the River, for swimming at your own depth with the polycrisis and the metacrisis.', ['the Swimming Hole']],
     ['canyon', 'The Canyon', 'waters', 'A journey through the names people have given this time, from the Anthropocene to the Symbiocene.', ['the Canyon']],
     ['driftline', 'The Driftline', 'waters', 'A wander along the riverbank asking who belongs here: native, alien, invasive and naturalized Beings, and the most traveled species of all, us.', ['the Driftline']],
@@ -77,7 +81,7 @@
     if (off() || /^\/river-words/.test(location.pathname)) { return; }
     var used = {}, count = { n: 0 }, here = (location.pathname || '').replace(/\/index\.html$/, '').replace(/\/+$/, '');
     // a water's own page doesn't explain its own name
-    var SELF = { '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/retting-pond': 'retting-pond', '/newcomer': 'newcomer', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
+    var SELF = { '/oxbow': 'oxbow', '/springs': 'springs', '/streams': 'streams', '/tributaries': 'tributaries', '/eddies': 'eddies', '/lakes': 'lakes', '/riparian': 'riparian', '/delta': 'delta', '/estuary': 'estuary', '/confluences': 'confluences', '/groundwater': 'groundwater', '/canal': 'canal', '/well': 'the-well', '/canyon': 'canyon', '/driftline': 'driftline', '/retting-pond': 'retting-pond', '/newcomer': 'newcomer', '/watershed': 'watershed', '/source': 'source', '/boat': 'your-boat', '/hylo': 'hylo', '/islands': 'islands-of-coherence' };
     if (SELF[here]) { used[SELF[here]] = 1; }
     walk(vnodes, used, count);
   }

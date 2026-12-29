@@ -218,7 +218,7 @@
     heron: function () { fly('heron', [[0.12, 0.84, 1, -6], [0.16, 0.8, 1, -18], [0.4, 0.5, 1, -16], [0.75, 0.24, 1, -10], [1.12, 0.08, 1, -6]], 8500, 1.5); }
   };
   var WATER = {
-    '/source': 'drop', '/streams': 'leaf', '/riparian': 'dragonfly', '/tributaries': 'leaves', '/canyon': 'hawk', '/watershed': 'rain', '/driftline': 'driftwood',
+    '/source': 'drop', '/streams': 'leaf', '/riparian': 'dragonfly', '/tributaries': 'leaves', '/canyon': 'hawk', '/watershed': 'rain', '/driftline': 'driftwood', '/oxbow': 'leaf',
     '/retting-pond': 'dragonfly', '/swimming-hole': 'fishjump', '/eddies': 'fireflies', '/lakes': 'fishjump', '/islands': 'gull', '/waterfall': 'mist',
     '/local-currents': 'swallow', '/channels': 'leaf', '/estuary': 'heron', '/delta': 'heron', '/confluences': 'leaves', '/harbour': 'gull', '/ocean': 'gull',
     '/groundwater': 'spores', '/well': 'drop', '/canal': 'leaf', '/capital-journey': 'leaves'
@@ -244,8 +244,8 @@
   function driftTarget() {
     var M = mapOf(), cur = M.NODE[PATH], recent = {};
     try { (JSON.parse(localStorage.getItem('rr.trail') || '[]') || []).slice(-3).forEach(function (e) { if (e && e.path) { recent[e.path] = 1; } }); } catch (e) {}
-    var c = Object.keys(M.NODE).filter(function (k) { return k !== PATH && !recent[k] && k !== '/moon'; });
-    if (!c.length) { c = Object.keys(M.NODE).filter(function (k) { return k !== PATH; }); }
+    var c = Object.keys(M.NODE).filter(function (k) { return k !== PATH && !recent[k] && k !== '/moon' && k !== '/oxbow'; });
+    if (!c.length) { c = Object.keys(M.NODE).filter(function (k) { return k !== PATH && k !== '/oxbow'; }); }
     if (cur) { c.sort(function (a, b) { var A = M.NODE[a], B = M.NODE[b]; return Math.hypot(A[1] - cur[1], A[2] - cur[2]) - Math.hypot(B[1] - cur[1], B[2] - cur[2]); }); c = c.slice(0, 5); }
     return c[Math.floor(Math.random() * c.length)] || null;
   }
