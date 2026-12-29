@@ -1,0 +1,27 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Bird Kinship: A Journey into Bird Language and Mindful Birding",
+  "description": "A five-week online course in bird language (noticing what Birds’ calls and movements are saying about what is happening around them) and mindful birding, for long-time birders and people brand new to Birds alike. Between webinars you sit outside, or at a window, quieting your mind and getting to know the Birds who already share your days. A slow way into kinship with the feathered neighbors of your own place. Spring cohort, 23 March to 20 April 2027: webinars on Tuesdays, 12 noon to 1:30pm Pacific (19:00 in the UK and Ireland), and short guided practice sessions on Thursdays at 8am or 5pm Pacific; Online, then wherever you are, with the Birds near you; Sliding scale US$125 to US$450; a General Scholarship Fund (pay what you can, from $0) and the Lifeways Back Fund for BIPOC participants (from $0). Offered by Weaving Earth, with Tammah Watts, Molly Tsongas, Lauren Hage and David Hage. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://weavingearth.org/bird-kinship/",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "five-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://weavingearth.org/bird-kinship/"
+  },
+  "expires_at": 1805846399
+}

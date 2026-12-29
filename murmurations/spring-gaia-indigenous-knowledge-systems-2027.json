@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Indigenous Knowledge Systems",
+  "description": "A six-week online course led by Dr. Lyla June Johnston, an Indigenous musician, author and community organizer of Diné (Navajo) and Tsétsêhéstâhese (Cheyenne) lineages, as well as European lineages, exploring, in Gaia Education’s words, “how to respectfully connect with and receive Indigenous knowledge”. The course invites the values of respect, reciprocity and humility first, and the unlearning of extractive and colonial habits, before learning from what Indigenous peoples have long known about living well with land. Second edition begins 10 May 2027: six weeks of 90-minute live sessions, recorded for anyone who can’t join live; Online; £300 (low income), £350 (regular) or £400 (abundant); scholarships for anyone for whom paying is an obstacle (apply by 3 May). Offered by Gaia Education, with Dr. Lyla June Johnston. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.gaiaeducation.org/indigenous-knowledge-systems",
+  "tags": [
+    "relational river spring",
+    "ways of seeing",
+    "learning",
+    "six-week online course",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.gaiaeducation.org/indigenous-knowledge-systems"
+  },
+  "expires_at": 1809993599
+}

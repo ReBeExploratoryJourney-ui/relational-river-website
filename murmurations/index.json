@@ -1,6 +1,6 @@
 {
   "about": "Murmurations profiles published by the Relational River (https://murmurations.network).",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "profiles": [
     "https://relationalriver.org/murmurations/relational-river.json",
     "https://relationalriver.org/murmurations/canal.json",
@@ -47,6 +47,9 @@
     "https://relationalriver.org/murmurations/spring-orfc-2027-online.json",
     "https://relationalriver.org/murmurations/spring-gbbc-2027.json",
     "https://relationalriver.org/murmurations/spring-gaia-rewilding-our-lives-2027.json",
-    "https://relationalriver.org/murmurations/spring-gaia-humaning-101-2027.json"
+    "https://relationalriver.org/murmurations/spring-gaia-humaning-101-2027.json",
+    "https://relationalriver.org/murmurations/spring-psc-community-climate-cafe-2027.json",
+    "https://relationalriver.org/murmurations/spring-weaving-earth-bird-kinship-spring-2027.json",
+    "https://relationalriver.org/murmurations/spring-gaia-indigenous-knowledge-systems-2027.json"
   ]
 }

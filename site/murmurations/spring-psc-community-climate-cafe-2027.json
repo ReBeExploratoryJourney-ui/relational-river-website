@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Community Climate Café 2027",
+  "description": "A ninety-minute online conversation, held each month by Psychology for a Safe Climate, a not-for-profit in Melbourne, where people share what they think and feel about the changing climate. There is no guest speaker, no advice and no call to action, and listening quietly is part of it too. A gentle place to bring worry, grief or numbness from the southern summer into company, and to find you are not alone in feeling it. The third Sunday of each month, January to June 2027, 2 to 3:30pm in Melbourne; the first is Sunday 17 January (Saturday 16 January, 7 to 8:30pm Pacific; 3am Sunday in the UK and Ireland); Online, on Zoom, held from Melbourne, Australia; $20 a place; some places are always kept free, and you can pay forward a place for someone else. Offered by Psychology for a Safe Climate. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://events.humanitix.com/community-climate-cafe-2027",
+  "tags": [
+    "relational river spring",
+    "grief",
+    "care",
+    "monthly online conversation circle",
+    "online"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://events.humanitix.com/community-climate-cafe-2027"
+  },
+  "expires_at": 1800230399
+}

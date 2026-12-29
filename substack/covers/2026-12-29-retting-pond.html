@@ -1,0 +1,187 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>The Retting Pond · Issue 6</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+</style>
+<style>
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif;background:#EFE6D3}
+  svg{position:absolute;inset:0}
+  .head{position:absolute;left:64px;top:70px;width:520px;color:#2A2233}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:#9A6B2F}
+  .title{font:700 66px/1.02 'Averia Serif Libre',serif;margin:12px 0 14px}
+  .q{font:italic 400 30px/1.25 'Averia Serif Libre',serif;color:#3F62B0;margin-bottom:16px}
+  .sub{font:400 21px/1.45 'Jost';color:#4A3F4E}
+  .url{position:absolute;left:64px;bottom:100px;font:600 16px 'Jost';letter-spacing:.2em;text-transform:uppercase;color:#9A6B2F}
+  .badge{position:absolute;left:64px;bottom:30px;display:flex;align-items:center;gap:12px;font:italic 15px 'Averia Serif Libre';color:#5B4E5E}
+  .badge img{width:52px;height:52px}
+  .st{position:absolute;width:150px;text-align:center;font:700 17px/1.15 'Averia Serif Libre',serif;color:#2A2233}
+  .st span{display:block;font:400 13px/1.3 'Jost';color:#5B4E5E;margin-top:3px}
+</style></head><body><div id="cover">
+<svg width="1456" height="816" viewBox="0 0 1456 816">
+  <defs><radialGradient id="pond" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#8FB7C9"/><stop offset=".6" stop-color="#4C7F99"/><stop offset="1" stop-color="#2D5670"/></radialGradient></defs>
+  <g id="paper"></g>
+  <!-- the loop, soil back to soil -->
+  <circle cx="1010" cy="400" r="270" fill="none" stroke="#B89B72" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <g id="arrows"></g>
+  <!-- soil, bottom -->
+  <g transform="translate(1010 670)"><ellipse rx="70" ry="26" fill="#6B4E36"/><ellipse rx="52" ry="16" cy="-4" fill="#7E5D41"/>
+    <circle cx="-18" cy="-6" r="3" fill="#C9A46A"/><circle cx="12" cy="-2" r="2.4" fill="#C9A46A"/><path d="M-4 -10 q 4 -12 10 -16" stroke="#7FA77E" stroke-width="3" fill="none"/></g>
+  <!-- flax in flower, lower left -->
+  <g id="flax" transform="translate(790 560)"></g>
+  <!-- the retting pond, left -->
+  <g transform="translate(745 345)"><ellipse rx="78" ry="34" fill="#2B3E3A"/><ellipse rx="70" ry="28" cy="-2" fill="url(#pond)"/>
+    <g id="sheaf"></g></g>
+  <!-- fiber and spinning, top -->
+  <g transform="translate(860 165)"><path d="M-40 10 C -10 -30 20 30 50 -10" stroke="#D9C49A" stroke-width="10" fill="none" stroke-linecap="round"/>
+    <path d="M-36 18 C -6 -20 24 38 54 0" stroke="#C9A46A" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g transform="translate(1160 165)"><ellipse rx="18" ry="34" fill="#E9DDC2" stroke="#B89B72" stroke-width="2"/>
+    <g stroke="#C9A46A" stroke-width="2.2"><path d="M-16 -24 L16 -20"/><path d="M-16 -16 L16 -12"/><path d="M-16 -8 L16 -4"/><path d="M-16 0 L16 4"/><path d="M-16 8 L16 12"/><path d="M-16 16 L16 20"/><path d="M-16 24 L16 28"/></g>
+    <path d="M0 -40 L0 -54 M0 40 L0 52" stroke="#7A5A3A" stroke-width="4" stroke-linecap="round"/></g>
+  <!-- cloth and a garment, right -->
+  <g transform="translate(1275 360)"><path d="M-62 -60 L-24 -78 C -12 -62 12 -62 24 -78 L62 -60 L80 -20 L52 -8 L48 70 L-48 70 L-52 -8 L-80 -20 Z" fill="#E4D8BE" stroke="#B89B72" stroke-width="2.5"/>
+    <g stroke="#CDBD9B" stroke-width="1.2"><path d="M-44.0 -40 L-44.0 66"/><path d="M-37.5 -40 L-37.5 66"/><path d="M-31.0 -40 L-31.0 66"/><path d="M-24.5 -40 L-24.5 66"/><path d="M-18.0 -40 L-18.0 66"/><path d="M-11.5 -40 L-11.5 66"/><path d="M-5.0 -40 L-5.0 66"/><path d="M1.5 -40 L1.5 66"/><path d="M8.0 -40 L8.0 66"/><path d="M14.5 -40 L14.5 66"/><path d="M21.0 -40 L21.0 66"/><path d="M27.5 -40 L27.5 66"/><path d="M34.0 -40 L34.0 66"/><path d="M40.5 -40 L40.5 66"/></g>
+    <path d="M-24 -78 C -12 -62 12 -62 24 -78" fill="none" stroke="#9A7B52" stroke-width="2.5"/></g>
+  <!-- worn and mended, lower right -->
+  <g transform="translate(1210 585)"><path d="M-50 -24 L50 -30 L46 26 L-46 30 Z" fill="#DCCFB2" stroke="#B89B72" stroke-width="2"/>
+    <path d="M-12 -8 L14 -10 L13 12 L-11 13 Z" fill="#7FA3E0" opacity=".8"/>
+    <path d="M-12 -8 L14 -10 L13 12 L-11 13 Z" fill="none" stroke="#3F62B0" stroke-width="1.5" stroke-dasharray="3 3"/></g>
+</svg>
+<div class="head">
+  <div class="kicker">New in the River · Issue #6</div>
+  <div class="title">The Retting Pond</div>
+  <div class="q">Who are you wearing?</div>
+  <div class="sub">A journey into what we wear, from soil back to soil: the Beings and hands in our clothes, fibersheds, flax and linen, and the clothing commons.</div>
+</div>
+<div class="st" style="left:935px;top:705px">Soil<span>where every fiber begins</span></div>
+<div class="st" style="left:640px;top:600px">Flax<span>blue flowers, long stems</span></div>
+<div class="st" style="left:600px;top:395px">Retting<span>stems soften in water</span></div>
+<div class="st" style="left:785px;top:205px">Fiber<span>combed and gathered</span></div>
+<div class="st" style="left:1085px;top:225px">Thread<span>spun with neighbors</span></div>
+<div class="st" style="left:1300px;top:448px">Cloth<span>woven, worn, loved</span></div>
+<div class="st" style="left:1140px;top:630px">Mended<span>and, one day, soil again</span></div>
+<div class="url">relationalriver.org/retting-pond</div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="">from the Institute of Relational Being</div>
+</div>
+<script>
+let seed=1229; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg'; const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const pa=document.getElementById('paper'); for(let i=0;i<500;i++) el('circle',{cx:rnd()*1456,cy:rnd()*816,r:rnd()*1.4,fill:'#C9B896','fill-opacity':.35},pa);
+const ar=document.getElementById('arrows'); [ -20, 50, 115, 165, 230, 300 ].forEach(d=>{ const a=d*Math.PI/180, x=1010+270*Math.cos(a), y=400+270*Math.sin(a);
+  el('path',{d:'M-8 -7 L6 0 L-8 7',fill:'none',stroke:'#9A6B2F','stroke-width':3,'stroke-linecap':'round',transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${d+90})`},ar); });
+const fl=document.getElementById('flax'); for(let i=0;i<7;i++){ const x=i*14-42, h=60+rnd()*40, lean=(rnd()-.5)*16;
+  el('path',{d:`M${x} 40 Q ${x+lean*.3} ${40-h*.5} ${x+lean} ${40-h}`,stroke:'#7FA77E','stroke-width':2.2,fill:'none'},fl);
+  const g=el('g',{transform:`translate(${x+lean} ${40-h})`},fl); for(let p=0;p<5;p++){const a=p*72*Math.PI/180; el('ellipse',{cx:Math.cos(a)*5,cy:Math.sin(a)*5,rx:4.6,ry:3.2,transform:`rotate(${p*72} ${Math.cos(a)*5} ${Math.sin(a)*5})`,fill:'#86A9EA'},g);} el('circle',{r:2,fill:'#F2D58A'},g); }
+const sh=document.getElementById('sheaf'); for(let i=0;i<9;i++) el('path',{d:`M${-20+i*5} 8 L${-26+i*6.5} -16`,stroke:'#C9A46A','stroke-width':3,'stroke-linecap':'round'},sh); el('path',{d:'M-24 -3 L22 -3',stroke:'#7A5A3A','stroke-width':3},sh);
+</script></div></body></html>
