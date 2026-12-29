@@ -1955,6 +1955,51 @@
      "https://www.resilience.org/stories/2024-11-14/zoe-gilbertson-on-bioregional-fibersheds-new-fashion-commons/"
     ]
    ]
+  },
+  {
+   "id": "ai-in-service-of-life",
+   "kind": "noticed",
+   "title": "Asking what AI is for: life at the center",
+   "waters": [
+    "ocean",
+    "groundwater"
+   ],
+   "themes": [
+    "see"
+   ],
+   "text": "Three voices are asking, each in their own way, what artificial intelligence is for. The Ecocivilisation Movement’s AI Challenged Manifesto, published in December 2026, chooses “to put life at the centre of intelligence”, and names the freedom to use AI, “to refuse it and to remain capable without it.” The BioFi Project asks whether AI can help regenerate a place: when AI is worth its costs, who decides what local knowledge becomes data, and how communities keep control of it. And Madelaine Ley, a philosopher of technology and spiritual ecologist, offers 12 Gestures: Ethics for Bewildering Times, for meeting the questions of this time with spaciousness rather than hurry. On the River, Meeting the Newcomer holds the same questions as a short journey, and How RR uses AI says what RR itself has promised.",
+   "how": "Noticed by RR: all three ask how AI might serve life, in words on their own pages. This noticing does not claim the three know one another. Joe Culhane of the Institute of Relational Being signed the manifesto in his own name.",
+   "orgs": [
+    [
+     "The Ecocivilisation Movement",
+     "https://www.ecocivilisation.earth/manifesto/",
+     "Worldwide"
+    ],
+    [
+     "The BioFi Project",
+     "https://thebiofiproject.substack.com/p/can-ai-catalyze-the-regeneration",
+     "Online"
+    ],
+    [
+     "Madelaine Ley",
+     "https://www.madelaineley.com/12-gestures-info",
+     "Online"
+    ]
+   ],
+   "sources": [
+    [
+     "The AI Challenged Manifesto",
+     "https://www.ecocivilisation.earth/manifesto/"
+    ],
+    [
+     "The BioFi Project: Can AI Catalyze the Regeneration of Place?",
+     "https://thebiofiproject.substack.com/p/can-ai-catalyze-the-regeneration"
+    ],
+    [
+     "Madelaine Ley: 12 Gestures",
+     "https://www.madelaineley.com/12-gestures-info"
+    ]
+   ]
   }
  ]
 }
