@@ -14,3 +14,5 @@ Read this before drafting. Follow what applies, then delete the notes you used (
 
 - Dr Jason Fox (24 Dec): the Bay now thanks him for the words wyrd work and liminal agents, his Flotsam card names his School of Fox Wizardry (free podcast and museletter, paid membership and courses), and three quests note they are kin to his work. Possible spring: the Rogue Wizard Academy, first cohort 1 April 2027, once its page gives price and how to apply. Possible illumination once Joe has sent Jason a scroll.
 
+
+- **The AI Challenged Manifesto** (Ecocivilisation Movement, founded by Violeta Bulc; published 16 Dec 2026). Joe signed in his own name. Now a wellspring in the Ocean, two cards in Meeting the Newcomer, and a passage on How RR uses AI. A candidate for "A thread RR noticed": https://www.ecocivilisation.earth/manifesto/
