@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>The Swimming Hole · Issue 6</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style>
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif;background:#EFE6D3}
+  svg{position:absolute;inset:0}
+  .head{position:absolute;left:64px;top:70px;width:500px;color:#2A2233}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:#9A6B2F}
+  .title{font:700 64px/1.02 'Averia Serif Libre',serif;margin:12px 0 14px}
+  .q{font:italic 400 29px/1.25 'Averia Serif Libre',serif;color:#3F62B0;margin-bottom:16px}
+  .sub{font:400 21px/1.45 'Jost';color:#4A3F4E}
+  .url{position:absolute;left:64px;bottom:100px;font:600 16px 'Jost';letter-spacing:.2em;text-transform:uppercase;color:#9A6B2F}
+  .badge{position:absolute;left:64px;bottom:30px;display:flex;align-items:center;gap:12px;font:italic 15px 'Averia Serif Libre';color:#5B4E5E}
+  .badge img{width:52px;height:52px}
+  .st{position:absolute;width:230px;text-align:center;font:700 18px/1.15 'Averia Serif Libre',serif;color:#2A2233}
+  .st span{display:block;font:400 14px/1.3 'Jost';color:#5B4E5E;margin-top:3px}
+  .lb{position:absolute;color:#F5EEE1;font:600 21px/1.15 'Jost'}
+  .lb span{display:block;font:400 15px/1.3 'Jost';opacity:.88;margin-top:3px}
+</style></head><body><div id="cover">
+<svg width="1456" height="816" viewBox="0 0 1456 816">
+  <g id="paper"></g>
+  <clipPath id="cl"><path d="M630 96 C 900 84 1200 100 1410 90 L1404 724 C 1150 734 880 720 636 730 Z"/></clipPath>
+  <g clip-path="url(#cl)">
+    <rect x="620" y="80" width="800" height="660" fill="#3A2A3F"/>
+    <path d="M620 250 C 800 240 1000 258 1200 246 C 1300 240 1380 250 1420 246 L1420 420 L620 420 Z" fill="#5B4A3C"/>
+    <path d="M620 400 C 820 388 1000 408 1200 394 C 1300 388 1380 400 1420 396 L1420 570 L620 570 Z" fill="#7A6A4A"/>
+    <path d="M620 556 C 800 542 1000 566 1200 552 C 1300 544 1380 558 1420 552 L1420 760 L620 760 Z" fill="#2B6F80"/>
+    <g fill="none" stroke="#9FD3DC" stroke-linecap="round" opacity=".7"><path d="M680 690 C 740 684 800 694 860 688" stroke-width="2.5"/><path d="M1180 676 C 1240 670 1300 680 1360 674" stroke-width="2.5"/></g>
+    <g fill="none" stroke-linecap="round"><path d="M930 700 C 1010 700 1060 520 1110 400" stroke="#F5EEE1" stroke-width="5"/><path d="M1110 400 C 1150 300 1210 290 1260 320 C 1310 350 1340 420 1384 428" stroke="#E8C77A" stroke-width="6"/><path d="M1110 400 C 1160 270 1270 190 1384 160" stroke="#F2A58A" stroke-width="5" stroke-dasharray="5 14"/></g>
+    <path d="M1398 430 L 1374 416 L 1376 442 Z" fill="#E8C77A"/><path d="M1400 156 L 1374 150 L 1382 174 Z" fill="#F2A58A"/>
+  </g>
+</svg>
+<div class="head">
+  <div class="kicker">New in the River · Issue #6</div>
+  <div class="title">The Swimming Hole has deepened</div>
+  <div class="q">The corridor, and the way back</div>
+  <div class="sub">Johan Rockström on the narrowing way back, and Indy Johar asking whether our agreements with each other can hold.</div>
+</div>
+<div class="lb" style="left:660px;top:128px">Hothouse Earth path<span>past 2°C</span></div>
+<div class="lb" style="left:660px;top:292px">Overshoot window<span>1.5 to 2°C · a way back is still open</span></div>
+<div class="lb" style="left:660px;top:444px">Danger zone<span>about where Earth is today</span></div>
+<div class="lb" style="left:660px;top:606px">Corridor of Life<span>where every human civilization grew up</span></div>
+<div class="lb" style="left:1210px;top:452px;font-size:20px">the way back</div>
+<div class="lb" style="left:1150px;top:112px;font-size:15px;font-weight:400">today’s path</div>
+<div class="url">relationalriver.org/swimming-hole</div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="">from the Institute of Relational Being</div>
+<script>
+let seed=1231; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg'; const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const pa=document.getElementById('paper'); for(let i=0;i<500;i++) el('circle',{cx:rnd()*1456,cy:rnd()*816,r:rnd()*1.4,fill:'#C9B896','fill-opacity':.35},pa);
+
+</script></div></body></html>

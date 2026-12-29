@@ -1,0 +1,165 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>The Oxbow · Issue 6</title>
+<style>
+/* Self-hosted fonts (SIL Open Font License 1.1), so visitors make no requests to Google. */
+
+/* averia-serif-libre-latin-400-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-700-normal */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(../../fonts/averia-serif-libre-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* averia-serif-libre-latin-400-italic */
+@font-face {
+  font-family: 'Averia Serif Libre';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/averia-serif-libre-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-500-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(../../fonts/jost-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-600-normal */
+@font-face {
+  font-family: 'Jost';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(../../fonts/jost-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jost-latin-ext-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* jost-latin-400-italic */
+@font-face {
+  font-family: 'Jost';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../../fonts/jost-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+</style>
+<style>
+  #cover{position:relative;width:1456px;height:816px;overflow:hidden;font-family:'Jost',sans-serif;background:#EFE6D3}
+  svg{position:absolute;inset:0}
+  .head{position:absolute;left:64px;top:70px;width:500px;color:#2A2233}
+  .kicker{font:600 15px 'Jost';letter-spacing:.22em;text-transform:uppercase;color:#9A6B2F}
+  .title{font:700 64px/1.02 'Averia Serif Libre',serif;margin:12px 0 14px}
+  .q{font:italic 400 29px/1.25 'Averia Serif Libre',serif;color:#3F62B0;margin-bottom:16px}
+  .sub{font:400 21px/1.45 'Jost';color:#4A3F4E}
+  .url{position:absolute;left:64px;bottom:100px;font:600 16px 'Jost';letter-spacing:.2em;text-transform:uppercase;color:#9A6B2F}
+  .badge{position:absolute;left:64px;bottom:30px;display:flex;align-items:center;gap:12px;font:italic 15px 'Averia Serif Libre';color:#5B4E5E}
+  .badge img{width:52px;height:52px}
+  .st{position:absolute;width:230px;text-align:center;font:700 18px/1.15 'Averia Serif Libre',serif;color:#2A2233}
+  .st span{display:block;font:400 14px/1.3 'Jost';color:#5B4E5E;margin-top:3px}
+  .lb{position:absolute;color:#F5EEE1;font:600 21px/1.15 'Jost'}
+  .lb span{display:block;font:400 15px/1.3 'Jost';opacity:.88;margin-top:3px}
+</style></head><body><div id="cover">
+<svg width="1456" height="816" viewBox="0 0 1456 816">
+  <g id="paper"></g>
+  <path d="M660 90 C 900 60 1200 80 1400 70 C 1436 300 1420 560 1410 740 C 1150 770 880 744 664 760 C 640 520 650 300 660 90 Z" fill="#DCE6D2" opacity=".55"/>
+  <!-- the river, flowing on along the shorter way -->
+  <path d="M700 40 C 760 170 900 210 960 300 C 990 345 1010 400 1040 440 C 1110 540 1290 600 1360 790" fill="none" stroke="#4C7F99" stroke-width="54" stroke-linecap="round"/>
+  <g fill="none" stroke="#A9CBD9" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M752 150 q 14 -8 28 0"/><path d="M880 236 q 14 -8 28 0"/><path d="M1000 392 q 14 -8 28 0"/><path d="M1130 548 q 14 -8 28 0"/><path d="M1262 664 q 14 -8 28 0"/><path d="M820 196 q 10 -6 20 0"/><path d="M1196 606 q 10 -6 20 0"/></g>
+  <!-- the oxbow: the bend left behind -->
+  <path d="M1040 290 C 1150 200 1330 250 1320 370 C 1312 470 1180 500 1100 450" fill="none" stroke="#2D5670" stroke-width="50" stroke-linecap="round"/>
+  <path d="M1052 296 C 1150 220 1306 262 1298 368 C 1292 448 1184 474 1112 438" fill="none" stroke="#6E9DB3" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <!-- the silted necks -->
+  <ellipse cx="1012" cy="312" rx="22" ry="14" fill="#D9C49A"/><ellipse cx="1074" cy="452" rx="22" ry="14" fill="#D9C49A"/>
+  <g id="reeds"></g>
+  <!-- one leaf on still water -->
+  <g transform="translate(1262 300) rotate(-18)"><path d="M-22 0 C -8 -14 12 -12 24 0 C 10 12 -8 14 -22 0 Z" fill="#E8C77A" stroke="#9A6B2F" stroke-width="1.5"/><path d="M-22 0 L24 0" stroke="#9A6B2F" stroke-width="1.4"/></g>
+  <g id="lilies"></g>
+</svg>
+<div class="head">
+  <div class="kicker">New in the River · Issue #6</div>
+  <div class="title">The Oxbow</div>
+  <div class="q">Where the River leaves a bend behind</div>
+  <div class="sub">A quiet place to speak plainly and gently about death and dying: of salmon and trees, of the Beings we love, and of ourselves.</div>
+</div>
+<div class="st" style="left:690px;top:330px">The River<span>finds a shorter way, and flows on</span></div>
+<div class="st" style="left:1070px;top:345px">The oxbow<span>still water, full of life</span></div>
+<div class="url">relationalriver.org/oxbow</div>
+<div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="">from the Institute of Relational Being</div>
+<script>
+let seed=1230; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg'; const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const pa=document.getElementById('paper'); for(let i=0;i<500;i++) el('circle',{cx:rnd()*1456,cy:rnd()*816,r:rnd()*1.4,fill:'#C9B896','fill-opacity':.35},pa);
+const re=document.getElementById('reeds'); [[1345,300],[1352,410],[1250,205],[1130,215],[1200,505],[1300,480]].forEach(([x,y])=>{ for(let i=0;i<4;i++){ const dx=i*8-12, h=34+rnd()*22, lean=(rnd()-.5)*12; el('path',{d:`M${x+dx} ${y} Q ${x+dx+lean*.3} ${y-h*.5} ${x+dx+lean} ${y-h}`,stroke:'#6F9A6E','stroke-width':2.4,fill:'none','stroke-linecap':'round'},re); if(i%2===0) el('ellipse',{cx:x+dx+lean,cy:y-h-6,rx:3,ry:8,fill:'#7A5A3A'},re);} });
+const li=document.getElementById('lilies'); [[1180,262],[1296,402],[1160,462]].forEach(([x,y])=>{ el('ellipse',{cx:x,cy:y,rx:11,ry:6,fill:'#7FA77E'},li); el('circle',{cx:x+3,cy:y-2,r:3,fill:'#F5EEE1'},li); });
+</script></div></body></html>
