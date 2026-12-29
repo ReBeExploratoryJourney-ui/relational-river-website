@@ -127,24 +127,62 @@
   .badge img{width:52px;height:52px}
   .st{position:absolute;width:230px;text-align:center;font:700 18px/1.15 'Averia Serif Libre',serif;color:#2A2233}
   .st span{display:block;font:400 14px/1.3 'Jost';color:#5B4E5E;margin-top:3px}
+  .lt{color:#F5EEE1}.lt span{color:#E6E2F2}
   .lb{position:absolute;color:#F5EEE1;font:600 21px/1.15 'Jost'}
   .lb span{display:block;font:400 15px/1.3 'Jost';opacity:.88;margin-top:3px}
 </style></head><body><div id="cover">
 <svg width="1456" height="816" viewBox="0 0 1456 816">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262250"/><stop offset=".55" stop-color="#5A4A7C"/><stop offset=".85" stop-color="#C98F8E"/><stop offset="1" stop-color="#F0C7A0"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6B8A68"/><stop offset=".35" stop-color="#456B57"/><stop offset="1" stop-color="#24443C"/></linearGradient>
+    <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3CFAE"/><stop offset=".25" stop-color="#A9C4CC"/><stop offset=".6" stop-color="#5E9AAE"/><stop offset="1" stop-color="#2B6F80"/></linearGradient>
+    <linearGradient id="still" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB9C6"/><stop offset="1" stop-color="#2F6C80"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FBEFD2" stop-opacity=".55"/><stop offset="1" stop-color="#FBEFD2" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="soft2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="frame"><path d="M640 66 C 900 52 1200 70 1408 58 C 1422 300 1416 560 1410 752 C 1150 768 880 748 646 760 C 632 520 634 300 640 66 Z"/></clipPath>
+  </defs>
   <g id="paper"></g>
-  <path d="M660 90 C 900 60 1200 80 1400 70 C 1436 300 1420 560 1410 740 C 1150 770 880 744 664 760 C 640 520 650 300 660 90 Z" fill="#DCE6D2" opacity=".55"/>
-  <!-- the river, flowing on along the shorter way -->
-  <path d="M700 40 C 760 170 900 210 960 300 C 990 345 1010 400 1040 440 C 1110 540 1290 600 1360 790" fill="none" stroke="#4C7F99" stroke-width="54" stroke-linecap="round"/>
-  <g fill="none" stroke="#A9CBD9" stroke-width="2.5" stroke-linecap="round" opacity=".8"><path d="M752 150 q 14 -8 28 0"/><path d="M880 236 q 14 -8 28 0"/><path d="M1000 392 q 14 -8 28 0"/><path d="M1130 548 q 14 -8 28 0"/><path d="M1262 664 q 14 -8 28 0"/><path d="M820 196 q 10 -6 20 0"/><path d="M1196 606 q 10 -6 20 0"/></g>
-  <!-- the oxbow: the bend left behind -->
-  <path d="M1040 290 C 1150 200 1330 250 1320 370 C 1312 470 1180 500 1100 450" fill="none" stroke="#2D5670" stroke-width="50" stroke-linecap="round"/>
-  <path d="M1052 296 C 1150 220 1306 262 1298 368 C 1292 448 1184 474 1112 438" fill="none" stroke="#6E9DB3" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  <!-- the silted necks -->
-  <ellipse cx="1012" cy="312" rx="22" ry="14" fill="#D9C49A"/><ellipse cx="1074" cy="452" rx="22" ry="14" fill="#D9C49A"/>
-  <g id="reeds"></g>
-  <!-- one leaf on still water -->
-  <g transform="translate(1262 300) rotate(-18)"><path d="M-22 0 C -8 -14 12 -12 24 0 C 10 12 -8 14 -22 0 Z" fill="#E8C77A" stroke="#9A6B2F" stroke-width="1.5"/><path d="M-22 0 L24 0" stroke="#9A6B2F" stroke-width="1.4"/></g>
-  <g id="lilies"></g>
+  <path d="M640 66 C 900 52 1200 70 1408 58 C 1422 300 1416 560 1410 752 C 1150 768 880 748 646 760 C 632 520 634 300 640 66 Z" fill="#2A2233" opacity=".18" transform="translate(6 8)" filter="url(#soft2)"/>
+  <g clip-path="url(#frame)">
+    <rect x="620" y="40" width="820" height="300" fill="url(#sky)"/>
+    <g id="stars" fill="#FBF3DE"></g>
+    <circle cx="1296" cy="150" r="92" fill="url(#glow)"/>
+    <circle cx="1296" cy="150" r="33" fill="#3B3566"/>
+    <path d="M1296 117 A 33 33 0 0 0 1296 183 A 8 33 0 0 0 1296 117 Z" fill="#FBF3DE"/>
+    <!-- far hills -->
+    <path d="M620 300 C 700 262 780 250 860 280 C 930 240 1010 232 1090 276 C 1170 246 1260 240 1330 270 C 1380 258 1420 262 1440 270 L1440 340 L620 340 Z" fill="#4C4674"/>
+    <path d="M620 316 C 720 290 820 296 900 312 C 1000 288 1120 292 1210 310 C 1300 294 1380 298 1440 306 L1440 350 L620 350 Z" fill="#445D6B"/>
+    <g id="trees" fill="#33495A"></g>
+    <!-- the meadow -->
+    <rect x="620" y="322" width="820" height="460" fill="url(#land)"/>
+    <ellipse cx="1030" cy="330" rx="420" ry="16" fill="#F0C7A0" opacity=".35" filter="url(#soft)"/>
+    <g id="grass"></g>
+    <!-- the river, flowing on -->
+    <path d="M876 322 C 904 362 1012 384 1002 444 C 992 502 862 544 822 622 C 794 678 782 724 760 790 L 1046 790 C 1034 730 1012 686 1012 644 C 1012 566 1112 504 1092 432 C 1076 374 934 356 890 322 Z" fill="url(#riv)"/>
+    <g fill="none" stroke="#F5EEE1" stroke-linecap="round" opacity=".55"><path d="M936 392 q 14 -5 28 0" stroke-width="1.6"/><path d="M1010 470 q 18 -6 36 0" stroke-width="1.8"/><path d="M900 560 q 22 -7 44 0" stroke-width="2"/><path d="M858 660 q 28 -8 56 0" stroke-width="2.4"/><path d="M930 722 q 30 -8 60 0" stroke-width="2.6"/><path d="M970 612 q 20 -6 40 0" stroke-width="2"/></g>
+    <!-- a salmon, heading home -->
+    <g transform="translate(900 690) rotate(-58)" fill="#1E5263" opacity=".75"><path d="M-26 0 C -12 -9 12 -9 24 0 C 12 9 -12 9 -26 0 Z"/><path d="M22 0 L 36 -9 L 33 0 L 36 9 Z"/></g>
+    <!-- the oxbow: the bend left behind -->
+    <path d="M1128 470 C 1190 410 1368 428 1368 520 C 1368 606 1220 628 1146 584" fill="none" stroke="#1F4A57" stroke-width="46" stroke-linecap="round" opacity=".55"/>
+    <path d="M1128 468 C 1190 408 1368 426 1368 518 C 1368 604 1220 626 1146 582" fill="none" stroke="url(#still)" stroke-width="38" stroke-linecap="round"/>
+    <path d="M1150 452 C 1210 414 1340 430 1350 506" fill="none" stroke="#DDEFF2" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <!-- Moon's light on still water -->
+    <g fill="#FBF3DE" opacity=".8"><ellipse cx="1318" cy="470" rx="16" ry="2.2"/><ellipse cx="1322" cy="478" rx="10" ry="1.8"/><ellipse cx="1316" cy="485" rx="6" ry="1.4"/></g>
+    <ellipse cx="1108" cy="468" rx="24" ry="11" fill="#C9B88E"/><ellipse cx="1122" cy="586" rx="26" ry="12" fill="#C9B88E"/>
+    <ellipse cx="1250" cy="520" rx="150" ry="26" fill="#F5EEE1" opacity=".16" filter="url(#soft)"/>
+    <g id="lilies"></g>
+    <g id="reeds"></g>
+    <!-- Heron, keeping still -->
+    <g transform="translate(1212 590)" stroke-linecap="round"><path d="M-3 0 L-3 -30 M5 0 L4 -30" stroke="#C9CCD6" stroke-width="1.8" fill="none"/><path d="M-16 -40 C -8 -54 14 -52 20 -38 C 12 -30 -6 -28 -16 -40 Z" fill="#DADDE6"/><path d="M-16 -40 L -30 -30" stroke="#B5BAC8" stroke-width="3"/><path d="M16 -44 C 26 -58 8 -64 14 -80" fill="none" stroke="#DADDE6" stroke-width="4.5"/><circle cx="15" cy="-83" r="5" fill="#DADDE6"/><path d="M19 -84 L 36 -81" stroke="#E8C77A" stroke-width="2.4"/><path d="M12 -86 L 2 -90" stroke="#3B3566" stroke-width="1.6"/></g>
+    <!-- one leaf on still water -->
+    <g transform="translate(1326 566) rotate(-14)"><path d="M-17 0 C -6 -10 9 -9 18 0 C 8 9 -6 10 -17 0 Z" fill="#E8C77A" stroke="#9A6B2F" stroke-width="1.2"/><path d="M-17 0 L18 0" stroke="#9A6B2F" stroke-width="1"/></g>
+    <path d="M1296 572 q 30 -6 60 0" fill="none" stroke="#DDEFF2" stroke-width="1.2" opacity=".6"/>
+    <!-- a fallen tree, nursing seedlings -->
+    <g transform="translate(726 596) rotate(-9)"><rect x="-64" y="-11" width="128" height="22" rx="11" fill="#5B4332"/><path d="M-58 -9 C -20 -17 20 -17 58 -9" fill="none" stroke="#7FA77E" stroke-width="6" stroke-linecap="round"/><ellipse cx="64" cy="0" rx="6" ry="11" fill="#8A6A4E"/><ellipse cx="64" cy="0" rx="3" ry="6" fill="#5B4332"/><g stroke="#A9D19A" stroke-width="2" fill="none" stroke-linecap="round"><path d="M-34 -12 L-34 -30 M-34 -24 q -8 -4 -10 -10 M-34 -22 q 8 -4 10 -10"/><path d="M0 -14 L0 -40 M0 -30 q -10 -4 -12 -12 M0 -28 q 10 -4 12 -12 M0 -38 q -6 -4 -7 -10 M0 -38 q 6 -4 7 -10"/><path d="M30 -12 L30 -26 M30 -21 q -7 -3 -8 -9 M30 -20 q 7 -3 8 -9"/></g></g>
+    <g id="fore"></g>
+  </g>
+  <path d="M640 66 C 900 52 1200 70 1408 58 C 1422 300 1416 560 1410 752 C 1150 768 880 748 646 760 C 632 520 634 300 640 66 Z" fill="none" stroke="#B89B72" stroke-width="2" opacity=".7"/>
 </svg>
 <div class="head">
   <div class="kicker">New in the River · Issue #6</div>
@@ -152,14 +190,18 @@
   <div class="q">Where the River leaves a bend behind</div>
   <div class="sub">A quiet place to speak plainly and gently about death and dying: of salmon and trees, of the Beings we love, and of ourselves.</div>
 </div>
-<div class="st" style="left:690px;top:330px">The River<span>finds a shorter way, and flows on</span></div>
-<div class="st" style="left:1070px;top:345px">The oxbow<span>still water, full of life</span></div>
+<div class="st lt" style="left:652px;top:664px;width:140px;text-align:left">The River<span>finds a shorter way, and flows on</span></div>
+<div class="st lt" style="left:1140px;top:672px">The oxbow<span>still water, full of life</span></div>
 <div class="url">relationalriver.org/oxbow</div>
 <div class="badge"><img src="../../assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png" alt="">from the Institute of Relational Being</div>
 <script>
 let seed=1230; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const NS='http://www.w3.org/2000/svg'; const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
 const pa=document.getElementById('paper'); for(let i=0;i<500;i++) el('circle',{cx:rnd()*1456,cy:rnd()*816,r:rnd()*1.4,fill:'#C9B896','fill-opacity':.35},pa);
-const re=document.getElementById('reeds'); [[1345,300],[1352,410],[1250,205],[1130,215],[1200,505],[1300,480]].forEach(([x,y])=>{ for(let i=0;i<4;i++){ const dx=i*8-12, h=34+rnd()*22, lean=(rnd()-.5)*12; el('path',{d:`M${x+dx} ${y} Q ${x+dx+lean*.3} ${y-h*.5} ${x+dx+lean} ${y-h}`,stroke:'#6F9A6E','stroke-width':2.4,fill:'none','stroke-linecap':'round'},re); if(i%2===0) el('ellipse',{cx:x+dx+lean,cy:y-h-6,rx:3,ry:8,fill:'#7A5A3A'},re);} });
-const li=document.getElementById('lilies'); [[1180,262],[1296,402],[1160,462]].forEach(([x,y])=>{ el('ellipse',{cx:x,cy:y,rx:11,ry:6,fill:'#7FA77E'},li); el('circle',{cx:x+3,cy:y-2,r:3,fill:'#F5EEE1'},li); });
+const st=document.getElementById('stars'); for(let i=0;i<46;i++){ const x=640+rnd()*770, y=64+rnd()*170; el('circle',{cx:x,cy:y,r:.6+rnd()*1.3,'fill-opacity':.35+rnd()*.6},st); }
+const tr=document.getElementById('trees'); for(let i=0;i<26;i++){ const x=640+rnd()*780, y=318+rnd()*8, h=10+rnd()*16; el('path',{d:`M${x} ${y} l ${-h*.32} 0 l ${h*.32} ${-h} l ${h*.32} ${h} Z`},tr); }
+const gr=document.getElementById('grass'); for(let i=0;i<260;i++){ const x=640+rnd()*780, y=350+rnd()*400, k=(y-330)/420, h=4+k*12; el('path',{d:`M${x} ${y} q ${(rnd()-.5)*4} ${-h*.6} ${(rnd()-.5)*8} ${-h}`,stroke:rnd()<.5?'#7FA77E':'#9BB98C','stroke-width':.8+k*1.1,'stroke-opacity':.25+rnd()*.3,fill:'none','stroke-linecap':'round'},gr); }
+const re=document.getElementById('reeds'); [[1386,476,1],[1392,560,1.1],[1300,418,.8],[1196,412,.8],[1250,636,1.25],[1340,620,1.2],[1160,616,1.2],[1104,452,.9]].forEach(([x,y,k])=>{ for(let i=0;i<5;i++){ const dx=(i*7-14)*k, h=(30+rnd()*24)*k, lean=(rnd()-.5)*14*k; el('path',{d:`M${x+dx} ${y} Q ${x+dx+lean*.3} ${y-h*.5} ${x+dx+lean} ${y-h}`,stroke:i%2?'#8DB383':'#6F9A6E','stroke-width':1.8*k,fill:'none','stroke-linecap':'round'},re); if(i%2===0) el('ellipse',{cx:x+dx+lean,cy:y-h-5*k,rx:2.4*k,ry:7*k,fill:'#6B4E36'},re);} });
+const li=document.getElementById('lilies'); [[1232,440],[1352,536],[1262,600],[1180,598],[1300,446]].forEach(([x,y])=>{ el('ellipse',{cx:x,cy:y,rx:10,ry:4.4,fill:'#86AE82'},li); el('ellipse',{cx:x+12,cy:y+3,rx:6,ry:2.8,fill:'#739E74'},li); el('circle',{cx:x+2,cy:y-2,r:2.6,fill:'#FBF3DE'},li); });
+const fo=document.getElementById('fore'); for(let i=0;i<60;i++){ const x=640+rnd()*780, y=742+rnd()*30, h=18+rnd()*34; if(x>740&&x<1060) continue; el('path',{d:`M${x} ${y} q ${(rnd()-.5)*8} ${-h*.6} ${(rnd()-.5)*18} ${-h}`,stroke:'#1C3A33','stroke-width':2.4,fill:'none','stroke-linecap':'round'},fo); }
 </script></div></body></html>
