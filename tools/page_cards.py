@@ -118,7 +118,7 @@ CARDS = {
     'delta': ('The Delta', 'Where all the waters meet: justice for people and the living world.'),
     'riparian': ('The Riparian', 'The living edge where water meets land, and a journey into kinship with a Being near you.'),
     'groundwater': ('Groundwater', 'The hidden connections between projects and places, as RR notices them.'),
-    'ways-of-seeing': ('Ways of seeing', 'Short, friendly lessons on new ways to see change.'),
+    'ways-of-seeing': ('Ways of seeing', 'Short, friendly lessons on ways to see change.'),
     'ai': ('How RR uses AI', 'Where AI helps behind the scenes, where it does not, and why.'),
     'springs': ('Springs', 'Talks, outings, courses and gatherings you can join soon, many of them free.'),
     'islands': ('Islands of coherence', 'Steady, kind places in turbulent times, and how they connect.'),

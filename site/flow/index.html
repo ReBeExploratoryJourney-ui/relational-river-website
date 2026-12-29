@@ -1374,7 +1374,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.anchorFn) { document.removeEventListener('scroll', this.anchorFn, { capture: true }); document.removeEventListener('touchmove', this.touchFn); document.removeEventListener('wheel', this.touchFn); if (this.anchorRO) { this.anchorRO.disconnect(); } } if (this.timer) { clearInterval(this.timer); } if (this.glowTimer) { clearTimeout(this.glowTimer); } if (this.raf) { cancelAnimationFrame(this.raf); } if (this.keyFn) { document.removeEventListener('keydown', this.keyFn); } if (this.glayer && this.glayer.parentNode) { this.glayer.parentNode.removeChild(this.glayer); } if (this.resizeFn) { window.removeEventListener('resize', this.resizeFn); } }
   seasonNow() {
     var S = [
-      { lens: 'Three horizons', text: 'A simple way to see change: some old ways are fading, some new ways are already growing, and we can help the new ones along.', lensLink: 'The three horizons lesson', lensHref: '/ways-of-seeing#horizons', partner: 'Third Horizon Earth', partnerHref: 'https://thirdhorizon.earth/', practice: 'Notice one third-horizon seed near you', practiceHref: '/islands' },
+      { lens: 'Three horizons', text: 'A simple way to see change: some ways are fading, others are already growing, many of them very old, and we can help those along.', lensLink: 'The three horizons lesson', lensHref: '/ways-of-seeing#horizons', partner: 'Third Horizon Earth', partnerHref: 'https://thirdhorizon.earth/', practice: 'Notice one third-horizon seed near you', practiceHref: '/islands' },
       { lens: 'Emergence and slowing down', text: 'When everything feels urgent, slowing down can help us notice what we have been missing, and who else is here with us.', lensLink: 'The emergence lesson', lensHref: '/ways-of-seeing#emergence', partner: 'The Emergence Network', partnerHref: 'https://emergencenetwork.org/', practice: 'Five minutes of slow noticing', practiceHref: '/ways-of-seeing#emergence' },
       { lens: 'Philosophy as practice', text: 'Big questions, asked in everyday life. Trees, rivers and birds can be our companions in thinking, not just things we think about.', lensLink: 'The philosophy lesson', lensHref: '/ways-of-seeing#practice', partner: 'Institute for Practical ekoPhilosophy', partnerHref: 'https://www.institute-pep.com/', practice: 'Treat one ordinary day as a lab', practiceHref: '/ways-of-seeing#practice' },
       { lens: 'Learning on the land', text: 'Learning how to heal the land with our hands in the soil, alongside the forest and the people who live among the trees.', lensLink: 'Learning on the land', lensHref: '/ways-of-seeing#land', partner: 'Siendo Naturaleza', partnerHref: 'https://www.siendonaturaleza.com/', practice: 'Save seed from one plant this season', practiceHref: '/ways-of-seeing#land' },
@@ -1489,7 +1489,7 @@ class Component extends DCLogic {
 <script src="/js/river-words.js?v=a23e3d33"></script>
 <script src="/js/offer.js?v=7c96ba28"></script>
 <script src="/js/pulse.js?v=4603d5ff"></script>
-<script src="/js/schools.js?v=7ce652d8"></script>
+<script src="/js/schools.js?v=0626951e"></script>
 <script src="/js/season.js?v=b9304ffb"></script>
 <script src="/js/dawn-chorus.js?v=cb940893"></script>
 <script src="/js/north.js?v=4150dfd3"></script>
