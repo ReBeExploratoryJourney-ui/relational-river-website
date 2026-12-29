@@ -89,3 +89,18 @@ Warm, unhurried, plain English, no hype. Write in American English spelling and 
 - Never imply anyone knows the way forward; RR helps reveal potentially beneficial and regenerative ways forward, navigating mystery with curiosity.
 - Wherever the Deep Time Walk is mentioned, lead with the Deep Time Walk website and how to find a walk near you, then add that people on the West Coast or in the continental US can invite Joe to lead one.
 - Never use the phrase "Earth is every human's first home". Don't write "we are all Indigenous" or "native to Earth". Indigenous voices are honored and illuminated wherever possible, in their own words and linked to their own sites. Every organization is credited and linked.
+
+## Joe's own edits, to carry into every draft
+
+Joe edits each draft before publishing. From Issues #4 and #5 as published (read 29 December 2026), draft in these ways from the start:
+
+- **The greeting.** The second paragraph opens "And welcome to this week's note from the Institute of Relational Being." and speaks from where Joe is ("Here in the north…", then the south). The week's theme arrives as "This week our invitation is…". The third paragraph is "This Relational River (RR) is still a rather fresh and free offering…", then "It is a gentle way back into relationship…", then "These Springs are some of the many ways in."
+- **"~" in place of a colon** in headings ("A Moon Quest ~ one Full Moon to the next") and where a sentence opens into a list ("notice the Beings near you ~ the street tree…"). No em dashes.
+- **Italic lead-ins, not bold,** for "~" items in "New in the River", "Flow with us" and dated lists such as Moon phases (*Full Moon, 23–24 December: harvest and release.*). Bold stays for the linked name of each spring, and for the lead-in of the thread and the practice.
+- **Flow with us:** "*Know of a spring?* Share it with RR at relationalriver.org/springs, the Share a spring button…" and "*Share this Springs from the River* with someone looking for a way in."
+- **The Illumination's last line** names the vessel: "Visit this week's illuminated vessel, Hylo, on the River map at…".
+- **The closing** begins "And now, this transmission shall come to a close. Thank you, dear being of the human variety reading this, I truly thank you kindly and wish you well…" and ends "And may you be kind, to them and to yourself."
+- **The sign-off** is two lines: "With care, curiosity, love and wonder," then "~ Joe and the Institute of Relational Being".
+- **Joe's voice** is warm and a little playful: "we at IRB are stoked…", "And I will be questing along with you (Joe from IRB).", an occasional ";)". Leave room for these; don't manufacture them.
+- Issues #4 and #5 were published in British spelling. Since 23 December 2026 everything is American English.
+
