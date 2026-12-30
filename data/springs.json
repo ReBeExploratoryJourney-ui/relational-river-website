@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "springs": [
   {
    "id": "dtw-winter-2026",
@@ -907,6 +907,26 @@
    "cost": "paid",
    "costNote": "£300 (low income), £350 (regular) or £400 (abundant); scholarships for anyone for whom paying is an obstacle (apply by 3 May)",
    "found": "Noticed by RR, from Gaia Education’s courses",
+   "noticed": true
+  },
+  {
+   "id": "further-afield-kelp-2027",
+   "host": "Further Afield, with Bamfield Marine Sciences Centre and the Kelp Rescue Initiative",
+   "hostHref": "https://www.furtherafield.ca/about",
+   "title": "Kelp as Living Systems Partner",
+   "kind": "Five-day field workshop",
+   "fmt": "person",
+   "when": "29 March to 2 April 2027 (the page gives the days; its registration dates are in 2027): five days and four nights, then two online sessions a few weeks later, a work session and a public presentation",
+   "where": "Bamfield Marine Sciences Centre, Bamfield, Vancouver Island, Canada, within the traditional territory of the Huu-ay-aht First Nations in Barkley Sound",
+   "lang": "English",
+   "text": "A week by the sea with Kelp, in the series How to Participate in Life Centric Practice. Further Afield, founded by ecologist Jessica Riquetti and designer Judith van den Boom, gathers twenty designers and scientists to bring, in their words, “a multispecies, life-centric perspective to how we research and design”, and to ask how Kelp, “as a living system partner”, might open ways of thinking together. Days move between the shore at low tide, boats, the lab and the design studio, with systems mapping, storytelling and making; the week closes with everyone sharing what grew. For students, PhD researchers and early- and mid-career practitioners in design, science, ecology and related fields, from Canada and beyond: “no prior expertise in kelp ecology or regenerative design is required”. Fieldwork means getting on and off boats and crossing slippery rocks. Travel to Bamfield is not included; the organizers help with carpools and directions.",
+   "closes": "2027-03-01",
+   "href": "https://www.furtherafield.ca/course-detail",
+   "cta": "See the workshop",
+   "theme": "land",
+   "cost": "paid",
+   "costNote": "Shared dormitory $2,250 by 25 January, then $2,550; single room $2,550 by 25 January, then $2,850 (registration closes 1 March; the page does not name the currency). Includes four nights, all meals, field trips and labs. No sliding scale or scholarships are mentioned",
+   "found": "Noticed by RR, from Further Afield’s workshop page",
    "noticed": true
   }
  ]

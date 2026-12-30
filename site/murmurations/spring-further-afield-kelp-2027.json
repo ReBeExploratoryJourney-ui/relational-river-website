@@ -1,0 +1,26 @@
+{
+  "linked_schemas": [
+    "offers_wants_schema-v0.1.0"
+  ],
+  "exchange_type": "offer",
+  "item_type": "service",
+  "transaction_type": [
+    "buy-sell"
+  ],
+  "title": "Kelp as Living Systems Partner",
+  "description": "A week by the sea with Kelp, in the series How to Participate in Life Centric Practice. Further Afield, founded by ecologist Jessica Riquetti and designer Judith van den Boom, gathers twenty designers and scientists to bring, in their words, “a multispecies, life-centric perspective to how we research and design”, and to ask how Kelp, “as a living system partner”, might open ways of thinking together. Days move between the shore at low tide, boats, the lab and the design studio, with systems mapping, storytelling and making; the week closes with everyone sharing what grew. For students, PhD researchers and early- and mid-career practitioners in design, science, ecology and related fields, from Canada and beyond: “no prior expertise in kelp ecology or regenerative design is required”. Fieldwork means getting on and off boats and crossing slippery rocks. Travel to Bamfield is not included; the organizers help with carpools and directions. 29 March to 2 April 2027 (the page gives the days; its registration dates are in 2027): five days and four nights, then two online sessions a few weeks later, a work session and a public presentation; Bamfield Marine Sciences Centre, Bamfield, Vancouver Island, Canada, within the traditional territory of the Huu-ay-aht First Nations in Barkley Sound; Shared dormitory $2,250 by 25 January, then $2,550; single room $2,550 by 25 January, then $2,850 (registration closes 1 March; the page does not name the currency). Includes four nights, all meals, field trips and labs. No sliding scale or scholarships are mentioned. Offered by Further Afield, with Bamfield Marine Sciences Centre and the Kelp Rescue Initiative. Listed in the Relational River's Springs; join through the makers' own page.",
+  "details_url": "https://www.furtherafield.ca/course-detail",
+  "tags": [
+    "relational river spring",
+    "land",
+    "regenerative practice",
+    "bioregional",
+    "five-day field workshop"
+  ],
+  "image": "https://relationalriver.org/assets/e8c0fc7b44ab44f6fd08f8a17c9a0149.png",
+  "geographic_scope": "international",
+  "contact_details": {
+    "contact_form": "https://www.furtherafield.ca/course-detail"
+  },
+  "expires_at": 1803945599
+}

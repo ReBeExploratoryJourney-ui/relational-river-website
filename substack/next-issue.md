@@ -16,3 +16,5 @@ Read this before drafting. Follow what applies, then delete the notes you used (
 
 
 - **The AI Challenged Manifesto** (Ecocivilisation Movement, founded by Violeta Bulc; published 16 Dec 2026). Joe signed in his own name. Now a wellspring in the Ocean, two cards in Meeting the Newcomer, and a passage on How RR uses AI. A candidate for "A thread RR noticed": https://www.ecocivilisation.earth/manifesto/
+
+- From Joe (30 Dec): Further Afield’s Kelp as Living Systems Partner (Bamfield, Vancouver Island, 29 March to 2 April 2027; early bird closes 25 Jan, registration 1 Mar) is now a spring, and Further Afield a wellspring in the Ocean. Worth a place in the first January issue, before the early-bird date. The page names neither year nor currency outright; say so, or check again.
