@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Relational River: Introduce a Being</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,400;0,700;1,400&amp;family=Jost:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#EDEDED}a:hover{color:#FFFFFF}
+.torn{color:#2F2B28}.torn a{color:#2F2B28}.torn a:hover{color:#3E3270}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px dashed #9FD3DC;outline-offset:3px}
+.torn{-webkit-mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);mask-image:url(/_blob/621b5e5167095299f6f29e7b96675bac);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply}
+.tornbtn{-webkit-mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);mask-image:url(/_blob/232fefe1f5d15d4abbe5b6dde9a575e8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;color:#2F2B28}
+.chip{-webkit-mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);mask-image:url(/_blob/16dc687d69c8a9da92896e785f4647a8);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;background-image:url(/_blob/0aab009eb547b7652846ddf7be52a067)!important;background-size:520px!important;background-blend-mode:multiply;border:none!important;font-family:Jost,sans-serif;font-size:15px;color:#2F2B28;background:#FBF7EF;padding:9px 16px;min-height:44px;cursor:pointer}
+.chip.on{background:#A9C79A;font-weight:600}
+.tl{transform:rotate(-0.8deg)}.tr{transform:rotate(0.7deg)}
+.go{font-family:'Averia Serif Libre',Georgia,serif;font-weight:700;font-size:19px;color:#2F2B28;background:#F5EEE1;border:none;padding:16px 30px;min-height:52px;cursor:pointer;text-decoration:none;display:inline-block}
+.toggle{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;min-height:44px;cursor:pointer;font-size:16px;line-height:1.45}
+.toggle input{width:22px;height:22px;margin-top:2px;accent-color:#4F7A84;flex:none}
+.vnav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vgroup{position:relative}
+.vbtn{font-family:Jost,sans-serif;font-size:16px;color:#EDEDED;background:transparent;border:none;padding:10px 14px;min-height:44px;cursor:pointer;border-radius:8px}
+.vbtn:hover,.vgroup:focus-within .vbtn{background:rgba(220,220,220,0.12)}
+.vbtn.here{font-weight:600;text-decoration:underline;text-underline-offset:7px;text-decoration-color:#9FD3DC;text-decoration-thickness:2px}
+.vmenu{display:none;position:absolute;right:0;top:100%;z-index:30;min-width:280px;background:#F5EEE1;border-radius:12px 16px 12px 18px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,0.4)}
+.vgroup:hover .vmenu,.vgroup:focus-within .vmenu{display:block}
+.vmenu a{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:8px 12px;min-height:44px;text-decoration:none;color:#2F2B28;border-radius:8px}
+.vmenu a:hover,.vmenu a:focus-visible{background:#E6DDCC;color:#2F2B28}
+.vmenu b{font-weight:600;font-size:15px}
+.vmenu span{font-size:13px;color:#5A524B}
+.vmine{font-weight:600;font-size:16px;padding:9px 16px;min-height:44px;display:inline-flex;align-items:center;border:1.5px solid #9FD3DC;border-radius:8px;text-decoration:none;margin-left:6px}
+@keyframes flow{to{stroke-dashoffset:-240}}
+.flow{stroke-dasharray:4 20;animation:flow 7s linear infinite}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (max-width: 700px){
+.torn{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,calc(100% - 3px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,center!important;mask-position:top center,bottom center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+}
+@media (max-width: 700px){
+.vnav{position:relative;width:100%}
+.vgroup{position:static}
+.vmenu{left:0;right:0;min-width:0;width:auto}
+}
+/* Torn edges of a fixed, shallow depth on every side, so text is never covered. */
+.torn,.torn.tall{-webkit-mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;mask-image:url(/_blob/09ceeae36cf3c1b66d92f6027bd916aa),url(/_blob/19506af6ec26f2d77dc8f8be13783a4e),url(/_blob/c670d821c61bd5632427dd25511aefc5),url(/_blob/c6f17e04b860c11da92369e1279f3e80),linear-gradient(#000,#000)!important;-webkit-mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;mask-size:100% 30px,100% 30px,18px calc(100% - 40px),18px calc(100% - 40px),calc(100% - 30px) calc(100% - 56px)!important;-webkit-mask-position:top center,bottom center,left center,right center,center!important;mask-position:top center,bottom center,left center,right center,center!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important}
+</style>
+</helmet>
+<div style="background: linear-gradient(180deg, #231C4D 0%, #0E2849 42%, #174A5B 100%); font-family: Jost, sans-serif; color: #EDEDED; min-height: 100vh">
+<header style="max-width: 1160px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Welcome.dc.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 700; font-size: 26px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 48px; height: 48px; display: block">Relational River</a>
+<nav class="vnav" aria-label="Main">
+<div class="vgroup"><button class="vbtn">Begin</button><div class="vmenu"><a href="Welcome.dc.html"><b>The River</b><span>the whole River at a glance</span></a><a href="Main.dc.html"><b>The source</b><span>a minute of gentle questions</span></a><a href="WaysIn.dc.html"><b>Ways in</b><span>start with what’s on your mind</span></a><a href="BecomingQuest.dc.html"><b>The Becoming Quest</b><span>a seasonal quest across the River, with Raven</span></a><a href="Arrival.dc.html"><b>The arrival</b><span>watch the Beings gather</span></a><a href="Words.dc.html"><b>River words</b><span>plain meanings for the River’s words</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Learn</button><div class="vmenu"><a href="Streams.dc.html"><b>Streams</b><span>small practices for ordinary days</span></a><a href="Tributary.dc.html"><b>Tributaries</b><span>films, talks and readings</span></a><a href="Radio.dc.html"><b>The ‘I don’t know’ Radio Show</b><span>talk and songs from IRB, live and to listen again</span></a><a href="Seeing.dc.html"><b>Ways of seeing</b><span>three horizons, emergence, philosophy</span></a><a href="Riparian.dc.html"><b>The Riparian</b><span>the Kinship Current, a journey into kinship</span></a><a href="Delta.dc.html"><b>The Delta</b><span>justice, solidarity and mutual aid</span></a><a href="Eddies.dc.html"><b>Eddies</b><span>grief, gratitude and returning</span></a><a href="Oxbow.dc.html"><b>The Oxbow</b><span>death and dying, spoken of gently</span></a><a href="Moon.dc.html"><b>Moon</b><span>tides, and Making with Moon</span></a><a href="CapitalJourney.dc.html"><b>Capital journey</b><span>money as part of the living world</span></a><a href="Canyon.dc.html"><b>The Canyon</b><span>names for this time, toward the Symbiocene</span></a><a href="Watershed.dc.html"><b>The Watershed</b><span>sustainability, and where it flows next</span></a><a href="Driftline.dc.html"><b>The Driftline</b><span>who belongs here? native, invasive and us</span></a><a href="RettingPond.dc.html"><b>The Retting Pond</b><span>what we wear, from soil back to soil</span></a><a href="Newcomer.dc.html"><b>Meeting the Newcomer</b><span>AI, met with curiosity and care</span></a><a href="SwimmingHole.dc.html"><b>The Swimming Hole</b><span>swim with the polycrisis and metacrisis</span></a></div></div>
+<div class="vgroup"><button class="vbtn here">Connect</button><div class="vmenu"><a href="Springs.dc.html"><b>Springs</b><span>offerings to join soon</span></a><a href="IntroduceBeing.dc.html"><b>Introduce a Being</b><span>open a page for someone near you</span></a><a href="Lakes.dc.html"><b>Lakes</b><span>circles, fellowships and retreats</span></a><a href="Islands.dc.html"><b>Islands of coherence</b><span>steady places in turbulent water</span></a><a href="LocalCurrents.dc.html"><b>Local currents</b><span>groups and circles near you</span></a><a href="Ocean.dc.html"><b>Ocean</b><span>projects and collaborators worldwide</span></a><a href="Confluences.dc.html"><b>Confluences</b><span>kindred platforms, many ways in</span></a><a href="Harbour.dc.html"><b>Harbour</b><span>Boats open to collaborating</span></a><a href="Wooville.dc.html"><b>Wooville</b><span>take the ferry to Wooville</span></a><a href="Hylo.dc.html"><b>Gather on Hylo</b><span>where River circles meet and organize</span></a><a href="Well.dc.html"><b>The Well</b><span>wonder, wit, wisdom and wealth to share</span></a><a href="WorkWithIRB.dc.html"><b>Work with IRB</b><span>talks, workshops and gatherings</span></a></div></div>
+<div class="vgroup"><button class="vbtn">Act</button><div class="vmenu"><a href="Channels.dc.html"><b>Channels</b><span>ways to act, from small to large</span></a><a href="Waterfall.dc.html"><b>Waterfall</b><span>offer an idea, see what it feeds</span></a><a href="Estuary.dc.html"><b>Estuary</b><span>workplaces, schools and councils</span></a><a href="Canal.dc.html"><b>The Canal</b><span>guided paths toward deeper offerings</span></a><a href="Groundwater.dc.html"><b>Groundwater</b><span>emerging threads and systems</span></a></div></div>
+<a href="Boat.dc.html" class="vmine">Your Boat</a>
+</nav>
+</header>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 16px 32px 64px; display: flex; flex-direction: column; gap: 40px">
+<a href="Welcome.dc.html" style="font-size: 15px; font-style: italic; min-height: 44px; display: inline-flex; align-items: center; margin-bottom: -20px">Back to the whole River</a>
+<div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: center">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: #C9CCD6">Connect · a call from IRB and ReBe</div>
+<h1 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1.05; color: #DCDCDC">Introduce a Being</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">Is there someone near you who others would love to meet? A great old Tree in the park, a Spring, a Boulder beside the path, a bend in the River? In ReBe, IRB’s app, you can open a page for them, so people can find them, make pictures together, and see who else has come to say hello.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">One day, every place people can visit might have Beings to meet there. That grows from people who know and care for the place they live.</p>
+</div>
+<svg viewBox="0 0 340 300" role="img" aria-label="An old Tree beside a Boulder and a Stream" style="flex: 0 1 340px; width: 100%; max-width: 340px; height: auto">
+<path d="M-4 262 C 70 236, 130 252, 190 244 S 300 232, 344 246 L344 300 L-4 300 Z" fill="#3E5A57"></path>
+<path d="M210 300 C 226 280, 262 276, 258 262 C 254 250, 286 246, 300 240" fill="none" stroke="#9FD3DC" stroke-width="11" stroke-linecap="round"></path>
+<path class="flow" d="M210 300 C 226 280, 262 276, 258 262 C 254 250, 286 246, 300 240" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+<path d="M112 256 C 122 214, 116 188, 120 150 L138 150 C 138 190, 140 216, 156 256 Z" fill="#6E5D45"></path>
+<path d="M126 178 C 108 160, 92 150, 78 146 M132 170 C 152 154, 168 146, 182 142" stroke="#6E5D45" stroke-width="8" stroke-linecap="round" fill="none"></path>
+<path d="M58 152 C 22 150, 18 108, 50 98 C 46 62, 88 42, 112 58 C 132 30, 182 40, 184 74 C 218 76, 230 122, 198 138 C 184 164, 146 158, 132 150 C 110 168, 74 170, 58 152 Z" fill="#A9C79A"></path>
+<path d="M70 112 C 84 98, 100 98, 108 108 M134 82 C 148 72, 164 76, 170 88 M146 124 C 160 114, 176 116, 184 124" stroke="#7FA077" stroke-width="3" stroke-linecap="round" fill="none"></path>
+<path d="M176 258 C 172 232, 196 218, 216 224 C 238 226, 246 246, 240 258 Z" fill="#C9C2B4"></path>
+<path d="M192 238 C 202 230, 214 232, 220 238" stroke="#9C9484" stroke-width="2.5" stroke-linecap="round" fill="none"></path>
+</svg>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-weight: 400; font-size: 34px; color: #DCDCDC">How to introduce them</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px">
+<div class="torn tl" style="background: #CFE1E4; padding: 26px 26px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">1 · Visit</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 20px">Go and be with them</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Say hello, and stay a while. Their page is started from beside them.</p></div>
+<div class="torn tr" style="background: #DCE6D2; padding: 26px 26px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">2 · Open ReBe</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 20px">Start their page</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">In ReBe, open Beings, then “Start a Being’s page”. Say who they are, how to find them, and how people can visit.</p></div>
+<div class="torn tl" style="background: #F2D3BC; padding: 26px 26px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">3 · Make a picture</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 20px">Together, just them</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">Make their picture for the top of the page, with no one’s face or home in the frame.</p></div>
+<div class="torn tr" style="background: #E6E2F2; padding: 26px 26px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase">4 · Others come</div><h3 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 20px">And say hello</h3><p style="margin: 0; font-size: 16px; line-height: 1.5">People nearby can visit, make pictures and poems with them, and leave a small offering. Your name isn’t shown.</p></div>
+</div>
+</section>
+
+<section id="care" class="torn tl" style="background: #FBF7EF; padding: 36px 44px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 28px">Care comes first</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55">A page brings visitors, so ReBe asks each person to agree to these before they begin:</p>
+<ul style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.6; display: flex; flex-direction: column; gap: 6px">
+<li>They live where anyone may go, or their hosts have said visitors are welcome. Never at a private home.</li>
+<li>People can visit them safely, and more visitors won’t harm them or the lives around them.</li>
+<li>They aren’t a nest, a den, a rare or threatened Being, or a sacred or cultural site.</li>
+<li>They’re introduced kindly and truthfully, as “they” and never “it”, with only the names and stories that are yours to share.</li>
+<li>Their picture is of them: no one’s face, home or license plate.</li>
+</ul>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; font-style: italic">Anyone can say something isn’t right with a page, and the page then rests until the ReBe team has looked. The team also looks at every new page. If a Being you love is happiest without visitors, that’s care too: keep visiting them yourself.</p>
+</section>
+
+<section class="torn tr" style="background: #DCE6D2; padding: 36px 44px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Averia Serif Libre', Georgia, serif; font-size: 26px">Come and try ReBe</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55">ReBe is free and still becoming, and early testers are welcome. On iPhone, join through Apple’s TestFlight. On Android, write to <a href="mailto:info@instituteofrelationalbeing.org">info@instituteofrelationalbeing.org</a> and we’ll send you a way in.</p>
+</div>
+<a href="https://testflight.apple.com/join/bwKDgRyZ" target="_blank" rel="noopener" class="go tornbtn">Try ReBe on iPhone</a>
+</section>
+</main>
+<footer style="max-width: 1160px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; font-style: italic; color: #C9CCD6"><a href="https://instituteofrelationalbeing.org" target="_blank" rel="noopener" aria-label="The Institute of Relational Being (opens in a new tab)" style="display: block; min-height: 44px"><img src="/_blob/e8c0fc7b44ab44f6fd08f8a17c9a0149" alt="" style="width: 64px; height: 64px; display: block"></a><span>ReBe and the Relational River are offerings of the Institute of Relational Being.</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
