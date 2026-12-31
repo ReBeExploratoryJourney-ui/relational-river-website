@@ -26,6 +26,7 @@ PAGES = {
     'Boat': ('boat.html', '/boat', 'Your Boat: your own vessel on the Relational River, carrying where you began, the practices you tend and your constellation.'),
     'LocalCurrents': ('local-currents.html', '/local-currents', 'Groups and circles already tending the place you live, by bioregion.'),
     'Ocean': ('ocean.html', '/ocean', 'Place-based projects and collaborators around the world.'),
+    'IntroduceBeing': ('introduce-a-being.html', '/introduce-a-being', 'A call to introduce Beings near you: open a page in ReBe for a Tree, a Spring or a Boulder who welcomes visitors, with care.'),
     'Hylo': ('hylo.html', '/hylo', 'Where Relational River circles meet and organize, on Hylo.'),
     'Waterfall': ('waterfall.html', '/waterfall', 'Offer an idea to the falls and see which streams it might feed.'),
     'Channels': ('channels.html', '/channels', 'Ways to act, from small to large.'),
@@ -167,6 +168,7 @@ SEARCH_TITLES = {
     '/moon': 'Moon tonight: phases, rhythms and lunar practices · Relational River',
     '/becoming-quest': 'The Becoming Quest: a free Solstice nature quest · Relational River',
     '/work-with-irb': 'Talks and workshops on sustainability, regeneration and relational ecology · Work with IRB',
+    '/introduce-a-being': 'Introduce a Being near you, in ReBe · Relational River',
     '/hylo': 'Regenerative circles gathering on Hylo · Relational River',
 }
 
