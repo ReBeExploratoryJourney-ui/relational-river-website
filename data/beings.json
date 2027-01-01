@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01",
+ "updated": "2027-01-01",
  "labels": {
   "portland": "Portland and the Willamette",
   "dart": "The River Dart, Devon",
@@ -13,32 +13,32 @@
  "places": {
   "la": [
    {
-    "name": "Garden Snail",
+    "name": "Quercus parvula × wislizeni",
     "img": "/data/beings/la-1.jpg",
+    "url": "https://www.inaturalist.org/observations/307427429",
+    "credit": "no rights reserved",
+    "alt": "Quercus parvula × wislizeni, a photo by Andy Kleinhesselink on iNaturalist"
+   },
+   {
+    "name": "Garden Snail",
+    "img": "/data/beings/la-2.jpg",
     "url": "https://www.inaturalist.org/observations/2900550",
     "credit": "no rights reserved",
     "alt": "Garden Snail, a photo by cglamb on iNaturalist"
    },
    {
-    "name": "Hollyleaf redberry",
-    "img": "/data/beings/la-2.jpg",
-    "url": "https://www.inaturalist.org/observations/301617795",
-    "credit": "(c) klicklo, some rights reserved (CC BY)",
-    "alt": "Hollyleaf redberry, a photo by klicklo on iNaturalist"
+    "name": "Cedar Waxwing",
+    "img": "/data/beings/la-3.jpg",
+    "url": "https://www.inaturalist.org/observations/330515191",
+    "credit": "no rights reserved",
+    "alt": "Cedar Waxwing, a photo by Andy Kleinhesselink on iNaturalist"
    },
    {
     "name": "Valley Carpenter Bee",
-    "img": "/data/beings/la-3.jpeg",
+    "img": "/data/beings/la-4.jpeg",
     "url": "https://www.inaturalist.org/observations/60995971",
     "credit": "(c) eastc, some rights reserved (CC BY)",
     "alt": "Valley Carpenter Bee, a photo by eastc on iNaturalist"
-   },
-   {
-    "name": "Common Desert Centipede",
-    "img": "/data/beings/la-4.jpg",
-    "url": "https://www.inaturalist.org/observations/5538356",
-    "credit": "(c) Emily Chebul, some rights reserved (CC BY-SA)",
-    "alt": "Common Desert Centipede, a photo by Emily Chebul on iNaturalist"
    }
   ],
   "clare": [
@@ -207,18 +207,18 @@
     "alt": "Fletcherodrilus fasciatus, a photo by Samuel Frankel on iNaturalist"
    },
    {
-    "name": "Sandstone Violet",
-    "img": "/data/beings/northern-rivers-3.jpeg",
-    "url": "https://www.inaturalist.org/observations/272138452",
-    "credit": "(c) Will Cornwell, some rights reserved (CC BY)",
-    "alt": "Sandstone Violet, a photo by Will Cornwell on iNaturalist"
-   },
-   {
     "name": "Southern Angle-Headed Dragon",
-    "img": "/data/beings/northern-rivers-4.jpeg",
+    "img": "/data/beings/northern-rivers-3.jpeg",
     "url": "https://www.inaturalist.org/observations/251750081",
     "credit": "(c) Jeremy Jones, some rights reserved (CC BY)",
     "alt": "Southern Angle-Headed Dragon, a photo by Jeremy Jones on iNaturalist"
+   },
+   {
+    "name": "Sandstone Violet",
+    "img": "/data/beings/northern-rivers-4.jpeg",
+    "url": "https://www.inaturalist.org/observations/272138452",
+    "credit": "(c) Will Cornwell, some rights reserved (CC BY)",
+    "alt": "Sandstone Violet, a photo by Will Cornwell on iNaturalist"
    }
   ],
   "mata-atlantica": [
@@ -274,11 +274,11 @@
     "alt": "Cymothales eccentros, a photo by Stephanie Dolrenry on iNaturalist"
    },
    {
-    "name": "Colomerus spathodeae",
-    "img": "/data/beings/nairobi-4.jpg",
-    "url": "https://www.inaturalist.org/observations/123351097",
-    "credit": "(c) Elliot Greiner, some rights reserved (CC BY)",
-    "alt": "Colomerus spathodeae, a photo by Elliot Greiner on iNaturalist"
+    "name": "Cape Fig",
+    "img": "/data/beings/nairobi-4.jpeg",
+    "url": "https://www.inaturalist.org/observations/225553653",
+    "credit": "no rights reserved",
+    "alt": "Cape Fig, a photo by Daniel on iNaturalist"
    }
   ],
   "kyoto": [
@@ -297,18 +297,18 @@
     "alt": "Atrocalopteryx atrata, a photo by rachelandjun on iNaturalist"
    },
    {
-    "name": "Hondo Macaque",
-    "img": "/data/beings/kyoto-3.jpg",
-    "url": "https://www.inaturalist.org/observations/142592127",
-    "credit": "(c) Michael Berardozzi, some rights reserved (CC BY)",
-    "alt": "Hondo Macaque, a photo by Michael Berardozzi on iNaturalist"
-   },
-   {
     "name": "Skunk vine",
-    "img": "/data/beings/kyoto-4.jpeg",
+    "img": "/data/beings/kyoto-3.jpeg",
     "url": "https://www.inaturalist.org/observations/90261638",
     "credit": "(c) yajapin, some rights reserved (CC BY)",
     "alt": "Skunk vine, a photo by yajapin on iNaturalist"
+   },
+   {
+    "name": "Hondo Macaque",
+    "img": "/data/beings/kyoto-4.jpg",
+    "url": "https://www.inaturalist.org/observations/142592127",
+    "credit": "(c) Michael Berardozzi, some rights reserved (CC BY)",
+    "alt": "Hondo Macaque, a photo by Michael Berardozzi on iNaturalist"
    }
   ]
  }
